@@ -14,7 +14,7 @@
 
 </div>
 
-[<< 第 15 天](../15_Day_Python_type_errors/15_python_type_errors.md) ｜ [第 17 天 >>](../17_Day_Exception_handling/17_exception_handling.md)
+[<< 第 15 天](./15_python_type_errors_cn.md) ｜ [第 17 天 >>](./17_exception_handling_cn.md)
 
 ![30天Python学习](../images/30DaysOfPython_banner3@2x.png)
 
@@ -208,4 +208,4 @@ print("t3 =", t3)
 
 🎉 恭喜你 ! 🎉
 
-[<< 第 15 天](../15_Day_Python_type_errors/15_python_type_errors.md) ｜ [第 17 天 >>](../17_Day_Exception_handling/17_exception_handling.md)
+[<< 第 15 天](./15_python_type_errors_cn.md) ｜ [第 17 天 >>](./17_exception_handling_cn.md)

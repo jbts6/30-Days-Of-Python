@@ -14,7 +14,7 @@
 
 </div>
 
-[<< 第一天](./readme.md) | [第三天 >>](./03_operators.md)
+[<< 第一天](./README.md) | [第三天 >>](./03_operators.md)
 
 ![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
 
@@ -304,4 +304,4 @@ Python 中不同的数字类型
 
 🎉 恭喜 ! 🎉
 
-[<< 第一天](./readme.md) | [第三天 >>](./03_operators.md)
+[<< 第一天](./README.md) | [第三天 >>](./03_operators.md)

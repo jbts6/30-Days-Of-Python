@@ -19,7 +19,7 @@
 
 ### 章节导航
 
-将旧版 `Chinese/15_python_type_errors.md` 与 `Chinese/16_python_datetime.md` 的上一章、下一章链接改为同目录下的中文译文，保证即使访问旧文件也不会跳到英文章节。
+将 `Chinese/02_variables_builtin_functions.md` 中指向第 1 天的回链改为大小写正确的 `README.md`。将旧版 `Chinese/15_python_type_errors.md` 与 `Chinese/16_python_datetime.md` 的上一章、下一章链接改为同目录下的中文译文，保证即使访问旧文件也不会跳到英文章节。
 
 ### 资源链接
 

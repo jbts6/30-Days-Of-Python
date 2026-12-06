@@ -1,0 +1,162 @@
+"""协调版本化草稿、真实执行与持久化世界状态。"""
+from dataclasses import asdict, dataclass, field
+import logging
+import threading
+import uuid
+
+from .catalog import LESSONS, public_catalog
+from .errors import ConflictError
+from .limits import SOURCE_BYTES, validate_source
+from .progress import apply_action, apply_run, ensure_open, prepared, source_digest
+from .runner import RunResult
+
+LOGGER = logging.getLogger(__name__)
+
+
+@dataclass
+class RunRecord:
+    """只在本服务会话保留的有界执行记录。"""
+
+    run_id: str
+    lesson: str
+    code: str
+    revision: int
+    generation: str
+    cancel: threading.Event = field(default_factory=threading.Event)
+    status: str = "running"
+    result: RunResult | None = None
+    stale: bool = False
+
+
+class GameService:
+    """以短临界区协调动作与运行，运行代码时不持有存档锁。"""
+
+    def __init__(self, store, runner):
+        self.store = store
+        self.runner = runner
+        self.lock = threading.RLock()
+        self.runs = {}
+        self.worker = None
+
+    def bootstrap(self):
+        """提供世界状态、课程与实验室可用性。"""
+        return {"save": self.store.load(), "catalog": public_catalog(), "executor": self.runner.availability()}
+
+    def action(self, action):
+        """提交一次经过规则验证的世界动作。"""
+        with self.lock:
+            return self.store.mutate(lambda save: apply_action(save, action))
+
+    def save_draft(self, lesson, code, revision):
+        """按期望版本保存草稿，拒绝较早请求覆盖新内容。"""
+        if lesson not in LESSONS or not isinstance(code, str):
+            raise ValueError("没有找到这份代码草稿。")
+        if type(revision) is not int or revision < 0:
+            raise ValueError("草稿版本不正确。")
+        try:
+            if len(code.encode("utf-8")) > SOURCE_BYTES or "\x00" in code:
+                raise ValueError("草稿超过 16 KiB 或含有空字符，请缩短后保存。")
+        except UnicodeEncodeError as error:
+            raise ValueError("草稿含有无法保存的字符。") from error
+        with self.lock:
+            return self.store.mutate(lambda s: self._change_draft(s, lesson, code, revision))
+
+    @staticmethod
+    def _change_draft(save, lesson, code, revision):
+        ensure_open(save, lesson)
+        draft = save["drafts"][lesson]
+        if draft["revision"] != revision:
+            raise ConflictError("草稿已经更新。请保留当前文字，再重新连接存档。")
+        if draft["code"] != code:
+            save["drafts"][lesson] = {"code": code, "revision": revision + 1}
+            save["ready"].pop(lesson, None)
+        return save
+
+    def start_run(self, lesson, code, revision):
+        """单次执行与关卡、源码、版本和代次绑定。"""
+        validate_source(code)
+        with self.lock:
+            if self._running():
+                raise ConflictError("已有代码在运行，请先等待或取消。")
+            save = self.store.load()
+            ensure_open(save, lesson)
+            if not prepared(save, lesson):
+                raise ValueError("先查看设施并安装物件，再打开编程面板。")
+            draft = save["drafts"][lesson]
+            if type(revision) is not int or draft != {"code": code, "revision": revision}:
+                raise ConflictError("代码还没有保存到这个版本，请保存后重新运行。")
+            record = RunRecord(uuid.uuid4().hex, lesson, code, revision, save["generation"])
+            self.runs = dict(list(self.runs.items())[-15:])
+            self.runs[record.run_id] = record
+            self.worker = threading.Thread(target=self._execute, args=(record,), daemon=True)
+            self.worker.start()
+            return {"run_id": record.run_id}
+
+    def _running(self):
+        return any(r.status == "running" for r in self.runs.values())
+
+    def _execute(self, record):
+        try:
+            result = self.runner.run(record.code, record.cancel)
+        except Exception:
+            LOGGER.exception("Unexpected execution error for lesson %s", record.lesson)
+            result = RunResult("unavailable", message="实验室发生错误，代码草稿仍在，请重试。")
+        with self.lock:
+            try:
+                self._apply_result(record, result)
+            except Exception:
+                LOGGER.exception("Could not persist execution result for %s", record.lesson)
+                record.result = RunResult("failed", result.stdout, result.exit_code, "结果未能保存。请保留草稿并重新运行。")
+                record.status = "failed"
+
+    def _apply_result(self, record, result):
+        save = self.store.load()
+        draft = save["drafts"][record.lesson]
+        record.stale = (
+            record.cancel.is_set() or save["generation"] != record.generation
+            or draft["revision"] != record.revision
+            or source_digest(draft["code"]) != source_digest(record.code)
+            or save["selected"] != record.lesson
+        )
+        if record.cancel.is_set():
+            result = RunResult("cancelled", result.stdout, message="本次运行已取消，结果没有应用。")
+        if result.status == "succeeded" and not record.stale:
+            save = self.store.mutate(lambda s: apply_run(
+                s, record.lesson, record.code, result.stdout, result.exit_code, record.generation,
+            ))
+        message = result.message
+        if record.stale and result.status != "cancelled":
+            message = "这是先前版本的运行结果，没有改变当前进度。"
+        elif result.status == "succeeded":
+            message = "目标达标了，接下来按下设备开关。" if record.lesson in save["ready"] else "代码运行成功了。再按任务提示改一改，完成这次目标。"
+        record.result = RunResult(result.status, result.stdout, result.exit_code, message)
+        record.status = record.result.status
+
+    def get_run(self, run_id):
+        """只返回本会话已知运行及最新存档。"""
+        with self.lock:
+            record = self.runs.get(run_id)
+            if record is None:
+                raise KeyError("没有找到这次运行。服务可能已重新启动，草稿仍然保留。")
+            result = asdict(record.result) if record.result else {"status": "running", "stdout": "", "exit_code": None, "message": "正在运行 Python…"}
+            return {**result, "run_id": run_id, "lesson": record.lesson, "stale": record.stale, "save": self.store.load()}
+
+    def cancel_run(self, run_id):
+        """在结果提交前标记取消，阻止稍后结果推进世界。"""
+        with self.lock:
+            record = self.runs.get(run_id)
+            if record is None:
+                raise KeyError("没有找到这次运行。")
+            if record.status != "running":
+                raise ConflictError("本次运行已经结束。")
+            record.cancel.set()
+            return {"message": "正在停止，本次结果不会应用。"}
+
+    def shutdown(self):
+        """服务退出时取消当前执行并等待容器清理。"""
+        with self.lock:
+            for record in self.runs.values():
+                if record.status == "running":
+                    record.cancel.set()
+        if self.worker:
+            self.worker.join(timeout=15)

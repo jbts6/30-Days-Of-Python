@@ -1,0 +1,63 @@
+"""本机 API 的跨来源保护与输入边界。"""
+from pathlib import Path
+import http.client
+import json
+import sys
+import tempfile
+import threading
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from camp.http_server import LocalServer
+from camp.service import GameService
+from camp.store import SaveStore
+
+
+class IdleRunner:
+    def availability(self):
+        return {"available": True, "message": "就绪"}
+
+
+class HTTPTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        store = SaveStore(Path(self.directory.name) / "save.sqlite3")
+        self.service = GameService(store, IdleRunner())
+        self.server = LocalServer(("127.0.0.1", 0), self.service)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(2)
+        self.directory.cleanup()
+
+    def request(self, method, path, data=None, headers=None):
+        connection = http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=3)
+        encoded = json.dumps(data) if data is not None else None
+        connection.request(method, path, encoded, headers or {})
+        response = connection.getresponse()
+        body = response.read()
+        connection.close()
+        return response.status, body
+
+    def test_foreign_origin_and_missing_token_cannot_change_save(self):
+        status, body = self.request("GET", "/api/bootstrap")
+        self.assertEqual(status, 200)
+        token = json.loads(body)["data"]["token"]
+        action = {"type": "inspect", "target": "robot"}
+        for headers in [
+            {"Content-Type": "application/json"},
+            {"Content-Type": "application/json", "X-Camp-Token": token, "Origin": "https://foreign.example"},
+        ]:
+            self.assertEqual(self.request("POST", "/api/actions", action, headers)[0], 403)
+        self.assertEqual(self.service.store.load()["inspected"], [])
+        valid = {"Content-Type": "application/json", "X-Camp-Token": token}
+        self.assertEqual(self.request("POST", "/api/actions", action, valid)[0], 200)
+
+    def test_unlisted_files_and_invalid_json_are_rejected(self):
+        for path in ["/../camp/store.py", "/%2e%2e/camp/store.py", "/.git/config"]:
+            self.assertEqual(self.request("GET", path)[0], 404)
+        headers = {"X-Camp-Token": self.server.token, "Content-Type": "text/plain"}
+        self.assertEqual(self.request("POST", "/api/actions", {}, headers)[0], 415)

@@ -1,0 +1,185 @@
+"""仅供本机个人游戏使用的 HTTP 服务与同源保护。"""
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import logging
+from pathlib import Path
+import secrets
+import socket
+import sqlite3
+import threading
+from urllib.parse import urlsplit
+
+from .errors import ConflictError, RequestError
+from .limits import REQUEST_BYTES
+from .routes import dispatch
+
+LOGGER = logging.getLogger(__name__)
+WEB_ROOT = Path(__file__).resolve().parents[1] / "web"
+STATIC_TYPES = {
+    "index.html": "text/html; charset=utf-8",
+    **{name + ".js": "text/javascript; charset=utf-8" for name in [
+        "app", "api", "map", "panel", "editor", "settings", "dom",
+    ]},
+    **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
+        "tokens", "layout", "world", "panel", "editor",
+    ]},
+    "assets/camp.svg": "image/svg+xml",
+}
+CSP = (
+    "default-src 'none'; script-src 'self'; style-src 'self'; "
+    "img-src 'self' blob:; connect-src 'self'; font-src 'self'; "
+    "frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+)
+
+
+class LocalServer(ThreadingHTTPServer):
+    """监听回环地址，限制并发请求线程，保护本机会话。"""
+
+    daemon_threads = True
+    allow_reuse_address = True
+    request_queue_size = 8
+
+    def __init__(self, address, service):
+        if address[0] != "127.0.0.1":
+            raise ValueError("营地服务只允许监听 127.0.0.1。")
+        self.service = service
+        self.token = secrets.token_urlsafe(32)
+        self.slots = threading.BoundedSemaphore(16)
+        super().__init__(address, Handler)
+        self.origin = f"http://127.0.0.1:{self.server_port}"
+
+    def process_request(self, request, client_address):
+        if not self.slots.acquire(blocking=False):
+            request.close()
+            return
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self.slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.slots.release()
+
+
+class Handler(BaseHTTPRequestHandler):
+    """固定路由，绝不将 URL 拼成宿主文件路径。"""
+
+    server_version = "RestartCamp"
+
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(4)
+
+    def do_GET(self):
+        self._handle("GET")
+
+    def do_POST(self):
+        self._handle("POST")
+
+    def do_PUT(self):
+        self._handle("PUT")
+
+    def do_DELETE(self):
+        self._handle("DELETE")
+
+    def do_OPTIONS(self):
+        self._json(403, {"ok": False, "error": {"code": "forbidden", "message": "不接受跨来源请求。"}})
+
+    def _handle(self, method):
+        try:
+            self._check_source(method)
+            path = urlsplit(self.path).path
+            if method == "GET" and not path.startswith("/api/"):
+                self._static(path)
+                return
+            body = self._read_json() if method in ("POST", "PUT") else None
+            status, data = dispatch(self.server, method, path, body)
+            self._json(status, {"ok": True, "data": data})
+        except RequestError as error:
+            self._error(error.status, error.code, str(error))
+        except ConflictError as error:
+            self._error(409, "conflict", str(error), self.server.service.store.load())
+        except (ValueError, UnicodeError, RecursionError) as error:
+            self._error(422, "invalid_input", str(error) if isinstance(error, ValueError) else "请求格式不正确。")
+        except KeyError as error:
+            self._error(404, "not_found", str(error.args[0]))
+        except (socket.timeout, TimeoutError):
+            self._error(408, "request_timeout", "请求接收超时，请重新操作。")
+        except (BrokenPipeError, ConnectionResetError):
+            LOGGER.info("Browser disconnected during a response")
+        except (sqlite3.Error, OSError):
+            LOGGER.exception("Local storage or IO failure")
+            self._error(503, "save_unavailable", "暂时无法保存。请保留当前代码，检查存档目录后重试。")
+        except Exception:
+            LOGGER.exception("Unexpected local request failure")
+            self._error(500, "internal_error", "营地服务遇到错误，已保存的进度仍在，请重试。")
+
+    def _check_source(self, method):
+        expected = f"127.0.0.1:{self.server.server_port}"
+        if self.headers.get("Host") != expected:
+            raise RequestError(403, "host_rejected", "请通过启动器显示的本机地址访问营地。")
+        origin = self.headers.get("Origin")
+        site = self.headers.get("Sec-Fetch-Site")
+        if origin not in (None, self.server.origin) or site not in (None, "same-origin", "none"):
+            raise RequestError(403, "origin_rejected", "营地只接受当前网页发起的本机请求。")
+        if method != "GET":
+            token = self.headers.get("X-Camp-Token", "")
+            if not token.isascii() or not secrets.compare_digest(token, self.server.token):
+                raise RequestError(403, "session_expired", "连接已更新，请重新连接营地后重试；先保留未保存的代码。")
+
+    def _read_json(self):
+        if self.headers.get("Transfer-Encoding"):
+            raise RequestError(400, "bad_body", "请求传输格式不受支持。")
+        content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+        if content_type != "application/json":
+            raise RequestError(415, "json_required", "请使用 JSON 格式提交操作。")
+        raw_length = self.headers.get("Content-Length", "")
+        if not raw_length.isdigit():
+            raise RequestError(411, "length_required", "没有收到有效的请求长度。")
+        length = int(raw_length)
+        if not 0 < length <= REQUEST_BYTES:
+            raise RequestError(413, "request_too_large", "请求超过 256 KiB，无法接收。")
+        try:
+            raw = self.rfile.read(length)
+            if len(raw) != length:
+                raise ValueError("incomplete")
+            value = json.loads(raw.decode("utf-8"))
+        except (ValueError, UnicodeError, RecursionError) as error:
+            raise RequestError(400, "bad_json", "没有收到完整有效的 JSON 内容。") from error
+        if not isinstance(value, dict):
+            raise ValueError("请求内容必须是一个对象。")
+        return value
+
+    def _static(self, path):
+        name = "index.html" if path == "/" else path.removeprefix("/")
+        if name not in STATIC_TYPES or not (WEB_ROOT / name).is_file():
+            raise RequestError(404, "not_found", "没有找到这个页面或文件。")
+        self._reply(200, (WEB_ROOT / name).read_bytes(), STATIC_TYPES[name])
+
+    def _json(self, status, value):
+        self._reply(status, json.dumps(value, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+
+    def _error(self, status, code, message, save=None):
+        error = {"code": code, "message": message}
+        if save is not None:
+            error["save"] = save
+        self._json(status, {"ok": False, "error": error})
+
+    def _reply(self, status, body, content_type):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Security-Policy", CSP)
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, format, *args):
+        LOGGER.debug("HTTP %s", args[0] if args else "request")

@@ -1,16 +1,17 @@
 """准备实验室并启动重启营地。"""
 import argparse
-import json
-import logging
 import os
 from pathlib import Path
 import subprocess
+import sqlite3
 import sys
 import threading
 import webbrowser
 
 from camp.http_server import LocalServer
+from camp.instance import InstanceLock
 from camp.limits import IMAGE
+from camp.logging_setup import configure_logging
 from camp.runner import DockerRunner
 from camp.service import GameService
 from camp.store import SaveStore
@@ -52,13 +53,17 @@ def main():
     args = parser.parse_args()
     if sys.version_info < (3, 14):
         raise SystemExit("请使用 Python 3.14 或更新版本启动营地。")
-    logging.basicConfig(level=logging.WARNING, format='{"level":"%(levelname)s","message":%(message)r}')
+    configure_logging()
     if args.prepare:
         prepare()
         return
     if not 0 <= args.port <= 65535:
         raise SystemExit("端口应在 0 到 65535 之间。")
-    serve(args)
+    try:
+        with InstanceLock(args.data_dir.expanduser().resolve()):
+            serve(args)
+    except (OSError, RuntimeError, sqlite3.Error) as error:
+        raise SystemExit(f"营地未能启动，原存档已保留：{error}") from error
 
 
 def serve(args):
@@ -76,7 +81,8 @@ def serve(args):
         try:
             runner.cleanup()
         except RuntimeError as error:
-            print(str(error), flush=True)
+            server.server_close()
+            raise SystemExit(str(error)) from error
     print(f"营地已打开：{server.origin}\n存档目录：{data_dir}\n按 Ctrl+C 关闭服务。", flush=True)
     if not availability["available"]:
         print(availability["message"] + "。网页仍可查看和保存。", flush=True)

@@ -39,6 +39,10 @@ export class CampMap {
       $("world-title").textContent = "有人陪你了。\n继续修好这座营地吧。";
       $("world-description").textContent = "路灯和广播，先去哪一处都可以。";
       $("companion-message").textContent = complete.has("lamp") ? "小路亮了！广播小屋里，还有一句欢迎在等你写。" : complete.has("radio") ? "欢迎词已经留好了。我们再把回家的小路照亮吧。" : "我是小灯。我们先修路灯，或者去广播小屋看看？";
+    } else {
+      $("world-title").textContent = "天色暗了。\n我们从一盏灯开始。";
+      $("world-description").textContent = "先看看旧工作台上的小机器人。";
+      $("companion-message").textContent = "它的名字好像叫“小灯”。先给它装上电池吧。";
     }
   }
 

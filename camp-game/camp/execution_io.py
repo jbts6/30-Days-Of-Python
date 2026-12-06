@@ -46,7 +46,8 @@ class OutputCapture:
 
     def text(self):
         """以 UTF-8 返回输出，允许被截断的最后一个字符。"""
-        return bytes(self.data).decode("utf-8", errors="replace")
+        decoded = bytes(self.data).decode("utf-8", errors="replace")
+        return decoded.encode("utf-8")[:OUTPUT_BYTES].decode("utf-8", errors="ignore")
 
 
 def send_source(stream, source):

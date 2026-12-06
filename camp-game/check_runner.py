@@ -76,6 +76,10 @@ print('隔离有效')
     assert overflow.status == "output_limit", overflow
     assert len(overflow.stdout.encode()) <= OUTPUT_BYTES
     print("通过：超量输出被截断并终止。")
+    unicode_output = runner.run("print('中' * 6000)")
+    assert unicode_output.status == "output_limit", unicode_output
+    assert len(unicode_output.stdout.encode("utf-8")) <= OUTPUT_BYTES
+    print("通过：中文截断后的返回文本仍在字节限额内。")
     cancelled = threading.Event()
     timer = threading.Timer(1.5, cancelled.set)
     timer.start()

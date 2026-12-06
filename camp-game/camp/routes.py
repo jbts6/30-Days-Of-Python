@@ -15,6 +15,11 @@ def dispatch(server, method, path, body):
         return 200, {**service.bootstrap(), "token": server.token}
     if method == "POST" and path == "/api/actions":
         return 200, {"save": service.action(body)}
+    if method == "GET" and path == "/api/save/export":
+        return 200, {"save": service.store.load()}
+    if method == "POST" and path == "/api/save/import":
+        require_fields(body, ["save"])
+        return 200, service.import_save(body["save"])
     parts = path.strip("/").split("/")
     if len(parts) == 3 and parts[:2] == ["api", "drafts"] and method == "PUT":
         require_fields(body, ["code", "revision"])

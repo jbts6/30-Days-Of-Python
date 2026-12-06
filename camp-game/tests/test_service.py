@@ -7,6 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from camp.progress import apply_action
+from camp.errors import ConflictError
 from camp.runner import RunResult
 from camp.service import GameService
 from camp.store import SaveStore
@@ -71,3 +72,29 @@ class ServiceTests(unittest.TestCase):
         result = self.service.get_run(started["run_id"])
         self.assertEqual(result["status"], "cancelled")
         self.assertNotIn("robot", result["save"]["ready"])
+
+    def test_import_is_rejected_while_code_is_running(self):
+        self.runner.release.clear()
+        self.service.start_run("robot", self.code, 1)
+        previous = self.store.load()
+        with self.assertRaises(ConflictError):
+            self.service.import_save(previous)
+        self.assertEqual(self.store.load(), previous)
+
+    def test_second_run_cannot_start_until_first_finishes(self):
+        self.runner.release.clear()
+        self.service.start_run("robot", self.code, 1)
+        with self.assertRaises(ConflictError):
+            self.service.start_run("robot", self.code, 1)
+
+    def test_changing_facility_makes_previous_result_stale(self):
+        from test_gameplay import finish
+        self.store.mutate(lambda s: finish(s, "robot", self.code, "小灯，一起出发吧\n"))
+        self.runner.release.clear()
+        started = self.service.start_run("robot", self.code, 1)
+        self.service.action({"type": "select", "target": "lamp"})
+        self.runner.release.set()
+        self.service.worker.join(5)
+        result = self.service.get_run(started["run_id"])
+        self.assertTrue(result["stale"])
+        self.assertEqual(result["save"]["selected"], "lamp")

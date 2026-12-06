@@ -8,6 +8,8 @@
 
 **技术栈：** Python 3.14 标准库、SQLite、Docker CLI、HTML、CSS、SVG、JavaScript 模块；不新增前端框架、构建工具或常驻数据库服务。
 
+**实施状态：** 2026-12-06 已完成首版；五项任务及关键行为验收通过，记录见 camp-game/VERIFICATION.md。
+
 ## 全局约束
 
 - 设计依据：docs/superpowers/specs/2026-12-06-restart-camp-design.md，用户已认可三处修复及混合交互。
@@ -148,7 +150,7 @@ JSON 请求总量上限 256 KiB，单段代码按 UTF-8 计算 16 KiB。代码�
 
 接口固定为 DockerRunner(image).run(code, cancel_event) → RunResult；RunResult 包含 status、stdout、exit_code、message。status 为 succeeded、failed、timeout、cancelled、output_limit、unavailable。
 
-- [ ] 先添加代码大小边界测试；缺少实现时应失败。
+- [√] 先添加代码大小边界测试；缺少实现时应失败。
 
 ```python
 from pathlib import Path
@@ -166,17 +168,17 @@ class SourceLimitTests(unittest.TestCase):
         self.assertEqual(validate_source("print(2 + 3)"), "print(2 + 3)")
 ```
 
-- [ ] 运行 python -m unittest discover -s "camp-game/tests" -p "test_runner.py" -v，确认失败来自缺失实现。
-- [ ] 实现输入限制、固定 Docker 参数与有界输出收集。启动语句为下列固定代码，学习源码仅从标准输入传入。
+- [√] 运行 python -m unittest discover -s "camp-game/tests" -p "test_runner.py" -v，确认失败来自缺失实现。
+- [√] 实现输入限制、固定 Docker 参数与有界输出收集。启动语句为下列固定代码，学习源码仅从标准输入传入。
 
 ```python
 import sys
 exec(compile(sys.stdin.read(), "<学习代码>", "exec"))
 ```
 
-- [ ] 实现取消事件、执行期限、输出限额与 finally 清理；只清理本应用标签。
-- [ ] 运行本任务测试，并以 check_runner.py --docker 验证 print(2+3)、/work 文件读写、系统只读、无网络、无限循环、超量输出和清理。先 inspect 确认无宿主挂载再执行保护验证。
-- [ ] 本地提交：feat: 添加受限的本地 Python 执行器。
+- [√] 实现取消事件、执行期限、输出限额与 finally 清理；只清理本应用标签。
+- [√] 运行本任务测试，并以 check_runner.py --docker 验证 print(2+3)、/work 文件读写、系统只读、无网络、无限循环、超量输出和清理。先 inspect 确认无宿主挂载再执行保护验证。
+- [√] 本地提交：feat: 添加受限的本地 Python 执行器。
 
 ## 任务二：机器人修复与存档恢复
 
@@ -184,7 +186,7 @@ exec(compile(sys.stdin.read(), "<学习代码>", "exec"))
 
 接口固定为 initial_save() → dict、apply_action(save, action) → dict、apply_run(save, lesson, code, stdout, exit_code, generation) → dict；SaveStore(path).load() → dict、mutate(transform) → dict。非法动作抛出含中文原因的 ValueError，版本冲突由服务映射为 409。
 
-- [ ] 先添加机器人安装前不得激活、正常动作持久恢复和非法请求拒绝测试。
+- [√] 先添加机器人安装前不得激活、正常动作持久恢复和非法请求拒绝测试。
 
 ```python
 from pathlib import Path
@@ -208,11 +210,11 @@ class ProgressTests(unittest.TestCase):
             self.assertIn("robot", SaveStore(path).load()["inspected"])
 ```
 
-- [ ] 分别运行对应 test_progress.py、test_store.py、test_http.py，确认新增关键行为先失败。
-- [ ] 实现服务和最小页面：可查看机器人、打开工具箱、取电池、安装、保存草稿、执行并激活；返回保存后的真实状态。
-- [ ] 会话、来源和体积校验在执行入口之前完成；SQLite 事务包住校验和状态更新。
-- [ ] 重启服务读取同一数据目录，确认安装状态、草稿和完成记录一致；输出默认问候时提示再修改一句，不直接跳过学习。
-- [ ] 本地提交：feat: 完成机器人修复与自动存档。
+- [√] 分别运行对应 test_progress.py、test_store.py、test_http.py，确认新增关键行为先失败。
+- [√] 实现服务和最小页面：可查看机器人、打开工具箱、取电池、安装、保存草稿、执行并激活；返回保存后的真实状态。
+- [√] 会话、来源和体积校验在执行入口之前完成；SQLite 事务包住校验和状态更新。
+- [√] 重启服务读取同一数据目录，确认安装状态、草稿和完成记录一致；输出默认问候时提示再修改一句，不直接跳过学习。
+- [√] 本地提交：feat: 完成机器人修复与自动存档。
 
 ## 任务三：营地地图与物件交互
 
@@ -220,9 +222,9 @@ class ProgressTests(unittest.TestCase):
 
 前端使用 bootstrap 返回的 save 与 catalog；所有世界动作通过 POST /api/actions 提交。浏览器不自行标记完成，渲染只接受服务返回的状态。
 
-- [ ] 先搭建地图插画、语义热点、任务面板与机器人反馈；背景和按钮分离，适配窗口而不破坏点击位置。
-- [ ] 物件选择后在工具栏显示名称；点击插槽提交安装，错误位置显示原因且保留选中物件。
-- [ ] 编辑器以原生 textarea 起步，提供行号、运行、取消和分级提示；文本输出使用以下唯一渲染方式。
+- [√] 先搭建地图插画、语义热点、任务面板与机器人反馈；背景和按钮分离，适配窗口而不破坏点击位置。
+- [√] 物件选择后在工具栏显示名称；点击插槽提交安装，错误位置显示原因且保留选中物件。
+- [√] 编辑器以原生 textarea 起步，提供行号、运行、取消和分级提示；文本输出使用以下唯一渲染方式。
 
 ```javascript
 export function showOutput(element, output) {
@@ -230,10 +232,10 @@ export function showOutput(element, output) {
 }
 ```
 
-- [ ] 草稿请求串行，输入期间保留光标；收到旧请求响应只更新版本信息，不回填旧文本。
-- [ ] 使用 node --check 检查每个新增模块；无需为 CSS、静态插画或简单文案编写镜像测试。
-- [ ] 浏览器验证点击及键盘完整机器人流程、1440×900 与 390×844、面板焦点回归、输出标记作为普通文字展示。
-- [ ] 本地提交：feat: 添加可探索的营地与动手修复交互。
+- [√] 草稿请求串行，输入期间保留光标；收到旧请求响应只更新版本信息，不回填旧文本。
+- [√] 使用 node --check 检查每个新增模块；无需为 CSS、静态插画或简单文案编写镜像测试。
+- [√] 浏览器验证点击及键盘完整机器人流程、1440×900 与 390×844、面板焦点回归、输出标记作为普通文字展示。
+- [√] 本地提交：feat: 添加可探索的营地与动手修复交互。
 
 ## 任务四：路灯与广播分支
 
@@ -241,8 +243,8 @@ export function showOutput(element, output) {
 
 沿用 apply_action 与 apply_run 接口。lamp 使用 cell_a 和 cell_b，目标输出为 5；radio 使用 antenna，目标为包含自定义营地名的欢迎消息。安装准备、有效执行与 activate 分别校验。
 
-- [ ] 先添加机器人未完成时不可进入分支、缺少安装或运行不可激活的测试。
-- [ ] 添加过期运行不得推进状态的测试，已完成记录不因试验错误代码撤销。
+- [√] 先添加机器人未完成时不可进入分支、缺少安装或运行不可激活的测试。
+- [√] 添加过期运行不得推进状态的测试，已完成记录不因试验错误代码撤销。
 
 ```python
 from pathlib import Path
@@ -262,21 +264,21 @@ class BranchTests(unittest.TestCase):
         self.assertEqual(result, save)
 ```
 
-- [ ] 实现两条任务内容、安装槽、逐行解释、结果预览和现场试用；地图反映灯光与欢迎词。
-- [ ] 运行 test_gameplay.py，分别以路灯优先、广播优先完成所有任务；代码运行使用真实 Docker，不用前端假输出代替。
-- [ ] 本地提交：feat: 完成照明与广播修复分支。
+- [√] 实现两条任务内容、安装槽、逐行解释、结果预览和现场试用；地图反映灯光与欢迎词。
+- [√] 运行 test_gameplay.py，分别以路灯优先、广播优先完成所有任务；代码运行使用真实 Docker，不用前端假输出代替。
+- [√] 本地提交：feat: 完成照明与广播修复分支。
 
 ## 任务五：备份恢复、故障与交付
 
 类型 AFK；依赖任务四；涉及 store.py、http_server.py、web/settings.js、README.md、.gitignore 及已有关键测试。
 
-- [ ] 先验证非法导入不改变当前存档、备份可恢复、执行中导入返回 409；限制 JSON 体积并逐字段验证。
-- [ ] 提供导出与导入界面，导入说明会覆盖当前进度；用户选择文件后展示确认信息，不将浏览器本地文件路径传给执行器。
-- [ ] 验证 Docker 未启动、镜像未准备、执行超时、取消和保存失败的可操作提示；保留草稿及已修复状态。
-- [ ] README 写明首次 python "camp-game/start.py" --prepare、日常 python "camp-game/start.py"、--no-browser、--data-dir、备份恢复与权限边界。
-- [ ] 阶段完成后运行 python -m unittest discover -s "camp-game/tests" -v、python "camp-game/check_runner.py" --docker、前端语法检查和浏览器关键状态。
-- [ ] 读取 qa-review 完成质量闭环；按 contract.json 写视觉与质量证据，修复实际阻断后回归对应范围。
-- [ ] 本地提交：feat: 完成存档恢复与营地游戏交付；再按实际范围更新文档与归档，保留最终状态快照。
+- [√] 先验证非法导入不改变当前存档、备份可恢复、执行中导入返回 409；限制 JSON 体积并逐字段验证。
+- [√] 提供导出与导入界面，导入说明会覆盖当前进度；用户选择文件后展示确认信息，不将浏览器本地文件路径传给执行器。
+- [√] 验证 Docker 未启动、镜像未准备、执行超时、取消和保存失败的可操作提示；保留草稿及已修复状态。
+- [√] README 写明首次 python "camp-game/start.py" --prepare、日常 python "camp-game/start.py"、--no-browser、--data-dir、备份恢复与权限边界。
+- [√] 阶段完成后运行 python -m unittest discover -s "camp-game/tests" -v、python "camp-game/check_runner.py" --docker、前端语法检查和浏览器关键状态。
+- [√] 读取 qa-review 完成质量闭环；按 contract.json 写视觉与质量证据，修复实际阻断后回归对应范围。
+- [√] 本地提交：feat: 完成存档恢复与营地游戏交付；再按实际范围更新文档与归档，保留最终状态快照。
 
 ## 决策记录
 

@@ -37,6 +37,12 @@ class BranchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply_action(save, {"type": "activate", "target": "lamp"})
 
+    def test_old_generation_cannot_apply_result(self):
+        save = prepare(initial_save(), "robot")
+        code = 'print("小灯，一起出发吧")'
+        save["drafts"]["robot"] = {"code": code, "revision": 1}
+        self.assertEqual(apply_run(save, "robot", code, "小灯，一起出发吧\n", 0, "old-generation"), save)
+
     def test_both_branch_orders_finish_without_revoking_repairs(self):
         solutions = {
             "robot": ('print("小灯，一起出发吧")', "小灯，一起出发吧\n"),

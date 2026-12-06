@@ -1,5 +1,7 @@
 """协调版本化草稿、真实执行与持久化世界状态。"""
 from dataclasses import asdict, dataclass, field
+from copy import deepcopy
+from datetime import datetime
 import logging
 import threading
 import uuid
@@ -9,6 +11,7 @@ from .errors import ConflictError
 from .limits import SOURCE_BYTES, validate_source
 from .progress import apply_action, apply_run, ensure_open, prepared, source_digest
 from .runner import RunResult
+from .save_schema import validate_save
 
 LOGGER = logging.getLogger(__name__)
 
@@ -151,6 +154,18 @@ class GameService:
                 raise ConflictError("本次运行已经结束。")
             record.cancel.set()
             return {"message": "正在停止，本次结果不会应用。"}
+
+    def import_save(self, snapshot):
+        """先校验并备份当前数据库，再原子替换存档且更新代次。"""
+        candidate = validate_save(deepcopy(snapshot))
+        with self.lock:
+            if self._running():
+                raise ConflictError("代码正在运行。请先停止或等待结束，再导入存档。")
+            name = "backup-" + datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:8] + ".sqlite3"
+            self.store.backup(self.store.path.parent / name)
+            candidate["generation"] = uuid.uuid4().hex
+            save = self.store.mutate(lambda _: candidate)
+            return {"save": save, "backup": name}
 
     def shutdown(self):
         """服务退出时取消当前执行并等待容器清理。"""

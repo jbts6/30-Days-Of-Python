@@ -2,10 +2,12 @@
 from pathlib import Path
 import http.client
 import json
+import sqlite3
 import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from camp.http_server import LocalServer
@@ -61,3 +63,13 @@ class HTTPTests(unittest.TestCase):
             self.assertEqual(self.request("GET", path)[0], 404)
         headers = {"X-Camp-Token": self.server.token, "Content-Type": "text/plain"}
         self.assertEqual(self.request("POST", "/api/actions", {}, headers)[0], 415)
+
+    def test_unwritable_save_reports_service_error_without_overwrite(self):
+        previous = self.service.store.load()
+        headers = {"X-Camp-Token": self.server.token, "Content-Type": "application/json"}
+        with patch.object(self.service.store, "mutate", side_effect=sqlite3.OperationalError("readonly")):
+            with self.assertLogs("camp.http_server", level="ERROR"):
+                status, body = self.request("POST", "/api/actions", {"type": "inspect", "target": "robot"}, headers)
+        self.assertEqual(status, 503)
+        self.assertEqual(json.loads(body)["error"]["code"], "save_unavailable")
+        self.assertEqual(self.service.store.load(), previous)

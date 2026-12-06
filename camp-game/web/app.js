@@ -4,17 +4,25 @@ import { $, toast } from "./dom.js";
 import { CampMap } from "./map.js";
 import { TaskPanel } from "./panel.js";
 import { CodeEditor } from "./editor.js";
+import { SaveSettings } from "./settings.js";
 
 let save, catalog, executor, current = "robot";
 let busy = false;
 const campMap = new CampMap(select);
 const panel = new TaskPanel(act, select);
 const editor = new CodeEditor(acceptSave, saveStatus);
+const settings = new SaveSettings(editor, next => {
+  current = next.selected;
+  acceptSave(next);
+  campMap.close();
+  saveStatus("已自动保存");
+});
 
 function saveStatus(message, error = false) {
   $("save-status").textContent = message;
   $("save-status").classList.toggle("error", error);
   $("retry-save").hidden = !error;
+  $("reconnect-service").hidden = !error;
 }
 
 function acceptSave(next) {
@@ -49,6 +57,7 @@ async function act(action) {
   const focused = document.activeElement?.id;
   try {
     saveStatus("正在保存…");
+    await editor.flush();
     const result = await request("/api/actions", "POST", action);
     acceptSave(result.save);
     saveStatus("已自动保存");
@@ -81,6 +90,7 @@ async function connect() {
     $("connection-state").querySelector("p").textContent = error.message;
     $("connection-state").hidden = false;
     $("reconnect").hidden = false;
+    $("game").classList.add("has-panel");
     saveStatus("尚未连接", true);
   } finally { $("reconnect").disabled = false; }
 }
@@ -88,6 +98,10 @@ async function connect() {
 $("close-panel").addEventListener("click", () => campMap.close());
 $("hint-button").addEventListener("click", () => act({ type: "hint", target: current }));
 $("reconnect").addEventListener("click", connect);
+$("reconnect-service").addEventListener("click", async () => {
+  await connect();
+  if (save) editor.flush().catch(error => toast(error.message, true));
+});
 addEventListener("keydown", event => {
   if (event.key === "Escape" && document.activeElement !== $("code-input")) campMap.close();
 });

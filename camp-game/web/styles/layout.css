@@ -2,13 +2,13 @@ body { background: radial-gradient(ellipse at 20% 35%, #203c3d, transparent 65%)
 .skip-link { position: fixed; left: 16px; top: -80px; z-index: 100; background: var(--accent); color: var(--background); padding: 12px; }
 .skip-link:focus { top: 12px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 104px; padding: 0 36px; border-bottom: 1px solid #35535680; }
-.brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--text); }
+.brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--text); flex-shrink: 0; white-space: nowrap; }
 .brand > svg { color: var(--accent); width: 40px; height: 40px; }
 .brand > span { font-family: var(--display-font); font-size: 23px; letter-spacing: .16em; line-height: 1.25; }
 .brand small { display: block; margin-top: 7px; font-family: var(--body-font); font-size: 10px; letter-spacing: .08em; color: var(--muted); }
 .chapter { display: flex; gap: 16px; align-items: center; color: #c8d3ca; font-size: 13px; letter-spacing: .08em; }
 .chapter-label { font-size: 11px; border-bottom: 1px solid #758a7d; padding-bottom: 2px; color: var(--accent); }
-.top-actions { display: flex; align-items: center; gap: 16px; }
+.top-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; flex-wrap: wrap; min-width: 0; }
 .save-status { color: var(--muted); font-size: 12px; }
 .save-status::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--success); margin-right: 8px; vertical-align: 2px; }
 .save-status.error { color: var(--error); }
@@ -45,4 +45,6 @@ body { background: radial-gradient(ellipse at 20% 35%, #203c3d, transparent 65%)
   .world-footer { margin-top: -8px; padding: 12px 10px; } .companion { margin: 8px 8px 0; }
   .task-panel { display: none; } .game.has-panel .world { display: none; } .game.has-panel .task-panel { display: block; } .game.panel-closed .world { display: block; }
   .toast { bottom: 16px; font-size: 13px; }
+  .topbar:has(.save-status.error) { height: auto; min-height: 120px; padding-top: 12px; padding-bottom: 12px; }
+  .save-status.error { flex-basis: 100%; max-width: none; text-align: right; }
 }

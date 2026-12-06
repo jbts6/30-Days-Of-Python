@@ -1,5 +1,6 @@
-"""首章三处设施的课程与物件定义。"""
+"""营地设施与连续温室实验的课程和物件定义。"""
 from copy import deepcopy
+from .greenhouse_catalog import GREENHOUSE_LESSONS
 
 LESSONS = {
     "robot": {
@@ -54,6 +55,7 @@ LESSONS = {
         "concept": "你学会了：字符串与拼接", "reference": "04_Day_Strings/04_strings.md",
     },
 }
+LESSONS.update(GREENHOUSE_LESSONS)
 
 
 def public_catalog():

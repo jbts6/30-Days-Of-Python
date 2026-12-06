@@ -5,16 +5,18 @@ import hashlib
 import uuid
 
 from .catalog import LESSONS, material_map
+from .greenhouse import GREENHOUSE_TARGETS, change_conditions, initial_conditions, opened_targets
 
 
 def initial_save():
-    """创建首章存档，不写入任何文件。"""
+    """创建包含温室初始条件的完整存档，不写入任何文件。"""
     return {
-        "schema_version": 1, "generation": uuid.uuid4().hex,
+        "schema_version": 2, "generation": uuid.uuid4().hex,
         "selected": "robot", "inspected": [], "inventory": [],
         "installed": [], "completed": [], "ready": {},
         "hints": {key: 0 for key in LESSONS},
         "drafts": {key: {"code": item["seed"], "revision": 0} for key, item in LESSONS.items()},
+        "greenhouse": initial_conditions(),
     }
 
 
@@ -24,11 +26,15 @@ def source_digest(code):
 
 
 def ensure_open(save, target):
-    """检查已知设施以及首章的开放顺序。"""
+    """检查已知设施以及各章的开放顺序。"""
     if target not in LESSONS:
         raise ValueError("找不到这处设施。")
     if target != "robot" and "robot" not in save["completed"]:
         raise ValueError("先唤醒工作台上的小灯，它会陪你继续探索。")
+    if target not in opened_targets(save, LESSONS):
+        if target == "water":
+            raise ValueError("先叫醒小灯、点亮路灯并修好广播，再一起进入温室。")
+        raise ValueError("先完成温室里前一段实验，再继续这段实验。")
 
 
 def prepared(save, target):
@@ -40,9 +46,12 @@ def prepared(save, target):
 
 def apply_action(save, action):
     """验证并返回动作之后的新状态，失败不修改传入状态。"""
-    if not isinstance(action, dict) or set(action) - {"type", "target", "item"}:
+    if not isinstance(action, dict):
         raise ValueError("动作格式不正确。")
     kind, target = action.get("type"), action.get("target")
+    allowed = {"type", "target", "water_level", "temperature", "prediction"} if kind == "experiment" else {"type", "target", "item"}
+    if set(action) - allowed:
+        raise ValueError("动作格式不正确。")
     if not isinstance(target, str) or not isinstance(kind, str):
         raise ValueError("请指定操作和设施。")
     if target == "toolbox":
@@ -51,7 +60,9 @@ def apply_action(save, action):
     else:
         ensure_open(save, target)
     result = deepcopy(save)
-    if kind == "inspect":
+    if kind == "experiment":
+        change_conditions(result, action)
+    elif kind == "inspect":
         if target not in result["inspected"]:
             result["inspected"].append(target)
     elif kind == "select":
@@ -149,18 +160,22 @@ def _radio_goal(tree, stdout):
     )
 
 
-def apply_run(save, lesson, code, stdout, exit_code, generation):
+def apply_run(save, lesson, code, stdout, exit_code, generation, experiment=None):
     """仅将当前代次、当前草稿的有效结果记为可现场试用。"""
     if generation != save["generation"] or lesson not in LESSONS:
         return save
     if save["drafts"][lesson]["code"] != code:
         return save
     result = deepcopy(save)
-    if exit_code == 0 and prepared(save, lesson) and goal_met(lesson, code, stdout):
-        result["ready"][lesson] = {
+    achieved = experiment.get("passed") is True if lesson in GREENHOUSE_TARGETS and experiment else goal_met(lesson, code, stdout)
+    if exit_code == 0 and prepared(save, lesson) and achieved:
+        proof = {
             "revision": save["drafts"][lesson]["revision"],
             "code_hash": source_digest(code), "output": stdout.strip(),
         }
+        if lesson in GREENHOUSE_TARGETS:
+            proof.update(experiment_revision=experiment["revision"], checks=deepcopy(experiment["checks"]))
+        result["ready"][lesson] = proof
     else:
         result["ready"].pop(lesson, None)
     return result

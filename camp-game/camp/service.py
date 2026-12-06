@@ -12,6 +12,8 @@ from .limits import SOURCE_BYTES, validate_source
 from .progress import apply_action, apply_run, ensure_open, prepared, source_digest
 from .runner import RunResult
 from .save_schema import validate_save
+from .greenhouse import GREENHOUSE_TARGETS
+from .greenhouse_run import experiment_message, experiment_snapshot, run_experiment
 
 LOGGER = logging.getLogger(__name__)
 
@@ -29,6 +31,8 @@ class RunRecord:
     status: str = "running"
     result: RunResult | None = None
     stale: bool = False
+    conditions: dict | None = None
+    experiment: dict | None = None
 
 
 class GameService:
@@ -48,7 +52,12 @@ class GameService:
     def action(self, action):
         """提交一次经过规则验证的世界动作。"""
         with self.lock:
-            return self.store.mutate(lambda save: apply_action(save, action))
+            save = self.store.mutate(lambda save: apply_action(save, action))
+            if action.get("type") == "select":
+                for record in self.runs.values():
+                    if record.status == "running" and record.lesson in GREENHOUSE_TARGETS and record.lesson != save["selected"]:
+                        record.stale = True
+            return save
 
     def save_draft(self, lesson, code, revision):
         """按期望版本保存草稿，拒绝较早请求覆盖新内容。"""
@@ -89,6 +98,12 @@ class GameService:
             if type(revision) is not int or draft != {"code": code, "revision": revision}:
                 raise ConflictError("代码还没有保存到这个版本，请保存后重新运行。")
             record = RunRecord(uuid.uuid4().hex, lesson, code, revision, save["generation"])
+            if lesson in GREENHOUSE_TARGETS:
+                if lesson == "water" and save["greenhouse"]["prediction"] is None:
+                    raise ValueError("先预测当前水位是否低于 50，选择 True 或 False 再运行。")
+                record.conditions = deepcopy(save["greenhouse"])
+                record.experiment = experiment_snapshot(lesson, code, record.conditions)
+                self.store.mutate(lambda s: {**s, "ready": {k: v for k, v in s["ready"].items() if k != lesson}})
             self.runs = dict(list(self.runs.items())[-15:])
             self.runs[record.run_id] = record
             self.worker = threading.Thread(target=self._execute, args=(record,), daemon=True)
@@ -100,7 +115,12 @@ class GameService:
 
     def _execute(self, record):
         try:
-            result = self.runner.run(record.code, record.cancel)
+            if record.conditions is not None:
+                result, record.experiment = run_experiment(
+                    self.runner, record.lesson, record.code, record.conditions, record.cancel,
+                )
+            else:
+                result = self.runner.run(record.code, record.cancel)
         except Exception:
             LOGGER.exception("Unexpected execution error for lesson %s", record.lesson)
             result = RunResult("unavailable", message="实验室发生错误，代码草稿仍在，请重试。")
@@ -112,26 +132,36 @@ class GameService:
                 record.result = RunResult("failed", result.stdout, result.exit_code, "结果未能保存。请保留草稿并重新运行。")
                 record.status = "failed"
 
-    def _apply_result(self, record, result):
-        save = self.store.load()
+    @staticmethod
+    def _run_is_stale(record, save):
+        """比较绑定快照与当前世界，并保留此前已经判定的过期状态。"""
         draft = save["drafts"][record.lesson]
-        record.stale = (
-            record.cancel.is_set() or save["generation"] != record.generation
+        return (
+            record.stale or record.cancel.is_set() or save["generation"] != record.generation
             or draft["revision"] != record.revision
             or source_digest(draft["code"]) != source_digest(record.code)
             or save["selected"] != record.lesson
+            or (record.conditions is not None and save["greenhouse"] != record.conditions)
         )
+
+    def _apply_result(self, record, result):
+        save = self.store.load()
+        record.stale = self._run_is_stale(record, save)
         if record.cancel.is_set():
             result = RunResult("cancelled", result.stdout, message="本次运行已取消，结果没有应用。")
         if result.status in ("succeeded", "failed") and not record.stale:
             save = self.store.mutate(lambda s: apply_run(
                 s, record.lesson, record.code, result.stdout, result.exit_code, record.generation,
+                record.experiment,
             ))
         message = result.message
         if record.stale and result.status != "cancelled":
             message = "这是先前版本的运行结果，没有改变当前进度。"
         elif result.status == "succeeded":
-            message = "目标达标了，接下来按下设备开关。" if record.lesson in save["ready"] else "代码运行成功了。再按任务提示改一改，完成这次目标。"
+            if record.experiment is not None:
+                message = experiment_message(record.experiment)
+            else:
+                message = "目标达标了，接下来按下设备开关。" if record.lesson in save["ready"] else "代码运行成功了。再按任务提示改一改，完成这次目标。"
         record.result = RunResult(result.status, result.stdout, result.exit_code, message)
         record.status = record.result.status
 
@@ -141,8 +171,16 @@ class GameService:
             record = self.runs.get(run_id)
             if record is None:
                 raise KeyError("没有找到这次运行。服务可能已重新启动，草稿仍然保留。")
+            save = self.store.load()
+            if record.conditions is not None:
+                record.stale = self._run_is_stale(record, save)
             result = asdict(record.result) if record.result else {"status": "running", "stdout": "", "exit_code": None, "message": "正在运行 Python…"}
-            return {**result, "run_id": run_id, "lesson": record.lesson, "stale": record.stale, "save": self.store.load()}
+            if record.conditions is not None and record.stale and result["status"] != "cancelled":
+                result["message"] = "这是先前版本的运行结果，没有改变当前进度。"
+            response = {**result, "run_id": run_id, "lesson": record.lesson, "stale": record.stale, "save": save}
+            if record.experiment is not None:
+                response["experiment"] = deepcopy(record.experiment)
+            return response
 
     def cancel_run(self, run_id):
         """在结果提交前标记取消，阻止稍后结果推进世界。"""

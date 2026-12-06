@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "source": "plan",
+  "originCommand": "plan",
+  "qaMode": "deep",
+  "qaFocus": [
+    "学习代码与宿主、存档及Docker控制面的隔离",
+    "超时、取消、输出和资源限额与容器清理",
+    "存档事务、导入校验与关闭重启恢复",
+    "三处修复的非编程操作、真实代码执行和任务判定",
+    "跨来源接口保护、文本输出及过期运行结果",
+    "桌面与窄窗口可用性、键盘、焦点和中文错误反馈"
+  ],
+  "ui": {
+    "required": true,
+    "designContract": true,
+    "sourcePriority": [
+      ".helloagents/plans/restart-camp/plan.md",
+      ".helloagents/DESIGN.md",
+      "hello-ui"
+    ],
+    "styleAdvisor": {
+      "required": false
+    },
+    "visualValidation": {
+      "required": true,
+      "reason": "首版地图与任务面板需要通过真实交互确认布局、操作和状态反馈。",
+      "screens": [
+        "1440×900 营地地图与代码面板",
+        "390×844 地图与任务页"
+      ],
+      "states": [
+        "初次进入",
+        "材料取用与安装",
+        "代码运行与报错",
+        "修复完成",
+        "存档恢复",
+        "Docker不可用"
+      ]
+    }
+  }
+}

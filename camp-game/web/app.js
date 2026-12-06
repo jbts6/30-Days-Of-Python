@@ -5,13 +5,17 @@ import { CampMap } from "./map.js";
 import { TaskPanel } from "./panel.js";
 import { CodeEditor } from "./editor.js";
 import { SaveSettings } from "./settings.js";
+import { GreenhouseLab, isGreenhouse, greenhouseTarget } from './greenhouse.js';
 
 let save, catalog, executor, current = "robot";
 let busy = false;
 let pendingSelection = null;
+const actionWaiters = [];
 const campMap = new CampMap(select);
 const panel = new TaskPanel(act, id => { campMap.close(); campMap.visit(id); });
 const editor = new CodeEditor(acceptSave, saveStatus);
+const greenhouse = new GreenhouseLab(act);
+editor.beforeRun = () => greenhouse.flush();
 const settings = new SaveSettings(editor, next => {
   current = next.selected;
   acceptSave(next);
@@ -27,6 +31,10 @@ function saveStatus(message, error = false) {
 }
 
 function acceptSave(next) {
+  if (save?.generation === next.generation && (
+    next.greenhouse.revision < save.greenhouse.revision ||
+    Object.keys(save.drafts).some(id => next.drafts[id].revision < save.drafts[id].revision)
+  )) return;
   save = next;
   render();
 }
@@ -36,16 +44,20 @@ function render() {
   campMap.render(save, current);
   panel.render(save, catalog, current);
   editor.select(current, save);
+  greenhouse.render(save, current, editor.results.get(current), editor.drafts.get(current)?.dirty);
 }
 
 function releaseAction() {
   busy = false;
+  const nextAction = actionWaiters.shift();
+  if (nextAction) { nextAction(); return; }
   const pending = pendingSelection;
   pendingSelection = null;
   if (pending) select(pending.id, pending.isCurrent);
 }
 async function select(id, isCurrent = () => true) {
   if (!save || !isCurrent()) return;
+  if (id === 'greenhouse') id = greenhouseTarget(save);
   if (busy) { pendingSelection = { id, isCurrent }; return; }
   if (id !== "robot" && !save.completed.includes("robot")) return toast("先叫醒小灯，再去其他地方看看。");
   busy = true;
@@ -62,18 +74,23 @@ async function select(id, isCurrent = () => true) {
 }
 
 async function act(action) {
-  if (busy || !save) return;
+  if (!save) return;
+  if (busy) { await new Promise(resolve => actionWaiters.push(resolve)); return act(action); }
   busy = true;
   const focused = document.activeElement?.id;
   try {
     saveStatus("正在保存…");
     await editor.flush();
     const result = await request("/api/actions", "POST", action);
+    if (action.type === 'experiment') editor.results.delete(action.target);
     acceptSave(result.save);
     saveStatus("已自动保存");
     if (action.type === "collect") toast("物件已放进工具栏。先选中它，再点安装槽。");
     if (action.type === "install") toast("装好了。接下来，让设备听见你写的代码。");
-    if (action.type === "activate") { toast(catalog[action.target].done); campMap.close(); }
+    if (action.type === "activate") {
+      toast(catalog[action.target].done);
+      if (!isGreenhouse(action.target)) campMap.close();
+    }
     else if (focused && $(focused)) $(focused).focus({ preventScroll: true });
     else if (action.type === "install") $("code-input").focus({ preventScroll: true });
   } catch (error) {

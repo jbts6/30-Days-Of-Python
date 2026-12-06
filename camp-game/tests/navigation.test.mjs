@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { projectToPath, findPath, advanceAlong } from '../web/navigation.js';
+import { projectToPath, findPath, advanceAlong, FACILITY_POINTS } from '../web/navigation.js';
+test('温室三段实验共享同一条可达小路', () => {
+  assert.deepEqual(FACILITY_POINTS.water, { x: 510, y: 510 });
+  for (const id of ['water', 'irrigation', 'shade']) {
+    assert.deepEqual(findPath(FACILITY_POINTS.radio, FACILITY_POINTS[id]).at(-1), FACILITY_POINTS.water);
+  }
+});
 
 test('地面目标投影到小路而不是屋内', () => {
   const projected = projectToPath({ x: 900, y: 500 });

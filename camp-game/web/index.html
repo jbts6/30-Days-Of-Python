@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/styles/companion.css">
   <link rel="stylesheet" href="/styles/panel.css">
   <link rel="stylesheet" href="/styles/editor.css">
+  <link rel="stylesheet" href="/styles/greenhouse.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -31,6 +32,41 @@
   </header>
   <main id="game" class="game panel-closed" aria-busy="true">
     <section id="world" class="world" aria-label="营地地图">
+      <section id="greenhouse-scene" class="greenhouse-scene" aria-labelledby="greenhouse-scene-title" hidden>
+        <span class="eyebrow">第二章 · 温室醒来 <span id="greenhouse-stage-name"></span></span>
+        <h1 id="greenhouse-scene-title">让读数变成判断。</h1>
+        <p id="greenhouse-scene-story">小灯接上了传感器。水够不够，先让 Python 看一看。</p>
+        <ol id="greenhouse-progress" class="greenhouse-progress" aria-label="温室实验进度"></ol>
+        <svg class="greenhouse-illustration" viewBox="0 0 640 430" role="img" aria-label="温室里的水箱、浇水管、遮阳帘和第一片种植区">
+          <defs><radialGradient id="greenhouse-light"><stop stop-color="#b6bc7b" stop-opacity=".18"/><stop offset="1" stop-color="#b6bc7b" stop-opacity="0"/></radialGradient></defs>
+          <ellipse cx="340" cy="280" rx="290" ry="140" fill="url(#greenhouse-light)"/>
+          <path d="M83 338V145L324 45l238 100v193" class="pane"/>
+          <path d="m83 145 241-100 238 100M324 45v293M83 338V145h479v193M202 95v243M443 95v243M83 237h479" class="frame"/>
+          <path d="m90 151 234-98 230 98" stroke="#bdc4a5" stroke-opacity=".26" stroke-width="10" fill="none"/>
+          <g class="curtain"><path d="M120 158h405v56H120Z" fill="#617554" stroke="#a9b38a" stroke-width="2"/><path d="M120 170h405m-405 13h405m-405 13h405" stroke="#8d9b71" stroke-opacity=".6"/><path d="M525 161v100l-5 8" stroke="#c6bf8e" stroke-width="2"/></g>
+          <path d="M102 345h461l40 28H65Z" fill="#263f35" stroke="#73876b" stroke-width="2"/>
+          <ellipse cx="325" cy="380" rx="251" ry="28" fill="#0c2425" opacity=".5"/>
+          <rect x="110" y="187" width="72" height="101" rx="12" fill="#24473f" stroke="#9eac8b" stroke-width="2"/>
+          <rect id="tank-water" x="115" y="256" width="62" height="27" rx="8" fill="#7ca8a0" opacity=".7"/>
+          <path d="M122 211h14m-14 24h14m-14 24h14M146 184v-10h25" stroke="#c1c5a0" stroke-width="2"/>
+          <path d="M182 270h33v-41h268v53" fill="none" stroke="#718b72" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M182 268h33v-41h268" fill="none" stroke="#b5bc93" stroke-width="2"/>
+          <circle cx="214" cy="270" r="12" class="fixture"/><path d="M209 270h10m-5-5v10" stroke="#e0cc8e" stroke-width="2"/>
+          <path d="M284 232v30m86-30v30m85-30v30" stroke="#a9b598" stroke-width="4"/>
+          <path d="M273 264h22m64 0h22m63 0h22" stroke="#b8bd9b" stroke-width="5"/>
+          <g class="drops" fill="#a8d8d0"><path d="m276 277-3 10h6Zm13 4-3 10h6Zm76-4-3 10h6Zm12 4-3 10h6Zm73-4-3 10h6Zm12 4-3 10h6Z"/></g>
+          <path d="m237 315 260 9-22 49-220-8Z" class="soil"/>
+          <path d="m237 315 260 9-18 13-228-9Z" fill="#716a48" stroke="#9b966a" stroke-width="2"/>
+          <path d="m259 369-4 24m215-18 7 21" stroke="#7c8766" stroke-width="5"/>
+          <path d="m275 326 185 6" stroke="#30362a" stroke-width="5" stroke-dasharray="4 22"/>
+          <g class="sprout"><path d="M361 335v-41" stroke="#bacb87" stroke-width="3"/><path d="M361 318q-35-3-27-23 22-4 27 23m0-12q2-29 27-25 4 21-27 25Z" fill="#9bbf78" stroke="#cad6a1" stroke-width="1.5"/><path d="m341 303 20 15 20-29" stroke="#d5dfaf" fill="none"/></g>
+          <path d="M525 279h26v43h-26Z" class="fixture"/><circle cx="538" cy="290" r="4" fill="#e4c888"/><path d="M532 307h12" stroke="#d9d2a4" stroke-width="2"/>
+          <path d="M72 365h-20m16 10H40m529-18h27m-14 13h31" stroke="#647d63" stroke-width="2"/>
+        </svg>
+        <div class="scene-readings"><span>水位<strong id="scene-water">30%</strong></span><span>温度<strong id="scene-temperature">26°C</strong></span></div>
+        <div id="scene-response" class="scene-response" role="status">等待运行 · 装置尚未接到新指令</div>
+        <div class="greenhouse-footer">第一片种植区 · 试错不会伤害植物，按自己的节奏来。</div>
+      </section>
       <div class="world-heading"><span class="eyebrow">林间营地 · 傍晚</span><h1 id="world-title">天色暗了。<br>我们从一盏灯开始。</h1><p id="world-description">先看看旧工作台上的小机器人。</p></div>
       <div class="map-toolbar" aria-label="地图视角">
         <span class="map-place">林间营地 <span>· 小灯的散步地图</span></span>
@@ -39,6 +75,8 @@
       <div id="map-stage" class="map-stage" tabindex="0" role="region" aria-label="可探索的营地地图" aria-describedby="walk-help walk-status">
         <div id="map-world" class="map-world">
         <img class="camp-art" src="/assets/camp.svg" alt="" width="1200" height="900" draggable="false">
+        <img id="greenhouse-map-art" class="greenhouse-map-art" src="/assets/greenhouse.svg" alt="" hidden draggable="false">
+        <svg id="greenhouse-map-sprout" class="greenhouse-map-sprout" viewBox="0 0 30 30" aria-hidden="true" hidden><path d="M15 27V13m0 7Q0 20 3 9q12-1 12 11m0-5Q14 1 27 3q0 12-12 12" fill="#91b66f" stroke="#bfd397"/></svg>
         <div class="world-glow robot-glow" aria-hidden="true"></div><div class="world-glow lamp-glow" aria-hidden="true"></div><div class="world-glow radio-glow" aria-hidden="true"></div>
         <svg class="route-art" viewBox="0 0 1200 900" aria-hidden="true"><path id="walking-route" d=""/></svg>
         <span id="walk-destination" class="walk-destination" hidden aria-hidden="true"></span>
@@ -71,10 +109,11 @@
         <button class="hotspot hotspot-robot" data-facility="robot"><span class="hotspot-pin"><i></i></span><span class="hotspot-label"><b>旧工作台</b><small>从这里开始</small></span></button>
         <button class="hotspot hotspot-lamp" data-facility="lamp" aria-disabled="true"><span class="hotspot-pin"><i></i></span><span class="hotspot-label"><b>营地路灯</b><small>等待小灯醒来</small></span></button>
         <button class="hotspot hotspot-radio" data-facility="radio" aria-disabled="true"><span class="hotspot-pin"><i></i></span><span class="hotspot-label"><b>广播小屋</b><small>等待小灯醒来</small></span></button>
+        <button class="hotspot hotspot-greenhouse" data-facility="greenhouse" hidden><span class="hotspot-pin"><i></i></span><span class="hotspot-label"><b>林间温室</b><small>走过去探索</small></span></button>
         </div>
       </div>
       <div class="walk-feedback"><p id="walk-status" role="status">正在寻找小灯……</p><p id="walk-help">点小路走动 · 拖动地图 · 聚焦地图后可用方向键，Esc 停下</p></div>
-      <div class="world-footer"><div id="camp-progress" class="camp-progress"><span class="progress-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>0 / 3 处设施已恢复</span></div><span class="quiet-note">随时停下，营地会等你。</span></div>
+      <div class="world-footer"><div id="camp-progress" class="camp-progress"><span class="progress-dots" aria-hidden="true"><i></i><i></i><i></i><i id="greenhouse-progress-dot" hidden></i></span><span>0 / 3 处设施已恢复</span></div><span class="quiet-note">随时停下，营地会等你。</span></div>
       <div id="companion" class="companion"><span class="robot-avatar" aria-hidden="true"><i></i><i></i></span><p id="companion-message">它的名字好像叫“小灯”。先给它装上电池吧。</p></div>
     </section>
     <aside id="task-panel" class="task-panel" aria-labelledby="task-title">
@@ -87,12 +126,15 @@
         <div id="inventory" class="inventory" hidden><span class="eyebrow">随身工具栏</span><div id="inventory-items" class="inventory-items"></div><p id="selected-item" class="caption">先选物件，再点击安装位置。</p></div>
         <section id="programming" class="programming" aria-label="Python 编程" hidden>
           <p id="code-goal" class="code-goal"></p><div id="syntax-notes" class="syntax-notes"></div>
+          <div id="experiment-controls" class="experiment-controls" hidden></div>
+          <section id="sensor-input" class="sensor-input" aria-label="传感器提供的只读输入" hidden><span class="caption">传感器自动提供 · 每次运行时放在代码上方</span><pre id="sensor-source"></pre></section>
           <div class="editor-heading"><label for="code-input">试着写一句 Python</label><span class="caption">Python 3.14</span></div>
           <div class="code-editor"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="code-help" wrap="off"></textarea></div>
           <span id="code-help" class="caption code-help">括号和引号也要保留。Ctrl / ⌘ + Enter 运行。</span>
           <div class="editor-actions"><button id="run-code" class="button run-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg><span>运行代码</span></button><button id="cancel-run" class="button secondary" hidden>停止运行</button><button id="reset-code" class="text-button">恢复示例</button></div>
           <div id="executor-warning" class="notice warning" hidden></div>
           <section class="output-section" aria-label="真实运行结果"><div class="output-heading"><span id="output-title">设备屏幕</span><span id="run-status" class="caption">等待运行</span></div><pre id="run-output" class="run-output" tabindex="0">运行之后，设备会把结果显示在这里。</pre><p id="run-message" class="run-message" role="status"></p></section>
+          <section id="experiment-results" class="experiment-results" aria-label="公开条件检查" hidden><h3 id="experiment-check-title">规则将接受哪些检查？</h3><ul id="experiment-checks"></ul></section>
           <div class="hint-area"><button id="hint-button" class="text-button">小灯，给我一点提示</button><div id="hints" class="hints"></div></div>
         </section>
         <div id="activation"></div>

@@ -3,14 +3,19 @@ export const FACILITY_POINTS = {
   robot: { x: 390, y: 675 },
   lamp: { x: 665, y: 620 },
   radio: { x: 908, y: 625 },
+  water: { x: 510, y: 510 },
+  irrigation: { x: 510, y: 510 },
+  shade: { x: 510, y: 510 },
+  greenhouse: { x: 510, y: 510 },
 };
 const nodes = [
   { x: 505, y: 815 }, { x: 550, y: 735 }, { x: 595, y: 680 },
   { x: 480, y: 685 }, FACILITY_POINTS.robot, { x: 330, y: 650 },
   { x: 250, y: 597 }, FACILITY_POINTS.lamp, { x: 795, y: 630 },
   FACILITY_POINTS.radio, { x: 915, y: 690 }, { x: 1000, y: 715 },
+  { x: 552, y: 590 }, FACILITY_POINTS.water,
 ];
-const edges = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [2, 7], [7, 8], [8, 9], [9, 10], [10, 11]];
+const edges = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [2, 7], [7, 8], [8, 9], [9, 10], [10, 11], [2, 12], [12, 13]];
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 function requirePoint(point) {
   if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) throw new TypeError('地图坐标必须是有限数字。');

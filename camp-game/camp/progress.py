@@ -111,7 +111,42 @@ def goal_met(lesson, code, stdout):
         has_print = any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "print" for n in ast.walk(tree))
         has_words = any(isinstance(n, ast.Constant) and isinstance(n.value, str) and len(n.value.strip()) >= 2 for n in ast.walk(tree))
         return has_print and has_words and 2 <= len(output) <= 160 and output != "你好，小灯" and not any(ord(c) < 32 for c in output)
+    if lesson == "lamp":
+        values = {
+            target.id: node.value.value
+            for node in ast.walk(tree) if isinstance(node, ast.Assign)
+            and isinstance(node.value, ast.Constant) and type(node.value.value) is int
+            for target in node.targets if isinstance(target, ast.Name)
+        }
+        addition = any(
+            isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add)
+            and isinstance(node.left, ast.Name) and isinstance(node.right, ast.Name)
+            and {node.left.id, node.right.id} == {"battery_a", "battery_b"}
+            for node in ast.walk(tree)
+        )
+        return values.get("battery_a") == 2 and values.get("battery_b") == 3 and addition and stdout.strip() == "5"
+    if lesson == "radio":
+        return _radio_goal(tree, stdout)
     return False
+
+
+def _radio_goal(tree, stdout):
+    names = [
+        node.value.value for node in ast.walk(tree)
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant)
+        and isinstance(node.value.value, str)
+        and any(isinstance(t, ast.Name) and t.id == "camp_name" for t in node.targets)
+    ]
+    if not names:
+        return False
+    name = names[-1].strip()
+    joined = any(isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add) for n in ast.walk(tree))
+    uses_name = any(isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id == "camp_name" for n in ast.walk(tree))
+    return (
+        joined and uses_name and 1 <= len(name) <= 24 and name != "未命名"
+        and not any(ord(c) < 32 for c in name)
+        and stdout.strip() == "欢迎来到" + name + "营地！"
+    )
 
 
 def apply_run(save, lesson, code, stdout, exit_code, generation):

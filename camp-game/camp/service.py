@@ -120,7 +120,7 @@ class GameService:
         )
         if record.cancel.is_set():
             result = RunResult("cancelled", result.stdout, message="本次运行已取消，结果没有应用。")
-        if result.status == "succeeded" and not record.stale:
+        if result.status in ("succeeded", "failed") and not record.stale:
             save = self.store.mutate(lambda s: apply_run(
                 s, record.lesson, record.code, result.stdout, result.exit_code, record.generation,
             ))

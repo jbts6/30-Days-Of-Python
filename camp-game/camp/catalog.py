@@ -21,14 +21,37 @@ LESSONS = {
     "lamp": {
         "id": "lamp", "name": "路灯", "label": "营地路口",
         "title": "让小路亮起来", "number": "02",
-        "description": "沿着小路，有一盏熄灭很久的灯。先让小灯陪你过去。",
-        "materials": [], "seed": "", "hints": [],
+        "description": "小灯指了指路口：‘天要黑了。我们把这条小路照亮，好吗？’",
+        "clue": "灯罩上的旧标签写着：需要 5 格电量。灯柱旁有两块电池，标签分别是 2 格和 3 格。",
+        "materials": [
+            {"id": "cell_a", "name": "2 格电池", "detail": "标签：2 格电量", "slot": "左侧电池槽"},
+            {"id": "cell_b", "name": "3 格电池", "detail": "标签：3 格电量", "slot": "右侧电池槽"},
+        ],
+        "seed": "battery_a = 2\nbattery_b = 1\npower = battery_a + battery_b\nprint(power)",
+        "goal": "两块电池装好了。把代码里的电量改成标签上的数值，让检测结果等于 5。",
+        "syntax": [
+            {"code": "battery_a = 2", "text": "= 把右边的值存到左边的名字里。这个名字就叫变量，像一张可以改写的标签。"},
+            {"code": "power = battery_a + battery_b", "text": "+ 把两个数字相加。print(power) 会显示计算后的总电量。"},
+        ],
+        "hints": ["先运行示例，看看目前算出了几格电量。", "第二块电池的标签是 3 格。检查 battery_b 右边的数字。", "把第二行改成 battery_b = 3，其他行先保持原样。"],
+        "activate": "拨亮路灯开关", "done": "暖光落到了小路上。今晚，回营地的路不会再黑了。",
+        "concept": "你学会了：变量与加法", "reference": "02_Day_Variables_builtin_functions/02_variables_builtin_functions.md",
     },
     "radio": {
         "id": "radio", "name": "广播", "label": "信号小屋",
         "title": "留下一句欢迎", "number": "03",
-        "description": "小屋里的广播，还保存着一些旧营地的记录。先叫醒小灯吧。",
-        "materials": [], "seed": "", "hints": [],
+        "description": "小灯推开广播小屋的门。桌上那本旧记录，停在了一句没写完的欢迎词。",
+        "clue": "旧记录：‘用营地的名字，欢迎下一个来到这里的人。’广播缺了一根天线，备用的就在桌边。",
+        "materials": [{"id": "antenna", "name": "备用天线", "detail": "桌边那根完好的短天线", "slot": "广播天线接口"}],
+        "seed": 'camp_name = "未命名"\nprint("欢迎来到" + camp_name + "营地！")',
+        "goal": "给营地起一个名字。修改第一行引号里的“未命名”，运行预览自己的欢迎词，再按下广播键。",
+        "syntax": [
+            {"code": 'camp_name = "松果"', "text": "引号里的文字叫字符串。把它存进 camp_name 变量，就有了营地的名字。"},
+            {"code": '"欢迎来到" + camp_name + "营地！"', "text": "字符串之间的 + 会把文字接在一起。先看看设备屏幕里的完整欢迎词。"},
+        ],
+        "hints": ["先运行示例，观察三段文字是怎样接在一起的。", "把第一行的“未命名”改成喜欢的名字，两边引号保留。", '可以试试第一行：camp_name = "松果"。第二行不用改。'],
+        "activate": "按下广播键", "done": "广播里留下了你写的欢迎词。下一个来营地的人，会听到这份心意。",
+        "concept": "你学会了：字符串与拼接", "reference": "04_Day_Strings/04_strings.md",
     },
 }
 

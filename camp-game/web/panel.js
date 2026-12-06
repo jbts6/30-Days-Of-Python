@@ -116,6 +116,7 @@ export class TaskPanel {
 
   renderCode(lesson) {
     $("code-goal").textContent = lesson.goal;
+    $("output-title").textContent = this.id === "lamp" ? "电量检测" : this.id === "radio" ? "欢迎词试播" : "小灯的屏幕";
     $("syntax-notes").replaceChildren(...lesson.syntax.map(note => {
       const node = element("div", "syntax-note");
       node.append(element("code", "", note.code), element("span", "", note.text));

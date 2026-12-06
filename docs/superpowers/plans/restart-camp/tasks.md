@@ -24,4 +24,4 @@
 
 ## 进度
 
-2026-12-06：五项实现任务与针对性验收全部通过。全量游戏单元测试 23 项通过；Docker 隔离检查通过；11 个前端 JavaScript 模块语法检查通过；两条修复分支、机器人鼠标与键盘流程、存档恢复、错误状态和桌面/窄屏浏览器检查通过。当前会话的 QA、视觉和 closeout 证据由本次交付门槛流程写入。
+2026-12-06：五项实现任务与针对性验收全部通过。全量游戏单元测试 23 项通过；Docker 隔离检查通过；11 个前端 JavaScript 模块语法检查通过；两条修复分支、机器人鼠标与键盘流程、存档恢复、错误状态和桌面/窄屏浏览器检查通过。当前会话证据已写入 `.helloagents/sessions/feat-restart-camp/default/artifacts/{qa-review.json,visual.json,closeout.json}`。

@@ -8,6 +8,7 @@ import { SaveSettings } from "./settings.js";
 
 let save, catalog, executor, current = "robot";
 let busy = false;
+let pendingSelection = null;
 const campMap = new CampMap(select);
 const panel = new TaskPanel(act, id => { campMap.close(); campMap.visit(id); });
 const editor = new CodeEditor(acceptSave, saveStatus);
@@ -37,18 +38,27 @@ function render() {
   editor.select(current, save);
 }
 
-async function select(id) {
-  if (busy || !save) return;
+function releaseAction() {
+  busy = false;
+  const pending = pendingSelection;
+  pendingSelection = null;
+  if (pending) select(pending.id, pending.isCurrent);
+}
+async function select(id, isCurrent = () => true) {
+  if (!save || !isCurrent()) return;
+  if (busy) { pendingSelection = { id, isCurrent }; return; }
   if (id !== "robot" && !save.completed.includes("robot")) return toast("先叫醒小灯，再去其他地方看看。");
   busy = true;
   try {
     await editor.flush();
+    if (!isCurrent()) return;
     const result = await request("/api/actions", "POST", { type: "select", target: id });
+    if (!isCurrent()) return;
     current = id;
     acceptSave(result.save);
     campMap.open();
-  } catch (error) { toast(error.message, true); }
-  finally { busy = false; }
+  } catch (error) { if (isCurrent()) toast(error.message, true); }
+  finally { releaseAction(); }
 }
 
 async function act(action) {
@@ -69,7 +79,7 @@ async function act(action) {
   } catch (error) {
     toast(error.message, true);
     saveStatus(error.status && error.status < 500 ? "已自动保存" : "保存未完成 · 请重试", !error.status || error.status >= 500);
-  } finally { busy = false; }
+  } finally { releaseAction(); }
 }
 
 async function connect() {

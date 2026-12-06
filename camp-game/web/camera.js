@@ -24,7 +24,8 @@ export class MapCamera {
     this.scale = Math.min(this.width / 1200, this.height / 900) * this.zoom;
     for (const [axis, size, limit] of [['x', this.width, 1200], ['y', this.height, 900]]) {
       const half = size / this.scale / 2;
-      this.center[axis] = half >= limit / 2 ? limit / 2 : Math.max(half, Math.min(limit - half, this.center[axis]));
+      const maxCenter = limit - half + (axis === 'y' && this.zoom > 1 ? 130 : 0);
+      this.center[axis] = half >= limit / 2 ? limit / 2 : Math.max(half, Math.min(maxCenter, this.center[axis]));
     }
     this.offset = { x: this.width / 2 - this.center.x * this.scale, y: this.height / 2 - this.center.y * this.scale };
     this.world.style.transform = 'translate(' + this.offset.x + 'px,' + this.offset.y + 'px) scale(' + this.scale + ')';

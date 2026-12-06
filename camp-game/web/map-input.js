@@ -53,9 +53,14 @@ export class MapInput {
     this.companion.goTo(target.point);
   }
   key(event) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      this.companion.stop(true);
+      return;
+    }
     if (event.target.closest('button')) return;
     const delta = { ArrowLeft: [-90, 0], ArrowRight: [90, 0], ArrowUp: [0, -90], ArrowDown: [0, 90] }[event.key];
-    if (event.key === 'Escape') { this.companion.stop(true); return; }
     if (!delta) return;
     event.preventDefault();
     this.walk({ x: this.companion.position.x + delta[0], y: this.companion.position.y + delta[1] });

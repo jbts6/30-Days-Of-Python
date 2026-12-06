@@ -28,7 +28,7 @@ export class CampMap {
       return this.onSelect(id);
     }
     const names = { robot: '旧工作台', lamp: '营地路灯', radio: '广播小屋' };
-    this.walker.goTo(FACILITY_POINTS[id], names[id], () => this.onSelect(id));
+    this.walker.goTo(FACILITY_POINTS[id], names[id], isCurrent => this.onSelect(id, isCurrent));
   }
 
   render(save, current) {

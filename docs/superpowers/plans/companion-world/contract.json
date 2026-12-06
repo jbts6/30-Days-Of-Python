@@ -1,19 +1,50 @@
 {
+  "updatedAt": "2026-12-06T12:37:25.695Z",
   "version": 2,
   "source": "plan",
   "originCommand": "plan",
   "qaMode": "standard",
-  "qaFocus": ["旧存档的通关进度与草稿保留", "沿路移动与快速改变目标", "镜头坐标及拖动点击区分", "键盘输入与减少动效", "桌面及窄屏场景构图"],
+  "qaFocus": [
+    "旧存档的通关进度与草稿保留",
+    "沿路移动与快速改变目标",
+    "镜头坐标及拖动点击区分",
+    "键盘输入与减少动效",
+    "桌面及窄屏场景构图"
+  ],
   "ui": {
     "required": true,
     "designContract": true,
-    "sourcePriority": ["docs/superpowers/plans/companion-world/plan.md", "docs/superpowers/plans/restart-camp/DESIGN.md", "hello-ui"],
-    "styleAdvisor": {"required": false},
+    "sourcePriority": [
+      "docs/superpowers/plans/companion-world/plan.md",
+      "docs/superpowers/plans/restart-camp/DESIGN.md",
+      "hello-ui"
+    ],
+    "styleAdvisor": {
+      "required": false,
+      "reason": "",
+      "focus": []
+    },
     "visualValidation": {
       "required": true,
       "reason": "伙伴造型、地图移动与镜头必须通过真实视口验收。",
-      "screens": ["1440×900", "390×844"],
-      "states": ["休眠", "行走", "到达", "切换目标", "拖动缩放", "减少动效"]
+      "screens": [
+        "1440×900",
+        "390×844"
+      ],
+      "states": [
+        "休眠",
+        "行走",
+        "到达",
+        "切换目标",
+        "拖动缩放",
+        "减少动效"
+      ]
     }
+  },
+  "advisor": {
+    "required": false,
+    "reason": "",
+    "focus": [],
+    "preferredSources": []
   }
 }

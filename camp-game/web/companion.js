@@ -9,6 +9,7 @@ export class WalkingCompanion {
     this.route = [];
     this.frame = 0;
     this.awake = false;
+    this.command = 0;
     this.generation = null;
     this.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     this.reducedMotion.addEventListener('change', () => { if (this.reducedMotion.matches && this.route.length) this.arriveImmediately(); });
@@ -84,9 +85,11 @@ export class WalkingCompanion {
     const callback = this.onArrival;
     this.stop();
     this.status('小灯到了' + this.label + '。');
-    callback?.();
+    const arrivedCommand = this.command;
+    callback?.(() => this.command === arrivedCommand);
   }
   stop(announce = false) {
+    this.command++;
     if (this.frame) cancelAnimationFrame(this.frame);
     this.frame = 0;
     this.route = [];

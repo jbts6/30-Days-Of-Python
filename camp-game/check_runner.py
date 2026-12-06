@@ -1,0 +1,112 @@
+"""显式运行实际 Docker 隔离验收；不会访问宿主个人文件。"""
+import argparse
+import json
+import subprocess
+import threading
+import uuid
+
+from camp.limits import OUTPUT_BYTES
+from camp.runner import DockerRunner
+
+
+def docker(*args):
+    """有超时地调用 Docker，失败即停止验收。"""
+    return subprocess.run(
+        ["docker", *args], check=True, capture_output=True,
+        text=True, encoding="utf-8", timeout=15,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    ).stdout
+
+
+def check_configuration(runner):
+    """先检查无宿主挂载及权限配置，再运行文件保护试验。"""
+    name = "restartcamp-inspect-" + uuid.uuid4().hex
+    docker(*runner.create_arguments(name))
+    try:
+        config = json.loads(docker("inspect", name))[0]
+        host = config["HostConfig"]
+        assert not config["Mounts"], "不允许宿主挂载"
+        assert not host.get("Binds"), "不允许目录绑定"
+        assert host["ReadonlyRootfs"] and host["NetworkMode"] == "none"
+        assert config["Config"]["User"] == "65534:65534"
+        assert host["Memory"] == 256 * 1024 * 1024
+        assert host["MemorySwap"] == host["Memory"]
+        assert host["PidsLimit"] == 32 and host["NanoCpus"] == 1_000_000_000
+        assert host["CapDrop"] == ["ALL"]
+        assert "no-new-privileges" in host["SecurityOpt"]
+        assert set(host["Tmpfs"]) == {"/work", "/tmp"}
+        print("通过：无宿主挂载、普通用户、只读系统、无网络及资源限制。")
+    finally:
+        docker("rm", "--force", name)
+
+
+def check_execution(runner):
+    """验收输出、文件读写、网络、异常、超时、输出限制和取消。"""
+    normal = runner.run("print(2 + 3)")
+    assert normal.status == "succeeded" and normal.stdout == "5\n", normal
+    print("通过：真实 Python 输出 5。")
+    probe = '''
+from pathlib import Path
+import os, socket
+assert os.getuid() == 65534
+Path('/work/note.txt').write_text('营地记录', encoding='utf-8')
+assert Path('/work/note.txt').read_text(encoding='utf-8') == '营地记录'
+try:
+    Path('/usr/local/camp-probe').write_text('x')
+    raise AssertionError('系统目录不应该可以写入')
+except OSError:
+    pass
+assert not Path('/var/run/docker.sock').exists()
+connection = socket.socket()
+connection.settimeout(0.5)
+assert connection.connect_ex(('1.1.1.1', 80)) != 0
+connection.close()
+print('隔离有效')
+'''
+    sandbox = runner.run(probe)
+    assert sandbox.status == "succeeded" and "隔离有效" in sandbox.stdout, sandbox
+    print("通过：临时目录可读写，系统不可写，外网与 Docker 接口不可达。")
+    failure = runner.run("print(1 / 0)")
+    assert failure.status == "failed" and "ZeroDivisionError" in failure.stdout, failure
+    print("通过：真实 Python 异常可返回。")
+    timeout = runner.run("while True: pass")
+    assert timeout.status == "timeout", timeout
+    print("通过：无限循环被终止。")
+    overflow = runner.run("while True: print('x' * 1024)")
+    assert overflow.status == "output_limit", overflow
+    assert len(overflow.stdout.encode()) <= OUTPUT_BYTES
+    print("通过：超量输出被截断并终止。")
+    cancelled = threading.Event()
+    timer = threading.Timer(1.5, cancelled.set)
+    timer.start()
+    try:
+        result = runner.run("while True: pass", cancelled)
+        assert result.status == "cancelled", result
+    finally:
+        timer.cancel()
+    print("通过：正在执行的代码可以取消。")
+
+
+def main():
+    """仅在显式指定 --docker 后操作本应用验收容器。"""
+    parser = argparse.ArgumentParser(description="重启营地执行器验收")
+    parser.add_argument("--docker", action="store_true", required=True)
+    parser.parse_args()
+    runner = DockerRunner(scope="check-" + uuid.uuid4().hex)
+    state = runner.availability()
+    if not state["available"]:
+        raise SystemExit(state["message"])
+    try:
+        check_configuration(runner)
+        check_execution(runner)
+    finally:
+        runner.cleanup()
+    remaining = docker(
+        "ps", "--all", "--quiet", "--filter", "label=" + runner.scope_label,
+    )
+    assert not remaining.strip(), "本次验收留下了容器"
+    print("通过：执行结束没有残留容器。")
+
+
+if __name__ == "__main__":
+    main()

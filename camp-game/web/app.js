@@ -9,7 +9,7 @@ import { SaveSettings } from "./settings.js";
 let save, catalog, executor, current = "robot";
 let busy = false;
 const campMap = new CampMap(select);
-const panel = new TaskPanel(act, select);
+const panel = new TaskPanel(act, id => { campMap.close(); campMap.visit(id); });
 const editor = new CodeEditor(acceptSave, saveStatus);
 const settings = new SaveSettings(editor, next => {
   current = next.selected;
@@ -90,6 +90,7 @@ async function connect() {
     $("connection-state").querySelector("p").textContent = error.message;
     $("connection-state").hidden = false;
     $("reconnect").hidden = false;
+    $("game").classList.remove("panel-closed");
     $("game").classList.add("has-panel");
     saveStatus("尚未连接", true);
   } finally { $("reconnect").disabled = false; }

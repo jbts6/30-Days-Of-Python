@@ -15,10 +15,10 @@ body { background: radial-gradient(ellipse at 20% 35%, #203c3d, transparent 65%)
 .save-status.error::before { background: var(--error); }
 .game { max-width: 1800px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) 420px; padding: 24px 24px 24px 20px; gap: 20px; align-items: start; }
 .world { min-width: 0; position: relative; padding-top: 8px; }
-.world-heading { position: absolute; top: 34px; left: 32px; z-index: 2; pointer-events: none; }
+.world-heading { position: relative; margin: 8px 26px 22px; z-index: 2; pointer-events: none; }
 .world-heading h1 { font-family: var(--display-font); font-size: clamp(28px, 2.8vw, 42px); font-weight: 400; line-height: 1.55; letter-spacing: .07em; margin: 14px 0 12px; text-shadow: 0 2px 20px #0e2427; white-space: pre-line; }
 .world-heading p { color: #b9c9c0; font-size: 13px; }
-.world-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 26px 18px; margin-top: -24px; position: relative; }
+.world-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 26px; position: relative; }
 .camp-progress { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
 .progress-dots { display: flex; gap: 5px; }
 .progress-dots i { width: 6px; height: 6px; border: 1px solid #78918b; border-radius: 50%; }

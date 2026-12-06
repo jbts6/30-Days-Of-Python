@@ -1,30 +1,47 @@
 /** 场景只反映服务确认过的进度。 */
 import { $, toast } from "./dom.js";
+import { MapCamera } from './camera.js';
+import { WalkingCompanion } from './companion.js';
+import { MapInput } from './map-input.js';
+import { FACILITY_POINTS } from './navigation.js';
 
 export class CampMap {
   constructor(onSelect) {
     this.save = null;
     this.lastHotspot = null;
+    this.onSelect = onSelect;
+    this.camera = new MapCamera($('map-stage'), $('map-world'));
+    this.walker = new WalkingCompanion(this.camera);
+    this.input = new MapInput($('map-stage'), this.camera, this.walker);
     for (const hotspot of document.querySelectorAll("[data-facility]")) {
       hotspot.addEventListener("click", () => {
-        if (!this.save) return toast("正在连接营地，请稍等。");
-        if (hotspot.getAttribute("aria-disabled") === "true") return toast("先叫醒工作台上的小灯，它会陪你继续探索。");
         this.lastHotspot = hotspot;
-        onSelect(hotspot.dataset.facility);
+        this.visit(hotspot.dataset.facility);
       });
     }
+  }
+
+  visit(id) {
+    if (!this.save) return toast('正在连接营地，请稍等。');
+    if (!this.walker.awake) {
+      if (id !== 'robot') return toast('先叫醒工作台上的小灯，它会陪你继续探索。');
+      return this.onSelect(id);
+    }
+    const names = { robot: '旧工作台', lamp: '营地路灯', radio: '广播小屋' };
+    this.walker.goTo(FACILITY_POINTS[id], names[id], () => this.onSelect(id));
   }
 
   render(save, current) {
     this.save = save;
     const complete = new Set(save.completed);
+    this.walker.restore(complete.has('robot'), save.selected, save.generation);
     for (const id of ["robot", "lamp", "radio"]) {
       const hotspot = document.querySelector('[data-facility="' + id + '"]');
       const open = id === "robot" || complete.has("robot");
       hotspot.setAttribute("aria-disabled", String(!open));
       hotspot.classList.toggle("done", complete.has(id));
       hotspot.classList.toggle("active", current === id);
-      hotspot.querySelector("small").textContent = complete.has(id) ? "已修复 · 再看看" : open ? "点击探索" : "等待小灯醒来";
+      hotspot.querySelector("small").textContent = complete.has(id) ? "已修复 · 走过去看看" : open ? "走过去探索" : "等待小灯醒来";
       $("map-stage").classList.toggle("repaired-" + id, complete.has(id));
     }
     const count = complete.size;
@@ -47,6 +64,7 @@ export class CampMap {
   }
 
   open() {
+    this.walker.stop();
     $("game").classList.remove("panel-closed");
     $("game").classList.add("has-panel");
     $("task-title").focus({ preventScroll: true });

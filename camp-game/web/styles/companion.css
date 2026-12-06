@@ -1,0 +1,41 @@
+.walking-robot { position: absolute; left: 365px; top: 583px; width: 76px; height: 99px; transform: translate(-50%, -100%); z-index: 4; pointer-events: none; }
+.robot-figure { width: 100%; height: 100%; overflow: visible; stroke-width: 1.7; stroke-linejoin: round; }
+.robot-shadow { position: absolute; bottom: -2px; left: 11px; width: 54px; height: 12px; border-radius: 50%; background: #071e2180; box-shadow: 0 0 22px 8px #f4cd8314; }
+.robot-facing { transform-origin: 50px 70px; }
+.facing-left .robot-facing { transform: scaleX(-1); }
+.robot-body { animation: robot-breathe 3.4s ease-in-out infinite; transform-origin: 50px 90px; }
+.robot-shell { fill: #dedcc0; stroke: #899782; }
+.robot-screen { fill: #183d3b; stroke: #57746a; stroke-width: 2; }
+.robot-screen-shine { fill: none; stroke: #bbd8bf; opacity: .16; stroke-width: 2; }
+.robot-eyes { fill: #f9da8f; stroke: none; transform-origin: 49px 42px; animation: robot-blink 5.2s infinite; }
+.robot-smile { fill: none; stroke: #e8ca85; stroke-width: 1.3; }
+.robot-antenna { fill: none; stroke: #a4b399; stroke-width: 3; }
+.robot-beacon { fill: #f4cd83; stroke: #b8b58a; }
+.robot-leaf { fill: #7a9866; stroke: #a1b384; stroke-width: 1; }
+.robot-scarf { fill: #607d58; stroke: #899a70; }
+.robot-scarf-tail { fill: #4b6d50; stroke: #81936a; transform-origin: 65px 61px; }
+.robot-scarf-fold { fill: none; stroke: #b1ba8f; opacity: .5; }
+.robot-seam { fill: none; stroke: #a1ab91; stroke-width: 1; }
+.robot-pack { fill: #7c8061; stroke: #aaa883; }
+.robot-pack-strap { fill: none; stroke: #d2c99a; }
+.robot-arm { fill: #d5d5b9; stroke: #a0ae96; stroke-width: 6; transform-origin: 50px 73px; }
+.robot-arm circle { stroke-width: 1.5; }
+.robot-leg { fill: none; stroke: #a0ad98; stroke-width: 8; transform-origin: 50px 97px; }
+.robot-boot { fill: #506e60; stroke: #98a98e; stroke-width: 1.5; }
+.robot-name { position: absolute; left: 50%; bottom: -28px; transform: translateX(-50%); color: #eee3b7; font-size: 12px; letter-spacing: .12em; white-space: nowrap; text-shadow: 0 2px 6px #0b2425; }
+.walking .robot-body { animation: robot-step .36s ease-in-out infinite; }
+.walking .leg-front, .walking .arm-back { animation: robot-stride .36s ease-in-out infinite alternate; }
+.walking .leg-back, .walking .arm-front { animation: robot-stride .36s ease-in-out infinite alternate-reverse; }
+.walking .robot-scarf-tail { animation: scarf-swing .36s ease-in-out infinite alternate; }
+.walking .robot-name { opacity: .75; }
+.dormant .robot-body, .dormant .robot-eyes { animation: none; }
+.dormant .robot-eyes { fill: #6a8273; transform: scaleY(.2); }
+.dormant .robot-beacon { fill: #778975; }
+.dormant .robot-smile, .dormant .robot-name { display: none; }
+.dormant .robot-shadow { box-shadow: none; }
+@keyframes robot-step { 50% { transform: translateY(-3px) rotate(2deg); } }
+@keyframes robot-stride { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+@keyframes robot-breathe { 50% { transform: translateY(-1.5px); } }
+@keyframes robot-blink { 0%, 43%, 47%, 100% { transform: scaleY(1); } 45% { transform: scaleY(.12); } }
+@keyframes scarf-swing { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
+@media (prefers-reduced-motion: reduce) { .walking-robot *, .walk-destination { animation: none; } }

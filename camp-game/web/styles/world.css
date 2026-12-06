@@ -1,0 +1,27 @@
+.map-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate; }
+.camp-art { display: block; width: 100%; height: 100%; user-select: none; }
+.world-glow { position: absolute; border-radius: 50%; opacity: 0; pointer-events: none; z-index: 1; transition: opacity 360ms; mix-blend-mode: screen; }
+.robot-glow { width: 12%; height: 12%; left: 24.5%; top: 53%; background: radial-gradient(ellipse, #ffdd9360, #f4cd8320 36%, transparent 70%); }
+.lamp-glow { width: 36%; height: 45%; left: 36%; top: 32%; background: radial-gradient(ellipse at 50% 38%, #ffe49c70, #ffcb782a 35%, transparent 70%); }
+.radio-glow { width: 24%; height: 26%; left: 65%; top: 41%; background: radial-gradient(ellipse, #f4cd8338, transparent 70%); }
+.repaired-robot .robot-glow, .repaired-lamp .lamp-glow, .repaired-radio .radio-glow { opacity: 1; }
+.hotspot { position: absolute; z-index: 3; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 8px; min-width: 104px; min-height: 60px; }
+.hotspot-robot { left: 30.5%; top: 67%; } .hotspot-lamp { left: 54%; top: 60%; } .hotspot-radio { left: 79%; top: 64%; }
+.hotspot-pin { width: 21px; height: 21px; border: 1px solid #d4bd88; border-radius: 50%; display: grid; place-items: center; background: #132d2cc0; margin-bottom: 7px; box-shadow: 0 0 0 4px #152d2c55; }
+.hotspot-pin i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.hotspot-label { display: flex; flex-direction: column; padding: 6px 14px; background: #132c2cdb; border: 1px solid #60766a; border-radius: 6px; box-shadow: 0 6px 15px #081b1c35; transition: transform 180ms, border-color 180ms; }
+.hotspot-label b { font-size: 12px; font-weight: 500; letter-spacing: .08em; }
+.hotspot-label small { color: var(--accent); font-size: 10px; line-height: 1.6; white-space: nowrap; }
+.hotspot:hover .hotspot-label, .hotspot.active .hotspot-label { transform: translateY(-3px); border-color: var(--accent); }
+.hotspot[aria-disabled="true"] .hotspot-label { border-color: #60766a; } .hotspot[aria-disabled="true"] .hotspot-label small { color: var(--muted); }
+.hotspot[aria-disabled="true"] .hotspot-pin { border-color: #75887b; } .hotspot[aria-disabled="true"] .hotspot-pin i { background: #75887b; }
+.hotspot.done .hotspot-label small { color: var(--success); } .hotspot.done .hotspot-pin { background: #526e50; border-color: var(--success); }
+.map-caption { position: absolute; left: 44%; bottom: 9%; color: #b3c0a2; font-family: var(--display-font); font-size: clamp(11px, 1vw, 15px); letter-spacing: .08em; transform: rotate(-7deg); }
+.map-caption svg { display: block; width: 50px; margin: 12px 0 0 20px; opacity: .65; }
+@media (max-width: 820px) {
+  .map-stage { min-height: 480px; aspect-ratio: auto; margin-top: 70px; overflow: visible; } .camp-art { width: 100%; height: auto; position: absolute; top: 72px; }
+  .world-heading { z-index: 4; } .hotspot { top: auto; padding: 6px; min-width: 96px; }
+  .hotspot-robot { left: 24%; bottom: 140px; } .hotspot-lamp { left: 53%; bottom: 180px; } .hotspot-radio { left: 81%; bottom: 132px; }
+  .hotspot-label { padding: 6px 9px; } .hotspot-label b { font-size: 11px; } .hotspot-label small { font-size: 9px; } .hotspot-pin { width: 18px; height: 18px; }
+  .map-caption { left: 25%; bottom: 32px; font-size: 12px; } .robot-glow { top: 42%; } .lamp-glow { top: 31%; } .radio-glow { top: 35%; }
+}

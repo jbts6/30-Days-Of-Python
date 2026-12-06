@@ -1,0 +1,94 @@
+/** 营地协调：服务返回的状态是唯一进度来源。 */
+import { request, setToken } from "./api.js";
+import { $, toast } from "./dom.js";
+import { CampMap } from "./map.js";
+import { TaskPanel } from "./panel.js";
+import { CodeEditor } from "./editor.js";
+
+let save, catalog, executor, current = "robot";
+let busy = false;
+const campMap = new CampMap(select);
+const panel = new TaskPanel(act, select);
+const editor = new CodeEditor(acceptSave, saveStatus);
+
+function saveStatus(message, error = false) {
+  $("save-status").textContent = message;
+  $("save-status").classList.toggle("error", error);
+  $("retry-save").hidden = !error;
+}
+
+function acceptSave(next) {
+  save = next;
+  render();
+}
+
+function render() {
+  if (!save) return;
+  campMap.render(save, current);
+  panel.render(save, catalog, current);
+  editor.select(current, save);
+}
+
+async function select(id) {
+  if (busy || !save) return;
+  if (id !== "robot" && !save.completed.includes("robot")) return toast("先叫醒小灯，再去其他地方看看。");
+  busy = true;
+  try {
+    await editor.flush();
+    const result = await request("/api/actions", "POST", { type: "select", target: id });
+    current = id;
+    acceptSave(result.save);
+    campMap.open();
+  } catch (error) { toast(error.message, true); }
+  finally { busy = false; }
+}
+
+async function act(action) {
+  if (busy || !save) return;
+  busy = true;
+  const focused = document.activeElement?.id;
+  try {
+    saveStatus("正在保存…");
+    const result = await request("/api/actions", "POST", action);
+    acceptSave(result.save);
+    saveStatus("已自动保存");
+    if (action.type === "collect") toast("物件已放进工具栏。先选中它，再点安装槽。");
+    if (action.type === "install") toast("装好了。接下来，让设备听见你写的代码。");
+    if (action.type === "activate") { toast(catalog[action.target].done); campMap.close(); }
+    else if (focused && $(focused)) $(focused).focus({ preventScroll: true });
+    else if (action.type === "install") $("code-input").focus({ preventScroll: true });
+  } catch (error) {
+    toast(error.message, true);
+    saveStatus(error.status && error.status < 500 ? "已自动保存" : "保存未完成 · 请重试", !error.status || error.status >= 500);
+  } finally { busy = false; }
+}
+
+async function connect() {
+  $("reconnect").disabled = true;
+  try {
+    const data = await request("/api/bootstrap");
+    setToken(data.token);
+    catalog = data.catalog;
+    executor = data.executor;
+    current = data.save.selected;
+    editor.load(data.save, catalog, executor);
+    acceptSave(data.save);
+    $("connection-state").hidden = true;
+    $("task-content").hidden = false;
+    $("game").setAttribute("aria-busy", "false");
+    saveStatus("已自动保存");
+  } catch (error) {
+    $("connection-state").querySelector("p").textContent = error.message;
+    $("connection-state").hidden = false;
+    $("reconnect").hidden = false;
+    saveStatus("尚未连接", true);
+  } finally { $("reconnect").disabled = false; }
+}
+
+$("close-panel").addEventListener("click", () => campMap.close());
+$("hint-button").addEventListener("click", () => act({ type: "hint", target: current }));
+$("reconnect").addEventListener("click", connect);
+addEventListener("keydown", event => {
+  if (event.key === "Escape" && document.activeElement !== $("code-input")) campMap.close();
+});
+await connect();

@@ -1,0 +1,24 @@
+.code-goal { color: #d8e0d3; }
+.syntax-notes { display: grid; gap: 10px; margin: 18px 0; }
+.syntax-note { font-size: 12px; color: var(--muted); }
+.syntax-note code { color: var(--accent); display: block; font: 12px/1.7 var(--code-font); padding-bottom: 2px; overflow-wrap: anywhere; }
+.editor-heading { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px; font-size: 12px; gap: 8px; }
+.editor-heading .caption { font-size: 10px; color: #a2b2a4; }
+.code-editor { display: flex; background: #0d2427; border: 1px solid #4c695d; border-radius: 10px; overflow: hidden; min-height: 126px; }
+.code-editor:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px #f4cd8340; }
+.code-editor pre { width: 36px; flex: 0 0 auto; text-align: right; padding: 16px 9px 16px 0; margin: 0; color: #93a99a; user-select: none; font: 12px/1.8 var(--code-font); border-right: 1px solid #35535670; overflow: hidden; }
+.code-editor textarea { width: 100%; min-width: 0; min-height: 126px; border: 0; outline: none; color: #e2dbaa; background: transparent; font: 13px/1.66 var(--code-font); padding: 15px 12px; resize: vertical; tab-size: 4; white-space: pre; overflow: auto; }
+.code-help { display: block; font-size: 10px; margin-top: 7px; }
+.editor-actions { display: flex; align-items: center; gap: 10px; margin: 16px 0; }
+.editor-actions .text-button { margin-left: auto; font-size: 11px; }
+.run-button svg { fill: currentColor; stroke: none; width: 15px; }
+.output-section { margin-top: 22px; }
+.output-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+.output-heading .caption { font-size: 10px; }
+.run-output { margin: 10px 0 0; min-height: 64px; max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #102a2b; padding: 12px; border-left: 2px solid #71866b; font: 12px/1.7 var(--code-font); color: #d2ddcb; }
+.run-output.error { border-left-color: var(--error); color: var(--error); }
+.task-content .run-message { font-size: 12px; color: var(--muted); margin-top: 9px; }
+.hint-area { margin-top: 16px; border-top: 1px solid #35535680; padding-top: 4px; }
+.hint-area > .text-button { font-size: 12px; }
+.hints { display: grid; gap: 8px; }
+.hint { font-size: 12px !important; color: #d4d5b2; border-left: 2px solid #7a8867; padding-left: 12px; white-space: pre-wrap; }

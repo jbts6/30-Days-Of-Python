@@ -1,7 +1,70 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>重启营地</title>
-<body><h1>重启营地</h1><p>实验室与自动存档已就绪，营地地图正在搭建。</p></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2427">
+  <title>重启营地 · 营地的第一盏灯</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/world.css">
+  <link rel="stylesheet" href="/styles/panel.css">
+  <link rel="stylesheet" href="/styles/editor.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#task-title">跳到当前任务</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="重启营地首页">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 30 20 9l13 21M12 30l8-13 8 13M20 9V5M5 30h30M20 22v8"/></svg>
+      <span>重启营地<small>慢慢来，灯总会亮的。</small></span>
+    </a>
+    <div class="chapter"><span class="chapter-label">第一章</span><span>营地的第一盏灯</span></div>
+    <div class="top-actions">
+      <span id="save-status" class="save-status" role="status">正在连接营地</span>
+      <button id="retry-save" class="text-button" hidden>重试保存</button>
+      <button id="settings-button" class="icon-button" aria-label="手记与存档" title="手记与存档" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v6h8V4M8 20v-6h8v6"/></svg></button>
+    </div>
+  </header>
+  <main id="game" class="game" aria-busy="true">
+    <section id="world" class="world" aria-label="营地地图">
+      <div class="world-heading"><span class="eyebrow">林间营地 · 傍晚</span><h1 id="world-title">天色暗了。<br>我们从一盏灯开始。</h1><p id="world-description">先看看旧工作台上的小机器人。</p></div>
+      <div id="map-stage" class="map-stage">
+        <img class="camp-art" src="/assets/camp.svg" alt="" width="1200" height="900" draggable="false">
+        <div class="world-glow robot-glow" aria-hidden="true"></div><div class="world-glow lamp-glow" aria-hidden="true"></div><div class="world-glow radio-glow" aria-hidden="true"></div>
+        <button class="hotspot hotspot-robot" data-facility="robot"><span class="hotspot-pin"><i></i></span><span class="hotspot-label"><b>旧工作台</b><small>从这里开始</small></span></button>
+        <button class="hotspot hotspot-lamp" data-facility="lamp" aria-disabled="true"><span class="hotspot-pin"><i></i></span><span class="hotspot-label"><b>营地路灯</b><small>等待小灯醒来</small></span></button>
+        <button class="hotspot hotspot-radio" data-facility="radio" aria-disabled="true"><span class="hotspot-pin"><i></i></span><span class="hotspot-label"><b>广播小屋</b><small>等待小灯醒来</small></span></button>
+        <div class="map-caption" aria-hidden="true"><span>沿着小路，一点点修好这里。</span><svg viewBox="0 0 50 24"><path d="M1 12c9-13 21 13 31 0l11-7M34 5h10v10"/></svg></div>
+      </div>
+      <div class="world-footer"><div id="camp-progress" class="camp-progress"><span class="progress-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>0 / 3 处设施已恢复</span></div><span class="quiet-note">随时停下，营地会等你。</span></div>
+      <div id="companion" class="companion"><span class="robot-avatar" aria-hidden="true"><i></i><i></i></span><p id="companion-message">它的名字好像叫“小灯”。先给它装上电池吧。</p></div>
+    </section>
+    <aside id="task-panel" class="task-panel" aria-labelledby="task-title">
+      <div class="panel-topline"><span class="eyebrow">你的维修手记</span><button id="close-panel" class="text-button">返回营地 <span aria-hidden="true">↗</span></button></div>
+      <div class="task-heading"><span id="lesson-number" class="lesson-number">01</span><div><span id="lesson-location" class="caption">旧工作台</span><h2 id="task-title" tabindex="-1">先叫醒小灯</h2></div></div>
+      <ol id="step-indicator" class="step-indicator" aria-label="修复步骤"><li>观察</li><li>准备</li><li>编程</li><li>试用</li></ol>
+      <div id="connection-state" class="connection-state"><p>正在打开你的营地……</p><button id="reconnect" class="button secondary" hidden>重新连接营地</button></div>
+      <div id="task-content" class="task-content" hidden>
+        <div id="preparation"></div>
+        <div id="inventory" class="inventory" hidden><span class="eyebrow">随身工具栏</span><div id="inventory-items" class="inventory-items"></div><p id="selected-item" class="caption">先选物件，再点击安装位置。</p></div>
+        <section id="programming" class="programming" aria-label="Python 编程" hidden>
+          <p id="code-goal" class="code-goal"></p><div id="syntax-notes" class="syntax-notes"></div>
+          <div class="editor-heading"><label for="code-input">试着写一句 Python</label><span class="caption">Python 3.14</span></div>
+          <div class="code-editor"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="code-help" wrap="off"></textarea></div>
+          <span id="code-help" class="caption code-help">括号和引号也要保留。Ctrl / ⌘ + Enter 运行。</span>
+          <div class="editor-actions"><button id="run-code" class="button run-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg><span>运行代码</span></button><button id="cancel-run" class="button secondary" hidden>停止运行</button><button id="reset-code" class="text-button">恢复示例</button></div>
+          <div id="executor-warning" class="notice warning" hidden></div>
+          <section class="output-section" aria-label="真实运行结果"><div class="output-heading"><span id="output-title">设备屏幕</span><span id="run-status" class="caption">等待运行</span></div><pre id="run-output" class="run-output" tabindex="0">运行之后，设备会把结果显示在这里。</pre><p id="run-message" class="run-message" role="status"></p></section>
+          <div class="hint-area"><button id="hint-button" class="text-button">小灯，给我一点提示</button><div id="hints" class="hints"></div></div>
+        </section>
+        <div id="activation"></div>
+      </div>
+      <p class="panel-footnote">这里没有倒计时。每一点尝试，都会留下。</p>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p>营地需要启用 JavaScript 才能探索和编程。代码会交给本机 Docker 中的 Python 运行。</p></noscript>
+</body>
 </html>

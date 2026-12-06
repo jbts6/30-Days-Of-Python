@@ -1,19 +1,27 @@
 # 重启营地 — 任务分解
 
 ## 拆分原则
-- 按端到端行为拆分，每项可独立说明、验证、提交。
-- AFK 表示代理独立完成；本计划五项均为 AFK，不依赖新的用户选择或外部凭据。
-- 仅任务一为必要的执行基础；其余围绕实际游玩行为交付。
+
+- 按端到端行为拆分，每项都包含完成标准和可执行的验证方式。
+- `AFK` 表示可独立完成；本方案五项均不依赖新的用户决策或外部凭据。
+- 全量测试只在阶段完成时运行；Docker 和浏览器验收使用本方案专属测试脚本与临时存档。
 
 ## 任务列表
-- [√] 任务一（AFK）：受限执行 Python 并返回结果。依赖：无。涉及 camp-game/camp/runner.py、camp-game/camp/limits.py、camp-game/check_runner.py、camp-game/tests/test_runner.py。完成标准：输出 5 成功；无限循环与超量输出被终止；网络与宿主目录不可达；结束后不存在本应用的残留容器。验证：python -m unittest discover -s "camp-game/tests" -p "test_runner.py" -v；python "camp-game/check_runner.py" --docker。
-- [√] 任务二（AFK）：机器人准备、代码运行和重启恢复。依赖：一。涉及 camp-game/start.py、camp-game/camp/catalog.py、camp-game/camp/progress.py、camp-game/camp/store.py、camp-game/camp/service.py、camp-game/camp/http_server.py、camp-game/tests/test_progress.py、camp-game/tests/test_store.py、camp-game/tests/test_http.py。完成标准：通过接口查看、取电池、安装、运行问候并激活机器人；服务重启后状态和草稿一致；跨来源请求被拒绝。验证：各对应 unittest 文件，启动页面完成一次机器人流程。
-- [√] 任务三（AFK）：地图探索与动手修复可在网页完成。依赖：二。涉及 camp-game/web/index.html、camp-game/web/styles/tokens.css、camp-game/web/styles/layout.css、camp-game/web/styles/world.css、camp-game/web/styles/panel.css、camp-game/web/app.js、camp-game/web/api.js、camp-game/web/map.js、camp-game/web/panel.js、camp-game/web/editor.js、camp-game/web/assets/camp.svg。完成标准：点击与键盘均可完成机器人流程；编程时设备预览可见；窄窗口不遮挡操作；输出中的网页标记按文字显示。验证：逐模块 node --check 与浏览器 1440×900、390×844 的真实交互和截图。
-- [√] 任务四（AFK）：路灯与广播形成两条可自由选择的完整分支。依赖：三。涉及 camp-game/camp/catalog.py、camp-game/camp/progress.py、camp-game/web/map.js、camp-game/web/panel.js、camp-game/tests/test_gameplay.py。完成标准：两种任务顺序均可完成三处修复；非编程动作、实际 Python 运行与现场试用缺一不能首次完成；错误代码保留草稿和已修复进度；迟到结果不能误推进其他任务。验证：test_gameplay.py、三段课程代码的 Docker 实际运行、浏览器交互。
-- [√] 任务五（AFK）：备份恢复、故障反馈与整体交付。依赖：四。涉及 camp-game/camp/store.py、camp-game/camp/http_server.py、camp-game/web/settings.js、camp-game/README.md、camp-game/.gitignore、已有关键测试。完成标准：导出再导入恢复完整进度；非法导入不覆盖当前存档；Docker 不可用、超时、取消、保存失败有可操作反馈；重启恢复及键盘流程通过。验证：阶段完成后运行 camp-game/tests 全部测试、check_runner.py --docker、前端语法检查与浏览器关键状态验收。
+
+- [√] 任务一（AFK）：受限执行 Python 并返回结果（依赖：无；涉及文件：`camp-game/camp/runner.py`、`camp-game/camp/limits.py`、`camp-game/check_runner.py`、`camp-game/tests/test_runner.py`；预期变更：真实 Python 仅在资源受限、无网络、无宿主挂载的 Docker 容器运行，并在结束后清理；完成标准：输出 `2 + 3` 得到 `5`，无限循环和超量输出被终止，网络和宿主目录不可达，执行结束后无本应用残留容器；验证方式：`python -m unittest discover -s camp-game/tests -v`；`python camp-game/check_runner.py --docker`；验证结果：PASS，全量测试 23 项通过，真实容器隔离检查通过且无残留容器。）
+
+- [√] 任务二（AFK）：机器人准备、代码运行和重启恢复（依赖：任务一；涉及文件：`camp-game/start.py`、`camp-game/camp/catalog.py`、`camp-game/camp/progress.py`、`camp-game/camp/store.py`、`camp-game/camp/service.py`、`camp-game/camp/http_server.py`、`camp-game/tests/test_progress.py`、`camp-game/tests/test_store.py`、`camp-game/tests/test_http.py`；预期变更：玩家经服务端完成取物、安装、运行问候和机器人激活，存档持久化并拒绝跨来源请求；完成标准：接口流程能激活机器人，服务重启后任务状态与草稿逐项相同，跨来源请求不能改变存档；验证方式：`python -m unittest discover -s camp-game/tests -v`；独立临时服务重启前后比较存档；`node camp-game/.test-artifacts/ui_robot.cjs`；验证结果：PASS，23 项测试通过，临时 SQLite 存档重启后 `robot/lamp/radio` 状态与三份草稿一致，真实网页机器人流程通过。）
+
+- [√] 任务三（AFK）：地图探索与动手修复可在网页完成（依赖：任务二；涉及文件：`camp-game/web/index.html`、`camp-game/web/styles/tokens.css`、`camp-game/web/styles/layout.css`、`camp-game/web/styles/world.css`、`camp-game/web/styles/panel.css`、`camp-game/web/app.js`、`camp-game/web/api.js`、`camp-game/web/map.js`、`camp-game/web/panel.js`、`camp-game/web/editor.js`、`camp-game/web/assets/camp.svg`；预期变更：网页呈现地图、设备预览、任务步骤、Python 编辑器和反馈；完成标准：鼠标和键盘都能完成机器人流程，编辑时能看到设备预览，窄屏无横向溢出，Python 输出中的网页标记作为文字展示；验证方式：对 `camp-game/web/*.js` 逐模块执行 `node --check`；`node camp-game/.test-artifacts/ui_robot.cjs`；`node camp-game/.test-artifacts/ui_keyboard.cjs`；`node camp-game/.test-artifacts/ui_companion.cjs`；验证结果：PASS，11 个前端模块语法检查通过，桌面/手机鼠标与键盘流程通过，屏幕输出保持纯文本。）
+
+- [√] 任务四（AFK）：路灯与广播形成两条可自由选择的完整分支（依赖：任务三；涉及文件：`camp-game/camp/catalog.py`、`camp-game/camp/progress.py`、`camp-game/web/map.js`、`camp-game/web/panel.js`、`camp-game/tests/test_gameplay.py`；预期变更：机器人完成后解锁两个顺序可选的修复分支；完成标准：路灯先行和广播先行都能完成三处修复；首次完成各任务都要求非编程操作、实际 Python 运行及现场试用；错误代码保留草稿与既有进度，过期运行结果不能推进新任务；验证方式：`python -m unittest discover -s camp-game/tests -v`；`node camp-game/.test-artifacts/ui_branches.cjs`；验证结果：PASS，游戏单元测试通过，两种分支顺序均通过真实 Docker 运行、网页操作与刷新恢复。）
+
+- [√] 任务五（AFK）：备份恢复、故障反馈与整体交付（依赖：任务四；涉及文件：`camp-game/camp/store.py`、`camp-game/camp/http_server.py`、`camp-game/web/settings.js`、`camp-game/README.md`、`camp-game/.gitignore`、相关关键测试；预期变更：可导出并恢复存档，对无效导入、Docker 不可用、超时、取消及保存失败提供清晰反馈；完成标准：合法导入恢复进度，非法导入不覆盖当前存档，超时和取消释放容器，故障状态保留代码并可重试，服务重启和键盘流程可恢复；验证方式：`python -m unittest discover -s camp-game/tests -v`；`python camp-game/check_runner.py --docker`；`node camp-game/.test-artifacts/ui_delivery.cjs`；`node camp-game/.test-artifacts/ui_unavailable.cjs`；验证结果：PASS，23 项测试、容器超时/取消/清理、备份导入保护、Docker 失败反馈、窄屏保存错误状态均通过。）
 
 ## Codex /goal 执行入口
-本次未创建 /goal。后续需要长程执行时，以本任务清单为顺序，默认在当前会话逐项执行，不默认创建子代理；最终进行 qa-review 与收尾。
+
+本方案未创建 `/goal`。五项 AFK 任务均已完成；后续若继续执行本方案，先按 `requirements.md`、`plan.md`、`contract.json` 和本清单核对，最终必须通过 `~qa` 质量闭环。
 
 ## 进度
-2026-12-06：五项任务全部完成。23项关键测试、实际Docker隔离及输出/超时/取消检查、7个前端模块语法和桌面/窄窗口真实浏览器验收通过。详见 camp-game/VERIFICATION.md。
+
+2026-12-06：五项实现任务与针对性验收全部通过。全量游戏单元测试 23 项通过；Docker 隔离检查通过；11 个前端 JavaScript 模块语法检查通过；两条修复分支、机器人鼠标与键盘流程、存档恢复、错误状态和桌面/窄屏浏览器检查通过。当前会话的 QA、视觉和 closeout 证据由本次交付门槛流程写入。

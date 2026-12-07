@@ -3,8 +3,8 @@
 ## 来源与授权
 
 - 设计依据：`docs/superpowers/specs/2026-12-07-curriculum-expansion-design.md`（2026-12-07 审阅修订版）与 `docs/design/curriculum-coverage.md`。
-- 用户要求按审核意见继续修订课程扩充设计与覆盖表。本文件是首批需求草案，不单独构成可执行计划。
-- `plan.md`、`lessons.md`、`tasks.md` 和 `contract.json` 尚未生成；后续须补齐执行顺序、逐关内容、进度任务与验收契约，并记录种子和解法的真实执行结果。
+- 用户已要求再次复核修订，并在消除矛盾、错漏后按方案直接实施首批。
+- 本包由 `requirements.md`、`plan.md`、`lessons.md`、`tasks.md` 与 `contract.json` 共同组成；真实执行后记录 `execution-evidence.md`，未验证的结果不标为通过。
 
 ## 交付范围
 

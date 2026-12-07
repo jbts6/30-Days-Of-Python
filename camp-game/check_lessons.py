@@ -9,6 +9,7 @@ from camp.progress import judge
 from camp.runner import DockerRunner
 from camp.chapters.forest_content import BATTLE_SEED
 from camp.chapters.services_content import GUIDE_SEED
+from container_solutions import SOLUTIONS as CONTAINER_SOLUTIONS
 
 SOLUTIONS = {
     "robot": 'print("小灯，一起出发吧")',
@@ -52,7 +53,9 @@ SOLUTIONS = {
 }
 
 
-def check_program(runner, target, code):
+SOLUTIONS.update(CONTAINER_SOLUTIONS)
+
+def check_program(runner, target, code, require_success=True):
     """返回真实执行后的目标判断和原因。"""
     chapter = chapter_of(target)
     conditions = chapter.initial_state()
@@ -60,7 +63,8 @@ def check_program(runner, target, code):
         conditions["prediction"] = conditions["water_level"] < 50
     result, experiment = chapter.run(runner, target, code, conditions, threading.Event())
     passed, reason = chapter.judgement(target, code, result.stdout, experiment)
-    assert result.status == "succeeded", (target, result)
+    allowed = ("succeeded",) if require_success else ("succeeded", "failed")
+    assert result.status in allowed, (target, result)
     return passed, reason
 
 
@@ -70,7 +74,7 @@ def check_lessons(runner, targets=None):
     for target, solution in SOLUTIONS.items():
         if targets and target not in targets:
             continue
-        passed, reason = check_program(runner, target, LESSONS[target]["seed"])
+        passed, reason = check_program(runner, target, LESSONS[target]["seed"], require_success=False)
         if target != "water" and (passed or not reason):
             failures.append(target + " 的种子不应直接达标，且应说明原因")
         solved, message = check_program(runner, target, solution)

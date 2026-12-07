@@ -1,0 +1,50 @@
+{
+  "feature": "container-basics",
+  "qaMode": "standard",
+  "qaFocus": [
+    "17项真实执行与教学边界",
+    "集合语义比较及存档证明",
+    "旧38项与玩家存档兼容",
+    "三地图与桌面4:3:3布局"
+  ],
+  "ui": {
+    "visualValidation": {
+      "required": true,
+      "viewports": [
+        {
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "width": 1920,
+          "height": 960
+        },
+        {
+          "width": 2560,
+          "height": 1440
+        }
+      ],
+      "maxEditorOutputTopDeltaPx": 1
+    }
+  },
+  "delivery": {
+    "requiredLessons": 17,
+    "totalLessons": 55,
+    "realDocker": true,
+    "preservePlayerSave": true,
+    "realLearningObservation": false
+  },
+  "scope": {
+    "chapters": [
+      "valley",
+      "route_records",
+      "classification"
+    ],
+    "noSubagents": true,
+    "noNewDependencies": true,
+    "noRunnerChanges": true
+  },
+  "closeout": {
+    "required": true
+  }
+}

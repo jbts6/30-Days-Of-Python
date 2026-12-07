@@ -9,6 +9,7 @@ RETIRED_SEEDS = {
     ),
     "radio": (
         'camp_name = "未命名"\nprint("欢迎来到" + camp_name + "营地！")',
+        'camp_name = "未命名营地"\nprint("欢迎来到" + camp_name + "！")',
     ),
     "irrigation": (
         'if water_level < 50:\n    print("浇水")',

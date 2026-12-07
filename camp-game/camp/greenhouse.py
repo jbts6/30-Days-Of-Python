@@ -12,7 +12,7 @@ MAX_REVISION = 2**53 - 1
 
 def initial_conditions():
     """返回新温室独立的初始传感器条件。"""
-    return {"water_level": 30, "temperature": 26, "prediction": None, "revision": 0}
+    return {"water_level": 50, "temperature": 26, "prediction": None, "revision": 0}
 
 
 def validate_conditions(value):
@@ -85,7 +85,7 @@ def rule_error(target, code):
         concept, chapter = {
             ast.For: ("for 循环", "第三章"), ast.While: ("while 循环", "第三章"),
             ast.List: ("列表", "第三章"), ast.Dict: ("字典", "第四章"),
-            ast.FunctionDef: ("函数定义", "第六章"),
+            ast.FunctionDef: ("函数定义", "第五章"),
         }.get(type(unsupported), ("这类进阶语法", "后续章节"))
         return f"这段实验暂时用不到{concept}（{chapter}会学到），只用变量、print、比较和 if / else 就够了。"
     if any(isinstance(n, ast.Call) and not (isinstance(n.func, ast.Name) and n.func.id == "print") for n in nodes):

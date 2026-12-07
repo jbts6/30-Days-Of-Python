@@ -21,8 +21,9 @@ from test_gameplay import finish, prepare
 
 
 def chapter_one():
-    """通过原有动作完成第一章。"""
+    """通过原有动作完成第一章，保留旧版存档的 30% 水位。"""
     save = initial_save()
+    save["greenhouse"]["water_level"] = 30
     solutions = {
         "robot": ('print("一起出发吧，小灯")', "一起出发吧，小灯\n"),
         "lamp": ("battery_a = 2\nbattery_b = 3\nprint(battery_a + battery_b)", "5\n"),
@@ -53,7 +54,7 @@ class GreenhouseMigrationTests(unittest.TestCase):
         migrated = validate_save(old)
         self.assertEqual(old, before)
         self.assertEqual(migrated["schema_version"], 2)
-        self.assertEqual(migrated["greenhouse"], {"water_level": 30, "temperature": 26, "prediction": None, "revision": 0})
+        self.assertEqual(migrated["greenhouse"], {"water_level": 50, "temperature": 26, "prediction": None, "revision": 0})
         for key in before:
             if key not in {"schema_version", "drafts", "hints"}:
                 self.assertEqual(migrated[key], before[key])
@@ -128,6 +129,10 @@ SOLUTIONS = {
 
 
 class GreenhouseSyntaxTests(unittest.TestCase):
+    def test_new_game_starts_at_boundary_but_old_readings_are_preserved(self):
+        self.assertEqual(initial_save()["greenhouse"]["water_level"], 50)
+        self.assertEqual(validate_save(chapter_one())["greenhouse"]["water_level"], 30)
+
     def test_previous_chapter_variables_work_but_sensors_stay_read_only(self):
         self.assertEqual(rule_error("water", "dry = water_level < 50\nprint(dry)"), "")
         self.assertEqual(rule_error("water", "limit = 40 + 10\ndry = water_level < limit\nprint(dry)"), "")
@@ -241,7 +246,7 @@ class GreenhouseRunTests(unittest.TestCase):
             if target != "water":
                 self.store.mutate(lambda s: prepare(s, target))
                 self.service.action({"type": "select", "target": target})
-            result = self.run_now(target)
+            result = self.run_now(target, SOLUTIONS[target])
             self.assertEqual(result["status"], "succeeded")
             self.assertTrue(result["experiment"]["passed"])
             self.assertEqual(len(result["experiment"]["checks"]), 4)

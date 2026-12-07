@@ -22,7 +22,9 @@ export class GreenhouseLab {
     this.addSensor(root, 'temperature', '温度', 10, 45, '°C');
     const prediction = element('fieldset', 'prediction');
     prediction.id = 'water-prediction';
-    prediction.append(element('legend', '', '先猜一猜：water_level < 50 会得到什么？'));
+    const question = element('legend', '', '水位正好是 50 时，water_level < 50 会得到什么？');
+    question.id = 'prediction-question';
+    prediction.append(question);
     const choices = element('div', 'prediction-choices');
     for (const [value, text] of [[true, 'True · 低于 50'], [false, 'False · 不低于 50']]) {
       const choice = button(text, 'prediction-choice', () => this.commit(value));
@@ -31,6 +33,10 @@ export class GreenhouseLab {
       choices.append(choice);
     }
     prediction.append(choices, element('p', 'caption', '这两个值叫布尔值，表示判断成立或不成立。猜错也可以马上重试。'));
+    const explanation = element('p', 'prediction-explanation');
+    explanation.id = 'prediction-explanation';
+    explanation.setAttribute('role', 'status');
+    prediction.append(explanation);
     root.append(prediction);
   }
 
@@ -72,6 +78,7 @@ export class GreenhouseLab {
     $('sensor-source').textContent = ['water_level = ' + water, 'temperature = ' + temperature].join(String.fromCharCode(10));
     $('scene-water').textContent = water + '%';
     $('scene-temperature').textContent = temperature + '°C';
+    $('prediction-question').textContent = '水位' + (Number(water) === 50 ? '正好' : '') + '是 ' + water + ' 时，water_level < 50 会得到什么？';
     $('tank-water').setAttribute('y', String(283 - Number(water) * .9));
     $('tank-water').setAttribute('height', String(Number(water) * .9));
   }
@@ -123,6 +130,8 @@ export class GreenhouseLab {
     const activeResult = !result?.stale && (experiment || proof);
     const current = activeResult ? checks.find(check => check.water_level === save.greenhouse.water_level && check.temperature === save.greenhouse.temperature) : null;
     const output = current?.actual?.trim();
+    $('prediction-explanation').textContent = id === 'water' && current && ['True', 'False'].includes(output)
+      ? save.greenhouse.water_level + (save.greenhouse.water_level < 50 ? ' 小于 50，所以结果是 True。' : ' 不小于 50，所以结果是 False。') : '';
     const scene = $('greenhouse-scene');
     scene.classList.toggle('is-watering', id === 'irrigation' && output === '浇水');
     scene.classList.toggle('is-shaded', id === 'shade' && output === '展开');

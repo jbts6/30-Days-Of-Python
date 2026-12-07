@@ -119,7 +119,8 @@ export class TaskPanel {
     $("code-goal").textContent = lesson.goal;
     $("output-title").textContent = this.id === "lamp" ? "电量检测" : this.id === "radio" ? "欢迎词试播" : "小灯的屏幕";
     if (isGreenhouse(this.id)) $("output-title").textContent = '当前读数下的真实输出';
-    document.querySelector('.editor-heading label').textContent = isGreenhouse(this.id) ? '只修改下面的控制规则' : '试着写一句 Python';
+    const scaffold = { modify: '修改示例', complete: '补全规则', write: '自己书写' }[lesson.scaffold] || '编写代码';
+    document.querySelector('.editor-heading label').textContent = scaffold + (isGreenhouse(this.id) ? ' · 控制温室' : ' · Python');
     $('code-help').textContent = isGreenhouse(this.id) ? '读数由传感器提供，不用重复赋值。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。' : '括号和引号也要保留。Ctrl / ⌘ + Enter 运行。';
     $("syntax-notes").replaceChildren(...lesson.syntax.map(note => {
       const node = element("div", "syntax-note");

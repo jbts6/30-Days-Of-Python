@@ -11,4 +11,10 @@ SOLUTIONS = {
     "route_join": "route = tuple(stops)\nprint(route + (branch,))\nprint(route)",
     "shift_swap": "lead = first_name\nscout = second_name\nlead, scout = scout, lead\nprint(lead)\nprint(scout)",
     "draft_route": "route = tuple(stops)\ndraft = list(route)\ndraft[change_index] = replacement\nprint(draft)\nprint(route)",
+    "unique_tags": "tags = set(labels)\nprint(tags)\nprint(len(tags))\nprint(wanted in tags)",
+    "arrival_log": "tags = set(stock)\ntags.add(single)\ntags.update(batch)\nprint(tags)",
+    "checkout_log": "tags = set(stock)\ntags.remove(sent)\ntags.discard(optional)\nprint(tags)",
+    "shared_needs": "left = set(team_a)\nright = set(team_b)\nprint(left | right)\nprint(left & right)",
+    "gap_check": "left = set(needed)\nright = set(available)\nprint(left - right)\nprint(left ^ right)",
+    "expedition_kit": "stock = set(available)\nneeds = set(required)\nbanned = set(forbidden)\nprint(needs <= stock)\nprint(stock >= needs)\nprint(stock.isdisjoint(banned))\nprint(needs - stock)",
 }

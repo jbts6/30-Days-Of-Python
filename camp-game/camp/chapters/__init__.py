@@ -10,11 +10,13 @@ from .signal_chapter import SignalChapter
 from .weather_chapter import WeatherChapter
 from .services_chapter import ServicesChapter
 from .valley_chapter import ValleyChapter
+from .route_records_chapter import RouteRecordsChapter
 
 CHAPTERS = {chapter.id: chapter for chapter in (
     CampChapter(), GreenhouseChapter(), WaterwayChapter(), SupplyChapter(), WorkshopChapter(),
     ArchiveChapter(), ForestChapter(), SignalChapter(), WeatherChapter(), ServicesChapter(),
     ValleyChapter(),
+    RouteRecordsChapter(),
 )}
 
 

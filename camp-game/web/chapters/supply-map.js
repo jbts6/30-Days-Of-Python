@@ -2,7 +2,7 @@
 export const supplyMap = {
   place: '林边补给站 · 暖午', art: '/assets/supply-map.svg',
   title: '给走远的人，留一份补给。', description: '整理便条，找到物资，把一份心意留在交接柜。',
-  doneTitle: '柜台有了包裹，也有了回信。', doneDescription: '旅人重新走过这条山路。补给站已经开放，你和小灯留下的心意会陪他们继续前行。',
+  doneTitle: '柜台有了包裹，也有了回信。', doneDescription: '旅人重新走过这条山路。你可以去维修工坊继续原来的旅程，也可以先去溪谷工具棚补上长度、成员判断与切片。',
   points: { parcel_label: { x: 240, y: 650 }, stockroom: { x: 500, y: 415 }, packing: { x: 765, y: 605 }, handover: { x: 1010, y: 710 } },
   nodes: [{ x: 220, y: 820 }, { x: 240, y: 650 }, { x: 390, y: 570 }, { x: 500, y: 415 }, { x: 620, y: 560 }, { x: 765, y: 605 }, { x: 895, y: 650 }, { x: 1010, y: 710 }],
   edges: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6], [6, 7]],

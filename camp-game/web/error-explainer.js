@@ -11,6 +11,12 @@ export function explainFailure(result, chapter = 'camp') {
     explanation = nameError[2]
       ? "Python 没找到 " + nameError[1] + "，是不是想写 " + nameError[2] + "？"
       : "Python 没找到 " + nameError[1] + "。检查拼写；普通文字要放在引号里。";
+  } else if (output.includes("IndexError")) {
+    explanation = "下标超出范围了。正下标从 0 到 len(序列) - 1；负下标不能小于 -len(序列)，空序列没有可读取的位置。";
+  } else if (output.includes("ValueError") && output.includes("list.remove")) {
+    explanation = "remove 要移除的物品没有在列表里。先核对上方列表内容；remove 只移除第一个匹配项。";
+  } else if (output.includes("TypeError") && chapter === "valley" && output.includes("concatenate")) {
+    explanation = "文字不能用 + 直接拼接整数。用 f-string 把变量放进花括号，或先明确转换为文字。";
   } else if (output.includes("KeyError")) {
     const key = output.match(/KeyError: ([^\r\n]+)/)?.[1]?.slice(0, 60) || '这个名称';
     explanation = "字典里没有键 " + key + "。对照上方字典中的键；用变量作为键时，不要给变量名加引号。";

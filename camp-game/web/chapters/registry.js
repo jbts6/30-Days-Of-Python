@@ -1,5 +1,6 @@
 /** 章节内容与共享界面的约定。 */
 export const chapters = {
+  // 注册顺序在文件末尾保持公开章号顺序。
   camp: {
     id: 'camp', number: '第一章', title: '营地的第一盏灯', ids: ['robot', 'lamp', 'radio'],
     experiment: false, editorLabel: 'Python', help: '括号和引号也要保留。Ctrl / ⌘ + Enter 运行。',
@@ -50,6 +51,11 @@ export const chapters = {
     controller: () => import('./services.js'),
     id: 'services', number: '第十章', title: '向下一位旅人招手', ids: ['guide_data', 'route_desk', 'wsgi_gate', 'camp_guide'],
     experiment: true, editorLabel: '制作营地指南', help: '客户端在进程内调用服务，不开放网络端口。Ctrl / ⌘ + Enter 运行。', outputLabel: '服务实际返回的状态与内容',
+  },
+  valley: {
+    controller: () => import("./valley.js"),
+    id: "valley", number: "第十一章", title: "溪谷工具箱", ids: ["rack_count", "trail_cut", "date_tag", "stock_note", "pack_change", "light_pick"],
+    experiment: true, editorLabel: "整理序列工具", help: "变量来自上方现场。观察空列表和切片边界；Ctrl / ⌘ + Enter 运行。", outputLabel: "序列操作的真实输出",
   },
 };
 

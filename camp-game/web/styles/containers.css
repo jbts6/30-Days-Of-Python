@@ -1,0 +1,20 @@
+/* 沿用现有手记三列；容器现场只展示实际输出。 */
+.container-preview { gap: 6px; max-height: 225px; overflow: auto; }
+.container-board { display: grid; gap: 6px; }
+.container-row { display: grid; grid-template-columns: minmax(75px, .7fr) minmax(0, 2fr); align-items: center; gap: 10px; }
+.container-row-label { color: var(--muted); font-size: 12px; }
+.container-tray { display: flex; flex-wrap: wrap; gap: 5px; min-height: 27px; align-items: center; }
+.container-item { display: inline-flex; gap: 5px; align-items: center; border-bottom: 2px solid #718d7d; background: #213e3d; padding: 3px 7px; color: var(--text); }
+.container-item small { font: 10px var(--code-font); color: var(--accent); }
+.container-item code, .container-scalar { font: 12px/1.5 var(--code-font); white-space: pre-wrap; overflow-wrap: anywhere; }
+.container-scalar { color: var(--text); }
+.container-empty { font: 12px var(--code-font); }
+.container-preview p { margin: 0; }
+.container-preview .caption { font-size: 11px; }
+.container-light { fill: #435e58; stroke: #bbaa76; stroke-width: 4; transition: fill 200ms; }
+.container-light.lit { fill: #f4cd83; filter: drop-shadow(0 0 12px #edc778); }
+.extension-reading { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.extension-reading summary { cursor: pointer; padding: 7px 0; }
+.extension-reading summary:focus-visible { outline: 2px solid var(--accent); }
+.extension-reading p { line-height: 1.7; }
+@media (prefers-reduced-motion: reduce) { .container-light { transition: none; } }

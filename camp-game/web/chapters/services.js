@@ -26,7 +26,7 @@ class ServicesScene {
     for (const item of document.querySelectorAll('[data-service-lamp]')) {
       item.classList.toggle('lit', completed.includes(item.dataset.serviceLamp));
     }
-    if (finished) this.heading.textContent = '十章主线完成 · 营地指南已经就绪';
+    if (finished) this.heading.textContent = '第一段旅程完成 · 营地指南已经就绪';
   }
 }
 

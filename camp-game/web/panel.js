@@ -138,6 +138,16 @@ export class TaskPanel {
     document.querySelector('.editor-heading label').textContent = scaffold + (' · ' + chapter.editorLabel);
     $('code-help').textContent = chapter.help;
     this.renderHints(lesson);
+    this.renderReading(lesson);
+  }
+  /** 延伸阅读默认折叠，不改变任务与提示计数。 */
+  renderReading(lesson) {
+    document.querySelectorAll(".extension-reading").forEach(node => node.remove());
+    for (const note of lesson.reading || []) {
+      const details = element("details", "extension-reading");
+      details.append(element("summary", "", note.title), element("p", "", note.text));
+      $("hints").after(details);
+    }
   }
 
   /** 沿用存档中的提示次数，依次展开观察方向、语法和其他情境的示例。 */

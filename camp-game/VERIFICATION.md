@@ -243,3 +243,10 @@ python "camp-game/check_runner.py" --docker
 - 本批阶段完整回归：104项Python测试、10项前端测试、38个中文教材入口全部通过。最终课程镜像下38项课例补全全部通过，37项种子需要修改；温室水位预测保留有意设计的可运行种子。十张地图逐章回访、当前导航可见、滚动复位及代码/输出顶边差1px通过，无脚本错误。
 - 证据：`.test-artifacts/services-unit.log`、`services-real.log`、`services-chapter-evidence.json`、`remaining-phase-python.log`、`remaining-phase-frontend.log`、`remaining-phase-lessons.log`、`remaining-travel-evidence.json`和`remaining-mainline-complete.png`。导航测量需等ResizeObserver布局帧稳定，首轮同步读取过早的断言已修正。
 - 主线完成不代表38项均覆盖原教程的全部进阶内容；元组/集合、推导式/高阶函数、正则、真实联网、Pandas、数据库与HTML预览仍属未制作支线。真人教学效果仍需后续试玩记录。
+
+### 原试玩入口升级与归档（2026-12-07）
+
+- 原8765服务已更新到十章版本，课程目录38项、十张独立地图，最终课程镜像可用。
+- 停止已核对的原游戏进程后立即备份最新SQLite，再启动新版，避免备份与继续试玩之间的写入竞争。更新前后的11项已完成任务、当前补给站位置、草稿、提示、物资、设施及条件状态逐项一致；仅补全新章节所需默认字段。
+- 原入口实际浏览器打开成功，无脚本错误；打开前后存档完全一致。证据：`.test-artifacts/player-remaining-backup.json`、`player-remaining-before.json`、`player-remaining-expected.json`、`player-remaining-ui.json`和`player-remaining-current.png`。
+- 本批按布局修复及每章功能分别保存本地提交；最终方案归档于`.helloagents/archive/2026-12/remaining-chapters/`，版本化审阅副本仍位于`docs/superpowers/plans/remaining-chapters/`。未合并master、未推送远程。

@@ -53,11 +53,16 @@
 .experiment-check strong { color: var(--text); font: 12px/1.8 var(--code-font); }
 .experiment-check b { grid-column: 2 / -1; font-size: 11px; font-weight: 400; color: var(--success); }
 .experiment-check.failed b, .experiment-check.failed strong { color: var(--error); }
-.game.has-panel.greenhouse-mode { grid-template-columns: minmax(0, 1fr) 450px; }
 .greenhouse-mode .task-panel { max-height: calc(100dvh - 144px); }
 .greenhouse-map-art { position: absolute; width: 230px; height: 195px; left: 387px; top: 302px; pointer-events: none; }
 .greenhouse-map-sprout { position: absolute; left: 497px; top: 430px; width: 29px; height: 29px; color: var(--success); pointer-events: none; }
 .hotspot-greenhouse { left: 42.5%; top: 56.5%; }
+@media (min-width: 1101px) {
+  .greenhouse-mode .experiment-setup { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; margin: 16px 0; padding: 16px 0; border-block: 1px solid var(--border); align-items: start; }
+  .experiment-setup .experiment-controls { margin: 0; padding: 0; border: 0; }
+  .experiment-setup .sensor-input { margin: 0; min-width: 0; }
+  .experiment-setup #sensor-source { margin-bottom: 0; }
+}
 @media (max-width: 1100px) and (min-width: 821px) {
   .game.has-panel.greenhouse-mode { grid-template-columns: minmax(0, 1fr) 390px; }
   .greenhouse-scene { padding-inline: 10px; }

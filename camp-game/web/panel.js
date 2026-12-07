@@ -48,6 +48,8 @@ export class TaskPanel {
   }
 
   renderPreparation(lesson, inspected, ready) {
+    $("preparation").hidden = ready;
+    if (ready) return;
     const section = element("section", "observation");
     if (!inspected) {
       const preview = element("div", "scene-object");

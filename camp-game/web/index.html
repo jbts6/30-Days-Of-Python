@@ -142,8 +142,10 @@
         <div id="inventory" class="inventory" hidden><span class="eyebrow">随身工具栏</span><div id="inventory-items" class="inventory-items"></div><p id="selected-item" class="caption">先选物件，再点击安装位置。</p></div>
         <section id="programming" class="programming" aria-label="Python 编程" hidden>
           <p id="code-goal" class="code-goal"></p>
-          <div id="experiment-controls" class="experiment-controls" hidden></div>
-          <section id="sensor-input" class="sensor-input" aria-label="传感器提供的只读输入" hidden><span class="caption">传感器自动提供 · 代码中可直接使用这两个变量</span><pre id="sensor-source"></pre></section>
+          <div class="experiment-setup">
+            <div id="experiment-controls" class="experiment-controls" hidden></div>
+            <section id="sensor-input" class="sensor-input" aria-label="传感器提供的只读输入" hidden><span class="caption">传感器自动提供 · 代码中可直接使用这两个变量</span><pre id="sensor-source"></pre></section>
+          </div>
           <div class="editor-heading"><label for="code-input">试着写一句 Python</label><span class="caption">Python 3.14</span></div>
           <div class="code-editor"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="code-help" wrap="off"></textarea></div>
           <span id="code-help" class="caption code-help">括号和引号也要保留。Ctrl / ⌘ + Enter 运行。</span>

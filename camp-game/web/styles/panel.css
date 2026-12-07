@@ -2,12 +2,12 @@
 .panel-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .panel-topline > .eyebrow { font-size: 10px; }
 .panel-topline > button { font-size: 11px; }
-.task-heading { display: flex; gap: 16px; align-items: center; margin: 18px 0 24px; }
+.task-heading { display: flex; gap: 16px; align-items: center; margin: 12px 0 16px; }
 .lesson-number { font: italic 42px/1 var(--display-font); color: var(--accent); opacity: .7; }
 .task-heading h2 { font: 24px/1.5 var(--display-font); letter-spacing: .06em; }
 .task-heading h2:focus { outline: none; }
 .task-heading .caption { font-size: 11px; letter-spacing: .1em; }
-.step-indicator { display: flex; list-style: none; padding: 0 0 22px; margin: 0 0 22px; border-bottom: 1px solid #54726560; gap: 8px; counter-reset: step; }
+.step-indicator { display: flex; list-style: none; padding: 0 0 16px; margin: 0 0 16px; border-bottom: 1px solid #54726560; gap: 8px; counter-reset: step; }
 .step-indicator li { flex: 1; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .step-indicator li::before { content: counter(step); counter-increment: step; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; border: 1px solid #668275; font: 10px var(--code-font); }
 .step-indicator li.active { color: var(--accent); }

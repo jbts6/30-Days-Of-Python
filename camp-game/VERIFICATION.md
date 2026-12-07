@@ -169,3 +169,10 @@ python "camp-game/check_runner.py" --docker
 - 更新后本机8765服务可用，10项课程已登记，完整返回存档与预检结果深比较一致，Docker可用。
 - 在线只读浏览器检查1080P高度余量与2K：直接恢复温室地图，三章入口可见，无横向溢出或脚本/资源错误；未替玩家完成第三章或改草稿。
 - 备份与核对记录：`.test-artifacts/player-chapters-backup.json`、`player-chapters-before.json`、`player-chapters-after.json`、`player-chapters-live.json`。原网页刷新后加载新界面。
+
+### 巡检牌两个变量的教学说明（2026-12-07）
+- 玩家多次尝试后才辨认出两个变量需要配合使用；任务目标、只读输入注释与分级提示已明确“地点清单”和“位置编号”的角色，以及用后者读取前者的一项。默认不提供本关完整解答，初始代码与判题不变。
+- Python课程文件编译检查与JavaScript模块语法检查通过。独立存档在1920×960、1920×1080、2560×1440检查默认说明、三级提示、温室往返：无横向溢出、无脚本或请求错误，运行按钮在首屏，草稿不变。未重复全量或容器测试。
+- 试玩服务更新前重新备份最新SQLite；更新后完整存档深比较一致，保留玩家刚完成的第七项进度及全部草稿、提示与读数。
+- 证据：`.test-artifacts/route-guidance-evidence.json`、`route-guidance-*.png`、`player-route-guidance-update.json`与更新前后存档快照。
+- 经验：按需隐藏的是解题语法和完整示例，变量的输入角色与教学目标应默认说明；提示验收须等提示实际显示和保存完成。

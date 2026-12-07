@@ -2,7 +2,7 @@
 import { $, button, element } from '../dom.js';
 import { WaterwayReplay } from './waterway-replay.js';
 const IDS = ['route', 'patrol', 'gates', 'reservoir'];
-const FIELDS = { start_index: ['读取位置', 0, 2], gate_count: ['闸门数量', 2, 5], initial_water: ['初始水量', 0, 40], target_water: ['目标水量', 50, 90] };
+const FIELDS = { start_index: ['读取位置（从 0 开始）', 0, 2], gate_count: ['闸门数量', 2, 5], initial_water: ['初始水量', 0, 40], target_water: ['目标水量', 50, 90] };
 
 export default class WaterwayLab {
   constructor(action, select, showStep) {
@@ -44,7 +44,9 @@ export default class WaterwayLab {
     this.save = save; this.current = id;
     const state = save.chapters.waterway;
     for (const key of ['experiment-controls', 'sensor-input', 'experiment-results', 'run-scene']) $(key).hidden = false;
-    $('sensor-input').querySelector('.caption').textContent = '现场提供的只读输入 · 在代码中直接使用';
+    $('sensor-input').querySelector('.caption').textContent = id === 'route'
+      ? '两个变量已提供 · 直接使用，不用重新赋值'
+      : '现场提供的只读输入 · 在代码中直接使用';
     this.route.hidden = !['route', 'patrol'].includes(id);
     this.route.replaceChildren(...state.checkpoints.map((name, index) => {
       const row = element('div', 'route-stop');
@@ -60,7 +62,10 @@ export default class WaterwayLab {
     const visible = id === 'route' ? ['start_index'] : id === 'gates' ? ['gate_count'] : id === 'reservoir' ? ['initial_water', 'target_water'] : [];
     for (const [key, field] of Object.entries(this.inputs)) { field.row.hidden = !visible.includes(key); field.input.value = state[key]; }
     const inputs = id === 'route' ? { checkpoints: state.checkpoints, start_index: state.start_index } : id === 'patrol' ? { checkpoints: state.checkpoints } : id === 'gates' ? { gate_count: state.gate_count } : { initial_water: state.initial_water, target_water: state.target_water, flow: state.flow };
-    $('sensor-source').textContent = Object.entries(inputs).map(([key, value]) => key + ' = ' + JSON.stringify(value)).join('\n');
+    $('sensor-source').textContent = Object.entries(inputs).map(([key, value]) => {
+      const role = id === 'route' ? (key === 'checkpoints' ? '# 地点清单：有哪些地点\n' : '# 位置编号：这次读哪一项\n') : '';
+      return role + key + ' = ' + JSON.stringify(value);
+    }).join('\n');
     const proof = dirty ? null : save.ready[id];
     const experiment = !dirty && !result?.stale && result?.experiment?.revision === state.revision ? result.experiment : null;
     const checks = experiment?.checks || proof?.checks || [];

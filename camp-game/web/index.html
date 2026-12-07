@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/styles/panel.css">
   <link rel="stylesheet" href="/styles/editor.css">
   <link rel="stylesheet" href="/styles/greenhouse.css">
+  <link rel="stylesheet" href="/styles/reference.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -154,11 +155,19 @@
           <div class="hint-area"><button id="hint-button" class="text-button">小灯，给我一点提示</button><div id="hints" class="hints"></div></div>
         </section>
         <div id="activation"></div>
+        <div class="reference-entry"><button id="reference-button" class="text-button" aria-haspopup="dialog">想多了解一点</button></div>
       </div>
       <p class="panel-footnote">这里没有倒计时。每一点尝试，都会留下。</p>
     </aside>
   </main>
   <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="reference-dialog" class="reference-dialog" aria-labelledby="reference-title">
+    <div class="dialog-heading"><h2 id="reference-title">中文原教程</h2><button id="close-reference" class="text-button" autofocus>关闭教材</button></div>
+    <p class="caption">原教程 · 本地阅读</p>
+    <p id="reference-message" role="status"></p>
+    <button id="reference-retry" class="button secondary" hidden>重新打开</button>
+    <pre id="reference-content" class="reference-content" tabindex="0" aria-label="中文教材原文"></pre>
+  </dialog>
   <dialog id="save-dialog" class="save-dialog" aria-labelledby="save-dialog-title">
     <div class="dialog-heading"><h2 id="save-dialog-title">把这段旅程留好</h2><button id="close-settings" class="text-button">关闭</button></div>
     <p>每一次探索和代码修改都会自动保存。也可以带走一份存档，或从之前的备份继续。</p>

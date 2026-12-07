@@ -1,5 +1,6 @@
 """固定的本机 JSON 接口及请求字段校验。"""
 from .errors import RequestError
+from .reference import read_reference
 
 
 def require_fields(data, fields):
@@ -28,6 +29,8 @@ def dispatch(server, method, path, body):
         require_fields(body, ["save"])
         return 200, service.import_save(body["save"])
     parts = path.strip("/").split("/")
+    if len(parts) == 3 and parts[:2] == ["api", "reference"] and method == "GET":
+        return 200, read_reference(parts[2])
     if len(parts) == 3 and parts[:2] == ["api", "drafts"] and method == "PUT":
         require_fields(body, ["code", "revision"])
         return 200, {"save": service.save_draft(parts[2], body["code"], body["revision"])}

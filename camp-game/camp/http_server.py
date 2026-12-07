@@ -19,10 +19,10 @@ STATIC_TYPES = {
     "index.html": "text/html; charset=utf-8",
     **{name + ".js": "text/javascript; charset=utf-8" for name in [
         "app", "api", "map", "panel", "editor", "settings", "dom",
-        "navigation", "camera", "companion", "map-input", "greenhouse", "error-explainer",
+        "navigation", "camera", "companion", "map-input", "greenhouse", "error-explainer", "reference",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
-        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse",
+        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference",
     ]},
     "assets/camp.svg": "image/svg+xml",
     "assets/greenhouse.svg": "image/svg+xml",

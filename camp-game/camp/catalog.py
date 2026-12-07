@@ -19,7 +19,8 @@ LESSONS = {
         ],
         "hints": ["先点击运行，看看屏幕上出现了什么。", "把“你好，小灯”改成你自己的问候，其他符号保持原样。", '另一位旅人写了 print("早上好，森林")。照这个样子，换成你想对小灯说的话。'],
         "activate": "按下唤醒键", "done": "小灯醒来了。它想带你去看看路灯和广播。",
-        "concept": "你学会了：输出文字", "reference": "01_Day_Introduction/01_introduction.md",
+        "concept": "你学会了：输出文字", "reference": "Chinese/README.md",
+        "reference_title": "第 1 天 · 入门",
     },
     "lamp": {
         "id": "lamp", "name": "路灯", "label": "营地路口",
@@ -39,7 +40,8 @@ LESSONS = {
         ],
         "hints": ["先运行示例，看看目前算出了几格电量。", "power 现在只记下了第一块电池。用 + 接上另一块电池的变量。", "另一盏灯是这样写的：left = 1、right = 4、power = left + right。照这个样子，把你的两块电池加起来。"],
         "activate": "拨亮路灯开关", "done": "暖光落到了小路上。今晚，回营地的路不会再黑了。",
-        "concept": "你学会了：变量与加法", "reference": "02_Day_Variables_builtin_functions/02_variables_builtin_functions.md",
+        "concept": "你学会了：变量与加法", "reference": "Chinese/02_variables_builtin_functions.md",
+        "reference_title": "第 2 天 · 变量与内置函数",
     },
     "radio": {
         "id": "radio", "name": "广播", "label": "信号小屋",
@@ -56,7 +58,8 @@ LESSONS = {
         ],
         "hints": ["先修改营地名字，再听听广播：只改第一行，名字还不会自动出现。", "print 的括号里可以用 + 把文字和 camp_name 连起来，变量名不用再加引号。", '另一块路牌写着 place = "溪边" 和 print("下一站：" + place)。照这个结构，把你的营地名接进欢迎词。'],
         "activate": "按下广播键", "done": "广播里留下了你写的欢迎词。下一个来营地的人，会听到这份心意。",
-        "concept": "你学会了：字符串与拼接", "reference": "04_Day_Strings/04_strings.md",
+        "concept": "你学会了：字符串与拼接", "reference": "Chinese/04_strings.md",
+        "reference_title": "第 4 天 · 字符串",
     },
 }
 LESSONS.update(GREENHOUSE_LESSONS)

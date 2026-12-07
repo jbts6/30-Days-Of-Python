@@ -63,6 +63,36 @@ class HTTPTests(unittest.TestCase):
             self.assertEqual(self.request("GET", path)[0], 404)
         headers = {"X-Camp-Token": self.server.token, "Content-Type": "text/plain"}
         self.assertEqual(self.request("POST", "/api/actions", {}, headers)[0], 415)
+    def test_references_match_local_chinese_lessons(self):
+        references = {
+            "robot": ("Chinese/README.md", "第 1 天 · 入门"),
+            "lamp": ("Chinese/02_variables_builtin_functions.md", "第 2 天 · 变量与内置函数"),
+            "radio": ("Chinese/04_strings.md", "第 4 天 · 字符串"),
+            "water": ("Chinese/03_operators.md", "第 3 天 · 运算符"),
+            "irrigation": ("Chinese/09_conditionals.md", "第 9 天 · 条件语句"),
+            "shade": ("Chinese/09_conditionals.md", "第 9 天 · 条件语句"),
+        }
+        root = Path(__file__).resolve().parents[2]
+        for lesson, (path, title) in references.items():
+            with self.subTest(lesson=lesson):
+                status, body = self.request("GET", "/api/reference/" + lesson)
+                self.assertEqual(status, 200)
+                self.assertEqual(json.loads(body)["data"], {
+                    "title": title, "text": (root / path).read_bytes().decode("utf-8"),
+                })
+    def test_reference_rejects_unknown_lessons_and_path_traversal(self):
+        for suffix in ["unknown", "..", "../camp/store.py", "%2e%2e", "robot/../../camp/store.py"]:
+            with self.subTest(suffix=suffix):
+                self.assertEqual(self.request("GET", "/api/reference/" + suffix)[0], 404)
+    def test_reference_read_errors_have_specific_feedback(self):
+        for context in [
+            patch("camp.reference.REFERENCE_LIMIT", 1),
+            patch("camp.reference.Path.open", side_effect=FileNotFoundError("missing")),
+        ]:
+            with context:
+                status, body = self.request("GET", "/api/reference/robot")
+            self.assertEqual(status, 503)
+            self.assertEqual(json.loads(body)["error"]["code"], "reference_unavailable")
 
     def test_unwritable_save_reports_service_error_without_overwrite(self):
         previous = self.service.store.load()

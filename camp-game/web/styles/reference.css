@@ -1,0 +1,13 @@
+.reference-entry { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); }
+.reference-entry .text-button { min-height: 44px; text-align: left; }
+.reference-dialog { position: fixed; inset: 20px 20px 20px auto; margin: 0; width: 760px; max-width: calc(100vw - 40px); height: calc(100dvh - 40px); max-height: none; padding: 28px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.reference-dialog[open] { display: flex; flex-direction: column; }
+.reference-dialog::backdrop { background: #061c20bb; backdrop-filter: blur(4px); }
+.reference-dialog .dialog-heading { flex: none; }
+.reference-dialog .dialog-heading h2 { margin: 0; }
+.reference-dialog .caption { margin: 0 0 18px; }
+.reference-dialog .text-button { min-height: 44px; flex: none; }
+#reference-message { color: var(--muted); margin: 0 0 16px; }
+#reference-message:empty { display: none; }
+#reference-retry { align-self: flex-start; }
+.reference-content { flex: 1; min-height: 0; margin: 0; padding: 16px 8px; border-top: 1px solid var(--border); overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; font: 14px/1.85 var(--code-font); }

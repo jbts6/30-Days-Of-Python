@@ -16,7 +16,8 @@ GREENHOUSE_LESSONS = {
         ],
         "hints": ["先看水位读数，再选择 True 或 False。", "小于和小于等于是两种比较。想一想两个数相等时，小于是否成立。", "另一块电量表用 print(power < 10) 判断是否低于 10；电量正好 10 时是 False。把这个道理用到你的水位读数上。"],
         "activate": "接通水位计", "done": "水位计亮起来了。温室终于能看见自己的水位。",
-        "concept": "你学会了：比较与布尔值", "reference": "03_Day_Operators/03_operators.md",
+        "concept": "你学会了：比较与布尔值", "reference": "Chinese/03_operators.md",
+        "reference_title": "第 3 天 · 运算符",
     },
     "irrigation": {
         "id": "irrigation", "name": "浇水装置", "label": "温室实验台", "chapter": 2,
@@ -32,7 +33,8 @@ GREENHOUSE_LESSONS = {
         ],
         "hints": ["先运行，看看水位 50 的检查与低水位检查有什么不同。", "<= 包含相等的情况，< 不包含。哪一种符合只在缺水时浇水？", '另一台设备在电量低于 10 时提醒：if power < 10:，下一行缩进写 print("充电")。把条件换成你的水位规则。'],
         "activate": "启动浇水装置", "done": "细小的水流落进土里。水位够高时，装置会自己停下。",
-        "concept": "你学会了：if、冒号与缩进", "reference": "09_Day_Conditionals/09_conditionals.md",
+        "concept": "你学会了：if、冒号与缩进", "reference": "Chinese/09_conditionals.md",
+        "reference_title": "第 9 天 · 条件语句",
     },
     "shade": {
         "id": "shade", "name": "遮阳帘", "label": "温室实验台", "chapter": 2,
@@ -48,6 +50,7 @@ GREENHOUSE_LESSONS = {
         ],
         "hints": ["先运行，看看没有写出的分支会发生什么。", "else 与 if 对齐，表示条件不成立时要做的事；它下面的 print 也要缩进四个空格。", '保温灯用 if temperature < 15: 时 print("开灯")，else: 时 print("关灯")，两个动作各缩进四个空格。你的帘子要照顾高温与不高温两种情况。'],
         "activate": "接通遮阳帘", "done": "遮阳帘开始随温度展开或收起。第一片种植区恢复了，一株新芽钻出了泥土。",
-        "concept": "你学会了：if / else 分支", "reference": "09_Day_Conditionals/09_conditionals.md",
+        "concept": "你学会了：if / else 分支", "reference": "Chinese/09_conditionals.md",
+        "reference_title": "第 9 天 · 条件语句",
     },
 }

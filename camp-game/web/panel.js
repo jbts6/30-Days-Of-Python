@@ -1,12 +1,14 @@
 /** 查看、取物、安装和现场试用；不要求输入游戏指令。 */
 import { $, button, element, icon, toast } from "./dom.js";
 import { isGreenhouse, chapterOneComplete, greenhouseTarget, lessonOpen } from './greenhouse.js';
+import { LessonReference } from './reference.js';
 
 export class TaskPanel {
   constructor(onAction, onSelect) {
     this.onAction = onAction;
     this.onSelect = onSelect;
     this.selectedItem = null;
+    this.reference = new LessonReference();
   }
 
   render(save, catalog, id) {
@@ -14,6 +16,7 @@ export class TaskPanel {
     this.catalog = catalog;
     this.id = id;
     const lesson = catalog[id];
+    this.reference.select(id, lesson);
     const inspected = save.inspected.includes(id);
     const ready = inspected && lesson.materials.every(m => save.installed.includes(id + ":" + m.id));
     const done = save.completed.includes(id);

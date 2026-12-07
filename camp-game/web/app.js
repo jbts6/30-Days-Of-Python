@@ -152,6 +152,7 @@ $("reconnect-service").addEventListener("click", async () => {
   if (save) editor.flush().catch(error => toast(error.message, true));
 });
 addEventListener("keydown", event => {
+  if (document.querySelector('dialog[open]')) return;
   if (event.key === "Escape" && document.activeElement !== $("code-input")) campMap.close();
 });
 await connect();

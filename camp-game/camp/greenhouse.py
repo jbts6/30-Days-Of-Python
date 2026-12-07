@@ -29,7 +29,7 @@ def validate_conditions(value):
 
 def opened_targets(save, targets):
     """根据真实完成记录返回已经开放的课程。"""
-    return {target for target in targets if set(PREREQUISITES[target]) <= set(save["completed"])}
+    return {target for target in targets if set(PREREQUISITES.get(target, ())) <= set(save["completed"])}
 
 
 def change_conditions(save, action):

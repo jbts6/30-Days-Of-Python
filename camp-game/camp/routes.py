@@ -13,6 +13,13 @@ def dispatch(server, method, path, body):
     service = server.service
     if method == "GET" and path == "/api/bootstrap":
         return 200, {**service.bootstrap(), "token": server.token}
+    if getattr(service, "recovery_mode", False):
+        if method == "GET" and path == "/api/save/export":
+            return 200, service.export_raw()
+        if method == "POST" and path == "/api/save/import":
+            require_fields(body, ["save"])
+            return 200, service.import_save(body["save"])
+        raise RequestError(503, "save_recovery_required", "存档需要恢复；请先导出原文或导入有效备份。")
     if method == "POST" and path == "/api/actions":
         return 200, {"save": service.action(body)}
     if method == "GET" and path == "/api/save/export":

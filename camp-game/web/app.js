@@ -104,6 +104,27 @@ async function connect() {
   try {
     const data = await request("/api/bootstrap");
     setToken(data.token);
+    if (data.recovery) {
+      $("game").classList.add("recovery-mode");
+      $("game").setAttribute("aria-busy", "false");
+      $("recovery-panel").hidden = false;
+      $("recovery-message").textContent = data.recovery.message;
+      const backups = $("recovery-backups");
+      backups.replaceChildren();
+      const names = data.recovery.backups || [];
+      backups.append(...(names.length ? names.map(name => {
+        const item = document.createElement("li");
+        item.textContent = name;
+        return item;
+      }) : [Object.assign(document.createElement("li"), { textContent: "没有找到可用的本机备份。" })]));
+      $("connection-state").hidden = true;
+      $("task-content").hidden = true;
+      saveStatus("存档需要恢复", true);
+      $("recovery-export").focus({ preventScroll: true });
+      return;
+    }
+    $("game").classList.remove("recovery-mode");
+    $("recovery-panel").hidden = true;
     catalog = data.catalog;
     executor = data.executor;
     current = data.save.selected;

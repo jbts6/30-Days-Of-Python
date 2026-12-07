@@ -12,9 +12,10 @@ from camp.http_server import LocalServer
 from camp.instance import InstanceLock
 from camp.limits import IMAGE
 from camp.logging_setup import configure_logging
+from camp.recovery import RecoveryService, RecoveryStore
 from camp.runner import DockerRunner
 from camp.service import GameService
-from camp.store import SaveStore
+from camp.store import RecoveryRequiredError, SaveStore
 
 
 def default_data_dir():
@@ -70,21 +71,29 @@ def serve(args):
     """创建存档与服务，关闭时回收本次学习容器。"""
     try:
         data_dir = args.data_dir.expanduser().resolve()
-        store = SaveStore(data_dir / "save.sqlite3")
+        save_path = data_dir / "save.sqlite3"
         runner = DockerRunner(scope=data_dir)
-        service = GameService(store, runner)
+        try:
+            store = SaveStore(save_path)
+        except RecoveryRequiredError as error:
+            store = RecoveryStore(save_path, error)
+            service = RecoveryService(store, runner)
+        else:
+            service = GameService(store, runner)
         server = LocalServer(("127.0.0.1", args.port), service)
     except (OSError, ValueError) as error:
         raise SystemExit(f"营地未能启动：{error}") from error
     availability = runner.availability()
-    if availability["available"]:
+    if availability["available"] and not getattr(service, "recovery_mode", False):
         try:
             runner.cleanup()
         except RuntimeError as error:
             server.server_close()
             raise SystemExit(str(error)) from error
     print(f"营地已打开：{server.origin}\n存档目录：{data_dir}\n按 Ctrl+C 关闭服务。", flush=True)
-    if not availability["available"]:
+    if getattr(service, "recovery_mode", False):
+        print("存档进入只读恢复模式。原文件已保留，请在网页中导出原始内容或导入有效备份。", flush=True)
+    elif not availability["available"]:
         print(availability["message"] + "。网页仍可查看和保存。", flush=True)
     if not args.no_browser:
         threading.Timer(0.3, lambda: webbrowser.open(server.origin)).start()

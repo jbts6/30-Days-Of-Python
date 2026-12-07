@@ -31,6 +31,21 @@
     </div>
   </header>
   <main id="game" class="game panel-closed" aria-busy="true">
+    <section id="recovery-panel" class="recovery-panel" aria-labelledby="recovery-title" hidden>
+      <span class="eyebrow">重启营地 · 存档恢复</span>
+      <h1 id="recovery-title">存档需要恢复</h1>
+      <p id="recovery-message" class="recovery-message"></p>
+      <div class="recovery-actions">
+        <button id="recovery-export" class="button secondary">导出原始存档内容</button>
+        <button id="recovery-choose" class="button">选择有效备份</button>
+        <input id="recovery-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <section class="recovery-backup-list" aria-labelledby="recovery-backups-title">
+        <h2 id="recovery-backups-title">本机已有备份</h2>
+        <ul id="recovery-backups"></ul>
+      </section>
+      <p id="recovery-status" class="recovery-status" role="status" aria-live="polite"></p>
+    </section>
     <section id="world" class="world" aria-label="营地地图">
       <section id="greenhouse-scene" class="greenhouse-scene" aria-labelledby="greenhouse-scene-title" hidden>
         <span class="eyebrow">第二章 · 温室醒来 <span id="greenhouse-stage-name"></span></span>

@@ -11,7 +11,7 @@ from .greenhouse import GREENHOUSE_TARGETS, change_conditions, initial_condition
 def initial_save():
     """创建包含温室初始条件的完整存档，不写入任何文件。"""
     return {
-        "schema_version": 2, "generation": uuid.uuid4().hex,
+        "schema_version": 2, "content_version": 1, "generation": uuid.uuid4().hex,
         "selected": "robot", "inspected": [], "inventory": [],
         "installed": [], "completed": [], "ready": {},
         "hints": {key: 0 for key in LESSONS},

@@ -18,6 +18,12 @@ export class SaveSettings {
     $("save-file").addEventListener("change", () => this.preview());
     $("confirm-import").addEventListener("click", () => this.restore());
     $("cancel-import").addEventListener("click", () => this.clearPreview());
+    $("recovery-export").addEventListener("click", () => this.exportRawRecovery());
+    $("recovery-choose").addEventListener("click", () => {
+      $("recovery-file").value = "";
+      $("recovery-file").click();
+    });
+    $("recovery-file").addEventListener("change", () => this.importRecoveryFile());
   }
 
   open() {
@@ -81,5 +87,49 @@ export class SaveSettings {
       toast("存档已恢复。覆盖前的营地已保留一份本机备份。");
     } catch (error) { $("settings-message").textContent = error.message; }
     finally { $("confirm-import").disabled = false; }
+  }
+
+  async exportRawRecovery() {
+    const button = $("recovery-export");
+    button.disabled = true;
+    $("recovery-status").textContent = "正在读取原始存档……";
+    try {
+      const result = await request("/api/save/export");
+      const blob = new Blob([result.raw_snapshot], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = result.filename || "重启营地-损坏存档原文.json";
+      anchor.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      $("recovery-status").textContent = "原始 JSON 已导出；数据库内容保持不变。";
+    } catch (error) {
+      $("recovery-status").textContent = "无法导出原文：" + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async importRecoveryFile() {
+    const file = $("recovery-file").files[0];
+    if (!file) return;
+    const button = $("recovery-choose");
+    button.disabled = true;
+    $("recovery-status").textContent = "正在校验备份并先保护原存档……";
+    try {
+      if (file.size > 240 * 1024) throw new Error("存档文件过大，请选择营地导出的 JSON 存档。");
+      const candidate = JSON.parse(await file.text());
+      if (!candidate || ![1, 2].includes(candidate.schema_version) || !Array.isArray(candidate.completed)) {
+        throw new Error("没有识别到营地存档版本。");
+      }
+      await this.editor.flush();
+      await request("/api/save/import", "POST", { save: candidate });
+      $("recovery-status").textContent = "存档已恢复。正在重新打开营地……";
+      location.reload();
+    } catch (error) {
+      $("recovery-status").textContent = "恢复未完成：" + error.message;
+    } finally {
+      button.disabled = false;
+    }
   }
 }

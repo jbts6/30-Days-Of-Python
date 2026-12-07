@@ -1,0 +1,114 @@
+"""课程内容变化时，玩家事实保留、派生状态重新对齐。"""
+from copy import deepcopy
+from contextlib import closing
+from pathlib import Path
+import sqlite3
+import json
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from camp.catalog import LESSONS
+from camp.content import RETIRED_SEEDS
+from camp.progress import initial_save, source_digest
+from camp.save_schema import validate_save
+from camp.store import SaveStore
+
+
+class ContentDriftTests(unittest.TestCase):
+    def test_hint_count_is_clamped_when_lesson_has_fewer_hints(self):
+        save = initial_save()
+        save["hints"]["robot"] = len(LESSONS["robot"]["hints"])
+        changed = deepcopy(LESSONS["robot"])
+        changed["hints"] = changed["hints"][:1]
+        with patch.dict(LESSONS, {"robot": changed}):
+            loaded = validate_save(save)
+        self.assertEqual(loaded["hints"]["robot"], 1)
+
+    def test_completed_lesson_survives_new_material_requirement(self):
+        save = initial_save()
+        save["inspected"] = ["robot", "toolbox"]
+        save["completed"] = ["robot"]
+        lesson = deepcopy(LESSONS["robot"])
+        lesson["materials"] = lesson["materials"] + [{
+            "id": "robot_badge", "name": "徽章", "detail": "新的纪念物", "slot": "胸前插槽",
+        }]
+        with patch.dict(LESSONS, {"robot": lesson}):
+            loaded = validate_save(save)
+        self.assertIn("robot", loaded["completed"])
+
+    def test_ready_proof_is_removed_when_current_goal_no_longer_accepts_it(self):
+        save = initial_save()
+        code = 'print("一起出发吧，小灯")'
+        save["drafts"]["robot"] = {"code": code, "revision": 1}
+        save["inspected"] = ["robot", "toolbox"]
+        save["installed"] = ["robot:robot_battery"]
+        save["ready"] = {
+            "robot": {"revision": 1, "code_hash": "0" * 64, "output": "一起出发吧，小灯"}
+        }
+        save["ready"]["robot"]["code_hash"] = source_digest(code)
+        changed = deepcopy(LESSONS["robot"])
+        changed["goal"] = "必须输出新的格式。"
+        with patch("camp.save_schema.goal_met", return_value=False), patch.dict(LESSONS, {"robot": changed}):
+            loaded = validate_save(save)
+        self.assertNotIn("robot", loaded["ready"])
+        self.assertEqual(loaded["drafts"]["robot"]["code"], code)
+
+    def test_new_lesson_gets_a_seed_draft_and_hint_counter(self):
+        save = initial_save()
+        lesson = {
+            "id": "beacon", "name": "信标", "label": "林间空地", "title": "点亮信标",
+            "number": "07", "description": "", "clue": "", "materials": [],
+            "seed": 'print("信标")', "goal": "", "syntax": [], "hints": ["先运行"],
+            "activate": "按下开关", "done": "", "concept": "", "reference": "",
+        }
+        with patch.dict(LESSONS, {"beacon": lesson}):
+            loaded = validate_save(save)
+        self.assertEqual(loaded["drafts"]["beacon"], {"code": lesson["seed"], "revision": 0})
+        self.assertEqual(loaded["hints"]["beacon"], 0)
+
+    def test_unedited_retired_seed_is_replaced_but_edited_draft_is_kept(self):
+        save = initial_save()
+        old_seed = next(iter(RETIRED_SEEDS["radio"]))
+        save["drafts"]["radio"] = {"code": old_seed, "revision": 0}
+        loaded = validate_save(save)
+        self.assertEqual(loaded["drafts"]["radio"]["code"], LESSONS["radio"]["seed"])
+        save["drafts"]["radio"] = {"code": old_seed, "revision": 2}
+        loaded = validate_save(save)
+        self.assertEqual(loaded["drafts"]["radio"]["code"], old_seed)
+
+    def test_startup_backs_up_and_persists_content_reconciliation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "save.sqlite3"
+            SaveStore(path).mutate(lambda save: {**save, "hints": {**save["hints"], "robot": 3}})
+            changed = deepcopy(LESSONS["robot"])
+            changed["hints"] = changed["hints"][:1]
+            with patch.dict(LESSONS, {"robot": changed}):
+                updated = SaveStore(path)
+                self.assertEqual(updated.load()["hints"]["robot"], 1)
+            backups = list(Path(directory).glob("backup-content-*.sqlite3"))
+            self.assertEqual(len(backups), 1)
+            self.assertEqual(SaveStore(backups[0]).load()["hints"]["robot"], 3)
+
+    def test_load_reconciles_in_memory_without_writing_database(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "save.sqlite3"
+            store = SaveStore(path)
+            old = store.load()
+            old["hints"]["robot"] = 3
+            raw = json.dumps(old, ensure_ascii=False, separators=(",", ":"))
+            with closing(sqlite3.connect(path)) as connection, connection:
+                connection.execute("UPDATE saves SET snapshot = ? WHERE id = 1", (raw,))
+            changed = deepcopy(LESSONS["robot"])
+            changed["hints"] = changed["hints"][:1]
+            with patch.dict(LESSONS, {"robot": changed}):
+                self.assertEqual(store.load()["hints"]["robot"], 1)
+            with closing(sqlite3.connect(path)) as connection:
+                self.assertEqual(connection.execute("SELECT snapshot FROM saves WHERE id = 1").fetchone()[0], raw)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -57,6 +57,11 @@ export const chapters = {
     id: "valley", number: "第十一章", title: "溪谷工具箱", ids: ["rack_count", "trail_cut", "date_tag", "stock_note", "pack_change", "light_pick"],
     experiment: true, editorLabel: "整理序列工具", help: "变量来自上方现场。观察空列表和切片边界；Ctrl / ⌘ + Enter 运行。", outputLabel: "序列操作的真实输出",
   },
+  route_records: {
+    controller: () => import("./route-records.js"),
+    id: "route_records", number: "第十二章", title: "固定的路线记录", ids: ["waypoint", "route_check", "route_join", "shift_swap", "draft_route"],
+    experiment: true, editorLabel: "保存路线记录", help: "元组不能替换条目，先建立可编辑草稿。Ctrl / ⌘ + Enter 运行。", outputLabel: "固定记录与草稿的真实输出",
+  },
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */

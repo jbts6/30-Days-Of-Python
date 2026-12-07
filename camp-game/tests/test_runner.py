@@ -52,7 +52,8 @@ class SourceLimitTests(unittest.TestCase):
     def test_execution_globals_reject_invalid_names_and_values(self):
         self.assertEqual(validate_globals(None), {})
         self.assertEqual(validate_globals({"water_level": 50, "enabled": True}), {"water_level": 50, "enabled": True})
-        for value in ({"bad-name": 1}, {"sensor": {}}, ["not", "a", "mapping"]):
+        self.assertEqual(validate_globals({"stock": {}}), {"stock": {}})
+        for value in ({"bad-name": 1}, {"sensor": {"nested": {}}}, ["not", "a", "mapping"]):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 validate_globals(value)
 

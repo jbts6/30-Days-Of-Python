@@ -125,14 +125,31 @@ export class TaskPanel {
     const scaffold = { modify: '修改示例', complete: '补全规则', write: '自己书写' }[lesson.scaffold] || '编写代码';
     document.querySelector('.editor-heading label').textContent = scaffold + (isGreenhouse(this.id) ? ' · 控制温室' : ' · Python');
     $('code-help').textContent = isGreenhouse(this.id) ? '读数由传感器提供，不用重复赋值。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。' : '括号和引号也要保留。Ctrl / ⌘ + Enter 运行。';
-    $("syntax-notes").replaceChildren(...lesson.syntax.map(note => {
-      const node = element("div", "syntax-note");
-      node.append(element("code", "", note.code), element("span", "", note.text));
-      return node;
-    }));
-    $("hints").replaceChildren(...lesson.hints.slice(0, this.save.hints[this.id]).map(text => element("p", "hint", text)));
-    $("hint-button").disabled = this.save.hints[this.id] >= lesson.hints.length;
-    $("hint-button").textContent = $("hint-button").disabled ? "提示都在这里了，按自己的节奏试试" : "给我一点提示";
+    this.renderHints(lesson);
+  }
+
+  /** 沿用存档中的提示次数，依次展开观察方向、语法和其他情境的示例。 */
+  renderHints(lesson) {
+    const count = this.save.hints[this.id] || 0;
+    const hints = $("hints");
+    hints.replaceChildren();
+    lesson.hints.slice(0, count).forEach((text, index) => {
+      hints.append(element("p", "hint", text));
+      if (index !== 1) return;
+      const notes = element("div", "syntax-notes");
+      for (const note of lesson.syntax) {
+        const node = element("div", "syntax-note");
+        node.append(element("code", "", note.code), element("span", "", note.text));
+        notes.append(node);
+      }
+      hints.append(notes);
+    });
+    hints.hidden = count === 0;
+    const trigger = $("hint-button");
+    trigger.setAttribute("aria-expanded", String(count > 0));
+    trigger.disabled = count >= lesson.hints.length;
+    trigger.textContent = trigger.disabled ? "提示都在这里了，按自己的节奏试试" :
+      ["给我一点提示", "再给一点：看看语法", "再给一点：看看其他例子"][count];
   }
 
   renderActivate(lesson) {

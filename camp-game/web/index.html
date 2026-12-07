@@ -141,7 +141,7 @@
         <div id="preparation"></div>
         <div id="inventory" class="inventory" hidden><span class="eyebrow">随身工具栏</span><div id="inventory-items" class="inventory-items"></div><p id="selected-item" class="caption">先选物件，再点击安装位置。</p></div>
         <section id="programming" class="programming" aria-label="Python 编程" hidden>
-          <p id="code-goal" class="code-goal"></p><div id="syntax-notes" class="syntax-notes"></div>
+          <p id="code-goal" class="code-goal"></p>
           <div id="experiment-controls" class="experiment-controls" hidden></div>
           <section id="sensor-input" class="sensor-input" aria-label="传感器提供的只读输入" hidden><span class="caption">传感器自动提供 · 代码中可直接使用这两个变量</span><pre id="sensor-source"></pre></section>
           <div class="editor-heading"><label for="code-input">试着写一句 Python</label><span class="caption">Python 3.14</span></div>
@@ -152,7 +152,7 @@
           <div id="executor-warning" class="notice warning" hidden></div>
           <section class="output-section" aria-label="真实运行结果"><div class="output-heading"><span id="output-title">设备屏幕</span><span id="run-status" class="caption">等待运行</span></div><pre id="run-output" class="run-output" tabindex="0">运行之后，设备会把结果显示在这里。</pre><p id="run-message" class="run-message" role="status"></p></section>
           <section id="experiment-results" class="experiment-results" aria-label="公开条件检查" hidden><h3 id="experiment-check-title">规则将接受哪些检查？</h3><ul id="experiment-checks"></ul></section>
-          <div class="hint-area"><button id="hint-button" class="text-button">小灯，给我一点提示</button><div id="hints" class="hints"></div></div>
+          <div class="hint-area"><button id="hint-button" class="text-button" aria-controls="hints" aria-expanded="false">给我一点提示</button><div id="hints" class="hints" hidden></div></div>
         </section>
         <div id="activation"></div>
         <div class="reference-entry"><button id="reference-button" class="text-button" aria-haspopup="dialog">想多了解一点</button></div>

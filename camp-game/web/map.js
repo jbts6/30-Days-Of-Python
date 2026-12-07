@@ -24,7 +24,7 @@ export class CampMap {
 
   visit(id) {
     if (!this.save) return toast('正在连接营地，请稍等。');
-    if (id === 'greenhouse') id = greenhouseTarget(this.save);
+    if (id === 'greenhouse') id = isGreenhouse(this.save.selected) ? this.save.selected : greenhouseTarget(this.save);
     if (isGreenhouse(id) && !chapterOneComplete(this.save)) return toast('先恢复营地的路灯与广播，再和小灯去温室。');
     if (!this.walker.awake) {
       if (id !== 'robot') return toast('先叫醒工作台上的小灯，它会陪你继续探索。');

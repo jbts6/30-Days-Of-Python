@@ -142,11 +142,12 @@
         <section id="programming" class="programming" aria-label="Python 编程" hidden>
           <p id="code-goal" class="code-goal"></p><div id="syntax-notes" class="syntax-notes"></div>
           <div id="experiment-controls" class="experiment-controls" hidden></div>
-          <section id="sensor-input" class="sensor-input" aria-label="传感器提供的只读输入" hidden><span class="caption">传感器自动提供 · 每次运行时放在代码上方</span><pre id="sensor-source"></pre></section>
+          <section id="sensor-input" class="sensor-input" aria-label="传感器提供的只读输入" hidden><span class="caption">传感器自动提供 · 代码中可直接使用这两个变量</span><pre id="sensor-source"></pre></section>
           <div class="editor-heading"><label for="code-input">试着写一句 Python</label><span class="caption">Python 3.14</span></div>
           <div class="code-editor"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="code-help" wrap="off"></textarea></div>
           <span id="code-help" class="caption code-help">括号和引号也要保留。Ctrl / ⌘ + Enter 运行。</span>
           <div class="editor-actions"><button id="run-code" class="button run-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg><span>运行代码</span></button><button id="cancel-run" class="button secondary" hidden>停止运行</button><button id="reset-code" class="text-button">恢复示例</button></div>
+          <p id="run-scene" class="run-scene" role="status" hidden></p>
           <div id="executor-warning" class="notice warning" hidden></div>
           <section class="output-section" aria-label="真实运行结果"><div class="output-heading"><span id="output-title">设备屏幕</span><span id="run-status" class="caption">等待运行</span></div><pre id="run-output" class="run-output" tabindex="0">运行之后，设备会把结果显示在这里。</pre><p id="run-message" class="run-message" role="status"></p></section>
           <section id="experiment-results" class="experiment-results" aria-label="公开条件检查" hidden><h3 id="experiment-check-title">规则将接受哪些检查？</h3><ul id="experiment-checks"></ul></section>

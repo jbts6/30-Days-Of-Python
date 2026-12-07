@@ -14,7 +14,7 @@ const actionWaiters = [];
 const campMap = new CampMap(select);
 const panel = new TaskPanel(act, id => { campMap.close(); campMap.visit(id); });
 const editor = new CodeEditor(acceptSave, saveStatus);
-const greenhouse = new GreenhouseLab(act);
+const greenhouse = new GreenhouseLab(act, select);
 editor.beforeRun = () => greenhouse.flush();
 const settings = new SaveSettings(editor, next => {
   current = next.selected;
@@ -44,7 +44,7 @@ function render() {
   campMap.render(save, current);
   panel.render(save, catalog, current);
   editor.select(current, save);
-  greenhouse.render(save, current, editor.results.get(current), editor.drafts.get(current)?.dirty);
+  greenhouse.render(save, catalog, current, editor.results.get(current), editor.drafts.get(current)?.dirty);
 }
 
 function releaseAction() {
@@ -57,7 +57,7 @@ function releaseAction() {
 }
 async function select(id, isCurrent = () => true) {
   if (!save || !isCurrent()) return;
-  if (id === 'greenhouse') id = greenhouseTarget(save);
+  if (id === 'greenhouse') id = isGreenhouse(save.selected) ? save.selected : greenhouseTarget(save);
   if (busy) { pendingSelection = { id, isCurrent }; return; }
   if (id !== "robot" && !save.completed.includes("robot")) return toast("先叫醒小灯，再去其他地方看看。");
   busy = true;

@@ -5,10 +5,12 @@ export const GREENHOUSE_IDS = ['water', 'irrigation', 'shade'];
 export const isGreenhouse = id => GREENHOUSE_IDS.includes(id);
 export const chapterOneComplete = save => ['robot', 'lamp', 'radio'].every(id => save.completed.includes(id));
 export const greenhouseTarget = save => GREENHOUSE_IDS.find(id => !save.completed.includes(id)) || 'shade';
+export const lessonOpen = (save, catalog, id) => !!catalog[id] && catalog[id].prerequisites.every(key => save.completed.includes(key));
 
 export class GreenhouseLab {
-  constructor(onAction) {
+  constructor(onAction, onSelect) {
     this.onAction = onAction;
+    this.onSelect = onSelect;
     this.current = null;
     this.fields = {};
     this.pending = Promise.resolve();
@@ -59,7 +61,7 @@ export class GreenhouseLab {
     });
     row.append(label, range, number);
     root.append(row);
-    this.fields[key] = { range, value };
+    this.fields[key] = { row, range, value };
   }
 
   commit(prediction) {
@@ -83,18 +85,21 @@ export class GreenhouseLab {
     $('tank-water').setAttribute('height', String(Number(water) * .9));
   }
 
-  render(save, id, result, dirty = false) {
+  render(save, catalog, id, result, dirty = false) {
     const active = isGreenhouse(id);
     $('game').classList.toggle('greenhouse-mode', active);
     $('greenhouse-scene').hidden = !active;
     $('experiment-controls').hidden = !active;
     $('sensor-input').hidden = !active;
     $('experiment-results').hidden = !active;
+    $('run-scene').hidden = !active;
     if (!active) return;
     this.current = id;
+    this.catalog = catalog;
     for (const [key, fields] of Object.entries(this.fields)) {
       fields.value.value = String(save.greenhouse[key]);
       fields.range.value = String(save.greenhouse[key]);
+      fields.row.hidden = key !== (id === 'shade' ? 'temperature' : 'water_level');
     }
     this.previewReadings();
     $('water-prediction').hidden = id !== 'water';
@@ -113,12 +118,23 @@ export class GreenhouseLab {
   renderProgress(save) {
     const root = $('greenhouse-progress');
     root.replaceChildren(...['水位计', '浇水装置', '遮阳帘'].map((name, index) => {
-      const item = element('li', '', name);
-      const done = save.completed.includes(GREENHOUSE_IDS[index]);
+      const id = GREENHOUSE_IDS[index];
+      const item = element('li');
+      const done = save.completed.includes(id);
       item.classList.toggle('done', done);
-      item.classList.toggle('current', this.current === GREENHOUSE_IDS[index]);
-      if (this.current === GREENHOUSE_IDS[index]) item.setAttribute('aria-current', 'step');
-      item.prepend(element('span', '', done ? '已修复' : '0' + (index + 1)));
+      item.classList.toggle('current', this.current === id);
+      if (lessonOpen(save, this.catalog, id)) {
+        const choice = button(name, 'experiment-choice', async () => {
+          await this.onSelect(id);
+          $('experiment-' + id)?.focus({ preventScroll: true });
+        });
+        choice.id = 'experiment-' + id;
+        if (this.current === id) choice.setAttribute('aria-current', 'step');
+        choice.prepend(element('span', '', done ? '已修复' : '0' + (index + 1)));
+        item.append(choice);
+      } else {
+        item.append(element('span', '', name), element('small', '', '完成上一段后开放'));
+      }
       return item;
     }));
   }
@@ -137,6 +153,8 @@ export class GreenhouseLab {
     scene.classList.toggle('is-shaded', id === 'shade' && output === '展开');
     scene.classList.toggle('has-sprout', save.completed.includes('shade'));
     $('scene-response').textContent = current ? id === 'water' ? '判断结果：' + (output || '没有输出') : id === 'irrigation' ? output === '浇水' ? '阀门打开 · 正在浇水' : output === '' ? '阀门关闭 · 暂不浇水' : '控制器收到：' + output : '遮阳帘：' + (output || '没有输出') : '等待运行 · 装置尚未接到新指令';
+    const reading = id === 'shade' ? save.greenhouse.temperature + '°C' : '水位 ' + save.greenhouse.water_level + '%';
+    $('run-scene').textContent = reading + ' · ' + $('scene-response').textContent;
     $('experiment-check-title').textContent = checks.length ? '同一段规则，换几组条件再看' : '规则将接受哪些检查？';
     this.renderChecks(checks, id);
   }

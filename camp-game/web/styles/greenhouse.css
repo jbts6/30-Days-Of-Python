@@ -8,6 +8,11 @@
 .greenhouse-progress li span { font: 10px var(--code-font); }
 .greenhouse-progress .current { color: var(--accent); border-color: var(--accent); }
 .greenhouse-progress .done { color: var(--success); }
+.experiment-choice { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 4px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.experiment-choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.greenhouse-progress li:has(small) { flex-direction: column; align-items: flex-start; gap: 4px; }
+.greenhouse-progress small { font-size: 11px; }
+.run-scene { color: var(--accent); border-left: 2px solid var(--accent); padding: 8px 12px; margin: 0 0 16px; font-size: 14px; overflow-wrap: anywhere; }
 .greenhouse-illustration { display: block; width: 100%; max-height: 425px; height: auto; margin: 6px auto; overflow: visible; stroke: none; }
 .greenhouse-illustration .frame { stroke: #829783; stroke-width: 3; fill: none; }
 .greenhouse-illustration .pane { fill: #749b7b12; stroke: #668575; stroke-width: 1; }

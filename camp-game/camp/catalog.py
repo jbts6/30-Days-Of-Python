@@ -1,6 +1,7 @@
 """营地设施与连续温室实验的课程和物件定义。"""
 from copy import deepcopy
 from .greenhouse_catalog import GREENHOUSE_LESSONS
+from .greenhouse import PREREQUISITES
 
 LESSONS = {
     "robot": {
@@ -63,7 +64,10 @@ LESSONS.update(GREENHOUSE_LESSONS)
 
 def public_catalog():
     """提供独立副本，避免请求修改课程常量。"""
-    return deepcopy(LESSONS)
+    catalog = deepcopy(LESSONS)
+    for target, lesson in catalog.items():
+        lesson["prerequisites"] = list(PREREQUISITES.get(target, ()))
+    return catalog
 
 
 def material_map():

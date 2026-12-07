@@ -1,6 +1,6 @@
 /** 查看、取物、安装和现场试用；不要求输入游戏指令。 */
 import { $, button, element, icon, toast } from "./dom.js";
-import { isGreenhouse, chapterOneComplete, greenhouseTarget } from './greenhouse.js';
+import { isGreenhouse, chapterOneComplete, greenhouseTarget, lessonOpen } from './greenhouse.js';
 
 export class TaskPanel {
   constructor(onAction, onSelect) {
@@ -146,6 +146,10 @@ export class TaskPanel {
     section.append(label, element("h3", "", "又修好了一点点"), element("p", "", lesson.done));
     const next = element("div", "next-facilities");
     for (const [id, value] of Object.entries(this.catalog)) {
+      if (isGreenhouse(this.id) && isGreenhouse(id)) {
+        if (id !== this.id && lessonOpen(this.save, this.catalog, id)) next.append(button('回到' + value.name, 'button secondary', () => this.onSelect(id)));
+        continue;
+      }
       if (isGreenhouse(id) && (!chapterOneComplete(this.save) || id !== greenhouseTarget(this.save))) continue;
       if (id !== this.id && !this.save.completed.includes(id)) next.append(button("去看看" + value.name, "button secondary", () => this.onSelect(id)));
     }

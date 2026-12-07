@@ -1,6 +1,7 @@
 """显式运行实际 Docker 隔离验收；不会访问宿主个人文件。"""
 import argparse
 import json
+import re
 import subprocess
 import threading
 import uuid
@@ -91,6 +92,22 @@ print('隔离有效')
     print("通过：正在执行的代码可以取消。")
 
 
+def check_tracebacks(runner):
+    """检查真实容器只返回玩家回溯，并保留源码的实际行号。"""
+    probes = [
+        ("print(1 / 0)", {}, "ZeroDivisionError", 1),
+        ("print(water_levl < 50)", {"water_level": 50}, "NameError", 1),
+        ("if water_level < 50\n    print(True)", {"water_level": 50}, "SyntaxError", 1),
+        ("print('开始检查')\nprint(missing_name)", {}, "NameError", 2),
+    ]
+    for code, globals, error_name, line in probes:
+        result = runner.run(code, globals=globals)
+        assert result.status == "failed" and error_name in result.stdout, result
+        frames = re.findall(r'File "([^"]+)", line (\d+)', result.stdout)
+        assert frames == [("<学习代码>", str(line))], result.stdout
+    print("通过：运行时错误、传感器变量错误与语法错误仅指向玩家代码的实际行号。")
+
+
 def main():
     """仅在显式指定 --docker 后操作本应用验收容器。"""
     parser = argparse.ArgumentParser(description="重启营地执行器验收")
@@ -101,6 +118,7 @@ def main():
     if not state["available"]:
         raise SystemExit(state["message"])
     try:
+        check_tracebacks(runner)
         check_configuration(runner)
         check_execution(runner)
     finally:

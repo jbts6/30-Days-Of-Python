@@ -1,5 +1,6 @@
 """将学习代码送入一次性的受限 Linux 容器。"""
 from dataclasses import dataclass
+import base64
 import hashlib
 import logging
 import re
@@ -7,21 +8,17 @@ import subprocess
 import threading
 import time
 import uuid
+from pathlib import Path
 
 from .execution_io import OutputCapture, send_source
 from .limits import (
-    EXECUTION_SECONDS, IMAGE, MEMORY, STARTUP_SECONDS, validate_source,
+    EXECUTION_SECONDS, IMAGE, MEMORY, STARTUP_SECONDS, validate_globals, validate_source,
 )
 
 LOGGER = logging.getLogger(__name__)
 APP_LABEL = "io.restartcamp.runner=1"
-LAUNCHER = (
-    "import sys; "
-    "sys.stdout.buffer.write(b'\\x1eRESTART_CAMP_READY\\x1f\\n'); "
-    "sys.stdout.flush(); "
-    "exec(compile(sys.stdin.read(), '<学习代码>', 'exec'), "
-    "{'__name__': '__main__'})"
-)
+_LAUNCHER_SOURCE = Path(__file__).with_name("launcher.py").read_bytes()
+LAUNCHER = "import base64;exec(base64.b64decode('" + base64.b64encode(_LAUNCHER_SOURCE).decode("ascii") + "'))"
 
 
 @dataclass(frozen=True)
@@ -72,9 +69,10 @@ class DockerRunner:
             "python", "-I", "-u", "-c", LAUNCHER,
         ]
 
-    def run(self, code, cancel_event=None):
+    def run(self, code, cancel_event=None, globals=None):
         """执行一段代码，保证结束、异常、超时和取消都回收容器。"""
         validate_source(code)
+        sensor_globals = validate_globals(globals)
         cancel_event = cancel_event or threading.Event()
         if not self._lock.acquire(blocking=False):
             return RunResult("unavailable", message="已有代码正在运行，请先等待或取消。")
@@ -92,7 +90,7 @@ class DockerRunner:
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT, creationflags=self._creationflags(),
             )
-            return self._observe(process, code, cancel_event)
+            return self._observe(process, code, sensor_globals, cancel_event)
         except (OSError, subprocess.TimeoutExpired) as error:
             LOGGER.warning("Docker operation failed: %s", type(error).__name__)
             return RunResult("unavailable", message="Python 实验室连接中断。确认 Docker 已启动后重新运行。")
@@ -102,10 +100,10 @@ class DockerRunner:
                 self._close_process(process)
             self._lock.release()
 
-    def _observe(self, process, code, cancel_event):
+    def _observe(self, process, code, globals, cancel_event):
         capture = OutputCapture()
         reader = threading.Thread(target=capture.read, args=(process.stdout,), daemon=True)
-        writer = threading.Thread(target=send_source, args=(process.stdin, code), daemon=True)
+        writer = threading.Thread(target=send_source, args=(process.stdin, code, globals), daemon=True)
         reader.start()
         writer.start()
         started_at, ready_at = time.monotonic(), None

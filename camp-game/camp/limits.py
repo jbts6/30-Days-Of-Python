@@ -20,3 +20,17 @@ def validate_source(code):
     if "\x00" in code:
         raise ValueError("代码含有无法执行的空字符。")
     return code
+
+
+def validate_globals(values):
+    """只允许通过 JSON 信封传入简单传感器值。"""
+    if values is None:
+        return {}
+    if not isinstance(values, dict):
+        raise ValueError("传感器数据格式不正确。")
+    for name, value in values.items():
+        if not isinstance(name, str) or not name.isidentifier():
+            raise ValueError("传感器名称必须是有效的 Python 标识符。")
+        if type(value) not in (int, str, bool):
+            raise ValueError("传感器值只能是整数、文字或布尔值。")
+    return dict(values)

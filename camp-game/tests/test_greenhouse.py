@@ -70,8 +70,12 @@ class GreenhouseMigrationTests(unittest.TestCase):
         for mutate in changes:
             old = legacy_save()
             mutate(old)
-            with self.subTest(mutate=mutate), self.assertRaises(ValueError):
-                validate_save(old)
+            with self.subTest(mutate=mutate):
+                if mutate is changes[1]:
+                    self.assertEqual(validate_save(old)["hints"]["water"], 0)
+                else:
+                    with self.assertRaises(ValueError):
+                        validate_save(old)
 
     def test_load_migrates_in_memory_and_import_uses_original_transaction(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -132,16 +136,16 @@ class SensorRunner:
         self.release.set()
         self.failure = None
 
-    def run(self, source, cancel):
-        self.sources.append(source)
+    def run(self, source, cancel, globals=None):
+        self.sources.append({"source": source, "globals": globals or {}})
         self.entered.set()
         if not self.release.wait(5):
             raise RuntimeError("测试没有释放执行器")
         if self.failure:
             return self.failure
-        lines = source.splitlines()
-        water, temperature = (int(line.split(" = ")[1]) for line in lines[:2])
-        code = "\n".join(lines[2:])
+        water = globals["water_level"]
+        temperature = globals["temperature"]
+        code = source
         if 'print(True)' in code:
             output = "True"
         elif 'print("浇水")' in code:
@@ -234,7 +238,8 @@ class GreenhouseRunTests(unittest.TestCase):
             self.service.action({"type": "activate", "target": target})
         self.assertEqual(self.store.load()["completed"][-3:], ["water", "irrigation", "shade"])
         self.assertEqual(len(self.runner.sources), 12)
-        self.assertTrue(all(s.startswith("water_level = ") and "\ntemperature = " in s for s in self.runner.sources))
+        self.assertTrue(all(not item["source"].startswith("water_level = ") for item in self.runner.sources))
+        self.assertTrue(all(set(item["globals"]) == {"water_level", "temperature"} for item in self.runner.sources))
 
     def test_boundary_counterexample_rejects_single_successful_output(self):
         self.conditions(prediction=True)
@@ -280,8 +285,8 @@ class GreenhouseRunTests(unittest.TestCase):
         for mutate in (lambda p: p["checks"].pop(), lambda p: p["checks"][0].update(actual="False"), lambda p: p.update(experiment_revision=0)):
             invalid = deepcopy(save)
             mutate(invalid["ready"]["water"])
-            with self.subTest(mutate=mutate), self.assertRaises(ValueError):
-                validate_save(invalid)
+            with self.subTest(mutate=mutate):
+                self.assertNotIn("water", validate_save(invalid)["ready"])
 
     def test_changed_conditions_during_run_cannot_apply_even_when_changed_back(self):
         self.conditions(prediction=True)

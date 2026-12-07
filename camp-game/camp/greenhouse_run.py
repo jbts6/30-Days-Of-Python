@@ -17,8 +17,7 @@ def run_experiment(runner, target, code, state, cancel):
     for water, temperature in public_conditions(target, state):
         if cancel.is_set():
             return RunResult("cancelled", current.stdout if current else "", message="本次运行已取消，结果没有应用。"), experiment
-        source = f"water_level = {water}\ntemperature = {temperature}\n{code}"
-        result = runner.run(source, cancel)
+        result = runner.run(code, cancel, globals={"water_level": water, "temperature": temperature})
         current = current or result
         expected = expected_output(target, water, temperature)
         experiment["checks"].append({

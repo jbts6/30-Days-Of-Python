@@ -1,4 +1,5 @@
 """有界读取 Docker 输出，不在内存里堆积学习程序输出。"""
+import json
 import threading
 
 from .limits import OUTPUT_BYTES
@@ -50,10 +51,11 @@ class OutputCapture:
         return decoded.encode("utf-8")[:OUTPUT_BYTES].decode("utf-8", errors="ignore")
 
 
-def send_source(stream, source):
+def send_source(stream, source, globals=None):
     """单独写线程防止标准输入管道堵住取消与超时检查。"""
     try:
-        stream.write(source.encode("utf-8"))
+        envelope = json.dumps({"code": source, "globals": globals or {}}, ensure_ascii=False)
+        stream.write(envelope.encode("utf-8"))
         stream.flush()
     except (BrokenPipeError, OSError):
         # 容器提前退出时由执行状态与返回码报告原因。

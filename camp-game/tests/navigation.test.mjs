@@ -1,6 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { projectToPath, findPath, advanceAlong, FACILITY_POINTS } from '../web/navigation.js';
+import { explainFailure } from '../web/error-explainer.js';
+
+test('Python 錯誤回溯行號與行內錯誤標記一致', () => {
+  const doubleQuote = String.fromCharCode(34);
+  const singleQuote = String.fromCharCode(39);
+  const result = explainFailure({
+    status: 'failed',
+    stdout: [
+      'Traceback (most recent call last):',
+      '  File ' + doubleQuote + '<学习代码>' + doubleQuote + ', line 2, in <module>',
+      'NameError: name ' + singleQuote + 'water_levl' + singleQuote + ' is not defined. Did you mean: ' + singleQuote + 'water_level' + singleQuote + '?',
+    ].join(String.fromCharCode(10)),
+  }, false);
+  assert.equal(result.line, 2);
+  assert.match(result.message, /第 2 行：Python 没找到 water_levl，是不是想写 water_level/);
+});
+
+test('温室语法错误保留玩家代码行号', () => {
+  const doubleQuote = String.fromCharCode(34);
+  const result = explainFailure({
+    status: 'failed',
+    stdout: [
+      '  File ' + doubleQuote + '<学习代码>' + doubleQuote + ', line 1',
+      '    if water_level < 50',
+      '                         ^',
+      "SyntaxError: expected ':'",
+    ].join(String.fromCharCode(10)),
+  }, true);
+  assert.equal(result.line, 1);
+  assert.match(result.message, /第 1 行：/);
+});
+
 test('温室三段实验共享同一条可达小路', () => {
   assert.deepEqual(FACILITY_POINTS.water, { x: 510, y: 510 });
   for (const id of ['water', 'irrigation', 'shade']) {

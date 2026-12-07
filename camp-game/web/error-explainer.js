@@ -1,0 +1,27 @@
+/** 将 Python 回溯转换成可定位、可操作的中文提示。 */
+export function explainFailure(result, greenhouse = false) {
+  const output = String(result?.stdout ?? "");
+  const lines = [...output.matchAll(/File "<学习代码>", line (\d+)/g)];
+  const line = lines.length ? Number(lines[lines.length - 1][1]) : null;
+  if (result?.status !== "failed") return { line, message: result?.message ?? "" };
+
+  let explanation = result.message ?? "";
+  const nameError = output.match(/NameError: name '(\w+)' is not defined(?:\. Did you mean: '(\w+)'\?)?/);
+  if (nameError) {
+    explanation = nameError[2]
+      ? "Python 没找到 " + nameError[1] + "，是不是想写 " + nameError[2] + "？"
+      : "Python 没找到 " + nameError[1] + "。检查拼写；普通文字要放在引号里。";
+  } else if (output.includes("IndentationError")) {
+    explanation = "if 或 else 后的代码需要缩进。下一行开头用四个空格，或在这里按 Tab。";
+  } else if (output.includes("SyntaxError") && greenhouse) {
+    explanation = "检查 if 条件和 else 的末尾是否有英文冒号 :，下一行是否缩进四个空格。";
+  } else if (output.includes("SyntaxError")) {
+    explanation = "符号好像没配对。检查英文括号 ( ) 和两端引号。";
+  } else if (output.includes("TypeError")) {
+    explanation = "这两种内容暂时不能这样放在一起。检查数字和带引号的文字有没有混用。";
+  } else if (output.includes("ZeroDivisionError")) {
+    explanation = "数字不能除以 0。换一个除数再试试。";
+  }
+
+  return { line, message: line ? "第 " + line + " 行：" + explanation : explanation };
+}

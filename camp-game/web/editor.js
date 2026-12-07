@@ -2,6 +2,7 @@
 import { request } from "./api.js";
 import { $, toast } from "./dom.js";
 import { isGreenhouse } from './greenhouse.js';
+import { explainFailure } from './error-explainer.js';
 
 export function showOutput(node, output) { node.textContent = output; }
 
@@ -77,7 +78,15 @@ export class CodeEditor {
 
   lineNumbers() {
     const count = Math.min(600, $("code-input").value.split("\n").length);
-    $("line-numbers").textContent = Array.from({ length: count }, (_, index) => index + 1).join("\n");
+    const result = this.current ? this.results.get(this.current) : null;
+    const errorLine = result?.status === "failed" ? explainFailure(result, isGreenhouse(this.current)).line : null;
+    const numbers = $("line-numbers");
+    numbers.replaceChildren(...Array.from({ length: count }, (_, index) => {
+      const line = document.createElement("span");
+      line.textContent = String(index + 1);
+      if (index + 1 === errorLine) line.classList.add("error-line");
+      return line;
+    }));
   }
 
   flush() {
@@ -186,17 +195,11 @@ export class CodeEditor {
     $("run-status").textContent = result?.stale ? "先前版本" : result ? labels[result.status] : previous ? "目标已达标" : "等待运行";
     $("run-output").classList.toggle("error", !!result && !["running", "succeeded", "cancelled"].includes(result.status));
     $("run-message").textContent = result ? this.explain(result) : previous ? "代码目标已达标，可以现场试用设备了。" : "";
+    this.lineNumbers();
   }
 
   explain(result) {
-    if (result.status !== "failed") return result.message;
-    if (result.stdout.includes('IndentationError')) return 'if 或 else 后的代码需要缩进。下一行开头用四个空格，或在这里按 Tab。原始错误保留在上面。';
-    if (isGreenhouse(this.current) && result.stdout.includes('SyntaxError')) return '检查 if 条件和 else 的末尾是否有英文冒号 :，下一行是否缩进四个空格。';
-    if (result.stdout.includes("SyntaxError")) return "符号好像没配对。检查英文括号 ( )、两端引号，以及报错指向的那一行。原始错误在上面。";
-    if (result.stdout.includes("NameError")) return "Python 没找到这个名字。检查变量的拼写；普通文字要放在引号里。";
-    if (result.stdout.includes("TypeError")) return "这两种内容暂时不能这样放在一起。检查数字和带引号的文字有没有混用。";
-    if (result.stdout.includes("ZeroDivisionError")) return "数字不能除以 0。换一个除数再试试，原始错误保留在上面。";
-    return result.message;
+    return explainFailure(result, isGreenhouse(this.current)).message;
   }
 
   buttons() {

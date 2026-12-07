@@ -4,7 +4,7 @@ export const classificationMap = {
   "art": "/assets/classification-map.svg",
   "title": "把物资归类，备好出发的行囊。",
   "description": "完成溪谷工具箱即可进入，不要求先完成元组章。集合按内容归类，不靠先后位置。",
-  "doneTitle": "分类清楚了，出发的行囊也备好了。",
+  "doneTitle": "分类清楚了，可以出发了。",
   "doneDescription": "这里的记录可以随时回访与重新试验。",
   "points": {
     "unique_tags": {

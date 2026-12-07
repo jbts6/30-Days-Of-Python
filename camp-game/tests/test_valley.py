@@ -29,7 +29,7 @@ class ValleyTests(unittest.TestCase):
         self.assertEqual(chapter.expected_output("rack_count", {"tools": [], "needed": "灯"}), "0\nFalse")
         self.assertEqual(chapter.expected_output("trail_cut", {"stops": [1, 2], "start": 1, "stop": 1}), "[]")
         self.assertEqual(chapter.expected_output("trail_cut", {"stops": [1, 2, 3], "start": -2, "stop": 9}), "[2, 3]")
-        self.assertEqual(chapter.expected_output("date_tag", {"date_text": "2026-12-07"}), "12\n07")
+        self.assertEqual(chapter.expected_output("date_tag", {"date_text": "2026-12-07"}), "12\n07\n7")
         values = {"pack": ["灯", "灯"], "arrived": "绳", "used": "灯"}
         original = deepcopy(values)
         self.assertEqual(chapter.expected_output("pack_change", values), "['灯', '绳']")
@@ -46,6 +46,8 @@ class ValleyTests(unittest.TestCase):
             self.assertTrue(chapter.rule_error(target, 'print("固定答案")'), target)
             outputs = [chapter.expected_output(target, scene["inputs"]) for scene in lesson["scenarios"]]
             self.assertGreater(len(set(outputs)), 1, target)
+        positive_index = "print(date_text[5:7])\nprint(date_text[-2:])\nprint(date_text[9])"
+        self.assertTrue(chapter.rule_error("date_tag", positive_index))
 
     def test_old_snapshot_gains_only_defaults(self):
         chapter = self.chapter()

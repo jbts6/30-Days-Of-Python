@@ -116,7 +116,7 @@ python "camp-game/start.py" --data-dir "./my-camp-save" --port 8766
 python -m unittest discover -s "camp-game/tests" -v
 python "camp-game/check_runner.py" --docker
 python "camp-game/check_lessons.py" --docker
-node --test "camp-game/tests/navigation.test.mjs"
+node --test "camp-game/tests/navigation.test.mjs" "camp-game/tests/container-ui.test.mjs"
 ```
 
 `check_runner.py` 先检查没有宿主挂载，再验证真实输出、临时文件、系统只读、无外网、异常、死循环、输出限制、取消与清理。它不会读取个人文件或改动其他 Docker 资源。
@@ -146,4 +146,10 @@ node --test "camp-game/tests/navigation.test.mjs"
 
 ## 第十章：向下一位旅人招手
 
-服务广场依次练习字典转JSON、路径分流、WSGI响应和最终营地指南。选择饮水、补给或巡林主题，真实验证/guide、/health和未知入口。预装camp_web只在进程内调用应用，不开放端口；响应作为文字展示，不执行HTML。完成后十章地图仍可回访，继续修改草稿和切换实验条件。
+服务广场依次练习字典转JSON、路径分流、WSGI响应和最终营地指南。选择饮水、补给或巡林主题，真实验证/guide、/health和未知入口。预装camp_web只在进程内调用应用，不开放端口；响应作为文字展示，不执行HTML。完成第一段旅程后，仍可回访这些地图，继续修改草稿和切换实验条件。
+
+## 第十一至十三章：序列与容器补课
+
+完成第四章交接柜后，可以进入溪谷工具箱，练习 `len`、`in`、切片、负索引、f-string、列表原地增减和 `sorted`。固定的路线记录与物资分类所都只依赖溪谷工具箱，不互相锁定：前者练习元组、解包交换与可编辑草稿，后者练习集合增删、并交差、包含关系及 `isdisjoint`。
+
+三章分别有 6、5、6 项任务，每项公开三组条件。集合按内容判等，空集合只接受 `set()`；真实输出保留 Python 的顺序，界面固定排列只为便于阅读。延伸阅读默认折叠，不判题、不计覆盖。`list.sort`、列表解包、集合 `pop`/`clear`/`del` 等仍留给后续“序列整理”。

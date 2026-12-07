@@ -2,7 +2,7 @@
 SOLUTIONS = {
     "rack_count": "print(len(tools))\nprint(needed in tools)",
     "trail_cut": "print(stops[start:stop])",
-    "date_tag": "print(date_text[5:7])\nprint(date_text[-2:])",
+    "date_tag": "print(date_text[5:7])\nprint(date_text[-2:])\nprint(date_text[-1])",
     "stock_note": "print(f\"{item_name}：{quantity}件\")",
     "pack_change": "pack.append(arrived)\npack.remove(used)\nprint(pack)",
     "light_pick": "ordered = sorted(weights)\nprint(ordered[:take])\nprint(weights)",

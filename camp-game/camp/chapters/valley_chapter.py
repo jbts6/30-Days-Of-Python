@@ -27,7 +27,9 @@ class ValleyChapter(ScenarioChapter):
         valid = {
             "rack_count": "len" in calls and any(isinstance(n, ast.In) for n in nodes),
             "trail_cut": any(isinstance(n, ast.Slice) for n in nodes),
-            "date_tag": any(isinstance(n, ast.Slice) for n in nodes) and any(isinstance(n, ast.USub) for n in nodes),
+            "date_tag": (any(isinstance(n, ast.Slice) for n in nodes)
+                         and any(isinstance(n, ast.Subscript) and isinstance(n.slice, ast.UnaryOp)
+                                 and isinstance(n.slice.op, ast.USub) for n in nodes)),
             "stock_note": any(isinstance(n, ast.JoinedStr) for n in nodes),
             "pack_change": {"append", "remove"} <= methods,
             "light_pick": "sorted" in calls and any(isinstance(n, ast.Slice) for n in nodes),
@@ -41,7 +43,7 @@ class ValleyChapter(ScenarioChapter):
         if target == "trail_cut":
             return repr(values["stops"][values["start"]:values["stop"]])
         if target == "date_tag":
-            return values["date_text"][5:7] + "\n" + values["date_text"][-2:]
+            return values["date_text"][5:7] + "\n" + values["date_text"][-2:] + "\n" + values["date_text"][-1]
         if target == "stock_note":
             return f'{values["item_name"]}：{values["quantity"]}件'
         if target == "pack_change":

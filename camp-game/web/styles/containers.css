@@ -14,7 +14,8 @@
 .container-light { fill: #435e58; stroke: #bbaa76; stroke-width: 4; transition: fill 200ms; }
 .container-light.lit { fill: #f4cd83; filter: drop-shadow(0 0 12px #edc778); }
 .extension-reading { margin-top: 10px; color: var(--muted); font-size: 13px; }
-.extension-reading summary { cursor: pointer; padding: 7px 0; }
+.extension-reading summary { cursor: pointer; padding: 7px 0; min-height: 44px; }
+.scenario-controls[data-chapter="valley"] .scenario-choice, .scenario-controls[data-chapter="route_records"] .scenario-choice, .scenario-controls[data-chapter="classification"] .scenario-choice { min-height: 44px; }
 .extension-reading summary:focus-visible { outline: 2px solid var(--accent); }
 .extension-reading p { line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) { .container-light { transition: none; } }

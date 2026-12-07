@@ -250,3 +250,15 @@ python "camp-game/check_runner.py" --docker
 - 停止已核对的原游戏进程后立即备份最新SQLite，再启动新版，避免备份与继续试玩之间的写入竞争。更新前后的11项已完成任务、当前补给站位置、草稿、提示、物资、设施及条件状态逐项一致；仅补全新章节所需默认字段。
 - 原入口实际浏览器打开成功，无脚本错误；打开前后存档完全一致。证据：`.test-artifacts/player-remaining-backup.json`、`player-remaining-before.json`、`player-remaining-expected.json`、`player-remaining-ui.json`和`player-remaining-current.png`。
 - 本批按布局修复及每章功能分别保存本地提交；最终方案归档于`.helloagents/archive/2026-12/remaining-chapters/`，版本化审阅副本仍位于`docs/superpowers/plans/remaining-chapters/`。未合并master、未推送远程。
+
+### 第十一至十三章：序列与容器补课（2026-12-07）
+
+- 新增溪谷工具箱6项、固定路线记录5项、物资分类所6项，累计13章55项。第十二、十三章都只依赖溪谷工具箱，互不作为前置；旧38项编号、种子、提示与原十章前置逐项保持。
+- 各章先做定向检查和隔离逐关试玩，再完成阶段回归：117项Python测试、13项前端测试、55项真实Docker解法及执行隔离检查均通过；54项种子需修改，温室水位预测保留原有可运行种子。新17项共51组公开条件的预期与实际见`docs/superpowers/plans/container-basics/execution-evidence.md`。
+- 阶段回归后发现日期木牌只练切片、没有真正练单字符索引，已增加第三行负索引输出，并拒绝用正索引代替。再次通过4项溪谷单测、该关三组真实容器条件和最终界面检查；未为局部补强重复运行全量。
+- 集合即时判题与存档证明共用语义比较，支持空集合与异序结果，拒绝列表、字典、重复值、布尔值冒充整数及调用表达式。原始输出保留真实顺序；地图使用服务端稳定序列化的通过结果。
+- 三章分别完成17关隔离试玩，检查错误、三级提示、条件切换使证明失效、草稿保留和激活。最终回访13张地图，在1920×960、1920×1080、2560×1440对4个检查点共截图12张，4:3:3、代码/输出顶差≤1px、无横向溢出与脚本错误。
+- 17关计划中的种子、解法、三组条件及输出行数与代码逐项一致；55个中文教材入口可读，变更脚本语法、文档相对链接与标题锚点、UTF-8无BOM及差异空白检查通过。
+- 原8765试玩服务检查时已停止，先备份最新SQLite并在副本预演升级，再启动新版；最终加载收紧后的索引规则前再次备份最新快照。原11项完成事实、38项旧草稿与提示、全部旧字段和章节状态逐项保持；只新增17项默认草稿/提示及三章状态。只读健康检查返回55项课程、13章和可用实验室，没有在玩家档上测试任务。
+- 证据位于`.test-artifacts/`：`container-phase-checks.json`、`container-final-date-unit.log`、`container-final-date-docker.log`、`container-case-evidence.json`、`container-compatibility.json`、`container-final-ui.json`、`container-final-static.json`、`player-containers-upgrade.json`及`player-containers-health.json`。复核结论见`docs/superpowers/plans/container-basics/review.md`。
+- 完整章节目录、后续补课与算法未纳入本批。元组和集合仍记部分覆盖，真人学习效果待观察。分支与工作树保留，仅本地分段提交，不合并master、不推送远程。

@@ -51,10 +51,11 @@ class OutputCapture:
         return decoded.encode("utf-8")[:OUTPUT_BYTES].decode("utf-8", errors="ignore")
 
 
-def send_source(stream, source, globals=None):
+def send_source(stream, source, globals=None, cases=None):
     """单独写线程防止标准输入管道堵住取消与超时检查。"""
     try:
-        envelope = json.dumps({"code": source, "globals": globals or {}}, ensure_ascii=False)
+        values = {"cases": cases} if cases is not None else {"globals": globals or {}}
+        envelope = json.dumps({"code": source, **values}, ensure_ascii=False)
         stream.write(envelope.encode("utf-8"))
         stream.flush()
     except (BrokenPipeError, OSError):

@@ -1,6 +1,5 @@
 """将温室的每组公开条件送入既有隔离执行器。"""
 from .greenhouse import expected_output, public_conditions, rule_error
-from .runner import RunResult
 
 
 def experiment_snapshot(target, code, state):
@@ -13,22 +12,17 @@ def experiment_snapshot(target, code, state):
 def run_experiment(runner, target, code, state, cancel):
     """真实执行所有公开条件，保留当前输出并返回可解释的检查结果。"""
     experiment = experiment_snapshot(target, code, state)
-    current = None
-    for water, temperature in public_conditions(target, state):
-        if cancel.is_set():
-            return RunResult("cancelled", current.stdout if current else "", message="本次运行已取消，结果没有应用。"), experiment
-        result = runner.run(code, cancel, globals={"water_level": water, "temperature": temperature})
-        current = current or result
+    conditions = public_conditions(target, state)
+    batch = runner.run(code, cancel, cases=[{"water_level": water, "temperature": temperature} for water, temperature in conditions])
+    for (water, temperature), result in zip(conditions, batch.cases):
         expected = expected_output(target, water, temperature)
         experiment["checks"].append({
             "water_level": water, "temperature": temperature,
             "expected": expected, "actual": result.stdout.strip(),
             "passed": result.status == "succeeded" and result.exit_code == 0 and result.stdout.strip() == expected,
         })
-        if result.status != "succeeded":
-            return RunResult(result.status, current.stdout, result.exit_code, result.message), experiment
-    experiment["passed"] = not experiment["rule_message"] and experiment["prediction_correct"] is not False and all(c["passed"] for c in experiment["checks"])
-    return current, experiment
+    experiment["passed"] = batch.status == "succeeded" and len(batch.cases) == len(conditions) and not experiment["rule_message"] and experiment["prediction_correct"] is not False and all(c["passed"] for c in experiment["checks"])
+    return batch, experiment
 
 
 def experiment_message(experiment):

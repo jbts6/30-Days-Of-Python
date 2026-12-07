@@ -154,7 +154,11 @@ class SensorRunner:
         self.release.set()
         self.failure = None
 
-    def run(self, source, cancel, globals=None):
+    def run(self, source, cancel, globals=None, cases=None):
+        if cases is not None:
+            results = tuple(self.run(source, cancel, globals=case) for case in cases)
+            first = next((r for r in results if r.status != "succeeded"), results[0])
+            return RunResult(first.status, results[0].stdout, first.exit_code, first.message, results)
         self.sources.append({"source": source, "globals": globals or {}})
         self.entered.set()
         if not self.release.wait(5):

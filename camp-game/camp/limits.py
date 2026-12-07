@@ -7,6 +7,7 @@ REQUEST_BYTES = 256 * 1024
 EXECUTION_SECONDS = 5
 STARTUP_SECONDS = 10
 MEMORY = "256m"
+MAX_CASES = 8
 
 
 def validate_source(code):
@@ -34,3 +35,10 @@ def validate_globals(values):
         if type(value) not in (int, str, bool):
             raise ValueError("传感器值只能是整数、文字或布尔值。")
     return dict(values)
+
+
+def validate_cases(cases):
+    """限制一次执行的公开条件数，并复制每组输入。"""
+    if not isinstance(cases, list) or not 1 <= len(cases) <= MAX_CASES:
+        raise ValueError("一次运行需要 1 至 8 组检查条件。")
+    return [validate_globals(case) for case in cases]

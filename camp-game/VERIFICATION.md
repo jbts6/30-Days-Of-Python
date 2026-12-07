@@ -162,3 +162,10 @@ python "camp-game/check_runner.py" --docker
 - 阶段完整检查：75项Python测试、8项前端测试通过；20个前端模块语法检查通过。后续只对导航与浏览器边界定向复核，未重复全量。
 - 证据：`.test-artifacts/waterway-run-evidence.json`、`waterway-ui-evidence.json`、`waterway-*.png`、`phase-python.log`、`navigation-final.log`、`lessons-final.log`。
 - 经验：章节资源必须登记静态白名单；旅行要先等待条件保存再取得动作锁；验收脚本必须等待新章节与面板实际到达，避免点击旧页面控件。
+
+### 本机试玩服务更新（2026-12-07）
+
+- 更新前以SQLite备份API保存真实数据，并只在内存预检v2→v3迁移；六关完成、原草稿/版本、提示计数、水位79与温度26均保留。
+- 更新后本机8765服务可用，10项课程已登记，完整返回存档与预检结果深比较一致，Docker可用。
+- 在线只读浏览器检查1080P高度余量与2K：直接恢复温室地图，三章入口可见，无横向溢出或脚本/资源错误；未替玩家完成第三章或改草稿。
+- 备份与核对记录：`.test-artifacts/player-chapters-backup.json`、`player-chapters-before.json`、`player-chapters-after.json`、`player-chapters-live.json`。原网页刷新后加载新界面。

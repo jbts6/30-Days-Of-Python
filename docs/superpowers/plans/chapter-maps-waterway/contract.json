@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "source": "plan",
+  "originCommand": "continue",
+  "qaMode": "standard",
+  "qaFocus": ["旧存档和草稿无损迁移", "多组条件隔离执行与取消清理", "章节地图切换与回访", "温室三个现场可达", "水渠真实执行和反例", "1080P与2K桌面布局"],
+  "ui": {
+    "required": true,
+    "designContract": true,
+    "sourcePriority": ["docs/superpowers/plans/chapter-maps-waterway/plan.md", ".helloagents/DESIGN.md", "hello-ui"],
+    "styleAdvisor": {"required": false},
+    "visualValidation": {"required": true, "reason": "独立地图、旅行与水渠执行反馈需要真实浏览器验收。", "screens": ["1920×1080", "1920×960", "2560×1440"], "states": ["旧档恢复", "温室三处现场", "跨章往返", "水渠运行失败", "水渠恢复", "减弱动效"]}
+  }
+}

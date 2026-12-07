@@ -5,7 +5,8 @@ import { CampMap } from "./map.js";
 import { TaskPanel } from "./panel.js";
 import { CodeEditor } from "./editor.js";
 import { SaveSettings } from "./settings.js";
-import { GreenhouseLab, isGreenhouse, greenhouseTarget } from './greenhouse.js';
+import { chapterFor, chapterTarget } from './chapters/registry.js';
+import { ChapterControllers } from './chapters/controllers.js';
 
 let save, catalog, executor, current = "robot";
 let busy = false;
@@ -14,10 +15,11 @@ const actionWaiters = [];
 const campMap = new CampMap(select);
 const panel = new TaskPanel(act, id => { campMap.close(); campMap.visit(id); });
 const editor = new CodeEditor(acceptSave, saveStatus);
-const greenhouse = new GreenhouseLab(act, select);
-editor.beforeRun = () => greenhouse.flush();
-const settings = new SaveSettings(editor, next => {
+const chapterUI = new ChapterControllers(act, select);
+editor.beforeRun = () => chapterUI.flush();
+const settings = new SaveSettings(editor, async next => {
   current = next.selected;
+  await chapterUI.prepare(chapterFor(current));
   acceptSave(next);
   campMap.close();
   saveStatus("已自动保存");
@@ -32,7 +34,7 @@ function saveStatus(message, error = false) {
 
 function acceptSave(next) {
   if (save?.generation === next.generation && (
-    next.greenhouse.revision < save.greenhouse.revision ||
+    Object.keys(save.chapters).some(key => next.chapters[key].revision < save.chapters[key].revision) ||
     Object.keys(save.drafts).some(id => next.drafts[id].revision < save.drafts[id].revision)
   )) return;
   save = next;
@@ -41,10 +43,10 @@ function acceptSave(next) {
 
 function render() {
   if (!save) return;
-  campMap.render(save, current);
+  campMap.render(save, current, catalog);
   panel.render(save, catalog, current);
   editor.select(current, save);
-  greenhouse.render(save, catalog, current, editor.results.get(current), editor.drafts.get(current)?.dirty);
+  chapterUI.render(save, catalog, current, editor.results.get(current), editor.drafts.get(current)?.dirty);
 }
 
 function releaseAction() {
@@ -57,12 +59,15 @@ function releaseAction() {
 }
 async function select(id, isCurrent = () => true) {
   if (!save || !isCurrent()) return;
-  if (id === 'greenhouse') id = isGreenhouse(save.selected) ? save.selected : greenhouseTarget(save);
+  const destination = chapterFor(id);
+  if (destination?.id === id) id = chapterTarget(destination, save, catalog);
   if (busy) { pendingSelection = { id, isCurrent }; return; }
   if (id !== "robot" && !save.completed.includes("robot")) return toast("先叫醒小灯，再去其他地方看看。");
   busy = true;
   try {
+    await chapterUI.flush();
     await editor.flush();
+    await chapterUI.prepare(chapterFor(id));
     if (!isCurrent()) return;
     const result = await request("/api/actions", "POST", { type: "select", target: id });
     if (!isCurrent()) return;
@@ -89,7 +94,7 @@ async function act(action) {
     if (action.type === "install") toast("装好了。接下来，让设备听见你写的代码。");
     if (action.type === "activate") {
       toast(catalog[action.target].done);
-      if (!isGreenhouse(action.target)) campMap.close();
+      if (!chapterFor(action.target).experiment) campMap.close();
     }
     else if (focused && $(focused)) $(focused).focus({ preventScroll: true });
     else if (action.type === "install") $("code-input").focus({ preventScroll: true });
@@ -128,6 +133,7 @@ async function connect() {
     catalog = data.catalog;
     executor = data.executor;
     current = data.save.selected;
+    await chapterUI.prepare(chapterFor(current));
     editor.load(data.save, catalog, executor);
     acceptSave(data.save);
     $("connection-state").hidden = true;

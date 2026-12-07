@@ -81,7 +81,7 @@ export class SaveSettings {
       await this.editor.flush();
       const result = await request("/api/save/import", "POST", { save: this.candidate });
       this.editor.discard(result.save);
-      this.onRestore(result.save);
+      await this.onRestore(result.save);
       this.clearPreview();
       $("save-dialog").close();
       toast("存档已恢复。覆盖前的营地已保留一份本机备份。");

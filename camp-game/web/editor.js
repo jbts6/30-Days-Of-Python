@@ -1,7 +1,7 @@
 /** 保留光标的草稿编辑与串行保存，以及真实执行状态。 */
 import { request } from "./api.js";
 import { $, toast } from "./dom.js";
-import { isGreenhouse } from './greenhouse.js';
+import { chapterFor, stateRevision } from './chapters/registry.js';
 import { explainFailure } from './error-explainer.js';
 
 export function showOutput(node, output) { node.textContent = output; }
@@ -21,7 +21,7 @@ export class CodeEditor {
     $("code-input").addEventListener("scroll", () => { $("line-numbers").scrollTop = $("code-input").scrollTop; });
     $("code-input").addEventListener("keydown", event => {
       if ((event.ctrlKey || event.metaKey) && event.key === "Enter") { event.preventDefault(); this.run(); }
-      if (event.key === 'Tab' && !event.shiftKey && isGreenhouse(this.current)) {
+      if (event.key === 'Tab' && !event.shiftKey && chapterFor(this.current)?.experiment) {
         event.preventDefault();
         const input = $("code-input");
         input.setRangeText('    ', input.selectionStart, input.selectionEnd, 'end');
@@ -79,7 +79,7 @@ export class CodeEditor {
   lineNumbers() {
     const count = Math.min(600, $("code-input").value.split("\n").length);
     const result = this.current ? this.results.get(this.current) : null;
-    const errorLine = result?.status === "failed" ? explainFailure(result, isGreenhouse(this.current)).line : null;
+    const errorLine = result?.status === "failed" ? explainFailure(result, chapterFor(this.current)?.experiment).line : null;
     const numbers = $("line-numbers");
     numbers.replaceChildren(...Array.from({ length: count }, (_, index) => {
       const line = document.createElement("span");
@@ -124,7 +124,7 @@ export class CodeEditor {
       await this.flush();
       const { code, revision } = this.drafts.get(id);
       const generation = this.save.generation;
-      const experimentRevision = this.save.greenhouse.revision;
+      const experimentRevision = stateRevision(this.save, id);
       const started = await request("/api/runs", "POST", { lesson: id, code, revision });
       this.active = { id, runId: started.run_id, code, revision, generation, experimentRevision };
       this.results.set(id, { status: "running", stdout: "", message: "Python 正在设备里运行…" });
@@ -151,9 +151,9 @@ export class CodeEditor {
       try { result = await request("/api/runs/" + runId); failures = 0; }
       catch (error) { if (++failures >= 3) throw error; continue; }
       const draft = this.drafts.get(id);
-      const outdated = isGreenhouse(id) && (
+      const outdated = (
         this.current !== id || draft.dirty || draft.code !== code || draft.revision !== revision ||
-        this.save.generation !== generation || this.save.greenhouse.revision !== experimentRevision
+        this.save.generation !== generation || stateRevision(this.save, id) !== experimentRevision
       );
       if (outdated) {
         result.stale = true;
@@ -189,7 +189,7 @@ export class CodeEditor {
     const result = this.results.get(this.current);
     const previous = !this.drafts.get(this.current)?.dirty && save?.ready[this.current];
     const hasOutput = result && result.status !== 'running';
-    const output = hasOutput ? result.stdout || (isGreenhouse(this.current) ? '（本次没有输出，装置保持关闭。）' : '（本次没有输出。）') : previous ? previous.output || '（本次没有输出，装置保持关闭。）' : "运行之后，设备会把结果显示在这里。";
+    const output = hasOutput ? result.stdout || (chapterFor(this.current)?.experiment ? '（本次没有输出，装置保持关闭。）' : '（本次没有输出。）') : previous ? previous.output || '（本次没有输出，装置保持关闭。）' : "运行之后，设备会把结果显示在这里。";
     showOutput($("run-output"), output);
     const labels = { running: "运行中", succeeded: "运行成功", failed: "出现错误", timeout: "运行已超时", cancelled: "已停止", output_limit: "输出过多", unavailable: "暂时不可用" };
     $("run-status").textContent = result?.stale ? "先前版本" : result ? labels[result.status] : previous ? "目标已达标" : "等待运行";
@@ -199,7 +199,7 @@ export class CodeEditor {
   }
 
   explain(result) {
-    return explainFailure(result, isGreenhouse(this.current)).message;
+    return explainFailure(result, chapterFor(this.current)?.experiment).message;
   }
 
   buttons() {

@@ -1,0 +1,22 @@
+/** 章节内容与共享界面的约定。 */
+export const chapters = {
+  camp: {
+    id: 'camp', number: '第一章', title: '营地的第一盏灯', ids: ['robot', 'lamp', 'radio'],
+    experiment: false, editorLabel: 'Python', help: '括号和引号也要保留。Ctrl / ⌘ + Enter 运行。',
+    outputLabel: '设备的真实输出',
+  },
+  greenhouse: {
+    controller: () => import('./greenhouse.js'),
+    id: 'greenhouse', number: '第二章', title: '温室醒来', ids: ['water', 'irrigation', 'shade'],
+    experiment: true, editorLabel: '控制温室', help: '读数由传感器提供，不用重复赋值。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。',
+    outputLabel: '当前读数下的真实输出',
+  },
+};
+
+/** 查询章节，不依赖任务名称的专属分支。 */
+export function chapterFor(id) {
+  return Object.values(chapters).find(chapter => chapter.ids.includes(id)) || chapters[id];
+}
+export const lessonOpen = (save, catalog, id) => !!catalog[id] && catalog[id].prerequisites.every(key => save.completed.includes(key));
+export const chapterTarget = (chapter, save, catalog) => chapter.ids.find(id => !save.completed.includes(id) && lessonOpen(save, catalog, id)) || chapter.ids.filter(id => lessonOpen(save, catalog, id)).at(-1);
+export const stateRevision = (save, id) => save.chapters[chapterFor(id).id].revision;

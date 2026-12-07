@@ -1,6 +1,4 @@
 .greenhouse-scene { display: none; padding: 18px 28px 24px; min-height: 660px; }
-.game.has-panel.greenhouse-mode .world > :not(.greenhouse-scene) { display: none; }
-.game.has-panel.greenhouse-mode .greenhouse-scene { display: block; }
 .greenhouse-scene h1 { font: 36px/1.6 var(--display-font); letter-spacing: .06em; margin: 12px 0; }
 .greenhouse-scene > p { font-size: 14px; color: #bdcec1; max-width: 470px; line-height: 1.9; }
 .greenhouse-progress { list-style: none; display: flex; padding: 0; margin: 24px 0 4px; gap: 28px; font-size: 13px; color: var(--muted); }

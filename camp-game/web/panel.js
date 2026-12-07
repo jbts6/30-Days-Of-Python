@@ -1,6 +1,6 @@
 /** 查看、取物、安装和现场试用；不要求输入游戏指令。 */
 import { $, button, element, icon, toast } from "./dom.js";
-import { isGreenhouse, chapterOneComplete, greenhouseTarget, lessonOpen } from './greenhouse.js';
+import { chapterFor, lessonOpen } from './chapters/registry.js';
 import { LessonReference } from './reference.js';
 
 export class TaskPanel {
@@ -122,11 +122,11 @@ export class TaskPanel {
 
   renderCode(lesson) {
     $("code-goal").textContent = lesson.goal;
-    $("output-title").textContent = this.id === "lamp" ? "电量检测" : this.id === "radio" ? "欢迎词试播" : "小灯的屏幕";
-    if (isGreenhouse(this.id)) $("output-title").textContent = '当前读数下的真实输出';
+    const chapter = chapterFor(this.id);
+    $("output-title").textContent = chapter.outputLabel;
     const scaffold = { modify: '修改示例', complete: '补全规则', write: '自己书写' }[lesson.scaffold] || '编写代码';
-    document.querySelector('.editor-heading label').textContent = scaffold + (isGreenhouse(this.id) ? ' · 控制温室' : ' · Python');
-    $('code-help').textContent = isGreenhouse(this.id) ? '读数由传感器提供，不用重复赋值。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。' : '括号和引号也要保留。Ctrl / ⌘ + Enter 运行。';
+    document.querySelector('.editor-heading label').textContent = scaffold + (' · ' + chapter.editorLabel);
+    $('code-help').textContent = chapter.help;
     this.renderHints(lesson);
   }
 
@@ -168,15 +168,11 @@ export class TaskPanel {
     section.append(label, element("h3", "", "又修好了一点点"), element("p", "", lesson.done));
     const next = element("div", "next-facilities");
     for (const [id, value] of Object.entries(this.catalog)) {
-      if (isGreenhouse(this.id) && isGreenhouse(id)) {
-        if (id !== this.id && lessonOpen(this.save, this.catalog, id)) next.append(button('回到' + value.name, 'button secondary', () => this.onSelect(id)));
-        continue;
-      }
-      if (isGreenhouse(id) && (!chapterOneComplete(this.save) || id !== greenhouseTarget(this.save))) continue;
-      if (id !== this.id && !this.save.completed.includes(id)) next.append(button("去看看" + value.name, "button secondary", () => this.onSelect(id)));
+      if (id === this.id || !lessonOpen(this.save, this.catalog, id)) continue;
+      const done = this.save.completed.includes(id);
+      if (!done || chapterFor(id).id === chapterFor(this.id).id) next.append(button((done ? "回到" : "去看看") + value.name, "button secondary", () => this.onSelect(id)));
     }
     section.append(next);
-    if (this.id === 'shade') section.append(element('p', 'greenhouse-footer', '水箱里的水还不算充足。小灯记下了水渠的位置，下一段旅程将从那里开始。'));
     $("activation").append(section);
   }
 }

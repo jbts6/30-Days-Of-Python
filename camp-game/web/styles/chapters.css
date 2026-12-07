@@ -21,3 +21,23 @@
 
 .game.has-panel .map-stage { height: clamp(360px, calc(100dvh - 510px), 580px); }
 .game.has-panel .world-heading h1 { font-size: clamp(30px, 2.5vw, 42px); margin-block: 12px; }
+.chapter-controls[hidden], .waterway-number[hidden] { display: none; }
+.waterway-number { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0; color: var(--muted); font-size: 14px; }
+.waterway-number input { width: 82px; min-height: 44px; padding: 8px; color: var(--text); border: 1px solid var(--border); border-radius: 8px; background: #102a2b; font: inherit; }
+.route-stop { display: flex; gap: 12px; justify-content: space-between; align-items: center; min-height: 40px; border-bottom: 1px solid #45635560; font-size: 14px; }
+.route-stop button { min-width: 44px; min-height: 44px; }
+.waterway-check { display: flex; flex-direction: column; gap: 5px; padding: 14px 0; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.waterway-check strong { font: 12px/1.7 var(--code-font); color: var(--text); }
+.waterway-check b { font-weight: 400; color: var(--success); }
+.waterway-check b.error { color: var(--error); }
+.waterway-replay { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 26px; padding: 10px 0; border-block: 1px solid var(--border); }
+.waterway-replay p { margin: 0; flex: 1; min-width: 220px; color: var(--accent); font-size: 14px; }
+.flowing-water { opacity: .12; }
+.waterway-restored .flowing-water { opacity: .7; animation: map-water 1800ms linear infinite; }
+.waterway-restored .wheel-rotor { animation: waterwheel 12s linear infinite; }
+.waterway-gate path { transition: transform 300ms; }
+.waterway-gate.opened path { transform: translateY(-35px); }
+.map-stage[data-chapter="waterway"] { background: radial-gradient(ellipse at 50% 30%, #567e7940, #122d3000 75%); }
+@keyframes waterwheel { to { transform: rotate(360deg); } }
+
+.game.has-panel:has(.waterway-replay:not([hidden])) .map-stage { height: clamp(330px, calc(100dvh - 590px), 580px); }

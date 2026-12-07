@@ -26,6 +26,8 @@ export class CampMap {
     this.walker.goTo(map.points[id], map.names[id], isCurrent => this.onSelect(id, isCurrent));
   }
   mount(chapter) {
+    this.replayResolve?.();
+    this.replayResolve = null;
     this.walker.stop();
     this.chapter = chapter.id;
     this.lastHotspot = null;
@@ -93,6 +95,17 @@ export class CampMap {
       return choice;
     }));
     $('chapter-travel').hidden = open.length < 2;
+  }
+  showStep(value) {
+    this.replayResolve?.();
+    this.replayResolve = null;
+    if (value === null) { this.walker.stop(); return Promise.resolve(); }
+    const point = maps[this.chapter].checkpoints?.[value];
+    if (!point) return Promise.resolve();
+    return new Promise(resolve => {
+      this.replayResolve = resolve;
+      this.walker.goTo(point, value, () => { this.replayResolve = null; resolve(); });
+    });
   }
   open() {
     this.walker.stop();

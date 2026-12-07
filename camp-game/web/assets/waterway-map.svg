@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+<defs>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#4b7c7b" stop-opacity=".45"/><stop offset="1" stop-color="#1b4243" stop-opacity="0"/></linearGradient>
+ <linearGradient id="river" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#92b4aa"/><stop offset=".5" stop-color="#577d7c"/><stop offset="1" stop-color="#356866"/></linearGradient>
+ <pattern id="wood" width="22" height="24" patternUnits="userSpaceOnUse"><path d="M0 1h22" stroke="#e1d4a1" stroke-opacity=".35" stroke-width="2"/></pattern>
+ <g id="fir"><path d="M0 0v85" stroke="#526459" stroke-width="7"/><path d="M0-50-40 23h20L-52 65h104L20 23h20Z" fill="#315d52"/><path d="M0-32-25 18h13L-37 53H0Z" fill="#537762" opacity=".65"/></g>
+ <g id="stone"><path d="m-25 0 13-21 28 4 14 20-18 12-31-5Z" fill="#687e70" stroke="#a2b098" stroke-width="2"/><path d="m-12-19 8 17 32 3" fill="none" stroke="#a2b098" opacity=".4"/></g>
+</defs>
+<ellipse cx="600" cy="430" rx="580" ry="380" fill="url(#mist)"/>
+<path d="M45 370 245 90 440 250 660 100 970 220 1160 500 1090 755 680 850 155 820Z" fill="#244b46"/>
+<path d="M90 347 245 120 383 270 455 229 654 131 865 240 1049 306 1130 504 1050 695 660 785 200 765Z" fill="#3e6251"/>
+<path d="M60 230 128 138Q295 220 340 350T590 400Q800 360 920 555T1130 788L1076 838Q876 727 866 573T592 454Q355 479 288 369T60 230Z" fill="#203d3e" stroke="#82978a" stroke-width="18"/>
+<path d="M105 182Q295 220 340 350T590 400Q800 360 920 555T1100 795" fill="none" stroke="url(#river)" stroke-width="58"/>
+<path d="M101 177Q295 215 340 345T590 395Q800 355 920 550T1098 790" fill="none" stroke="#c1d0b5" stroke-width="3" stroke-opacity=".45"/>
+<path d="M220 810 260 670 355 570 440 460H590L750 430 920 530 940 680" fill="none" stroke="#304539" stroke-width="79" stroke-linejoin="round"/>
+<path d="M220 810 260 670 355 570 440 460H590L750 430 920 530 940 680" fill="none" stroke="#a3a07c" stroke-width="59" stroke-linejoin="round"/>
+<path d="M220 810 260 670 355 570 440 460H590L750 430 920 530 940 680" fill="none" stroke="#d4cba0" stroke-opacity=".35" stroke-width="3" stroke-dasharray="3 27"/>
+<path d="M494 357h127v115H494Z" fill="#867854" stroke="#c3b88c" stroke-width="5"/><path d="M494 357h127v115H494Z" fill="url(#wood)"/>
+<path d="M486 352v135m144-135v135" stroke="#d1c497" stroke-width="6"/><path d="M481 376h153m-153 80h153" stroke="#6f6c4c" stroke-width="6"/>
+<path d="M181 530h122v76H181Z" fill="#4e5140" stroke="#baae7d" stroke-width="5"/><path d="M197 607v49m90-49v49" stroke="#b4a57c" stroke-width="9"/>
+<path d="M201 550h76m-76 17h50m-50 17h62" stroke="#d4cc9b" stroke-width="4"/>
+<path d="M650 315h285v95H650Z" fill="#354f46" stroke="#9b9c7c" stroke-width="6"/>
+<path d="M660 311h265m-265 93h265" stroke="#d0c196" stroke-width="7"/>
+<path d="M688 290v120m52-120v120m52-120v120m52-120v120m52-120v120" stroke="#8c987d" stroke-width="4"/>
+<g fill="#d5c698" stroke="#424f3b" stroke-width="3"><circle cx="688" cy="290" r="11"/><circle cx="740" cy="290" r="11"/><circle cx="792" cy="290" r="11"/><circle cx="844" cy="290" r="11"/><circle cx="896" cy="290" r="11"/></g>
+<path d="M850 545h180v154H850Z" fill="#314f49" stroke="#a9b89d" stroke-width="9"/><path d="M865 560h150v125H865Z" fill="#244240"/>
+<path d="M848 547h184" stroke="#ded5ab" stroke-width="7"/>
+<path d="M1023 710v-120h55v120" fill="none" stroke="#8e8e6b" stroke-width="12"/>
+<path d="M362 246 380 315 353 338 319 328 298 272Z" fill="#6c8374" stroke="#b3bda4" stroke-width="4"/>
+<path d="M340 264v40" stroke="#d4d8b6" stroke-width="7"/><path d="M330 299h20" stroke="#405c50" stroke-width="5"/>
+<use href="#fir" transform="translate(174 320) scale(1.6)"/><use href="#fir" transform="translate(100 430) scale(1.25)"/>
+<use href="#fir" transform="translate(485 207) scale(1.5)"/><use href="#fir" transform="translate(556 172) scale(.9)"/>
+<use href="#fir" transform="translate(1025 246) scale(1.3)"/><use href="#fir" transform="translate(1120 367) scale(1.1)"/>
+<use href="#fir" transform="translate(650 685) scale(1.35)"/><use href="#fir" transform="translate(725 720) scale(.9)"/>
+<use href="#stone" transform="translate(202 426) scale(1.6)"/><use href="#stone" transform="translate(405 300)"/>
+<use href="#stone" transform="translate(1100 610)"/><use href="#stone" transform="translate(795 600) scale(1.3)"/>
+<use href="#stone" transform="translate(340 735)"/><use href="#stone" transform="translate(420 760) scale(.8)"/>
+<g fill="#bcc78b" opacity=".7"><circle cx="179" cy="744" r="3"/><circle cx="192" cy="730" r="2"/><circle cx="795" cy="674" r="3"/><circle cx="815" cy="667" r="2"/></g>
+</svg>

@@ -1,8 +1,9 @@
 """已制作章节的唯一注册处。"""
 from .camp_chapter import CampChapter
 from .greenhouse_chapter import GreenhouseChapter
+from .waterway_chapter import WaterwayChapter
 
-CHAPTERS = {chapter.id: chapter for chapter in (CampChapter(), GreenhouseChapter())}
+CHAPTERS = {chapter.id: chapter for chapter in (CampChapter(), GreenhouseChapter(), WaterwayChapter())}
 
 
 def chapter_of(target):

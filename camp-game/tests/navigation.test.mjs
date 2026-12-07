@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { projectToPath, findPath, advanceAlong, FACILITY_POINTS } from '../web/navigation.js';
+import { projectToPath, findPath, advanceAlong, FACILITY_POINTS, setNavigation } from '../web/navigation.js';
+import { maps } from '../web/chapters/maps.js';
 import { explainFailure } from '../web/error-explainer.js';
 
 test('Python 錯誤回溯行號與行內錯誤標記一致', () => {
@@ -33,11 +34,16 @@ test('温室语法错误保留玩家代码行号', () => {
   assert.match(result.message, /第 1 行：/);
 });
 
-test('温室三段实验共享同一条可达小路', () => {
-  assert.deepEqual(FACILITY_POINTS.water, { x: 510, y: 510 });
-  for (const id of ['water', 'irrigation', 'shade']) {
-    assert.deepEqual(findPath(FACILITY_POINTS.radio, FACILITY_POINTS[id]).at(-1), FACILITY_POINTS.water);
-  }
+test('独立地图各设施可达，切图后没有旧地点坐标', () => {
+  try {
+    for (const map of Object.values(maps)) {
+      setNavigation(map.points, map.nodes, map.edges);
+      const points = Object.values(map.points);
+      assert.equal(new Set(points.map(p => p.x + ':' + p.y)).size, points.length);
+      for (const point of points.slice(1)) assert.deepEqual(findPath(points[0], point).at(-1), point);
+      assert.deepEqual(Object.keys(FACILITY_POINTS), Object.keys(map.points));
+    }
+  } finally { setNavigation(maps.camp.points, maps.camp.nodes, maps.camp.edges); }
 });
 
 test('地面目标投影到小路而不是屋内', () => {

@@ -15,7 +15,7 @@ const actionWaiters = [];
 const campMap = new CampMap(select);
 const panel = new TaskPanel(act, id => { campMap.close(); campMap.visit(id); });
 const editor = new CodeEditor(acceptSave, saveStatus);
-const chapterUI = new ChapterControllers(act, select);
+const chapterUI = new ChapterControllers(act, select, value => campMap.showStep(value));
 editor.beforeRun = () => chapterUI.flush();
 const settings = new SaveSettings(editor, async next => {
   current = next.selected;
@@ -63,9 +63,11 @@ async function select(id, isCurrent = () => true) {
   if (destination?.id === id) id = chapterTarget(destination, save, catalog);
   if (busy) { pendingSelection = { id, isCurrent }; return; }
   if (id !== "robot" && !save.completed.includes("robot")) return toast("先叫醒小灯，再去其他地方看看。");
+  await chapterUI.flush();
+  if (!isCurrent()) return;
+  if (busy) { pendingSelection = { id, isCurrent }; return; }
   busy = true;
   try {
-    await chapterUI.flush();
     await editor.flush();
     await chapterUI.prepare(chapterFor(id));
     if (!isCurrent()) return;
@@ -87,7 +89,7 @@ async function act(action) {
     saveStatus("正在保存…");
     await editor.flush();
     const result = await request("/api/actions", "POST", action);
-    if (action.type === 'experiment') editor.results.delete(action.target);
+    if (['experiment', 'waterway'].includes(action.type)) editor.results.delete(action.target);
     acceptSave(result.save);
     saveStatus("已自动保存");
     if (action.type === "collect") toast("物件已放进工具栏。先选中它，再点安装槽。");

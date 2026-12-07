@@ -29,12 +29,15 @@ def validate_globals(values):
         return {}
     if not isinstance(values, dict):
         raise ValueError("传感器数据格式不正确。")
+    if len(values) > 16:
+        raise ValueError("输入变量过多。")
     for name, value in values.items():
         if not isinstance(name, str) or not name.isidentifier():
             raise ValueError("传感器名称必须是有效的 Python 标识符。")
-        if type(value) not in (int, str, bool):
-            raise ValueError("传感器值只能是整数、文字或布尔值。")
-    return dict(values)
+        entries = value if isinstance(value, list) else [value]
+        if len(entries) > 16 or any(type(item) not in (int, str, bool) or (isinstance(item, str) and len(item) > 128) for item in entries):
+            raise ValueError("输入只能是整数、短文字、布尔值或最多16项的简单列表。")
+    return {name: list(value) if isinstance(value, list) else value for name, value in values.items()}
 
 
 def validate_cases(cases):

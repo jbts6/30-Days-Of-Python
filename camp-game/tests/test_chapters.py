@@ -28,7 +28,7 @@ class ChapterMigrationTests(unittest.TestCase):
 
     def test_new_save_has_independent_registered_states(self):
         left, right = initial_save(), initial_save()
-        self.assertEqual(set(left["chapters"]), {"camp", "greenhouse"})
+        self.assertEqual(set(left["chapters"]), {"camp", "greenhouse", "waterway"})
         left["chapters"]["greenhouse"]["water_level"] = 1
         self.assertEqual(right["chapters"]["greenhouse"]["water_level"], 50)
 

@@ -18,7 +18,9 @@ export default class GreenhouseLab {
   }
 
   buildControls() {
-    const root = $('experiment-controls');
+    const root = element('div', 'chapter-controls');
+    root.dataset.chapter = 'greenhouse';
+    $('experiment-controls').append(root);
     root.append(element('h3', '', '先设定试验条件'));
     this.addSensor(root, 'water_level', '水位', 0, 100, '%');
     this.addSensor(root, 'temperature', '温度', 10, 45, '°C');
@@ -90,6 +92,7 @@ export default class GreenhouseLab {
     $('run-scene').hidden = !active;
     if (!active) return;
     this.current = id;
+    $('sensor-input').querySelector('.caption').textContent = '传感器自动提供 · 代码中可直接使用这两个变量';
     this.catalog = catalog;
     for (const [key, fields] of Object.entries(this.fields)) {
       fields.value.value = String(save.chapters.greenhouse[key]);

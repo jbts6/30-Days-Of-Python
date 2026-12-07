@@ -1,11 +1,10 @@
-"""在独立容器中核验六关种子与补全代码，不读写玩家存档。"""
+"""在独立容器中核验课程种子与补全代码，不读写玩家存档。"""
 import argparse
 import threading
 import uuid
 
 from camp.catalog import LESSONS
-from camp.greenhouse import GREENHOUSE_TARGETS, initial_conditions
-from camp.greenhouse_run import experiment_message, run_experiment
+from camp.chapters import chapter_of
 from camp.progress import judge
 from camp.runner import DockerRunner
 
@@ -16,19 +15,21 @@ SOLUTIONS = {
     "water": "print(water_level < 50)",
     "irrigation": 'if water_level < 50:\n    print("浇水")',
     "shade": 'if temperature > 30:\n    print("展开")\nelse:\n    print("收起")',
+    "route": "print(checkpoints[start_index])",
+    "patrol": "for point in checkpoints:\n    print(point)",
+    "gates": "for gate in range(1, gate_count + 1):\n    print(gate)",
+    "reservoir": "water = initial_water\nwhile water < target_water:\n    water = water + flow\n    print(water)",
 }
 
 
 def check_program(runner, target, code):
     """返回真实执行后的目标判断和原因。"""
-    if target in GREENHOUSE_TARGETS:
-        conditions = initial_conditions()
+    chapter = chapter_of(target)
+    conditions = chapter.initial_state()
+    if "prediction" in conditions:
         conditions["prediction"] = conditions["water_level"] < 50
-        result, experiment = run_experiment(runner, target, code, conditions, threading.Event())
-        passed, reason = experiment["passed"], experiment_message(experiment)
-    else:
-        result = runner.run(code)
-        passed, reason = judge(target, code, result.stdout)
+    result, experiment = chapter.run(runner, target, code, conditions, threading.Event())
+    passed, reason = chapter.judgement(target, code, result.stdout, experiment)
     assert result.status == "succeeded", (target, result)
     return passed, reason
 

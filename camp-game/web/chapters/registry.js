@@ -11,6 +11,11 @@ export const chapters = {
     experiment: true, editorLabel: '控制温室', help: '读数由传感器提供，不用重复赋值。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。',
     outputLabel: '当前读数下的真实输出',
   },
+  waterway: {
+    controller: () => import('./waterway.js'),
+    id: 'waterway', number: '第三章', title: '水重新流动', ids: ['route', 'patrol', 'gates', 'reservoir'],
+    experiment: true, editorLabel: '巡检水渠', help: '上方输入由现场提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前条件下的真实输出',
+  },
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */

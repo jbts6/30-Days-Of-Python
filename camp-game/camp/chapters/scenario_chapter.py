@@ -50,6 +50,10 @@ class ScenarioChapter:
         """记录本次条件和教学规则，结果仍由执行器提供。"""
         return {**state, "checks": [], "passed": False, "rule_message": self.rule_error(lesson, code)}
 
+    def output_matches(self, target, actual, expected):
+        """默认精确匹配文字；数值课程可声明等值表示。"""
+        return actual == expected
+
     def run(self, runner, lesson, code, state, cancel):
         """逐组执行并核对真实输出，每组输入独立。"""
         experiment = self.before_run(lesson, code, state)
@@ -58,7 +62,7 @@ class ScenarioChapter:
         for values, actual in zip(cases, result.cases):
             expected = self.expected_output(lesson, values)
             experiment["checks"].append({"inputs": values, "expected": expected,
-                "actual": actual.stdout.strip(), "passed": actual.status == "succeeded" and actual.stdout.strip() == expected})
+                "actual": actual.stdout.strip(), "passed": actual.status == "succeeded" and self.output_matches(lesson, actual.stdout.strip(), expected)})
         experiment["passed"] = (result.status == "succeeded" and len(result.cases) == len(cases)
             and not experiment["rule_message"] and all(check["passed"] for check in experiment["checks"]))
         return result, experiment
@@ -86,7 +90,7 @@ class ScenarioChapter:
             expected = self.expected_output(lesson, values)
             if not isinstance(check, dict) or set(check) != {"inputs", "expected", "actual", "passed"}:
                 raise ValueError("运行检查记录不完整。")
-            if check["inputs"] != values or check["expected"] != expected or check["actual"] != expected or check["passed"] is not True:
+            if check["inputs"] != values or check["expected"] != expected or not self.output_matches(lesson, check["actual"], expected) or check["passed"] is not True:
                 raise ValueError("运行检查与当前现场条件不符。")
         if proof["output"] != checks[0]["actual"]:
             raise ValueError("当前输出与检查记录不符。")

@@ -51,4 +51,15 @@
 .signal-received .signal-waves, .signal-restored .signal-waves { opacity: .8; animation: signal-travel 2s linear infinite; }
 @keyframes signal-travel { to { stroke-dashoffset: -60; } }
 .map-stage[data-chapter="signal"] { background: radial-gradient(ellipse at 50% 20%, #6988a14a, #122d3000 75%); }
+.weather-preview svg { width: 100%; height: 100px; stroke: none; }
+.weather-preview p { margin: 0; }
+.weather-original { color: var(--muted); font-size: 11px; }
+.weather-original pre { max-height: 100px; overflow: auto; margin: 6px 0; font: 11px/1.5 var(--code-font); }
+.weather-original[hidden] { display: none; }
+.game.has-panel:has(#weather-preview:not([hidden])) .map-stage { height: clamp(280px, calc(100dvh - 745px), 500px); }
+.weather-water { opacity: .15; }
+.weather-restored .weather-water { opacity: .8; }
+.map-stage[data-chapter="weather"] { background: radial-gradient(ellipse at 60% 20%, #a6bd7538, #173b3500 75%); }
+.hotspot[data-facility="temperature_mean"], .hotspot[data-facility="rain_table"] { flex-direction: column-reverse; transform: translateX(-50%) scale(var(--label-scale, 1)) translateY(-100%); }
+.hotspot[data-facility="temperature_mean"] .hotspot-pin, .hotspot[data-facility="rain_table"] .hotspot-pin { margin: 7px 0 0; }
 @media (prefers-reduced-motion: reduce) { .workshop-tool circle { transition: none; } }

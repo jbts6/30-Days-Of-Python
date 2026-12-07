@@ -40,6 +40,10 @@ SOLUTIONS = {
     "signal_data": 'import camp_requests\nresponse = camp_requests.get(node_url, timeout=1)\nprint(response.json()["temperature"])',
     "signal_retry": 'import camp_requests\ntry:\n    response = camp_requests.get(node_url, timeout=1)\nexcept camp_requests.Timeout:\n    response = camp_requests.get(node_url, timeout=1)\nprint(response.json()["message"])',
     "relay_messages": 'import camp_requests\nfor url in node_urls:\n    response = camp_requests.get(url, timeout=1)\n    data = response.json()\n    print(data["station"] + "：" + data["message"])',
+    "temperature_mean": 'import statistics\nprint(statistics.mean(temperatures))',
+    "temperature_span": 'print(max(temperatures) - min(temperatures))',
+    "rain_table": 'import csv\ntotal = 0\nwith open(data_path, encoding="utf-8", newline="") as file:\n    for row in csv.DictReader(file):\n        total += int(row["rainfall"])\nprint(total)',
+    "water_plan": 'for rain in rainfall:\n    print(max(0, daily_need - rain))',
 }
 
 

@@ -229,3 +229,9 @@ python "camp-game/check_runner.py" --docker
 - 四关覆盖状态码、响应JSON、一次超时重试与多节点顺序汇总。独立山谷通讯站显示请求方向和真实消息，明确标注离线模拟；预装camp_requests仅响应固定.camp地址，无联网实现。
 - 3项适配器/规则测试通过：响应JSON副本独立，首次超时后成功，未知地址拒绝；四关真实Docker种子需修改、补全通过，浏览器累计30关、8组桌面截图、旧草稿和刷新保持，无脚本错误。
 - runtime新增模块后显式重建课程镜像，指纹随模块变化。包管理与虚拟环境见NETWORK_PRACTICE.md，游戏主线不要求联网安装包。证据：`.test-artifacts/signal-unit.log`、`signal-real.log`、`signal-chapter-evidence.json`。
+
+### 第九章天气手记（2026-12-07）
+
+- 四关覆盖均值、未排序极差、CSV数值累计与逐日非负补水；曲线蓝线取公开输入、橙线只取实际输出，CSV原件可展开。独立晨光气象站保留三组实验，主线无需Pandas。
+- 3项数值等价/边界/公开条件测试、5项共用证明回归通过；四关真实Docker种子需修改、补全通过。浏览器累计34关、8组视口截图、旧档草稿保持、刷新与条件失效通过。曲线文字移除全局SVG图标描边后，三视口复验通过。
+- 证据：`.test-artifacts/weather-test_weather.py.log`、`weather-check_lessons.py.log`、`weather-chapter-evidence.json`、`weather-desktop-evidence.json`。

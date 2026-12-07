@@ -41,6 +41,11 @@ export const chapters = {
     id: 'signal', number: '第八章', title: '来自远方的回声', ids: ['signal_status', 'signal_data', 'signal_retry', 'relay_messages'],
     experiment: true, editorLabel: '联络山谷节点', help: 'camp_requests是预装的离线课例适配器。Ctrl / ⌘ + Enter 运行。', outputLabel: '离线请求的真实运行结果',
   },
+  weather: {
+    controller: () => import('./weather.js'),
+    id: 'weather', number: '第九章', title: '森林的天气手记', ids: ['temperature_mean', 'temperature_span', 'rain_table', 'water_plan'],
+    experiment: true, editorLabel: '整理天气与供水', help: '曲线来自当前输入；换组记录看看规则是否通用。Ctrl / ⌘ + Enter 运行。', outputLabel: '统计与供水的真实结果',
+  },
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */

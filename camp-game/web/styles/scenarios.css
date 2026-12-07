@@ -27,4 +27,21 @@
 .map-stage[data-chapter="archive"] { background: radial-gradient(ellipse at 20% 25%, #7194af40, #122d3000 70%); }
 .archive-rain { animation: archive-rain 2s linear infinite; }
 @keyframes archive-rain { from { transform: translateY(-8px); } to { transform: translateY(8px); } }
+.forest-preview p { margin: 0; white-space: pre-wrap; }
+.battle-replay { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 26px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.battle-replay p { flex: 1 1 100%; margin: 0; color: var(--accent); font-size: 13px; }
+.battle-replay button { font-size: 12px; }
+.game.has-panel:has(#battle-replay:not([hidden])) .map-stage { height: clamp(300px, calc(100dvh - 690px), 500px); }
+.forest-arena { opacity: .45; }
+.battle-active .forest-arena { opacity: 1; }
+.forest-shield, .forest-strike { opacity: 0; }
+.battle-guard .forest-shield, .battle-strike .forest-strike { opacity: 1; }
+.forest-enemy { transition: opacity 250ms; }
+.battle-open .forest-enemy, .forest-restored:not(.battle-active) .forest-enemy { opacity: .15; }
+.battle-strike .forest-fighter { animation: forest-lunge 400ms ease-out; }
+.battle-active { box-shadow: inset 0 0 80px #be9a5440; }
+@keyframes forest-lunge { 50% { transform: translateX(18px); } }
+.map-stage[data-chapter="forest"] { background: radial-gradient(ellipse at 70% 40%, #bca86430, #163a3600 75%); }
+.hotspot[data-facility="blueprint"], .hotspot[data-facility="field_charge"] { flex-direction: column-reverse; transform: translateX(-50%) scale(var(--label-scale, 1)) translateY(-100%); }
+.hotspot[data-facility="blueprint"] .hotspot-pin, .hotspot[data-facility="field_charge"] .hotspot-pin { margin: 7px 0 0; }
 @media (prefers-reduced-motion: reduce) { .workshop-tool circle { transition: none; } }

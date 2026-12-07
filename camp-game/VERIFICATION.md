@@ -217,3 +217,9 @@ python "camp-game/check_runner.py" --docker
 - 固定Python3.14.10基础镜像摘要，课例只读复制至/course；镜像标签保存runtime内容指纹，旧镜像提示显式prepare。每组执行前清理容器/work和/tmp，防止普通文件残留改变下一组结果。
 - 2项课程环境、3项档案规则、5项执行器测试及10项前端测试通过；真实隔离回归确认/course不可改、文件不跨组、无宿主挂载、无网络、超时/输出限制/取消有效、容器无残留。未重复全部后端用例。
 - 证据：`.test-artifacts/archive-real.log`、`archive-browser.log`、`archive-chapter-evidence.json`、`archive-runtime.log`。后续章节继续，试玩服务尚未切换后端。
+
+### 第七章巡林伙伴（2026-12-07）
+
+- 四关递进类/对象、独立属性、方法与组合回合；独立林地演练场有护盾、反震与障碍，失败不扣资源。回放只解析实际stdout，支持单步、播放/暂停、重置；切换输入或草稿后旧回放失效。
+- 3项对象规则与回合协议测试、四关真实Docker种子/补全通过；隔离浏览器累计26关，旧草稿保持，三桌面尺寸、公开条件失效、三级提示、通关刷新和回合播放通过，无脚本错误。底部两个热点标签向上显示避免在1920×960被裁切，复验通过。
+- 证据：`.test-artifacts/forest-unit.log`、`forest-real.log`、`forest-chapter-evidence.json`、`forest-desktop-evidence.json`。

@@ -7,6 +7,7 @@ from camp.catalog import LESSONS
 from camp.chapters import CHAPTERS, chapter_of
 from camp.progress import judge
 from camp.runner import DockerRunner
+from camp.chapters.forest_content import BATTLE_SEED
 
 SOLUTIONS = {
     "robot": 'print("小灯，一起出发吧")',
@@ -31,6 +32,10 @@ SOLUTIONS = {
     "station_record": 'import json\nwith open(record_path, encoding="utf-8") as record:\n    data = json.load(record)\nprint(data["station"] + "：" + data["route"])',
     "date_trail": 'from datetime import date\nstart = date.fromisoformat(first_seen)\nend = date.fromisoformat(last_seen)\nprint((end - start).days)',
     "record_repair": 'import json\ntry:\n    data = json.loads(raw_record)\n    print(data["station"])\nexcept json.JSONDecodeError:\n    print("记录损坏")',
+    "blueprint": 'class Scout:\n    def __init__(self, name):\n        self.name = name\npartner = Scout(partner_name)\nprint(partner.name)',
+    "buddy_battery": 'class Scout:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\nlead = Scout(lead_name, lead_energy)\nscout = Scout(scout_name, scout_energy)\nprint(lead.name, lead.energy)\nprint(scout.name, scout.energy)',
+    "field_charge": 'class Scout:\n    def __init__(self, energy):\n        self.energy = energy\n    def charge(self, amount):\n        self.energy += amount\npartner = Scout(initial_energy)\npartner.charge(charge_gain)\nprint(partner.energy)',
+    "forest_battle": BATTLE_SEED.replace('# 补全攻击对障碍值和护盾的改变', 'self.barrier = max(0, self.barrier - power)\n        self.shield -= retaliation'),
 }
 
 

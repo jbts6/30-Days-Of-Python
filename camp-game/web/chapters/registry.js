@@ -31,6 +31,11 @@ export const chapters = {
     id: 'archive', number: '第六章', title: '雨夜留下的记录', ids: ['logbook', 'station_record', 'date_trail', 'record_repair'],
     experiment: true, editorLabel: '整理雨夜档案', help: '课例文件只读；你的草稿会自动保存。Ctrl / ⌘ + Enter 运行。', outputLabel: '从记录取得的真实结果',
   },
+  forest: {
+    controller: () => import('./forest.js'),
+    id: 'forest', number: '第七章', title: '巡林伙伴', ids: ['blueprint', 'buddy_battery', 'field_charge', 'forest_battle'],
+    experiment: true, editorLabel: '编排巡林伙伴', help: '方法里的self代表当前伙伴。Ctrl / ⌘ + Enter 运行。', outputLabel: '伙伴与回合的真实输出',
+  },
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */

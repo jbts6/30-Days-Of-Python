@@ -128,3 +128,7 @@ python "camp-game/check_runner.py" --docker
 - 试玩服务已在原地址更新。更新前完成 SQLite 一致性备份，更新后完整玩家存档逐字段一致，包括六处完成进度、全部草稿、遮阳帘已使用的一级提示、水位 79 和温度 26；Python 实验室仍显示已就绪。
 - 证据均在忽略目录：`learning-evidence.json`、`learning-layout-check.log`、`learning-states-evidence.json`、`learning-states-check.log`、`learning-1920x960.png`、`learning-1920x1080.png`、`learning-2560x1440.png`、`learning-water.png`、`learning-lamp.png`、`player-ui-update-evidence.json` 及更新前 SQLite 备份。
 - 本轮经验：补全练习的答案泄露检查要覆盖常驻说明、每级提示和可直接满足目标的平行示例；桌面布局要用真实长内容同时检查编辑器宽度与操作纵向距离，仅改变两栏比例仍会留下可合并的堆叠区。
+### 试玩比例微调：场景六成、答题四成（2026-12-07）
+- 用户实际查看后认为答题区占 60% 过宽，明确改为场景 60% / 答题 40%。本次只调整桌面两栏比例，沿用已有的提示、字号与紧凑布局。
+- 独立存档的三个桌面视口复核通过：1920×960 与 1920×1080 的场景 / 手记 / 代码区约为 1114 / 742 / 650px；2560×1440 约为 1282 / 854 / 762px。页面和手记无横向溢出，运行按钮可见，提示入口可用键盘到达；1920×960 下的水位预测及读数控件也正常可用。浏览器脚本错误为 0，1080P 和 2K 截图已人工复核。
+- 证据：忽略目录 `.test-artifacts/ratio-60-40-evidence.json`、`ratio-60-40-check.log` 与 `ratio-60-40-*.png`。仅执行比例相关的浏览器检查与补丁检查，未重复提示功能测试、全量测试或容器测试。

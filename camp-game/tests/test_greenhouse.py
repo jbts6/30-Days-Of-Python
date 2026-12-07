@@ -11,6 +11,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from camp.catalog import LESSONS
+from camp.greenhouse import rule_error
 from camp.progress import apply_action, initial_save
 from camp.save_schema import validate_save
 from camp.service import GameService
@@ -124,6 +125,18 @@ SOLUTIONS = {
     "irrigation": 'if water_level < 50:\n    print("浇水")',
     "shade": 'if temperature > 30:\n    print("展开")\nelse:\n    print("收起")',
 }
+
+
+class GreenhouseSyntaxTests(unittest.TestCase):
+    def test_previous_chapter_variables_work_but_sensors_stay_read_only(self):
+        self.assertEqual(rule_error("water", "dry = water_level < 50\nprint(dry)"), "")
+        self.assertEqual(rule_error("water", "limit = 40 + 10\ndry = water_level < limit\nprint(dry)"), "")
+        self.assertIn("不要重新给传感器赋值", rule_error("water", "water_level = 20\nprint(water_level < 50)"))
+
+    def test_future_syntax_names_the_concept_and_chapter(self):
+        reason = rule_error("water", "for value in [water_level]:\n    print(value < 50)")
+        self.assertIn("for 循环", reason)
+        self.assertIn("第三章", reason)
 
 
 class SensorRunner:

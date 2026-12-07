@@ -13,7 +13,7 @@ from .greenhouse import (
     validate_proof,
 )
 from .limits import SOURCE_BYTES
-from .progress import goal_met, source_digest
+from .progress import judge, source_digest
 
 FIELDS = {
     "schema_version", "generation", "selected", "inspected", "inventory",
@@ -164,7 +164,7 @@ def _proof_is_current(save, target, proof):
         except (KeyError, TypeError, ValueError):
             return False
         return True
-    return goal_met(target, draft["code"], proof.get("output", ""))
+    return judge(target, draft["code"], proof.get("output", ""))[0]
 
 
 def check_relations(save):
@@ -214,7 +214,7 @@ def _validate_ready(save, lessons):
         if target in GREENHOUSE_TARGETS:
             validate_proof(target, draft["code"], save["greenhouse"], proof)
         else:
-            _require(goal_met(target, draft["code"], proof["output"]))
+            _require(judge(target, draft["code"], proof["output"])[0])
 
 
 def validate_save(save):

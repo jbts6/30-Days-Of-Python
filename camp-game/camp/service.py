@@ -9,7 +9,7 @@ import uuid
 from .catalog import LESSONS, public_catalog
 from .errors import ConflictError
 from .limits import SOURCE_BYTES, validate_source
-from .progress import apply_action, apply_run, ensure_open, prepared, source_digest
+from .progress import apply_action, apply_run, ensure_open, judge, prepared, source_digest
 from .runner import RunResult
 from .save_schema import validate_save
 from .greenhouse import GREENHOUSE_TARGETS
@@ -161,7 +161,8 @@ class GameService:
             if record.experiment is not None:
                 message = experiment_message(record.experiment)
             else:
-                message = "目标达标了，接下来按下设备开关。" if record.lesson in save["ready"] else "代码运行成功了。再按任务提示改一改，完成这次目标。"
+                message = ("目标达标了，接下来按下设备开关。" if record.lesson in save["ready"]
+                           else judge(record.lesson, record.code, result.stdout)[1])
         record.result = RunResult(result.status, result.stdout, result.exit_code, message)
         record.status = record.result.status
 

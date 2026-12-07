@@ -78,9 +78,16 @@ def rule_error(target, code):
     if any(isinstance(n, ast.Name) and n.id in sensors and isinstance(n.ctx, (ast.Store, ast.Del)) for n in nodes):
         return "传感器由上方读数提供，请只修改下面的 print 和 if 规则，不要重新给传感器赋值。"
     allowed = (ast.Module, ast.Expr, ast.Call, ast.Name, ast.Load, ast.Constant,
+               ast.Assign, ast.Store, ast.BinOp, ast.operator,
                ast.Compare, ast.cmpop, ast.If, ast.BoolOp, ast.boolop, ast.UnaryOp, ast.unaryop)
-    if any(not isinstance(n, allowed) for n in nodes):
-        return "这段实验只需要 print、比较和 if / else，请只修改下面的规则。"
+    unsupported = next((n for n in nodes if not isinstance(n, allowed)), None)
+    if unsupported is not None:
+        concept, chapter = {
+            ast.For: ("for 循环", "第三章"), ast.While: ("while 循环", "第三章"),
+            ast.List: ("列表", "第三章"), ast.Dict: ("字典", "第四章"),
+            ast.FunctionDef: ("函数定义", "第六章"),
+        }.get(type(unsupported), ("这类进阶语法", "后续章节"))
+        return f"这段实验暂时用不到{concept}（{chapter}会学到），只用变量、print、比较和 if / else 就够了。"
     if any(isinstance(n, ast.Call) and not (isinstance(n.func, ast.Name) and n.func.id == "print") for n in nodes):
         return "用 print 显示规则的结果，再检查所有公开条件。"
     sensor = "temperature" if target == "shade" else "water_level"

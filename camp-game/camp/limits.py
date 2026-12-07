@@ -1,6 +1,6 @@
 """学习代码与请求的资源边界。"""
 
-IMAGE = "python:3.14-slim"
+IMAGE = "restart-camp-course:2026-12-07"
 SOURCE_BYTES = 16 * 1024
 OUTPUT_BYTES = 16 * 1024
 REQUEST_BYTES = 256 * 1024

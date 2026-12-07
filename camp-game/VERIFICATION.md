@@ -210,3 +210,10 @@ python "camp-game/check_runner.py" --docker
 - 5项规则/条件/证明测试、2项旧档迁移测试、10项前端地图测试通过；四关种子均需修改，真实Docker补全全部通过。隔离浏览器完成18项累计进度，旧14关草稿不变，三级提示、条件失效、现场激活与刷新通过，无脚本错误。
 - 三桌面视口代码和输出顶边差1px，运行按钮可见；单行章节导航随宽度自动露出当前章。未运行后端全量套件。证据：`.test-artifacts/workshop-unit.log`、`workshop-real.log`、`workshop-chapter-evidence.json`、`workshop-desktop-evidence.json`。
 - 浏览器初次断言遗漏print尾部换行，按存档证明的strip语义修正测试；导航截图发现面板展开后当前章藏在滚动区外，补ResizeObserver后定向复验通过。
+
+### 第六章雨夜记录与课程镜像（2026-12-07）
+
+- 四关覆盖文件首行、JSON字典、跨年/闰日间隔与明确处理JSONDecodeError；原件可见，独立雨夜档案室根据真实输出点亮台灯。四关种子需修改，真实Docker补全全部通过；浏览器累计22关，8组桌面截图，旧档草稿保留，无脚本错误。
+- 固定Python3.14.10基础镜像摘要，课例只读复制至/course；镜像标签保存runtime内容指纹，旧镜像提示显式prepare。每组执行前清理容器/work和/tmp，防止普通文件残留改变下一组结果。
+- 2项课程环境、3项档案规则、5项执行器测试及10项前端测试通过；真实隔离回归确认/course不可改、文件不跨组、无宿主挂载、无网络、超时/输出限制/取消有效、容器无残留。未重复全部后端用例。
+- 证据：`.test-artifacts/archive-real.log`、`archive-browser.log`、`archive-chapter-evidence.json`、`archive-runtime.log`。后续章节继续，试玩服务尚未切换后端。

@@ -12,6 +12,7 @@ import uuid
 from pathlib import Path
 
 from .execution_io import OutputCapture, send_source
+from .course_environment import COURSE_LABEL, course_fingerprint
 from .limits import (
     EXECUTION_SECONDS, IMAGE, MEMORY, STARTUP_SECONDS, validate_cases, validate_globals, validate_source,
 )
@@ -75,9 +76,16 @@ class DockerRunner:
             version = self._docker("info", "--format", "{{.OSType}}")
             if version.returncode or version.stdout.strip() != "linux":
                 return {"available": False, "message": "请启动 Docker Desktop，并切换到 Linux 容器。"}
-            image = self._docker("image", "inspect", self.image, "--format", "{{.Id}}")
+            image = self._docker("image", "inspect", self.image, "--format", "{{json .Config.Labels}}")
             if image.returncode:
                 return {"available": False, "message": "Python 镜像还没准备好。请运行 start.py --prepare。"}
+            if self.image == IMAGE:
+                try:
+                    labels = json.loads(image.stdout)
+                except json.JSONDecodeError:
+                    labels = None
+                if not isinstance(labels, dict) or labels.get(COURSE_LABEL) != course_fingerprint():
+                    return {"available": False, "message": "课程镜像与当前课例版本不一致，请运行 start.py --prepare 更新。"}
         except (OSError, subprocess.TimeoutExpired):
             return {"available": False, "message": "暂时连接不到 Docker。请启动 Docker Desktop 后重试。"}
         return {"available": True, "message": "Python 实验室已就绪"}

@@ -20,4 +20,11 @@
 .workshop-tool circle { fill: #526156; stroke: #aa9c6f; stroke-width: 5; transition: fill 200ms; }
 .workshop-tool.lit circle { fill: #f4cd83; filter: drop-shadow(0 0 15px #edc778); }
 .map-stage[data-chapter="workshop"] { background: radial-gradient(ellipse at 50% 30%, #aa89533a, #122d3000 75%); }
+.archive-original { margin: 0; white-space: pre-wrap; color: #c8d6d7; font: 12px/1.7 var(--code-font); }
+.archive-preview p { margin: 0; }
+.archive-light { opacity: .05; transition: opacity 300ms; }
+.archive-light.lit { opacity: .5; }
+.map-stage[data-chapter="archive"] { background: radial-gradient(ellipse at 20% 25%, #7194af40, #122d3000 70%); }
+.archive-rain { animation: archive-rain 2s linear infinite; }
+@keyframes archive-rain { from { transform: translateY(-8px); } to { transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .workshop-tool circle { transition: none; } }

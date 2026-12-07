@@ -108,6 +108,29 @@ def check_tracebacks(runner):
     print("通过：运行时错误、传感器变量错误与语法错误仅指向玩家代码的实际行号。")
 
 
+def check_course_files(runner):
+    """证明课例只读，普通临时写入不跨公开条件共享。"""
+    code = '''
+from pathlib import Path
+source = Path('/course/archive/north.txt')
+assert '山顶站' in source.read_text(encoding='utf-8')
+try:
+    source.write_text('不能改写', encoding='utf-8')
+    raise AssertionError('课例应该只读')
+except OSError:
+    pass
+for folder in ('/work', '/tmp'):
+    note = Path(folder) / 'case-note.txt'
+    assert not note.exists(), '前一组临时文件不应保留'
+    note.write_text('本组记录', encoding='utf-8')
+print('课例只读，临时记录独立')
+'''
+    result = runner.run(code, cases=[{"group": 1}, {"group": 2}])
+    assert result.status == "succeeded" and len(result.cases) == 2, result
+    assert all(row.stdout.strip() == "课例只读，临时记录独立" for row in result.cases), result
+    print("通过：/course只读，/work与/tmp文件不跨检查组共享。")
+
+
 def main():
     """仅在显式指定 --docker 后操作本应用验收容器。"""
     parser = argparse.ArgumentParser(description="重启营地执行器验收")
@@ -120,6 +143,7 @@ def main():
     try:
         check_tracebacks(runner)
         check_configuration(runner)
+        check_course_files(runner)
         check_execution(runner)
     finally:
         runner.cleanup()

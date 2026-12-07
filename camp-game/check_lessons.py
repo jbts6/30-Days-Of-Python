@@ -27,6 +27,10 @@ SOLUTIONS = {
     "calibration": 'def calibrate(part):\n    print(part + "：校准完成")\n\ncalibrate(part_name)\ncalibrate(spare_name)',
     "parts_cost": 'def parts_needed(count):\n    return count * 2\n\nprint(parts_needed(damaged) + reserve)',
     "measuring": 'import math\n\nprint(math.ceil(length / segment))',
+    "logbook": 'with open(record_path, encoding="utf-8") as record:\n    print(record.readline().strip())',
+    "station_record": 'import json\nwith open(record_path, encoding="utf-8") as record:\n    data = json.load(record)\nprint(data["station"] + "：" + data["route"])',
+    "date_trail": 'from datetime import date\nstart = date.fromisoformat(first_seen)\nend = date.fromisoformat(last_seen)\nprint((end - start).days)',
+    "record_repair": 'import json\ntry:\n    data = json.loads(raw_record)\n    print(data["station"])\nexcept json.JSONDecodeError:\n    print("记录损坏")',
 }
 
 

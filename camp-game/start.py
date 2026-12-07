@@ -11,6 +11,7 @@ import webbrowser
 from camp.http_server import LocalServer
 from camp.instance import InstanceLock
 from camp.limits import IMAGE
+from camp.course_environment import COURSE_LABEL, RUNTIME_ROOT, course_fingerprint
 from camp.logging_setup import configure_logging
 from camp.recovery import RecoveryService, RecoveryStore
 from camp.runner import DockerRunner
@@ -30,17 +31,18 @@ def default_data_dir():
 
 
 def prepare():
-    """由明确的准备命令下载官方 Python 镜像。"""
-    print("正在准备 Python 实验室，首次需要下载镜像……", flush=True)
+    """显式构建固定基础版本、带只读课例的课程镜像。"""
+    print("正在准备 Python 实验室；首次需要取得基础镜像，再装入只读课例……", flush=True)
     try:
         result = subprocess.run(
-            ["docker", "pull", IMAGE], timeout=600,
+            ["docker", "build", "--pull=false", "--tag", IMAGE,
+             "--label", f"{COURSE_LABEL}={course_fingerprint()}", str(RUNTIME_ROOT)], timeout=600,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except (OSError, subprocess.TimeoutExpired) as error:
         raise SystemExit("无法准备镜像。确认 Docker 和网络正常后，重新运行 --prepare。") from error
     if result.returncode:
-        raise SystemExit("镜像下载没有完成，请检查 Docker 和网络后重试。")
+        raise SystemExit("课程镜像准备没有完成，请检查 Docker、网络和课例文件后重试。")
     print("实验室已准备好。再次运行 start.py 即可进入营地。")
 
 

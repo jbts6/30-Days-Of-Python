@@ -26,6 +26,11 @@ export const chapters = {
     id: 'workshop', number: '第五章', title: '小灯的维修工坊', ids: ['routine', 'calibration', 'parts_cost', 'measuring'],
     experiment: true, editorLabel: '制作维修工具', help: '定义和调用是两步。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '工具的真实输出',
   },
+  archive: {
+    controller: () => import('./archive.js'),
+    id: 'archive', number: '第六章', title: '雨夜留下的记录', ids: ['logbook', 'station_record', 'date_trail', 'record_repair'],
+    experiment: true, editorLabel: '整理雨夜档案', help: '课例文件只读；你的草稿会自动保存。Ctrl / ⌘ + Enter 运行。', outputLabel: '从记录取得的真实结果',
+  },
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */

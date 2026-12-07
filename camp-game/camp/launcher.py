@@ -2,6 +2,7 @@
 import json
 import os
 import select
+import shutil
 import signal
 import sys
 import time
@@ -106,10 +107,22 @@ def observe_child(pid, fd, seconds, limit):
     return {"status": state, "stdout": text, "exit_code": result_code}
 
 
+def clear_workspace():
+    """只清理容器临时目录，不跟随学习代码创建的符号链接。"""
+    for folder in ("/work", "/tmp"):
+        with os.scandir(folder) as entries:
+            for entry in entries:
+                if entry.is_dir(follow_symlinks=False):
+                    shutil.rmtree(entry.path)
+                else:
+                    os.unlink(entry.path)
+
+
 def run_cases(program, cases):
-    """每组从同一父进程分叉，变量和模块修改不跨组共享。"""
+    """每组从同一父进程分叉；临时文件、变量和模块修改均不跨组。"""
     results = []
     for values in cases:
+        clear_workspace()
         read_fd, write_fd = os.pipe()
         pid = os.fork()
         if pid == 0:

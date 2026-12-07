@@ -24,6 +24,7 @@ STATIC_TYPES = {
         "chapters/waterway", "chapters/waterway-replay",
         "chapters/supply", "chapters/supply-data", "chapters/supply-scene", "chapters/supply-map",
         "chapters/scenario-lab", "chapters/workshop", "chapters/workshop-map",
+        "chapters/archive", "chapters/archive-map",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
         "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios",
@@ -34,6 +35,7 @@ STATIC_TYPES = {
     "assets/waterway-map.svg": "image/svg+xml",
     "assets/supply-map.svg": "image/svg+xml",
     "assets/workshop-map.svg": "image/svg+xml",
+    "assets/archive-map.svg": "image/svg+xml",
 }
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; "

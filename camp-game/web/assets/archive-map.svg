@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs><linearGradient id="room" x2="1" y2="1"><stop stop-color="#455e65"/><stop offset="1" stop-color="#233b45"/></linearGradient></defs>
+  <path d="m105 175 495-80 500 80v585l-500 70-495-70Z" fill="url(#room)" stroke="#658084" stroke-width="8"/>
+  <path d="m105 175 495 70 500-70M600 245v585" stroke="#78918d" stroke-opacity=".3" stroke-width="5"/>
+  <path d="M140 140h190v185H140Z" fill="#142d3c" stroke="#759497" stroke-width="9"/><path d="M235 145v175m-90-90h180" stroke="#7a9595" stroke-width="7"/>
+  <path d="M270 790V600h700M495 600V360m280 240V350" stroke="#6c8585" stroke-width="28" opacity=".5"/>
+  <g stroke="#a1ae97" stroke-width="5">
+    <path d="M175 465h190v95H175Z" fill="#647565"/><path d="M185 560v40m170-40v40"/>
+    <path d="m208 450 60 10 58-10v58l-58 10-60-10Z" fill="#d1c7a6"/><path d="M268 462v52m-48-43 36 6m22 0 35-6m-93 20 36 6m22 0 35-6" stroke="#7d8d7d" stroke-width="3"/>
+    <path d="M415 145h160v182H415Z" fill="#3a5358"/><path d="M415 205h160m-160 60h160m-110-120v182m55-182v182"/>
+    <path d="M430 165h25v25h-25Zm53 54h25v27h-25Zm53 57h25v26h-25Z" fill="#c7bb94"/>
+    <path d="M675 160h200v153H675Z" fill="#334c53"/><path d="M700 245h150" stroke="#b5a576"/>
+    <circle cx="709" cy="245" r="10" fill="#d7ca91"/><circle cx="771" cy="245" r="10" fill="#d7ca91"/><circle cx="836" cy="245" r="10" fill="#d7ca91"/>
+    <path d="M705 187h45v32h-45Zm82 5h53v26h-53Z" fill="#c3bfa2"/>
+    <path d="M880 465h190v95H880Z" fill="#647565"/><path d="M890 560v40m170-40v40"/>
+    <path d="m917 443 80-13 15 70-80 13Z" fill="#c3bfa2"/><path d="m932 457 38-6m-35 19 48-8m-45 23 35-6" stroke="#677e78" stroke-width="3"/>
+    <circle cx="1035" cy="472" r="23" fill="#3b5760"/><path d="m1020 490-18 21" stroke-width="10"/>
+  </g>
+  <path d="M180 674h95v60h-95Zm720-40h120v68H900Z" fill="#405d62" stroke="#82988a" stroke-width="5"/>
+  <path d="M375 125v70m0 0-25 40h50Zm675-20v70m0 0-25 40h50Z" fill="#d2bc80" stroke="#a0ab90" stroke-width="5"/>
+</svg>

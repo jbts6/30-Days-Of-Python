@@ -15,15 +15,21 @@ export function explainFailure(result, chapter = 'camp') {
     const key = output.match(/KeyError: ([^\r\n]+)/)?.[1]?.slice(0, 60) || '这个名称';
     explanation = "字典里没有键 " + key + "。对照上方字典中的键；用变量作为键时，不要给变量名加引号。";
   } else if (output.includes("IndentationError")) {
-    explanation = "冒号后属于同一语句块的代码需要缩进，if、for、while 都一样。下一行开头用四个空格，或在这里按 Tab。";
+    explanation = "冒号后属于同一语句块的代码需要缩进，条件、循环、函数和类都一样。下一行开头用四个空格，或在这里按 Tab。";
   } else if (output.includes("SyntaxError") && chapter === 'greenhouse') {
     explanation = "检查 if 条件和 else 的末尾是否有英文冒号 :，下一行是否缩进四个空格。";
   } else if (output.includes("SyntaxError") && ['waterway', 'supply'].includes(chapter)) {
     explanation = "检查英文括号、引号和冒号是否配对；for 或 while 的末尾要有冒号，循环里的语句要缩进。";
   } else if (output.includes("SyntaxError")) {
-    explanation = "符号好像没配对。检查英文括号 ( ) 和两端引号。";
+    explanation = "检查英文括号和引号是否配对；def、class、with、try等语句末尾需要冒号，内部代码需要缩进。";
+  } else if (output.includes("FileNotFoundError")) {
+    explanation = "找不到这个文件。直接使用上方提供的路径变量，并核对大小写；路径是位置，不是记录内容。";
+  } else if (output.includes("JSONDecodeError")) {
+    explanation = "这段文字不是完整的JSON。核对引号和括号；如果本关要求处理损坏记录，请在try/except里捕获JSONDecodeError。";
+  } else if (output.includes("AttributeError")) {
+    explanation = "这个对象没有你调用的属性或方法。检查名称和对象类型；使用self保存的属性，需要通过对象读取。";
   } else if (output.includes("TypeError")) {
-    explanation = "这两种内容暂时不能这样放在一起。检查数字和带引号的文字有没有混用。";
+    explanation = output.includes('NoneType') ? "这里收到的是None。函数需要用return交回结果，print只会显示内容。" : "这两种内容暂时不能这样放在一起。检查数字、文字和函数参数是否匹配。";
   } else if (output.includes("ZeroDivisionError")) {
     explanation = "数字不能除以 0。换一个除数再试试。";
   }

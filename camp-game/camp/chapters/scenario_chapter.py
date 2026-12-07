@@ -5,15 +5,23 @@ from copy import deepcopy
 class ScenarioChapter:
     """用公开场景检查同一段程序，保存可复核的完成证明。"""
 
+    @property
+    def scenario_count(self):
+        """同章采用相同数量的公开条件，旧章仍保持三组。"""
+        counts = {len(lesson["scenarios"]) for lesson in self.lessons.values()}
+        if len(counts) != 1 or not 3 <= next(iter(counts)) <= 7:
+            raise ValueError("每章应声明相同数量的3至7组公开条件。")
+        return next(iter(counts))
+
     def initial_state(self):
         """创建本章的条件选择，不能改变玩家代码。"""
         return {"scenario": 0, "revision": 0}
 
     def validate_state(self, state):
-        """只接受现有三个现场条件与有界版本号。"""
+        """只接受本章声明的公开条件与有界版本号。"""
         if not isinstance(state, dict) or set(state) != {"scenario", "revision"}:
             raise ValueError("现场条件不完整。")
-        if type(state["scenario"]) is not int or not 0 <= state["scenario"] < 3:
+        if type(state["scenario"]) is not int or not 0 <= state["scenario"] < self.scenario_count:
             raise ValueError("请选择现场列出的条件。")
         if type(state["revision"]) is not int or not 0 <= state["revision"] <= 2**53 - 1:
             raise ValueError("现场条件版本不正确。")
@@ -54,6 +62,10 @@ class ScenarioChapter:
         """默认精确匹配文字；数值课程可声明等值表示。"""
         return actual == expected
 
+    def check_output(self, target, values, actual, expected):
+        """保留旧比较接口；算法可结合该组输入核验真实过程。"""
+        return self.output_matches(target, actual, expected)
+
     def run(self, runner, lesson, code, state, cancel):
         """逐组执行并核对真实输出，每组输入独立。"""
         experiment = self.before_run(lesson, code, state)
@@ -62,7 +74,7 @@ class ScenarioChapter:
         for values, actual in zip(cases, result.cases):
             expected = self.expected_output(lesson, values)
             experiment["checks"].append({"inputs": values, "expected": expected,
-                "actual": actual.stdout.strip(), "passed": actual.status == "succeeded" and self.output_matches(lesson, actual.stdout.strip(), expected)})
+                "actual": actual.stdout.strip(), "passed": actual.status == "succeeded" and self.check_output(lesson, values, actual.stdout.strip(), expected)})
         experiment["passed"] = (result.status == "succeeded" and len(result.cases) == len(cases)
             and not experiment["rule_message"] and all(check["passed"] for check in experiment["checks"]))
         return result, experiment
@@ -90,7 +102,7 @@ class ScenarioChapter:
             expected = self.expected_output(lesson, values)
             if not isinstance(check, dict) or set(check) != {"inputs", "expected", "actual", "passed"}:
                 raise ValueError("运行检查记录不完整。")
-            if check["inputs"] != values or check["expected"] != expected or not self.output_matches(lesson, check["actual"], expected) or check["passed"] is not True:
+            if check["inputs"] != values or check["expected"] != expected or not self.check_output(lesson, values, check["actual"], expected) or check["passed"] is not True:
                 raise ValueError("运行检查与当前现场条件不符。")
         if proof["output"] != checks[0]["actual"]:
             raise ValueError("当前输出与检查记录不符。")

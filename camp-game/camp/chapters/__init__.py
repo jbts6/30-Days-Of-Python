@@ -12,6 +12,18 @@ from .services_chapter import ServicesChapter
 from .valley_chapter import ValleyChapter
 from .route_records_chapter import RouteRecordsChapter
 from .classification_chapter import ClassificationChapter
+from .basics_return_chapter import BasicsReturnChapter
+from .measurements_chapter import MeasurementsChapter
+from .patrol_tools_chapter import PatrolToolsChapter
+from .decisions_chapter import DecisionsChapter
+from .scheduling_chapter import SchedulingChapter
+from .linear_search_chapter import LinearSearchChapter
+from .bubble_step_chapter import BubbleStepChapter
+from .bubble_sort_chapter import BubbleSortChapter
+from .selection_sort_chapter import SelectionSortChapter
+from .insertion_sort_chapter import InsertionSortChapter
+from .binary_window_chapter import BinaryWindowChapter
+from .binary_search_chapter import BinarySearchChapter
 
 CHAPTERS = {chapter.id: chapter for chapter in (
     CampChapter(), GreenhouseChapter(), WaterwayChapter(), SupplyChapter(), WorkshopChapter(),
@@ -19,6 +31,18 @@ CHAPTERS = {chapter.id: chapter for chapter in (
     ValleyChapter(),
     RouteRecordsChapter(),
     ClassificationChapter(),
+    BasicsReturnChapter(),
+    MeasurementsChapter(),
+    DecisionsChapter(),
+    SchedulingChapter(),
+    PatrolToolsChapter(),
+    LinearSearchChapter(),
+    BubbleStepChapter(),
+    BubbleSortChapter(),
+    SelectionSortChapter(),
+    InsertionSortChapter(),
+    BinaryWindowChapter(),
+    BinarySearchChapter(),
 )}
 
 

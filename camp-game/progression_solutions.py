@@ -1,0 +1,48 @@
+"""仅用于真实执行验收，不下发玩家。"""
+import json
+
+SOLUTIONS = json.loads(r'''
+{
+  "type_desk": "# 先读铭牌，再决定用什么工具\nprint(type(value))\nprint(type(items))",
+  "cast_labels": "print(int(count_text))\nprint(float(weight_text))",
+  "truth_labels": "print(str(count))\nprint(bool(items))",
+  "share_measure": "print(round(total / people, 2))",
+  "crate_divide": "print(total // size)\nprint(total % size)",
+  "power_check": "print(base ** exponent)\nprint(abs(offset))",
+  "charge_update": "charge += gain\ncharge *= multiplier\nprint(charge)",
+  "daily_total": "print(sum(readings))\nprint(max(readings) - min(readings))",
+  "weather_branch": "if temperature < 0:\n    print(\"结冰\")\nelif temperature < 20:\n    print(\"凉爽\")\nelse:\n    print(\"温暖\")",
+  "gate_logic": "if ready and not raining:\n    print(\"出发\")\nelse:\n    print(\"等待\")",
+  "warning_logic": "if smoke or alarm:\n    print(\"巡检\")\nelse:\n    print(\"安静\")",
+  "route_choice": "if raining:\n    if covered:\n        print(\"室内\")\n    else:\n        print(\"等待\")\nelse:\n    print(\"山路\")\nprint(\"够用\" if fuel >= 5 else \"补给\")",
+  "index_route": "for i in range(len(items)):\n    print(i, items[i])",
+  "paired_route": "for number, (name, count) in enumerate(zip(names, counts), 1):\n    print(number, name, count)",
+  "skip_stops": "for stop in stops:\n    if stop == 0:\n        pass\n    if stop <= 0:\n        continue\n    print(stop)",
+  "first_marker": "for i in range(len(items)):\n    if items[i] == wanted:\n        print(i)\n        break\nelse:\n    print(-1)",
+  "grid_patrol": "for row in range(rows):\n    for column in range(columns):\n        print(f\"{row}:{column}\")",
+  "swap_posts": "work = list(items)\nwork[a], work[b] = work[b], work[a]\nprint(work)\nprint(items)",
+  "rescue_return": "def first_ready(values, limit):\n    for value in values:\n        if value >= limit:\n            return value\n    return -1\nprint(first_ready(items, threshold))",
+  "compare_first": "if len(items) > 0:\n    print(items[0] == wanted)\nelse:\n    print(False)",
+  "linear_position": "def find(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\nprint(find(items, wanted))",
+  "linear_cost": "def find(values, target):\n    steps = 0\n    for i in range(len(values)):\n        steps += 1\n        if values[i] == target:\n            return i, steps\n    return -1, steps\nposition, count = find(items, wanted)\nprint(position)\nprint(count)",
+  "adjacent_swap": "work = list(items)\nif len(work) > 1 and work[0] > work[1]:\n    work[0], work[1] = work[1], work[0]\nprint(work)",
+  "bubble_pass": "work = list(items)\nfor i in range(len(work) - 1):\n    if work[i] > work[i + 1]:\n        work[i], work[i + 1] = work[i + 1], work[i]\nprint(work)",
+  "bubble_peak": "work = list(items)\nfor i in range(len(work) - 1):\n    if work[i] > work[i + 1]:\n        work[i], work[i + 1] = work[i + 1], work[i]\nprint(work)\nprint(work[-1] if work else None)",
+  "bubble_rounds": "work = list(items)\nfor end in range(len(work) - 1, 0, -1):\n    for i in range(end):\n        if work[i] > work[i + 1]:\n            work[i], work[i + 1] = work[i + 1], work[i]\n    print(work)\nprint(work)",
+  "bubble_stop": "work = list(items)\nfor end in range(len(work) - 1, 0, -1):\n    changed = False\n    for i in range(end):\n        if work[i] > work[i + 1]:\n            work[i], work[i + 1] = work[i + 1], work[i]\n            changed = True\n    print(work)\n    if not changed:\n        break\nprint(work)",
+  "bubble_count": "work = list(items)\ncomparisons = 0\nfor end in range(len(work) - 1, 0, -1):\n    for i in range(end):\n        comparisons += 1\n        if work[i] > work[i + 1]:\n            work[i], work[i + 1] = work[i + 1], work[i]\n    print(work)\nprint(work)\nprint(comparisons)",
+  "minimum_position": "best = -1\nfor i in range(len(items)):\n    if best == -1 or items[i] < items[best]:\n        best = i\nprint(best)",
+  "selection_place": "work = list(items)\nif work:\n    best = 0\n    for i in range(1, len(work)):\n        if work[i] < work[best]:\n            best = i\n    work[0], work[best] = work[best], work[0]\nprint(work)",
+  "selection_rounds": "work = list(items)\nfor start in range(len(work) - 1):\n    best = start\n    for i in range(start + 1, len(work)):\n        if work[i] < work[best]:\n            best = i\n    work[start], work[best] = work[best], work[start]\n    print(work)\nprint(work)",
+  "prefix_insert": "work = list(items)\nif len(work) > 1:\n    key = work[1]\n    j = 0\n    while j >= 0 and work[j] > key:\n        work[j + 1] = work[j]\n        j -= 1\n    work[j + 1] = key\nprint(work)",
+  "shift_gap": "work = list(items)\nif len(work) > 1:\n    key = work[-1]\n    j = len(work) - 2\n    while j >= 0 and work[j] > key:\n        work[j + 1] = work[j]\n        j -= 1\n    work[j + 1] = key\nprint(work)",
+  "insertion_rounds": "work = list(items)\nfor i in range(1, len(work)):\n    key = work[i]\n    j = i - 1\n    while j >= 0 and work[j] > key:\n        work[j + 1] = work[j]\n        j -= 1\n    work[j + 1] = key\n    print(work)\nprint(work)",
+  "insertion_transfer": "work = list(items)\nfor i in range(1, len(work)):\n    key = work[i]\n    j = i - 1\n    while j >= 0 and work[j] > key:\n        work[j + 1] = work[j]\n        j -= 1\n    work[j + 1] = key\n    print(work)\nprint(work)",
+  "sorted_gate": "ordered = True\nfor i in range(len(items) - 1):\n    if items[i] > items[i + 1]:\n        ordered = False\n        break\nprint(ordered)",
+  "middle_window": "left = 0\nright = len(items) - 1\nif left <= right:\n    mid = (left + right) // 2\n    print(left, mid, right)\nelse:\n    print(\"空区间\")",
+  "halve_window": "left = 0\nright = len(items) - 1\nif left <= right:\n    mid = (left + right) // 2\n    if items[mid] < wanted:\n        left = mid + 1\n    elif items[mid] > wanted:\n        right = mid - 1\nprint(left, right)",
+  "binary_trace": "def search(values, target):\n    left = 0\n    right = len(values) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        print(left, mid, right)\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\nprint(search(items, wanted))",
+  "binary_edges": "def search(values, target):\n    left = 0\n    right = len(values) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        print(left, mid, right)\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\nprint(search(items, wanted))",
+  "binary_cost": "def binary(values, target):\n    left, right, steps = 0, len(values) - 1, 0\n    while left <= right:\n        mid = (left + right) // 2\n        print(left, mid, right)\n        steps += 1\n        if values[mid] == target:\n            return mid, steps\n        if values[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1, steps\ndef linear_steps(values, target):\n    steps = 0\n    for value in values:\n        steps += 1\n        if value == target:\n            return steps\n    return steps\nposition, count = binary(items, wanted)\nprint(position)\nprint(linear_steps(items, wanted))\nprint(count)"
+}
+''')

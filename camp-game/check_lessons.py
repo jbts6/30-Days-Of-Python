@@ -10,6 +10,7 @@ from camp.runner import DockerRunner
 from camp.chapters.forest_content import BATTLE_SEED
 from camp.chapters.services_content import GUIDE_SEED
 from container_solutions import SOLUTIONS as CONTAINER_SOLUTIONS
+from progression_solutions import SOLUTIONS as PROGRESSION_SOLUTIONS
 
 SOLUTIONS = {
     "robot": 'print("小灯，一起出发吧")',
@@ -54,6 +55,7 @@ SOLUTIONS = {
 
 
 SOLUTIONS.update(CONTAINER_SOLUTIONS)
+SOLUTIONS.update(PROGRESSION_SOLUTIONS)
 
 def check_program(runner, target, code, require_success=True):
     """返回真实执行后的目标判断和原因。"""

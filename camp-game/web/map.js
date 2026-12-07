@@ -15,6 +15,8 @@ export class CampMap {
     this.input = new MapInput($('map-stage'), this.camera, this.walker);
     this.chapter = null;
     this.lastHotspot = null;
+    this.travelObserver = new ResizeObserver(() => this.revealChapter());
+    this.travelObserver.observe($('chapter-travel'));
   }
   visit(id) {
     if (!this.save) return toast('正在连接营地，请稍等。');
@@ -89,12 +91,25 @@ export class CampMap {
   }
   renderTravel(current) {
     const open = Object.values(chapters).filter(chapter => chapterTarget(chapter, this.save, this.catalog));
+    const travelKey = chapterFor(current).id + ':' + open.map(chapter => chapter.id).join(',');
+    if (this.travelKey === travelKey) return;
+    this.travelKey = travelKey;
     $('chapter-travel').replaceChildren(...open.map(chapter => {
       const choice = button(chapter.number + ' · ' + chapter.title, 'chapter-destination', () => this.visit(chapter.id));
       choice.setAttribute('aria-current', String(chapterFor(current).id === chapter.id));
       return choice;
     }));
     $('chapter-travel').hidden = open.length < 2;
+    this.revealChapter();
+  }
+  revealChapter() {
+    requestAnimationFrame(() => {
+      const nav = $('chapter-travel'), selected = nav.querySelector('[aria-current="true"]');
+      if (!selected) return;
+      const box = nav.getBoundingClientRect(), choice = selected.getBoundingClientRect();
+      if (choice.right > box.right) nav.scrollLeft += choice.right - box.right;
+      else if (choice.left < box.left) nav.scrollLeft += choice.left - box.left;
+    });
   }
   showStep(value) {
     this.replayResolve?.();

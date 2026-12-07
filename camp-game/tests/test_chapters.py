@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from camp.progress import initial_save
+from camp.chapters import CHAPTERS
 from camp.save_schema import validate_save
 
 
@@ -28,7 +29,7 @@ class ChapterMigrationTests(unittest.TestCase):
 
     def test_new_save_has_independent_registered_states(self):
         left, right = initial_save(), initial_save()
-        self.assertEqual(set(left["chapters"]), {"camp", "greenhouse", "waterway", "supply"})
+        self.assertEqual(set(left["chapters"]), set(CHAPTERS))
         left["chapters"]["greenhouse"]["water_level"] = 1
         self.assertEqual(right["chapters"]["greenhouse"]["water_level"], 50)
 

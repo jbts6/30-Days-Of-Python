@@ -3,8 +3,9 @@ from .camp_chapter import CampChapter
 from .greenhouse_chapter import GreenhouseChapter
 from .waterway_chapter import WaterwayChapter
 from .supply_chapter import SupplyChapter
+from .workshop_chapter import WorkshopChapter
 
-CHAPTERS = {chapter.id: chapter for chapter in (CampChapter(), GreenhouseChapter(), WaterwayChapter(), SupplyChapter())}
+CHAPTERS = {chapter.id: chapter for chapter in (CampChapter(), GreenhouseChapter(), WaterwayChapter(), SupplyChapter(), WorkshopChapter())}
 
 
 def chapter_of(target):

@@ -203,3 +203,10 @@ python "camp-game/check_runner.py" --docker
 - 展开三级提示、语法错误、正确输出、长代码与长输出、独立滚动、关闭面板和跨章返回定向验收通过，无浏览器脚本错误。未重跑后端全量测试。
 - 证据：`.test-artifacts/layout-alignment-evidence.json`、`layout-alignment-lessons-evidence.json`和`layout-alignment-*.png`。蓄水池补查首轮测试未切到第三章，修正隔离测试导航后全部通过，产品无需修正。
 - 经验：代码与输出同屏可见还不足以保证易读；并列编辑布局必须验证两者的顶边和高度，覆盖2K视口，不只检查底边没有越界。
+
+### 第五章维修工坊（2026-12-07）
+
+- 四工位逐步学习函数调用、参数、返回值和math模块；三组条件在运行前公开，可切换当前现场并保留草稿，重复调用和返回值均有针对性反馈。独立工坊地图以工具指示灯与输入→工具→真实输出连接展示结果。
+- 5项规则/条件/证明测试、2项旧档迁移测试、10项前端地图测试通过；四关种子均需修改，真实Docker补全全部通过。隔离浏览器完成18项累计进度，旧14关草稿不变，三级提示、条件失效、现场激活与刷新通过，无脚本错误。
+- 三桌面视口代码和输出顶边差1px，运行按钮可见；单行章节导航随宽度自动露出当前章。未运行后端全量套件。证据：`.test-artifacts/workshop-unit.log`、`workshop-real.log`、`workshop-chapter-evidence.json`、`workshop-desktop-evidence.json`。
+- 浏览器初次断言遗漏print尾部换行，按存档证明的strip语义修正测试；导航截图发现面板展开后当前章藏在滚动区外，补ResizeObserver后定向复验通过。

@@ -1,8 +1,8 @@
 /* 每张地图保留统一操作，场景构图和节奏由章节决定。 */
 .game .world [hidden] { display: none !important; }
-.chapter-travel { display: flex !important; gap: 8px; margin: 0 30px 18px; flex-wrap: wrap; }
+.chapter-travel { display: flex !important; gap: 8px; margin: 0 30px 18px; padding-bottom: 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #4e6d62 transparent; }
 .chapter-travel[hidden] { display: none !important; }
-.chapter-destination { color: var(--muted); background: #0f292a80; border: 1px solid var(--border); border-radius: 6px; padding: 9px 14px; min-height: 44px; font-size: 14px; }
+.chapter-destination { flex-shrink: 0; color: var(--muted); background: #0f292a80; border: 1px solid var(--border); border-radius: 6px; padding: 9px 14px; min-height: 44px; font-size: 14px; }
 .chapter-destination[aria-current="true"] { color: var(--accent); border-color: var(--accent); background: #3c4932; }
 .chapter-destination:hover { color: var(--text); border-color: var(--muted); }
 .map-effects { position: absolute; inset: 0; width: 1200px; height: 900px; pointer-events: none; z-index: 1; }

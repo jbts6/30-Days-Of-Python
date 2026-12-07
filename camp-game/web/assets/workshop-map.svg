@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs><linearGradient id="floor" x2="1" y2="1"><stop stop-color="#4b594c"/><stop offset="1" stop-color="#263e3b"/></linearGradient><radialGradient id="lamp"><stop stop-color="#efd28c" stop-opacity=".35"/><stop offset="1" stop-color="#d4ad60" stop-opacity="0"/></radialGradient></defs>
+  <path d="M120 165 600 85l490 80v610l-490 55-480-65Z" fill="url(#floor)" stroke="#53695a" stroke-width="9"/>
+  <path d="m120 165 480 70 490-70M600 235v595" stroke="#71806a" stroke-opacity=".35" stroke-width="6"/>
+  <path d="M140 170v-35l460-80 470 80v35l-470-70Z" fill="#7c7150"/>
+  <path d="M155 320h895M155 505h895M155 695h895" stroke="#1b3331" stroke-width="5" opacity=".35"/>
+  <path d="M270 800V590h700V370M500 590V370" stroke="#a8a27b" stroke-width="28" opacity=".5"/>
+  <path d="M245 205v120h255V160m0 0h470v105M735 200v190" stroke="#c2945c" stroke-width="12"/>
+  <path d="M245 205v120h255V160m0 0h470v105M735 200v190" stroke="#f1ce8b" stroke-width="3"/>
+  <ellipse cx="270" cy="410" rx="180" ry="150" fill="url(#lamp)"/><ellipse cx="730" cy="410" rx="180" ry="150" fill="url(#lamp)"/>
+  <g stroke="#b7aa7a" stroke-width="6">
+    <path d="M170 455h200v105H170Z" fill="#5c6552"/><path d="M180 560v40m180-40v40"/><path d="m170 455 35-35h140l25 35Z" fill="#9d8c60"/>
+    <rect x="213" y="444" width="107" height="64" rx="10" fill="#263f3d"/><path d="M238 469h23m16 0h23m-63 22h64" stroke="#d7ce94"/>
+    <path d="M418 200v140h164V200m-164 30h164m-164 70h164" stroke="#9ca88b"/><path d="m452 240 14 14-14 35m75-47 14 14-14 35" stroke="#d5c38a" stroke-width="12"/>
+    <path d="M630 455h200v105H630Z" fill="#5c6552"/><path d="M640 560v40m180-40v40"/><path d="m630 455 30-35h140l30 35Z" fill="#9d8c60"/>
+    <path d="M730 460v-86m-65 30h130m-130 0-20 38h40Zm130 0-20 38h40Z" fill="#6e8066"/>
+    <path d="M885 245h170v100H885Z" fill="#485d50"/><path d="M910 270h126m-126 25h126" stroke="#d6d0a5"/><path d="M924 258v25m27-25v15m27-15v25m27-25v15" stroke="#d6d0a5" stroke-width="4"/>
+  </g>
+  <path d="M180 720h140v80H180Z" fill="#445d4d" stroke="#9ca884" stroke-width="5"/><path d="M210 740h80m-80 20h80" stroke="#bdba89" stroke-width="5"/>
+  <path d="M1040 490v210m-35-145h70m-70 50h70m-70 50h70" stroke="#7d8364" stroke-width="9"/>
+</svg>

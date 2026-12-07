@@ -21,6 +21,11 @@ export const chapters = {
     id: 'supply', number: '第四章', title: '给旅人留一份补给', ids: ['parcel_label', 'stockroom', 'packing', 'handover'],
     experiment: true, editorLabel: '核对补给', help: '变量已在上方提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前补给条件下的真实输出',
   },
+  workshop: {
+    controller: () => import('./workshop.js'),
+    id: 'workshop', number: '第五章', title: '小灯的维修工坊', ids: ['routine', 'calibration', 'parts_cost', 'measuring'],
+    experiment: true, editorLabel: '制作维修工具', help: '定义和调用是两步。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '工具的真实输出',
+  },
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */

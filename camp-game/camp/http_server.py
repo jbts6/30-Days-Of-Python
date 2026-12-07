@@ -23,15 +23,17 @@ STATIC_TYPES = {
         "chapters/registry", "chapters/controllers", "chapters/greenhouse", "chapters/maps",
         "chapters/waterway", "chapters/waterway-replay",
         "chapters/supply", "chapters/supply-data", "chapters/supply-scene", "chapters/supply-map",
+        "chapters/scenario-lab", "chapters/workshop", "chapters/workshop-map",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
-        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply",
+        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios",
     ]},
     "assets/camp.svg": "image/svg+xml",
     "assets/greenhouse.svg": "image/svg+xml",
     "assets/greenhouse-map.svg": "image/svg+xml",
     "assets/waterway-map.svg": "image/svg+xml",
     "assets/supply-map.svg": "image/svg+xml",
+    "assets/workshop-map.svg": "image/svg+xml",
 }
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; "

@@ -1,0 +1,23 @@
+/* 后续章节共用操作；地图和现场表现保持各章自己的节奏。 */
+.scenario-controls h3 { margin-bottom: 10px; }
+.scenario-choices { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+.scenario-choice { min-height: 42px; padding: 8px 11px; color: var(--muted); background: var(--surface-deep); border: 1px solid var(--border); border-radius: 6px; font: 13px var(--body-font); }
+.scenario-choice:hover { border-color: var(--accent); color: var(--text); }
+.scenario-choice[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: #414c36; }
+.scenario-choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.scenario-check { display: grid; gap: 7px; padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.scenario-check strong { font: 12px/1.7 var(--code-font); color: var(--text); }
+.scenario-check b { color: var(--success); font-weight: 400; }
+.scenario-check b.error { color: var(--error); }
+.scenario-preview { display: grid; gap: 8px; margin: 8px 26px 0; padding: 12px 0; border-block: 1px solid var(--border); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.scenario-preview strong { color: var(--accent); font-size: 13px; font-weight: 400; }
+.scenario-preview.successful { color: var(--success); }
+.workshop-preview { grid-template-columns: 1fr auto 1fr auto 1.3fr; align-items: center; }
+.workshop-preview > span:last-child { white-space: pre-wrap; }
+.pipeline-arrow { color: var(--accent); font-size: 20px; }
+.game:has(.scenario-preview:not([hidden])) .experiment-setup { grid-template-columns: minmax(0, 1fr); }
+.game.has-panel:has(.scenario-preview:not([hidden])) .map-stage { height: clamp(310px, calc(100dvh - 620px), 540px); }
+.workshop-tool circle { fill: #526156; stroke: #aa9c6f; stroke-width: 5; transition: fill 200ms; }
+.workshop-tool.lit circle { fill: #f4cd83; filter: drop-shadow(0 0 15px #edc778); }
+.map-stage[data-chapter="workshop"] { background: radial-gradient(ellipse at 50% 30%, #aa89533a, #122d3000 75%); }
+@media (prefers-reduced-motion: reduce) { .workshop-tool circle { transition: none; } }

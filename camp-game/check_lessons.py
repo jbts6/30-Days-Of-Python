@@ -4,7 +4,7 @@ import threading
 import uuid
 
 from camp.catalog import LESSONS
-from camp.chapters import chapter_of
+from camp.chapters import CHAPTERS, chapter_of
 from camp.progress import judge
 from camp.runner import DockerRunner
 
@@ -23,6 +23,10 @@ SOLUTIONS = {
     "stockroom": "print(stock[requested_item])",
     "packing": "stock[requested_item] = stock[requested_item] - quantity\nprint(stock[requested_item])",
     "handover": "for item in manifest:\n    print(item, manifest[item])",
+    "routine": 'def inspect_device():\n    print(device_name + "：检查完成")\n\ninspect_device()\ninspect_device()',
+    "calibration": 'def calibrate(part):\n    print(part + "：校准完成")\n\ncalibrate(part_name)\ncalibrate(spare_name)',
+    "parts_cost": 'def parts_needed(count):\n    return count * 2\n\nprint(parts_needed(damaged) + reserve)',
+    "measuring": 'import math\n\nprint(math.ceil(length / segment))',
 }
 
 
@@ -58,7 +62,7 @@ def main():
     """只在显式指定 --docker 时创建本次验收专用容器。"""
     parser = argparse.ArgumentParser(description="营地教学阶梯的真实 Python 验收")
     parser.add_argument("--docker", action="store_true", required=True)
-    parser.add_argument("--chapter", choices=("camp", "greenhouse", "waterway", "supply"))
+    parser.add_argument("--chapter", choices=tuple(CHAPTERS))
     args = parser.parse_args()
     runner = DockerRunner(scope="lesson-check-" + uuid.uuid4().hex)
     try:

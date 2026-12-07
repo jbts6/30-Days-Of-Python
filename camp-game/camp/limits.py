@@ -24,7 +24,7 @@ def validate_source(code):
 
 
 def validate_globals(values):
-    """只允许通过 JSON 信封传入简单传感器值。"""
+    """只允许简单标量、浅列表或浅字典，并复制每组可变输入。"""
     if values is None:
         return {}
     if not isinstance(values, dict):
@@ -34,10 +34,15 @@ def validate_globals(values):
     for name, value in values.items():
         if not isinstance(name, str) or not name.isidentifier():
             raise ValueError("传感器名称必须是有效的 Python 标识符。")
-        entries = value if isinstance(value, list) else [value]
+        if isinstance(value, dict):
+            if any(type(key) is not str or not key or len(key) > 128 for key in value):
+                raise ValueError("字典的键必须是非空短文字。")
+            entries = list(value.values())
+        else:
+            entries = value if isinstance(value, list) else [value]
         if len(entries) > 16 or any(type(item) not in (int, str, bool) or (isinstance(item, str) and len(item) > 128) for item in entries):
-            raise ValueError("输入只能是整数、短文字、布尔值或最多16项的简单列表。")
-    return {name: list(value) if isinstance(value, list) else value for name, value in values.items()}
+            raise ValueError("输入只能是整数、短文字、布尔值或最多16项的浅列表、浅字典。")
+    return {name: value.copy() if isinstance(value, (list, dict)) else value for name, value in values.items()}
 
 
 def validate_cases(cases):

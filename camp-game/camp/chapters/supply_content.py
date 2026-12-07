@@ -1,0 +1,83 @@
+"""补给站的字符串与字典主线。"""
+LESSONS = {
+    "parcel_label": {
+        "id": "parcel_label", "name": "来访便条", "label": "林边补给站", "chapter": 4, "number": "11",
+        "title": "把名字写在包裹上",
+        "description": "水车恢复后，旅人重新走过林间。旧便条的名字两旁多了空格，先把包裹标签整理好。",
+        "clue": "名字中间的空格可能有意义，只去掉首尾的空白。引号能帮助你看清原始内容。",
+        "materials": [], "scaffold": "modify",
+        "seed": 'print("给" + visitor_name + "的补给")',
+        "goal": "整理 visitor_name 首尾的空格，打印“给姓名的补给”，例如“给阿岚的补给”。保留名字中间的空格，换一张便条仍能使用。",
+        "syntax": [
+            {"code": 'message = "  早上好  "', "text": "引号中的空格也是字符串的一部分，拼接时会保留。"},
+            {"code": "message.strip()", "text": "strip 返回去掉首尾空白的新字符串，不会删除中间的空格。括号表示调用这个方法。"},
+        ],
+        "hints": [
+            "先运行看看：标签的“给”和名字之间为什么隔了一段？看输入的引号里面，哪些空格不属于名字？",
+            "字符串.strip() 会返回去掉首尾空白的新文字。把整理后的文字用于拼接；单独调用它不会改变原变量。",
+            '另一张告示：\nmessage = "  早上好  "\nprint("【" + message.strip() + "】")\n显示“【早上好】”。对照你这里的姓名与标签格式，自己修改。',
+        ],
+        "activate": "挂好包裹标签", "done": "姓名清晰地写在包裹上。接下来去货架，看看旅人需要的物资还有多少。",
+        "concept": "你学会了：整理字符串首尾空白，再把新文字用于拼接", "reference": "Chinese/04_strings.md", "reference_title": "第 4 天 · 字符串",
+    },
+    "stockroom": {
+        "id": "stockroom", "name": "物资货架", "label": "林边补给站", "chapter": 4, "number": "12",
+        "title": "按名称找到那格物资",
+        "description": "货架按用品名称登记数量。旅人换一种用品时，查询也应跟着换。",
+        "clue": "列表用位置编号找一项，字典用名称这样的“键”找对应的“值”。这里的键是用品名，值是库存数。",
+        "materials": [], "scaffold": "modify",
+        "seed": 'print(stock["干粮"])',
+        "goal": "stock 保存各用品的库存，requested_item 保存这次要找的用品名称。用后者从库存字典中取出数量并打印，不固定查询“干粮”。",
+        "syntax": [
+            {"code": 'seats = {"窗边": 4, "门边": 2}', "text": "大括号表示字典，每项用 键: 值 配对。这里“窗边”对应数量 4。"},
+            {"code": "seats[area]", "text": "area 保存要找的名称，用它作为键取得对应值；键不是列表里的位置编号。"},
+        ],
+        "hints": [
+            "先点另一种用品。stock 是整张库存表，requested_item 是当前用品名称；初始代码固定查“干粮”，会跟着变化吗？",
+            "字典名[键] 取出对应值。键可以是固定文字，也可以是存放文字的变量。变量名不要放进引号。",
+            '另一张座位表：\nseats = {"窗边": 4, "门边": 2}\narea = "门边"\nprint(seats[area])\n它会显示 2。你的库存表与查询名称分别由哪个变量提供？',
+        ],
+        "activate": "整理好货架目录", "done": "每种物资都能按名称查到了。把需要的用品带到打包台，试着分出一份。",
+        "concept": "你学会了：字典的键与值，以及用变量查询对应值", "reference": "Chinese/08_dictionaries.md", "reference_title": "第 8 天 · 字典",
+    },
+    "packing": {
+        "id": "packing", "name": "打包台", "label": "林边补给站", "chapter": 4, "number": "13",
+        "title": "装进包裹，也更新货架",
+        "description": "选好用品与份数，在试配包裹里分出物资。程序还要记下货架上剩下多少。",
+        "clue": "算出一个新数不会自动更新字典。要把结果放回同一个键的位置，下次读取才会得到新数量。",
+        "materials": [], "scaffold": "complete",
+        "seed": "# 在打印前，把装包后的余量写回 stock\nprint(stock[requested_item])",
+        "goal": "stock 是库存表，requested_item 是要装包的用品名，quantity 是装入份数。将对应库存减去 quantity，写回字典，再打印更新后的数量。每次试验从原库存重新开始。",
+        "syntax": [
+            {"code": "seats[area] = seats[area] - reserved", "text": "先读右边的原数量并计算，再把新数量写回左边同一个键的位置。"},
+            {"code": "seats[area] -= reserved", "text": "这是“读取、减去、写回”的简写，两种形式都可以。"},
+        ],
+        "hints": [
+            "现在的代码只查看库存。先想清楚：从哪种用品取走多少份，取走之后哪个位置应该改变？",
+            "把 字典[键] 放在等号左边，就能更新对应值。右边先读原值，减去本次份数；然后用现有打印语句查看结果。",
+            '另一张座位表需要留出两席：\nseats = {"窗边": 5}\narea = "窗边"\nreserved = 2\nseats[area] = seats[area] - reserved\nprint(seats[area])\n它会显示 3。把这个过程对应到库存、用品和份数。',
+        ],
+        "activate": "备好试配包裹", "done": "物资进入包裹，货架余量也核对清楚了。最后为整份需求写一张交接清单。",
+        "concept": "你学会了：读取字典条目，计算后写回同一个键", "reference": "Chinese/08_dictionaries.md", "reference_title": "第 8 天 · 字典",
+    },
+    "handover": {
+        "id": "handover", "name": "交接柜", "label": "林边补给站", "chapter": 4, "number": "14",
+        "title": "逐项核对整份清单",
+        "description": "有的旅人需要饮水和干粮，有的还需要绷带。用一段程序核对任意一份需求，再把包裹留在柜台。",
+        "clue": "for 遍历字典时，每轮得到一个键。用当前键回到字典，就能取出这一项的份数。",
+        "materials": [], "scaffold": "write",
+        "seed": "# 按 manifest 的顺序逐项核对：每行显示用品名称和份数",
+        "goal": "manifest 是这份包裹的需求字典。用 for 逐项打印用品名称与对应份数，中间一个空格，每项占一行，顺序与输入一致。例如“饮水 2”。清单的种类和份数变化后仍能工作。",
+        "syntax": [
+            {"code": "for area in seats:", "text": "遍历字典时，area 依次取得每个键；再用这个键查询对应的值。"},
+            {"code": "print(area, seats[area])", "text": "print 可以接收多个值，用逗号分开；输出时默认在它们之间加一个空格。循环内的语句要缩进。"},
+        ],
+        "hints": [
+            "这份清单每项都需要查看。回想巡渠时的 for：这次每轮取到的是用品名称，份数要去哪里找？",
+            "for 当前键 in 字典 会逐个给出名称。缩进里，用同一个键查出份数，再用 print(名称, 份数) 显示这一行。",
+            '另一张座位表这样逐项查看：\nfor area in seats:\n    print(area, seats[area])\narea 每轮是一个区域名称。你的字典叫什么，怎样用当前用品名取出份数？',
+        ],
+        "activate": "开放补给站", "done": "补给站开放了。柜台留下一份包裹和来访者的便条：“谢谢，前面的山路又能走了。”小灯也记下了下一站的维修清单。",
+        "concept": "你学会了：遍历字典的键，并读取每一项对应的值", "reference": "Chinese/08_dictionaries.md", "reference_title": "第 8 天 · 字典",
+    },
+}

@@ -19,6 +19,10 @@ SOLUTIONS = {
     "patrol": "for point in checkpoints:\n    print(point)",
     "gates": "for gate in range(1, gate_count + 1):\n    print(gate)",
     "reservoir": "water = initial_water\nwhile water < target_water:\n    water = water + flow\n    print(water)",
+    "parcel_label": 'print("给" + visitor_name.strip() + "的补给")',
+    "stockroom": "print(stock[requested_item])",
+    "packing": "stock[requested_item] = stock[requested_item] - quantity\nprint(stock[requested_item])",
+    "handover": "for item in manifest:\n    print(item, manifest[item])",
 }
 
 
@@ -34,10 +38,12 @@ def check_program(runner, target, code):
     return passed, reason
 
 
-def check_lessons(runner):
+def check_lessons(runner, targets=None):
     """逐关确认种子仍需玩家动手，补全后能通过真实 Python 检查。"""
     failures = []
     for target, solution in SOLUTIONS.items():
+        if targets and target not in targets:
+            continue
         passed, reason = check_program(runner, target, LESSONS[target]["seed"])
         if target != "water" and (passed or not reason):
             failures.append(target + " 的种子不应直接达标，且应说明原因")
@@ -52,10 +58,12 @@ def main():
     """只在显式指定 --docker 时创建本次验收专用容器。"""
     parser = argparse.ArgumentParser(description="营地教学阶梯的真实 Python 验收")
     parser.add_argument("--docker", action="store_true", required=True)
-    parser.parse_args()
+    parser.add_argument("--chapter", choices=("camp", "greenhouse", "waterway", "supply"))
+    args = parser.parse_args()
     runner = DockerRunner(scope="lesson-check-" + uuid.uuid4().hex)
     try:
-        check_lessons(runner)
+        targets = [key for key in SOLUTIONS if chapter_of(key).id == args.chapter] if args.chapter else None
+        check_lessons(runner, targets)
     finally:
         runner.cleanup()
 

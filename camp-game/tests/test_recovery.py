@@ -90,6 +90,7 @@ class RecoveryTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join(2)
+            self.assertFalse(thread.is_alive())
 
 
 if __name__ == "__main__":

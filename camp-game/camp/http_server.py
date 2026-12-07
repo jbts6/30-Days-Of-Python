@@ -20,12 +20,14 @@ STATIC_TYPES = {
     **{name + ".js": "text/javascript; charset=utf-8" for name in [
         "app", "api", "map", "panel", "editor", "settings", "dom",
         "navigation", "camera", "companion", "map-input", "greenhouse", "error-explainer", "reference",
+        "chapters/registry", "chapters/controllers", "chapters/greenhouse", "chapters/maps",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
-        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference",
+        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters",
     ]},
     "assets/camp.svg": "image/svg+xml",
     "assets/greenhouse.svg": "image/svg+xml",
+    "assets/greenhouse-map.svg": "image/svg+xml",
 }
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; "

@@ -37,14 +37,14 @@ def change_conditions(save, action):
     fields = {"type", "target", "water_level", "temperature", "prediction"}
     if set(action) != fields or action["target"] not in GREENHOUSE_TARGETS:
         raise ValueError("请提交完整的温室实验条件。")
-    previous = save["greenhouse"]
+    previous = save["chapters"]["greenhouse"]
     value = {key: action[key] for key in ("water_level", "temperature", "prediction")}
     value["revision"] = previous["revision"]
     validate_conditions(value)
     if value != previous:
         value["revision"] += 1
         validate_conditions(value)
-        save["greenhouse"] = value
+        save["chapters"]["greenhouse"] = value
         for target in GREENHOUSE_TARGETS:
             save["ready"].pop(target, None)
 
@@ -107,9 +107,9 @@ def rule_error(target, code):
 def validate_proof(target, code, state, proof):
     """完整核对待激活证据的实验版本、源码目标和每组公开条件。"""
     validate_conditions(state)
-    if rule_error(target, code) or type(proof.get("experiment_revision")) is not int:
+    if rule_error(target, code) or type(proof.get("state_revision")) is not int:
         raise ValueError("温室代码或实验版本证据不完整。")
-    if proof["experiment_revision"] != state["revision"]:
+    if proof["state_revision"] != state["revision"]:
         raise ValueError("温室实验条件已经改变，请重新运行。")
     if target == "water" and state["prediction"] is not (state["water_level"] < 50):
         raise ValueError("请先完成当前水位的正确预测。")

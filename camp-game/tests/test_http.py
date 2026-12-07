@@ -33,6 +33,7 @@ class HTTPTests(unittest.TestCase):
         self.server.shutdown()
         self.server.server_close()
         self.thread.join(2)
+        self.assertFalse(self.thread.is_alive())
         self.directory.cleanup()
 
     def request(self, method, path, data=None, headers=None):

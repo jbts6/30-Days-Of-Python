@@ -12,8 +12,7 @@ from .limits import SOURCE_BYTES, validate_source
 from .progress import apply_action, apply_run, ensure_open, judge, prepared, source_digest
 from .runner import RunResult
 from .save_schema import validate_save
-from .greenhouse import GREENHOUSE_TARGETS
-from .greenhouse_run import experiment_message, experiment_snapshot, run_experiment
+from .chapters import chapter_of
 
 LOGGER = logging.getLogger(__name__)
 
@@ -31,7 +30,7 @@ class RunRecord:
     status: str = "running"
     result: RunResult | None = None
     stale: bool = False
-    conditions: dict | None = None
+    state_snapshot: dict | None = None
     experiment: dict | None = None
 
 
@@ -55,7 +54,7 @@ class GameService:
             save = self.store.mutate(lambda save: apply_action(save, action))
             if action.get("type") == "select":
                 for record in self.runs.values():
-                    if record.status == "running" and record.lesson in GREENHOUSE_TARGETS and record.lesson != save["selected"]:
+                    if record.status == "running" and record.lesson != save["selected"]:
                         record.stale = True
             return save
 
@@ -98,12 +97,10 @@ class GameService:
             if type(revision) is not int or draft != {"code": code, "revision": revision}:
                 raise ConflictError("代码还没有保存到这个版本，请保存后重新运行。")
             record = RunRecord(uuid.uuid4().hex, lesson, code, revision, save["generation"])
-            if lesson in GREENHOUSE_TARGETS:
-                if lesson == "water" and save["greenhouse"]["prediction"] is None:
-                    raise ValueError("先预测当前水位是否低于 50，选择 True 或 False 再运行。")
-                record.conditions = deepcopy(save["greenhouse"])
-                record.experiment = experiment_snapshot(lesson, code, record.conditions)
-                self.store.mutate(lambda s: {**s, "ready": {k: v for k, v in s["ready"].items() if k != lesson}})
+            chapter = chapter_of(lesson)
+            record.state_snapshot = deepcopy(save["chapters"][chapter.id])
+            record.experiment = chapter.before_run(lesson, code, record.state_snapshot)
+            self.store.mutate(lambda s: {**s, "ready": {k: v for k, v in s["ready"].items() if k != lesson}})
             self.runs = dict(list(self.runs.items())[-15:])
             self.runs[record.run_id] = record
             self.worker = threading.Thread(target=self._execute, args=(record,), daemon=True)
@@ -115,12 +112,9 @@ class GameService:
 
     def _execute(self, record):
         try:
-            if record.conditions is not None:
-                result, record.experiment = run_experiment(
-                    self.runner, record.lesson, record.code, record.conditions, record.cancel,
-                )
-            else:
-                result = self.runner.run(record.code, record.cancel)
+            result, record.experiment = chapter_of(record.lesson).run(
+                self.runner, record.lesson, record.code, record.state_snapshot, record.cancel,
+            )
         except Exception:
             LOGGER.exception("Unexpected execution error for lesson %s", record.lesson)
             result = RunResult("unavailable", message="实验室发生错误，代码草稿仍在，请重试。")
@@ -141,7 +135,7 @@ class GameService:
             or draft["revision"] != record.revision
             or source_digest(draft["code"]) != source_digest(record.code)
             or save["selected"] != record.lesson
-            or (record.conditions is not None and save["greenhouse"] != record.conditions)
+            or (record.state_snapshot is not None and save["chapters"][chapter_of(record.lesson).id] != record.state_snapshot)
         )
 
     def _apply_result(self, record, result):
@@ -159,7 +153,7 @@ class GameService:
             message = "这是先前版本的运行结果，没有改变当前进度。"
         elif result.status == "succeeded":
             if record.experiment is not None:
-                message = experiment_message(record.experiment)
+                message = judge(record.lesson, record.code, result.stdout, record.experiment)[1]
             else:
                 message = ("目标达标了，接下来按下设备开关。" if record.lesson in save["ready"]
                            else judge(record.lesson, record.code, result.stdout)[1])
@@ -173,10 +167,10 @@ class GameService:
             if record is None:
                 raise KeyError("没有找到这次运行。服务可能已重新启动，草稿仍然保留。")
             save = self.store.load()
-            if record.conditions is not None:
+            if record.state_snapshot is not None:
                 record.stale = self._run_is_stale(record, save)
             result = asdict(record.result) if record.result else {"status": "running", "stdout": "", "exit_code": None, "message": "正在运行 Python…"}
-            if record.conditions is not None and record.stale and result["status"] != "cancelled":
+            if record.state_snapshot is not None and record.stale and result["status"] != "cancelled":
                 result["message"] = "这是先前版本的运行结果，没有改变当前进度。"
             response = {**result, "run_id": run_id, "lesson": record.lesson, "stale": record.stale, "save": save}
             if record.experiment is not None:

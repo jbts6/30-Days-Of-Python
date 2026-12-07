@@ -47,12 +47,12 @@ class ContentDriftTests(unittest.TestCase):
         save["inspected"] = ["robot", "toolbox"]
         save["installed"] = ["robot:robot_battery"]
         save["ready"] = {
-            "robot": {"revision": 1, "code_hash": "0" * 64, "output": "一起出发吧，小灯"}
+            "robot": {"revision": 1, "code_hash": "0" * 64, "output": "一起出发吧，小灯", "state_revision": 0, "checks": []}
         }
         save["ready"]["robot"]["code_hash"] = source_digest(code)
         changed = deepcopy(LESSONS["robot"])
         changed["goal"] = "必须输出新的格式。"
-        with patch("camp.save_schema.judge", return_value=(False, "目标已更新")), patch.dict(LESSONS, {"robot": changed}):
+        with patch("camp.chapters.camp_chapter.judge", return_value=(False, "目标已更新")), patch.dict(LESSONS, {"robot": changed}):
             loaded = validate_save(save)
         self.assertNotIn("robot", loaded["ready"])
         self.assertEqual(loaded["drafts"]["robot"]["code"], code)

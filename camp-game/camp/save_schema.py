@@ -4,14 +4,8 @@ from copy import deepcopy
 
 from .catalog import LESSONS, material_map
 from .content import CONTENT_MIGRATIONS, CONTENT_VERSION, RETIRED_SEEDS
-from .greenhouse import (
-    GREENHOUSE_TARGETS,
-    PREREQUISITES,
-    initial_conditions,
-    opened_targets,
-    validate_conditions,
-    validate_proof,
-)
+from .chapters import CHAPTERS, chapter_of, initial_states, opened_targets, prerequisites
+from .save_migrations import check_legacy_state, legacy_proof_fields, upgrade_structure, structure_fields
 from .limits import SOURCE_BYTES
 from .progress import judge, source_digest
 
@@ -19,7 +13,7 @@ FIELDS = {
     "schema_version", "generation", "selected", "inspected", "inventory",
     "installed", "completed", "ready", "hints", "drafts",
 }
-_SCHEMA_VERSIONS = {1, 2}
+_SCHEMA_VERSIONS = {1, 2, 3}
 
 
 def _require(condition, message="存档内容不完整或状态不一致。"):
@@ -38,7 +32,7 @@ def check_structure(save):
     _require(isinstance(save, dict))
     version = save.get("schema_version")
     _require(type(version) is int and version in _SCHEMA_VERSIONS, "暂不支持这个存档版本。")
-    required = FIELDS | ({"greenhouse"} if version == 2 else set())
+    required = FIELDS | structure_fields(version)
     allowed = required | {"content_version"}
     _require(required <= set(save) <= allowed)
     if "content_version" in save:
@@ -51,9 +45,14 @@ def check_structure(save):
     _require(isinstance(save["completed"], list))
     _check_drafts(save["drafts"])
     _check_hints(save["hints"])
-    _check_ready(save["ready"])
-    if version == 2:
-        validate_conditions(save["greenhouse"])
+    _check_ready(save["ready"], version)
+    if version < 3:
+        check_legacy_state(save)
+    else:
+        _require(isinstance(save["chapters"], dict))
+        _require(set(save["chapters"]) <= set(CHAPTERS))
+        for key, state in save["chapters"].items():
+            CHAPTERS[key].validate_state(state)
     return save
 
 
@@ -77,14 +76,15 @@ def _check_hints(hints):
         _require(type(value) is int and value >= 0)
 
 
-def _check_ready(ready):
+def _check_ready(ready, version):
     _require(isinstance(ready, dict))
     for target, proof in ready.items():
         _require(isinstance(target, str) and isinstance(proof, dict))
-        fields = {"revision", "code_hash", "output"}
-        if target in GREENHOUSE_TARGETS:
-            fields |= {"experiment_revision", "checks"}
+        fields = legacy_proof_fields(target) if version < 3 else {"revision", "code_hash", "output", "state_revision", "checks"}
         _require(set(proof) == fields)
+        if version == 3:
+            _require(type(proof["state_revision"]) is int and proof["state_revision"] >= 0)
+            _require(isinstance(proof["checks"], list))
         _require(type(proof["revision"]) is int and proof["revision"] >= 0)
         _require(isinstance(proof["code_hash"], str) and bool(re.fullmatch(r"[a-f0-9]{64}", proof["code_hash"])))
         _require(isinstance(proof["output"], str) and len(proof["output"]) <= 1000)
@@ -92,13 +92,7 @@ def _check_ready(ready):
 
 def upgrade(save):
     """把旧存档升级到当前持久化结构；不读取或写入文件。"""
-    upgraded = deepcopy(save)
-    if upgraded["schema_version"] == 1:
-        upgraded["schema_version"] = 2
-        upgraded["greenhouse"] = initial_conditions()
-        for target in GREENHOUSE_TARGETS:
-            upgraded["drafts"].setdefault(target, {"code": LESSONS[target]["seed"], "revision": 0})
-            upgraded["hints"].setdefault(target, 0)
+    upgraded = upgrade_structure(save)
     upgraded.setdefault("content_version", CONTENT_VERSION)
     while upgraded["content_version"] < CONTENT_VERSION:
         migrate = CONTENT_MIGRATIONS.get(upgraded["content_version"])
@@ -106,7 +100,7 @@ def upgrade(save):
             raise ValueError("存档需要更新，但当前版本没有对应的内容迁移。")
         upgraded = migrate(upgraded)
         upgraded["content_version"] += 1
-    _require(upgraded["schema_version"] == 2, "暂不支持这个存档版本。")
+    _require(upgraded["schema_version"] == 3, "暂不支持这个存档版本。")
     return upgraded
 
 
@@ -114,6 +108,8 @@ def reconcile(save):
     """保留玩家事实，重新计算会随课程内容变化的派生数据。"""
     result = deepcopy(save)
     notes = []
+    for key, state in initial_states().items():
+        result["chapters"].setdefault(key, state)
     lessons = set(LESSONS)
     draft_keys = set(result["drafts"])
     hint_keys = set(result["hints"])
@@ -158,13 +154,12 @@ def _proof_is_current(save, target, proof):
         return False
     if proof.get("code_hash") != source_digest(draft["code"]):
         return False
-    if target in GREENHOUSE_TARGETS:
-        try:
-            validate_proof(target, draft["code"], save["greenhouse"], proof)
-        except (KeyError, TypeError, ValueError):
-            return False
-        return True
-    return judge(target, draft["code"], proof.get("output", ""))[0]
+    try:
+        chapter = chapter_of(target)
+        chapter.validate_proof(target, draft["code"], save["chapters"][chapter.id], proof)
+    except (KeyError, TypeError, ValueError):
+        return False
+    return True
 
 
 def check_relations(save):
@@ -191,7 +186,7 @@ def check_relations(save):
         if target == "robot":
             _require("toolbox" in save["inspected"])
     for target in save["completed"]:
-        _require(set(PREREQUISITES.get(target, ())) <= set(save["completed"]))
+        _require(set(prerequisites().get(target, ())) <= set(save["completed"]))
     _validate_drafts(save, lessons)
     _validate_ready(save, lessons)
     return save
@@ -211,10 +206,7 @@ def _validate_ready(save, lessons):
         draft = save["drafts"][target]
         _require(proof["revision"] == draft["revision"])
         _require(proof["code_hash"] == source_digest(draft["code"]))
-        if target in GREENHOUSE_TARGETS:
-            validate_proof(target, draft["code"], save["greenhouse"], proof)
-        else:
-            _require(judge(target, draft["code"], proof["output"])[0])
+        _require(_proof_is_current(save, target, proof))
 
 
 def validate_save(save):

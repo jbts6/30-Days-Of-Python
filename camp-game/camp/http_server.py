@@ -26,6 +26,7 @@ STATIC_TYPES = {
         "chapters/scenario-lab", "chapters/workshop", "chapters/workshop-map",
         "chapters/archive", "chapters/archive-map",
         "chapters/forest", "chapters/forest-map", "chapters/battle-replay",
+        "chapters/signal", "chapters/signal-map",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
         "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios",
@@ -38,6 +39,7 @@ STATIC_TYPES = {
     "assets/workshop-map.svg": "image/svg+xml",
     "assets/archive-map.svg": "image/svg+xml",
     "assets/forest-map.svg": "image/svg+xml",
+    "assets/signal-map.svg": "image/svg+xml",
 }
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; "

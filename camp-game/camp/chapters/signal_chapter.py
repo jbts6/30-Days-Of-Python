@@ -1,0 +1,43 @@
+"""通讯站只使用公开的离线HTTP课例。"""
+import ast
+from .signal_content import LESSONS, STATIONS
+from .scenario_chapter import ScenarioChapter
+
+
+class SignalChapter(ScenarioChapter):
+    """检查状态、解析、重试和消息顺序，容器仍然无网络。"""
+    id = "signal"
+    title = "来自远方的回声"
+    lessons = LESSONS
+    prerequisites = {"signal_status": ("forest_battle",), "signal_data": ("signal_status",),
+                     "signal_retry": ("signal_data",), "relay_messages": ("signal_retry",)}
+
+    def rule_error(self, target, code):
+        """每关确实发起适配器请求；超时关保留明确的异常分支。"""
+        try:
+            nodes = list(ast.walk(ast.parse(code)))
+        except SyntaxError:
+            return "先修好语法，再查看通讯站的响应。"
+        imports = {a.asname or a.name for n in nodes if isinstance(n, ast.Import) for a in n.names if a.name == "camp_requests"}
+        functions = {a.asname or a.name for n in nodes if isinstance(n, ast.ImportFrom) and n.module == "camp_requests" for a in n.names if a.name == "get"}
+        used = any(isinstance(n, ast.Call) and (isinstance(n.func, ast.Name) and n.func.id in functions or
+            isinstance(n.func, ast.Attribute) and n.func.attr == "get" and isinstance(n.func.value, ast.Name) and n.func.value.id in imports) for n in nodes)
+        if not used:
+            return "使用已预装的camp_requests发起离线请求，再读取真实响应。"
+        if target == "signal_retry" and not any(isinstance(n, ast.ExceptHandler) for n in nodes):
+            return "捕获Timeout后重试一次，不要忽略超时或无限重试。"
+        if target == "relay_messages" and not any(isinstance(n, ast.For) for n in nodes):
+            return "用for依次访问列表里的节点，保留当前清单的顺序。"
+        return ""
+
+    def expected_output(self, target, values):
+        """给出公开节点的固定离线响应。"""
+        if target == "signal_status":
+            return str(404 if values["node_url"].endswith("missing") else 503 if values["node_url"].endswith("busy") else 200)
+        urls = values.get("node_urls", [values.get("node_url")])
+        rows = [STATIONS[url.split("//")[1].split(".")[0]] for url in urls]
+        if target == "signal_data":
+            return str(rows[0]["temperature"])
+        if target == "signal_retry":
+            return rows[0]["message"]
+        return "\n".join(row["station"] + "：" + row["message"] for row in rows)

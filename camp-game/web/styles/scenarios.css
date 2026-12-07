@@ -44,4 +44,11 @@
 .map-stage[data-chapter="forest"] { background: radial-gradient(ellipse at 70% 40%, #bca86430, #163a3600 75%); }
 .hotspot[data-facility="blueprint"], .hotspot[data-facility="field_charge"] { flex-direction: column-reverse; transform: translateX(-50%) scale(var(--label-scale, 1)) translateY(-100%); }
 .hotspot[data-facility="blueprint"] .hotspot-pin, .hotspot[data-facility="field_charge"] .hotspot-pin { margin: 7px 0 0; }
+.signal-preview p { margin: 0; white-space: pre-wrap; }
+.signal-node circle { fill: #344f59; stroke: #7daba9; stroke-width: 6; }
+.signal-node.selected circle { fill: #e0c990; stroke: #e4e0b7; }
+.signal-waves { opacity: .12; stroke-dasharray: 15 15; }
+.signal-received .signal-waves, .signal-restored .signal-waves { opacity: .8; animation: signal-travel 2s linear infinite; }
+@keyframes signal-travel { to { stroke-dashoffset: -60; } }
+.map-stage[data-chapter="signal"] { background: radial-gradient(ellipse at 50% 20%, #6988a14a, #122d3000 75%); }
 @media (prefers-reduced-motion: reduce) { .workshop-tool circle { transition: none; } }

@@ -6,9 +6,10 @@ from .supply_chapter import SupplyChapter
 from .workshop_chapter import WorkshopChapter
 from .archive_chapter import ArchiveChapter
 from .forest_chapter import ForestChapter
+from .signal_chapter import SignalChapter
 
 CHAPTERS = {chapter.id: chapter for chapter in (
-    CampChapter(), GreenhouseChapter(), WaterwayChapter(), SupplyChapter(), WorkshopChapter(), ArchiveChapter(), ForestChapter(),
+    CampChapter(), GreenhouseChapter(), WaterwayChapter(), SupplyChapter(), WorkshopChapter(), ArchiveChapter(), ForestChapter(), SignalChapter(),
 )}
 
 

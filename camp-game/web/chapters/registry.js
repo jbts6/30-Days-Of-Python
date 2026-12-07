@@ -36,6 +36,11 @@ export const chapters = {
     id: 'forest', number: '第七章', title: '巡林伙伴', ids: ['blueprint', 'buddy_battery', 'field_charge', 'forest_battle'],
     experiment: true, editorLabel: '编排巡林伙伴', help: '方法里的self代表当前伙伴。Ctrl / ⌘ + Enter 运行。', outputLabel: '伙伴与回合的真实输出',
   },
+  signal: {
+    controller: () => import('./signal.js'),
+    id: 'signal', number: '第八章', title: '来自远方的回声', ids: ['signal_status', 'signal_data', 'signal_retry', 'relay_messages'],
+    experiment: true, editorLabel: '联络山谷节点', help: 'camp_requests是预装的离线课例适配器。Ctrl / ⌘ + Enter 运行。', outputLabel: '离线请求的真实运行结果',
+  },
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */

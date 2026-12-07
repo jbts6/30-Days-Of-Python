@@ -223,3 +223,9 @@ python "camp-game/check_runner.py" --docker
 - 四关递进类/对象、独立属性、方法与组合回合；独立林地演练场有护盾、反震与障碍，失败不扣资源。回放只解析实际stdout，支持单步、播放/暂停、重置；切换输入或草稿后旧回放失效。
 - 3项对象规则与回合协议测试、四关真实Docker种子/补全通过；隔离浏览器累计26关，旧草稿保持，三桌面尺寸、公开条件失效、三级提示、通关刷新和回合播放通过，无脚本错误。底部两个热点标签向上显示避免在1920×960被裁切，复验通过。
 - 证据：`.test-artifacts/forest-unit.log`、`forest-real.log`、`forest-chapter-evidence.json`、`forest-desktop-evidence.json`。
+
+### 第八章山谷通讯站（2026-12-07）
+
+- 四关覆盖状态码、响应JSON、一次超时重试与多节点顺序汇总。独立山谷通讯站显示请求方向和真实消息，明确标注离线模拟；预装camp_requests仅响应固定.camp地址，无联网实现。
+- 3项适配器/规则测试通过：响应JSON副本独立，首次超时后成功，未知地址拒绝；四关真实Docker种子需修改、补全通过，浏览器累计30关、8组桌面截图、旧草稿和刷新保持，无脚本错误。
+- runtime新增模块后显式重建课程镜像，指纹随模块变化。包管理与虚拟环境见NETWORK_PRACTICE.md，游戏主线不要求联网安装包。证据：`.test-artifacts/signal-unit.log`、`signal-real.log`、`signal-chapter-evidence.json`。

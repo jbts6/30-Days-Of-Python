@@ -36,6 +36,10 @@ SOLUTIONS = {
     "buddy_battery": 'class Scout:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\nlead = Scout(lead_name, lead_energy)\nscout = Scout(scout_name, scout_energy)\nprint(lead.name, lead.energy)\nprint(scout.name, scout.energy)',
     "field_charge": 'class Scout:\n    def __init__(self, energy):\n        self.energy = energy\n    def charge(self, amount):\n        self.energy += amount\npartner = Scout(initial_energy)\npartner.charge(charge_gain)\nprint(partner.energy)',
     "forest_battle": BATTLE_SEED.replace('# 补全攻击对障碍值和护盾的改变', 'self.barrier = max(0, self.barrier - power)\n        self.shield -= retaliation'),
+    "signal_status": 'import camp_requests\nresponse = camp_requests.get(node_url, timeout=1)\nprint(response.status_code)',
+    "signal_data": 'import camp_requests\nresponse = camp_requests.get(node_url, timeout=1)\nprint(response.json()["temperature"])',
+    "signal_retry": 'import camp_requests\ntry:\n    response = camp_requests.get(node_url, timeout=1)\nexcept camp_requests.Timeout:\n    response = camp_requests.get(node_url, timeout=1)\nprint(response.json()["message"])',
+    "relay_messages": 'import camp_requests\nfor url in node_urls:\n    response = camp_requests.get(url, timeout=1)\n    data = response.json()\n    print(data["station"] + "：" + data["message"])',
 }
 
 

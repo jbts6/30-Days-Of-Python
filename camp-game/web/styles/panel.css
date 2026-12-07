@@ -1,5 +1,5 @@
 .task-panel, .results-panel { background: linear-gradient(155deg, #1d3b3d, #173234); border: 1px solid #47615b; border-radius: 16px; padding: 20px 24px; box-shadow: 0 12px 35px #081a1c25; min-width: 0; max-height: calc(100dvh - 152px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4e6d62 transparent; }
-.task-panel:where(:has(#programming:not([hidden]))) { height: calc(100dvh - 152px); display: flex; flex-direction: column; overflow: hidden; }
+.task-panel:where(:has(#programming:not([hidden]))) { height: var(--panel-height); display: flex; flex-direction: column; overflow: hidden; }
 .task-panel:where(:has(#programming:not([hidden]))) > :not(.task-content) { flex-shrink: 0; }
 .task-panel:where(:has(#programming:not([hidden]))) .task-content { flex: 1; min-height: 0; gap: 0; }
 .task-panel:where(:has(#programming:not([hidden]))) .panel-footnote { display: none; }

@@ -195,3 +195,11 @@ python "camp-game/check_runner.py" --docker
 - 真实玩家存档先经SQLite在线备份，再更新原8765服务。重启后已有九项完成、全部旧草稿/版本、提示、各章条件和当前蓄水池位置与预检完全一致；服务提供14项课程，Docker就绪，新增资源逐文件相符。只读打开玩家页面验证第四章仍由蓄水池前置锁定，没有代玩家跳关。
 - 证据：`.test-artifacts/supply-unit.log`、`supply-migration.log`、`supply-ui-evidence.json`、`supply-final-evidence.json`、`supply-final-*.png`、`supply-phase-*.log`、`player-supply-live.json`及更新前后快照。复查课例：`python check_lessons.py --docker --chapter supply`。
 - 经验：字符串清理关要在姓名前后放固定文字，避免stdout裁剪掩盖错误；字典输入与物资状态分别校验，试配副本不写回永久库存；章节错误提示使用章节标识，不能把所有实验关都当作温室；浏览器增减控件验收应等待实际保存数量，而非仅检查启动时的aria-busy。
+
+### 代码与输出垂直对齐（2026-12-07）
+
+- 玩家反馈第三章蓄水池的代码在中列底部、输出在右列顶部，造成对角线往返。代码与真实输出改为共用行高的下部工作区，检查和现场试用移到右列上方；两框高度相同，运行说明仍紧邻输出。2K编程面板最高1000px，减少空白。
+- 分水闸、蓄水池与打包台在1920×960、1920×1080、2560×1440均保持4:3:3；代码正文与输出框顶边仅相差1px边框，两个框及运行按钮同时可见。
+- 展开三级提示、语法错误、正确输出、长代码与长输出、独立滚动、关闭面板和跨章返回定向验收通过，无浏览器脚本错误。未重跑后端全量测试。
+- 证据：`.test-artifacts/layout-alignment-evidence.json`、`layout-alignment-lessons-evidence.json`和`layout-alignment-*.png`。蓄水池补查首轮测试未切到第三章，修正隔离测试导航后全部通过，产品无需修正。
+- 经验：代码与输出同屏可见还不足以保证易读；并列编辑布局必须验证两者的顶边和高度，覆盖2K视口，不只检查底边没有越界。

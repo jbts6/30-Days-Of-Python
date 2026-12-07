@@ -121,23 +121,29 @@
           <div class="editor-workspace">
             <div class="editor-heading"><label for="code-input">试着写一句 Python</label><span class="caption">Python 3.14</span></div>
             <div class="code-editor"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="code-help" wrap="off"></textarea></div>
-            <span id="code-help" class="caption code-help">括号和引号也要保留。Ctrl / ⌘ + Enter 运行。</span>
-            <div class="editor-actions"><button id="run-code" class="button run-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg><span>运行代码</span></button><button id="cancel-run" class="button secondary" hidden>停止运行</button><button id="reset-code" class="text-button">恢复示例</button></div>
+            <div class="editor-footer">
+              <span id="code-help" class="caption code-help">括号和引号也要保留。Ctrl / ⌘ + Enter 运行。</span>
+              <div class="editor-actions"><button id="run-code" class="button run-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg><span>运行代码</span></button><button id="cancel-run" class="button secondary" hidden>停止运行</button><button id="reset-code" class="text-button">恢复示例</button></div>
+            </div>
           </div>
         </section>
       </div>
       <p class="panel-footnote">这里没有倒计时。每一点尝试，都会留下。</p>
     </aside>
     <aside id="results-panel" class="results-panel" aria-labelledby="output-title" hidden>
-      <span class="eyebrow">运行结果</span>
-      <div class="output-heading"><h2 id="output-title">设备屏幕</h2><span id="run-status" class="caption">等待运行</span></div>
-      <div class="results-body" tabindex="0" role="region" aria-label="输出与检查结果">
+      <span class="eyebrow">试运行记录</span>
+      <h2 class="results-summary-heading">检查与现场反馈</h2>
+      <div class="results-body" tabindex="0" role="region" aria-label="检查结果与现场试用">
         <div id="executor-warning" class="notice warning" hidden></div>
-        <section class="output-section" aria-label="真实运行结果"><pre id="run-output" class="run-output" tabindex="0">运行之后，设备会把结果显示在这里。</pre><p id="run-message" class="run-message" role="status"></p></section>
         <p id="run-scene" class="run-scene" role="status" hidden></p>
         <section id="experiment-results" class="experiment-results" aria-label="公开条件检查" hidden><h3 id="experiment-check-title">规则将接受哪些检查？</h3><ul id="experiment-checks"></ul></section>
         <div id="activation"></div>
       </div>
+      <section class="output-workspace" aria-label="真实运行结果">
+        <div class="output-heading"><h2 id="output-title">设备屏幕</h2><span id="run-status" class="caption">等待运行</span></div>
+        <pre id="run-output" class="run-output" tabindex="0">运行之后，设备会把结果显示在这里。</pre>
+        <div class="output-feedback" tabindex="0" role="region" aria-label="运行说明"><p id="run-message" class="run-message" role="status"></p></div>
+      </section>
     </aside>
   </main>
   <div id="toast" class="toast" role="status" hidden></div>

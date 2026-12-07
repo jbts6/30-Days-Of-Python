@@ -88,3 +88,13 @@ python "camp-game/check_runner.py" --docker
 - 1920×960、1920×1080、2560×1440 的侧栏截图已检查，原文可滚动，标题和关闭按钮保持可见；读取失败后重试成功。
 - 验收发现 Esc 同时触发地图返回；已让全局快捷键避让打开的对话框。修复后 Esc 仅关闭教材，手记保留且焦点回到教材入口，浏览器脚本错误为 0。
 - 证据：`.test-artifacts/ui_reference.cjs`、`reference-browser-evidence.json`、`reference-1920-960.png`、`reference-2560-1440.png`；教材、面板及协调模块的语法检查通过。
+
+### 评审修复阶段一汇总（2026-12-07）
+
+- 已完成 M1、M2、M3、M4、M8、M9，以及 M11、M13；阶段二与发布前工作仍按修复计划的前置条件推进。
+- `python -m unittest discover -s camp-game/tests -v`：64 项通过，完整日志保存在当前会话 `artifacts/phase1-unit.log`。
+- `node --test camp-game/tests/navigation.test.mjs`：8 项通过；14 个前端模块的 `node --check` 全部通过。日志分别为 `phase1-navigation.log`、`phase1-syntax.log`。
+- M2 的真实容器检查涵盖除零、名称错误、语法错误和玩家行号；M4 的 `python camp-game/check_lessons.py --docker` 已逐关验证六关种子与补全代码。完整日志分别为 `artifacts/m2-container.log`、`artifacts/m4-container.log`；后续没有改动执行器或判题逻辑，因此未重复该批容器检查。
+- 截图复核发现错误行小标记位于行号栏裁切区域外，已移回可见范围。针对实际样式的 Chrome 渲染检查通过，证据为 `.test-artifacts/error-marker.png` 和 `error-marker-evidence.json`。
+- M11 按用户选择 A 执行：master 的旧方案移入 `.helloagents/archive/2026-12/restart-camp/`，五项任务同步为已完成，活跃旧方案已移除，master Git 工作区保持干净。
+- 本次没有进行真人试玩。进入阶段二前，需 3 位零基础玩家完成温室三段，并把遮阳阈值改为高于 32°C；记录提示级别、32°C/33°C 的预测和解释。至少 2 人不看完整答案完成修改并解释边界，是评审提出的继续扩做信号。

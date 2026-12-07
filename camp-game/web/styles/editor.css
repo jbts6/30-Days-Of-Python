@@ -9,7 +9,7 @@
 .code-editor pre { width: 36px; flex: 0 0 auto; text-align: right; padding: 16px 9px 16px 0; margin: 0; color: #93a99a; user-select: none; font: 12px/1.8 var(--code-font); border-right: 1px solid #35535670; overflow: hidden; }
 .code-editor pre span { display: block; height: 1.8em; }
 .code-editor pre .error-line { color: #ffd2c7; position: relative; }
-.code-editor pre .error-line::before { content: ""; position: absolute; left: -9px; top: .55em; width: 3px; height: .8em; border-radius: 2px; background: var(--error); }
+.code-editor pre .error-line::before { content: ""; position: absolute; left: 4px; top: .55em; width: 3px; height: .8em; border-radius: 2px; background: var(--error); }
 .code-editor textarea { width: 100%; min-width: 0; min-height: 126px; border: 0; outline: none; color: #e2dbaa; background: transparent; font: 13px/1.66 var(--code-font); padding: 15px 12px; resize: vertical; tab-size: 4; white-space: pre; overflow: auto; }
 .code-help { display: block; font-size: 10px; margin-top: 7px; }
 .editor-actions { display: flex; align-items: center; gap: 10px; margin: 16px 0; }

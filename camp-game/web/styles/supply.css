@@ -1,0 +1,37 @@
+/* 补给站延续营地材质，操作只在该章加载。 */
+.supply-controls [hidden] { display: none !important; }
+.supply-controls h3 { margin-bottom: 10px; }
+.supply-choices { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 10px; }
+.supply-choice { min-height: 40px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-deep); color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.supply-choice:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+.supply-choice[aria-pressed="true"] { background: #4e5037; border-color: var(--accent); color: var(--accent); }
+.supply-choice:disabled { opacity: .45; cursor: default; }
+.supply-choice:focus-visible, .supply-number input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.supply-number { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 10px; color: var(--muted); font-size: 13px; }
+.supply-number input { width: 78px; min-height: 40px; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-deep); color: var(--text); font: inherit; }
+.supply-note { margin-top: 8px; font-size: 12px; }
+.supply-manifest-row { display: grid; grid-template-columns: 1fr 42px 54px 42px; gap: 8px; align-items: center; padding-block: 5px; border-bottom: 1px solid #35535670; font-size: 14px; }
+.supply-manifest-row output { text-align: center; color: var(--accent); }
+.supply-preview { display: grid; gap: 5px; margin: 8px 26px 0; padding: 12px 0; border-block: 1px solid var(--border); }
+.supply-preview strong { color: var(--accent); font-size: 14px; font-weight: 400; white-space: pre-wrap; }
+.supply-scene-output { margin: 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.supply-scene-output.success { color: var(--success); }
+.supply-scene-output.error { color: var(--error); }
+.supply-check { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 13px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.supply-check strong { white-space: pre-wrap; font: 12px/1.65 var(--code-font); color: var(--text); }
+.supply-check b { color: var(--success); font-weight: 400; }
+.supply-check b.error { color: var(--error); }
+.game:has(.map-stage[data-chapter="supply"]) .experiment-setup { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.game.has-panel:has(#supply-preview:not([hidden])) .map-stage { height: clamp(310px, calc(100dvh - 630px), 540px); }
+.map-stage[data-chapter="supply"] { background: radial-gradient(ellipse at 55% 35%, #85875a40, #183b3300 75%); }
+.hotspot[data-facility="handover"] { flex-direction: column-reverse; transform: translateX(-50%) scale(var(--label-scale, 1)) translateY(-100%); }
+.hotspot[data-facility="handover"] .hotspot-pin { margin: 7px 0 0; }
+.supply-shelf rect { fill: transparent; stroke: transparent; stroke-width: 5; transition: fill 180ms, stroke 180ms; }
+.supply-shelf.selected rect { fill: #f4cd831c; stroke: var(--accent); }
+.supply-parcel, .supply-open-counter { opacity: 0; transition: opacity 250ms; }
+.supply-trial-packed .supply-parcel, .repaired-packing .supply-parcel, .repaired-handover .supply-open-counter { opacity: 1; }
+.supply-finished-label { opacity: .65; }
+.repaired-parcel_label .supply-finished-label { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .supply-shelf rect, .supply-parcel, .supply-open-counter { transition: none; }
+}

@@ -14,7 +14,7 @@ test('Python 錯誤回溯行號與行內錯誤標記一致', () => {
       '  File ' + doubleQuote + '<学习代码>' + doubleQuote + ', line 2, in <module>',
       'NameError: name ' + singleQuote + 'water_levl' + singleQuote + ' is not defined. Did you mean: ' + singleQuote + 'water_level' + singleQuote + '?',
     ].join(String.fromCharCode(10)),
-  }, false);
+  }, 'camp');
   assert.equal(result.line, 2);
   assert.match(result.message, /第 2 行：Python 没找到 water_levl，是不是想写 water_level/);
 });
@@ -29,7 +29,7 @@ test('温室语法错误保留玩家代码行号', () => {
       '                         ^',
       "SyntaxError: expected ':'",
     ].join(String.fromCharCode(10)),
-  }, true);
+  }, 'greenhouse');
   assert.equal(result.line, 1);
   assert.match(result.message, /第 1 行：/);
 });
@@ -44,6 +44,17 @@ test('独立地图各设施可达，切图后没有旧地点坐标', () => {
       assert.deepEqual(Object.keys(FACILITY_POINTS), Object.keys(map.points));
     }
   } finally { setNavigation(maps.camp.points, maps.camp.nodes, maps.camp.edges); }
+});
+test('字典缺键指出具体名称和变量引号问题', () => {
+  const result = explainFailure({ status: 'failed', stdout: 'File "<学习代码>", line 1\nKeyError: \'requested_item\'' }, 'supply');
+  assert.equal(result.line, 1);
+  assert.match(result.message, /字典里没有键 'requested_item'/);
+  assert.match(result.message, /不要给变量名加引号/);
+});
+test('补给站循环报错不会被解释成温室条件判断', () => {
+  const result = explainFailure({ status: 'failed', stdout: 'File "<学习代码>", line 1\nSyntaxError: expected ":"' }, 'supply');
+  assert.match(result.message, /for 或 while/);
+  assert.doesNotMatch(result.message, /else/);
 });
 
 test('地面目标投影到小路而不是屋内', () => {

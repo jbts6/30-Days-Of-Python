@@ -1,5 +1,5 @@
 /** 将 Python 回溯转换成可定位、可操作的中文提示。 */
-export function explainFailure(result, greenhouse = false) {
+export function explainFailure(result, chapter = 'camp') {
   const output = String(result?.stdout ?? "");
   const lines = [...output.matchAll(/File "<学习代码>", line (\d+)/g)];
   const line = lines.length ? Number(lines[lines.length - 1][1]) : null;
@@ -11,10 +11,15 @@ export function explainFailure(result, greenhouse = false) {
     explanation = nameError[2]
       ? "Python 没找到 " + nameError[1] + "，是不是想写 " + nameError[2] + "？"
       : "Python 没找到 " + nameError[1] + "。检查拼写；普通文字要放在引号里。";
+  } else if (output.includes("KeyError")) {
+    const key = output.match(/KeyError: ([^\r\n]+)/)?.[1]?.slice(0, 60) || '这个名称';
+    explanation = "字典里没有键 " + key + "。对照上方字典中的键；用变量作为键时，不要给变量名加引号。";
   } else if (output.includes("IndentationError")) {
-    explanation = "if 或 else 后的代码需要缩进。下一行开头用四个空格，或在这里按 Tab。";
-  } else if (output.includes("SyntaxError") && greenhouse) {
+    explanation = "冒号后属于同一语句块的代码需要缩进，if、for、while 都一样。下一行开头用四个空格，或在这里按 Tab。";
+  } else if (output.includes("SyntaxError") && chapter === 'greenhouse') {
     explanation = "检查 if 条件和 else 的末尾是否有英文冒号 :，下一行是否缩进四个空格。";
+  } else if (output.includes("SyntaxError") && ['waterway', 'supply'].includes(chapter)) {
+    explanation = "检查英文括号、引号和冒号是否配对；for 或 while 的末尾要有冒号，循环里的语句要缩进。";
   } else if (output.includes("SyntaxError")) {
     explanation = "符号好像没配对。检查英文括号 ( ) 和两端引号。";
   } else if (output.includes("TypeError")) {

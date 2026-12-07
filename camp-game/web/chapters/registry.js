@@ -16,6 +16,11 @@ export const chapters = {
     id: 'waterway', number: '第三章', title: '水重新流动', ids: ['route', 'patrol', 'gates', 'reservoir'],
     experiment: true, editorLabel: '巡检水渠', help: '上方输入由现场提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前条件下的真实输出',
   },
+  supply: {
+    controller: () => import('./supply.js'),
+    id: 'supply', number: '第四章', title: '给旅人留一份补给', ids: ['parcel_label', 'stockroom', 'packing', 'handover'],
+    experiment: true, editorLabel: '核对补给', help: '变量已在上方提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前补给条件下的真实输出',
+  },
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */

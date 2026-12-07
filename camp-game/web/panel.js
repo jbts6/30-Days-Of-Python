@@ -166,7 +166,7 @@ export class TaskPanel {
 
   renderActivate(lesson) {
     const section = element("section", "activation");
-    section.append(element("h3", "", "代码准备好了，来试一试"), element("p", "", "程序已经通过检查。现在亲手按下设备上的开关。"));
+    section.append(element("h3", "", "代码准备好了，来试一试"), element("p", "", "程序已经通过检查。点击下面的按钮，让它在现场发挥作用。"));
     section.append(button(lesson.activate, "button", () => this.action("activate")));
     $("activation").append(section);
   }

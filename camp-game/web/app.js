@@ -89,7 +89,10 @@ async function act(action) {
     saveStatus("正在保存…");
     await editor.flush();
     const result = await request("/api/actions", "POST", action);
-    if (['experiment', 'waterway'].includes(action.type)) editor.results.delete(action.target);
+    const chapter = chapterFor(action.target);
+    if (chapter && result.save.chapters[chapter.id].revision !== save.chapters[chapter.id].revision) {
+      for (const id of chapter.ids) editor.results.delete(id);
+    }
     acceptSave(result.save);
     saveStatus("已自动保存");
     if (action.type === "collect") toast("物件已放进工具栏。先选中它，再点安装槽。");

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <title>林边补给站</title>
+  <desc>林间木棚旁，便条板、物资货架、打包桌与交接柜由步道连接。</desc>
+  <defs>
+    <radialGradient id="clearing"><stop stop-color="#667357"/><stop offset="1" stop-color="#244843"/></radialGradient>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#9f9569"/><stop offset="1" stop-color="#796f50"/></linearGradient>
+    <pattern id="planks" width="40" height="80" patternUnits="userSpaceOnUse"><rect width="40" height="80" fill="#62694e"/><path d="M0 0v80M40 0v80M0 40h40" stroke="#334f43" stroke-width="2"/></pattern>
+    <g id="tree"><path d="M0 65V0" stroke="#647c5c" stroke-width="9"/><path d="m0-100-48 87h28l-38 62H58L20-13h28Z" fill="#30584b"/><path d="M0-78-28-18H0v44h31L0-39Z" fill="#426c54"/></g>
+    <g id="bottle"><path d="M-9-30h18v12l7 8v39q-16 7-32 0v-39l7-8Z" fill="#79aaa1" stroke="#bfd5b3" stroke-width="3"/><path d="M-9-31H9" stroke="#c3bc8c" stroke-width="6"/><path d="M-10 3h20v14h-20Z" fill="#d2cfab"/></g>
+    <g id="sack"><path d="M-16-25H16L10-13q30 34 11 45H-21Q-40 22-10-13Z" fill="#b4a26d" stroke="#d1bf8b" stroke-width="3"/><path d="M-15-16H15M0-9V24m-10-20 10 9L10 2m-20 11L0 22l10-12" fill="none" stroke="#7b8158" stroke-width="3"/></g>
+    <g id="bandage"><rect x="-26" y="-24" width="52" height="52" rx="7" fill="#c2c7a9" stroke="#e4dfbe" stroke-width="3"/><path d="M-26-6H26M-26 10H26M-7-24V28M9-24V28" stroke="#8fa58b" stroke-width="3"/></g>
+    <g id="crate"><path d="m-40-30 80-4v62l-80 5Z" fill="#8a8760" stroke="#b7af7f" stroke-width="4"/><path d="M-35-15 35 18M-35 20 35-19M-40-4 40-8M-8-32V30" stroke="#5d6c4f" stroke-width="4"/></g>
+  </defs>
+  <ellipse cx="610" cy="474" rx="553" ry="354" fill="url(#clearing)"/>
+  <path d="m127 393 115-199 268-71 291 70 252 186 85 224-100 185-392 55-386-75-160-162Z" fill="#486049" opacity=".55"/>
+  <path d="m238 820 2-170 150-80 110-155M390 570l230-10 145 45 130 45 115 60" fill="none" stroke="#344c40" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m238 820 2-170 150-80 110-155M390 570l230-10 145 45 130 45 115 60" fill="none" stroke="#9c9c70" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m238 820 2-170 150-80 110-155M390 570l230-10 145 45 130 45 115 60" fill="none" stroke="#c2b487" stroke-width="8" stroke-dasharray="4 28" opacity=".3"/>
+  <g opacity=".9"><use href="#tree" transform="translate(159 290) scale(1.2)"/><use href="#tree" transform="translate(270 190) scale(.85)"/><use href="#tree" transform="translate(804 215) scale(1.1)"/><use href="#tree" transform="translate(1030 365) scale(1.4)"/><use href="#tree" transform="translate(1130 500) scale(.8)"/><use href="#tree" transform="translate(110 575) scale(.9)"/><use href="#tree" transform="translate(490 760) scale(.8)"/><use href="#tree" transform="translate(600 790) scale(1.1)"/></g>
+  <g>
+    <path d="M320 231h375v194H320Z" fill="url(#planks)" stroke="#a8a175" stroke-width="5"/>
+    <path d="M337 215v194M675 215v194" stroke="#c3b584" stroke-width="12"/>
+    <path d="m290 219 80-106h292l66 106Z" fill="#536953" stroke="#a7ad7a" stroke-width="6"/>
+    <path d="m315 202 68-72h265l51 72Z" fill="#75825a"/>
+    <path d="m385 132-35 71m89-71-20 71m74-71-4 71m58-71 12 71m44-71 29 71" stroke="#536b4f" stroke-width="6"/>
+    <path d="M294 218h430" stroke="#d1bd88" stroke-width="12"/>
+    <path d="M436 174h144v45H436Z" fill="#d0bf8c" stroke="#7e875e" stroke-width="3"/>
+    <text x="508" y="204" text-anchor="middle" fill="#3a5544" font-family="SimSun,serif" font-size="23" letter-spacing="5">补给站</text>
+    <path d="M365 245h288v128H365Z" fill="#344f42" stroke="#c7b98a" stroke-width="7"/>
+    <path d="M461 249v122m96-122v122M368 324h282" stroke="#b3a779" stroke-width="6"/>
+    <use href="#bottle" transform="translate(392 293) scale(.7)"/><use href="#bottle" transform="translate(430 293) scale(.7)"/>
+    <use href="#sack" transform="translate(509 291) scale(.75)"/><use href="#bandage" transform="translate(606 292) scale(.75)"/>
+    <path d="M385 342h54m42 0h54m42 0h54" stroke="#bdb88d" stroke-width="10"/>
+    <path d="M374 386h267" stroke="#9b9870" stroke-width="7"/>
+  </g>
+  <g>
+    <path d="M162 444v162m164-162v162" stroke="#a69c70" stroke-width="10"/>
+    <path d="M146 420h196v125H146Z" fill="#655e43" stroke="#c5b17e" stroke-width="7"/>
+    <path d="m139 420 106-45 105 45Z" fill="#506c51" stroke="#aab17d" stroke-width="5"/>
+    <path d="m170 457 60-5 5 67-60 5Zm85-10 59 8-10 63-59-7Z" fill="#d9c9a0"/>
+    <path d="m183 473 32-2m-31 12 30-2m-29 13 18-2m64-27 29 5m-32 8 25 4m-27 9 16 3" stroke="#7f8a68" stroke-width="3"/>
+    <circle cx="203" cy="455" r="4" fill="#d5ad6b"/><circle cx="283" cy="455" r="4" fill="#d5ad6b"/>
+  </g>
+  <g>
+    <ellipse cx="766" cy="579" rx="128" ry="35" fill="#1f4039" opacity=".6"/>
+    <path d="M661 512v82m207-82v82" stroke="#b5a879" stroke-width="11"/>
+    <path d="m641 473 236 8 10 75-250-9Z" fill="url(#wood)" stroke="#cab989" stroke-width="6"/>
+    <path d="m652 500 223 8m-224 17 225 8" stroke="#707452" stroke-width="3"/>
+    <path d="m820 503 42 2-1 29-42-3Z" fill="#d8d0a8"/><path d="m827 514 26 1m-26 8 21 1" stroke="#80916f" stroke-width="2"/>
+    <use href="#crate" transform="translate(671 656) scale(.7)"/>
+    <use href="#bottle" transform="translate(660 645) scale(.55)"/>
+  </g>
+  <g>
+    <path d="M918 582h196v110H918Z" fill="#515d45" stroke="#b4aa79" stroke-width="7"/>
+    <path d="M918 633h196m-99-50v108" stroke="#b4aa79" stroke-width="6"/>
+    <path d="m895 573 122-62 119 62Z" fill="#7b8860" stroke="#bab887" stroke-width="6"/>
+    <path d="M911 574h211" stroke="#d1bf8d" stroke-width="9"/>
+    <path d="M933 688v34m165-34v34" stroke="#a69e73" stroke-width="9"/>
+    <path d="m1049 526 24 12-13 15-24-12Z" fill="#b8bd90"/>
+  </g>
+  <g opacity=".8"><use href="#crate" transform="translate(770 335) scale(.9)"/><use href="#crate" transform="translate(844 355) scale(.7)"/><use href="#sack" transform="translate(800 300) scale(.8)"/></g>
+  <g fill="#93a475"><path d="m323 739-4-28 12 16 8-24 3 34Zm599 28-6-27 13 13 10-22 1 36ZM177 676l-7-24 14 12 8-20 2 29Z"/><path d="m714 753-5-19 10 9 8-14-1 24Z"/></g>
+  <g fill="#b8aa78" opacity=".75"><ellipse cx="334" cy="669" rx="8" ry="5"/><ellipse cx="363" cy="687" rx="5" ry="4"/><ellipse cx="570" cy="490" rx="7" ry="4"/><ellipse cx="864" cy="749" rx="9" ry="5"/></g>
+</svg>

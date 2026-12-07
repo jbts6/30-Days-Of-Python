@@ -22,14 +22,16 @@ STATIC_TYPES = {
         "navigation", "camera", "companion", "map-input", "error-explainer", "reference",
         "chapters/registry", "chapters/controllers", "chapters/greenhouse", "chapters/maps",
         "chapters/waterway", "chapters/waterway-replay",
+        "chapters/supply", "chapters/supply-data", "chapters/supply-scene", "chapters/supply-map",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
-        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters",
+        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply",
     ]},
     "assets/camp.svg": "image/svg+xml",
     "assets/greenhouse.svg": "image/svg+xml",
     "assets/greenhouse-map.svg": "image/svg+xml",
     "assets/waterway-map.svg": "image/svg+xml",
+    "assets/supply-map.svg": "image/svg+xml",
 }
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; "

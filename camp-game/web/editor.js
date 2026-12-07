@@ -79,7 +79,7 @@ export class CodeEditor {
   lineNumbers() {
     const count = Math.min(600, $("code-input").value.split("\n").length);
     const result = this.current ? this.results.get(this.current) : null;
-    const errorLine = result?.status === "failed" ? explainFailure(result, chapterFor(this.current)?.experiment).line : null;
+    const errorLine = result?.status === "failed" ? explainFailure(result, chapterFor(this.current)?.id).line : null;
     const numbers = $("line-numbers");
     numbers.replaceChildren(...Array.from({ length: count }, (_, index) => {
       const line = document.createElement("span");
@@ -199,7 +199,7 @@ export class CodeEditor {
   }
 
   explain(result) {
-    return explainFailure(result, chapterFor(this.current)?.experiment).message;
+    return explainFailure(result, chapterFor(this.current)?.id).message;
   }
 
   buttons() {

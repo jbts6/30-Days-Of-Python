@@ -31,6 +31,7 @@ STATIC_TYPES = {
         "chapters/services", "chapters/services-map",
         "chapters/valley", "chapters/valley-map", "chapters/container-scene",
         "chapters/route-records", "chapters/route-records-map",
+        "chapters/classification", "chapters/classification-map",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
         "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers",
@@ -48,6 +49,7 @@ STATIC_TYPES = {
     "assets/services-map.svg": "image/svg+xml",
     "assets/valley-map.svg": "image/svg+xml",
     "assets/route-records-map.svg": "image/svg+xml",
+    "assets/classification-map.svg": "image/svg+xml",
 }
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; "

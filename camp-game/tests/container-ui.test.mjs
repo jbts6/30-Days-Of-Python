@@ -2,6 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { explainFailure } from '../web/error-explainer.js';
 
+test('集合缺项与列表入集合错误有专属说明，字典错误保持', () => {
+  assert.match(explainFailure({status:'failed',stdout:"KeyError: '灯'"}, 'classification').message, /集合.*remove.*discard/);
+  assert.match(explainFailure({status:'failed',stdout:"TypeError: unhashable type: 'list'"}, 'classification').message, /列表.*update/);
+  assert.match(explainFailure({status:'failed',stdout:"KeyError: '灯'"}, 'supply').message, /字典/);
+});
+
 test('元组赋值与解包数量错误不会被解释成普通拼接', () => {
   const fail = stdout => ({ status: 'failed', stdout });
   assert.match(explainFailure(fail("TypeError: 'tuple' object does not support item assignment"), 'route_records').message, /元组.*list/);

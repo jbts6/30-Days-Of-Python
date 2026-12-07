@@ -62,6 +62,11 @@ export const chapters = {
     id: "route_records", number: "第十二章", title: "固定的路线记录", ids: ["waypoint", "route_check", "route_join", "shift_swap", "draft_route"],
     experiment: true, editorLabel: "保存路线记录", help: "元组不能替换条目，先建立可编辑草稿。Ctrl / ⌘ + Enter 运行。", outputLabel: "固定记录与草稿的真实输出",
   },
+  classification: {
+    controller: () => import("./classification.js"),
+    id: "classification", number: "第十三章", title: "物资分类所", ids: ["unique_tags", "arrival_log", "checkout_log", "shared_needs", "gap_check", "expedition_kit"],
+    experiment: true, editorLabel: "核对物资种类", help: "集合没有固定顺序，空集合写 set()。Ctrl / ⌘ + Enter 运行。", outputLabel: "集合操作的真实输出 · 顺序可能变化",
+  },
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */

@@ -8,6 +8,7 @@ import { weatherMap } from './weather-map.js';
 import { servicesMap } from './services-map.js';
 import { valleyMap } from './valley-map.js';
 import { routeRecordsMap } from './route-records-map.js';
+import { classificationMap } from './classification-map.js';
 const campPoints = { robot: { x: 390, y: 675 }, lamp: { x: 665, y: 620 }, radio: { x: 908, y: 625 } };
 const campNodes = [
   { x: 505, y: 815 }, { x: 550, y: 735 }, { x: 595, y: 680 },
@@ -27,6 +28,7 @@ export const maps = {
   services: servicesMap,
   valley: valleyMap,
   route_records: routeRecordsMap,
+  classification: classificationMap,
   camp: {
     place: '林间营地 · 傍晚', art: '/assets/camp.svg',
     title: '我们从一盏灯开始。', description: '沿着小路，修好工作台、路灯和广播。',

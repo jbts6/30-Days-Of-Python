@@ -22,6 +22,10 @@ export function explainFailure(result, chapter = 'camp') {
   } else if (output.includes("TypeError") && chapter === "valley" && output.includes("concatenate")) {
     explanation = "文字不能用 + 直接拼接整数。用 f-string 把变量放进花括号，或先明确转换为文字。";
   } else if (output.includes("KeyError")) {
+    if (chapter === "classification") {
+      explanation = "集合里没有要移除的物品。remove 要求物品存在；可能缺少时使用 discard，先核对当前条件。";
+      return { line, message: line ? "第 " + line + " 行：" + explanation : explanation };
+    }
     const key = output.match(/KeyError: ([^\r\n]+)/)?.[1]?.slice(0, 60) || '这个名称';
     explanation = "字典里没有键 " + key + "。对照上方字典中的键；用变量作为键时，不要给变量名加引号。";
   } else if (output.includes("IndentationError")) {
@@ -39,6 +43,10 @@ export function explainFailure(result, chapter = 'camp') {
   } else if (output.includes("AttributeError")) {
     explanation = "这个对象没有你调用的属性或方法。检查名称和对象类型；使用self保存的属性，需要通过对象读取。";
   } else if (output.includes("TypeError")) {
+    if (chapter === "classification" && output.includes("unhashable") && output.includes("list")) {
+      explanation = "列表不能作为集合中的一项。一批物品要用 update 逐项加入，单件文字用 add。";
+      return { line, message: line ? "第 " + line + " 行：" + explanation : explanation };
+    }
     explanation = output.includes('NoneType') ? "这里收到的是None。函数需要用return交回结果，print只会显示内容。" : "这两种内容暂时不能这样放在一起。检查数字、文字和函数参数是否匹配。";
   } else if (output.includes("ZeroDivisionError")) {
     explanation = "数字不能除以 0。换一个除数再试试。";

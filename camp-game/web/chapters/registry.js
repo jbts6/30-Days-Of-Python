@@ -46,6 +46,11 @@ export const chapters = {
     id: 'weather', number: '第九章', title: '森林的天气手记', ids: ['temperature_mean', 'temperature_span', 'rain_table', 'water_plan'],
     experiment: true, editorLabel: '整理天气与供水', help: '曲线来自当前输入；换组记录看看规则是否通用。Ctrl / ⌘ + Enter 运行。', outputLabel: '统计与供水的真实结果',
   },
+  services: {
+    controller: () => import('./services.js'),
+    id: 'services', number: '第十章', title: '向下一位旅人招手', ids: ['guide_data', 'route_desk', 'wsgi_gate', 'camp_guide'],
+    experiment: true, editorLabel: '制作营地指南', help: '客户端在进程内调用服务，不开放网络端口。Ctrl / ⌘ + Enter 运行。', outputLabel: '服务实际返回的状态与内容',
+  },
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */

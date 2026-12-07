@@ -235,3 +235,11 @@ python "camp-game/check_runner.py" --docker
 - 四关覆盖均值、未排序极差、CSV数值累计与逐日非负补水；曲线蓝线取公开输入、橙线只取实际输出，CSV原件可展开。独立晨光气象站保留三组实验，主线无需Pandas。
 - 3项数值等价/边界/公开条件测试、5项共用证明回归通过；四关真实Docker种子需修改、补全通过。浏览器累计34关、8组视口截图、旧档草稿保持、刷新与条件失效通过。曲线文字移除全局SVG图标描边后，三视口复验通过。
 - 证据：`.test-artifacts/weather-test_weather.py.log`、`weather-check_lessons.py.log`、`weather-chapter-evidence.json`、`weather-desktop-evidence.json`。
+
+### 第十章营地服务与主线阶段验收（2026-12-07）
+
+- 四关覆盖JSON编码、路由函数、WSGI状态/响应头/字节正文与最终指南；预装camp_web在进程内调用玩家应用并由wsgiref校验协议，不开放端口。JSON检查忽略键顺序和空白，但区分true与数字1。
+- 4项WSGI协议/JSON等值/最终路由测试通过；四关种子需修改、真实Docker补全通过。隔离浏览器累计38关，八组视口截图、旧草稿保留，主线完成状态正确。
+- 本批阶段完整回归：104项Python测试、10项前端测试、38个中文教材入口全部通过。最终课程镜像下38项课例补全全部通过，37项种子需要修改；温室水位预测保留有意设计的可运行种子。十张地图逐章回访、当前导航可见、滚动复位及代码/输出顶边差1px通过，无脚本错误。
+- 证据：`.test-artifacts/services-unit.log`、`services-real.log`、`services-chapter-evidence.json`、`remaining-phase-python.log`、`remaining-phase-frontend.log`、`remaining-phase-lessons.log`、`remaining-travel-evidence.json`和`remaining-mainline-complete.png`。导航测量需等ResizeObserver布局帧稳定，首轮同步读取过早的断言已修正。
+- 主线完成不代表38项均覆盖原教程的全部进阶内容；元组/集合、推导式/高阶函数、正则、真实联网、Pandas、数据库与HTML预览仍属未制作支线。真人教学效果仍需后续试玩记录。

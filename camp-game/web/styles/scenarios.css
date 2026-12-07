@@ -62,4 +62,11 @@
 .map-stage[data-chapter="weather"] { background: radial-gradient(ellipse at 60% 20%, #a6bd7538, #173b3500 75%); }
 .hotspot[data-facility="temperature_mean"], .hotspot[data-facility="rain_table"] { flex-direction: column-reverse; transform: translateX(-50%) scale(var(--label-scale, 1)) translateY(-100%); }
 .hotspot[data-facility="temperature_mean"] .hotspot-pin, .hotspot[data-facility="rain_table"] .hotspot-pin { margin: 7px 0 0; }
+.services-preview p, .services-preview pre { margin: 0; }
+.services-preview pre { white-space: pre-wrap; max-height: 100px; overflow: auto; color: var(--text); font: 11px/1.6 var(--code-font); }
+.service-lamp circle { fill: #718165; stroke: #d6c891; stroke-width: 5; }
+.service-lamp.lit circle { fill: #f4d58c; filter: drop-shadow(0 0 20px #efd185); }
+.services-celebration { opacity: 0; transition: opacity 400ms; }
+.services-complete .services-celebration { opacity: 1; }
+.map-stage[data-chapter="services"] { background: radial-gradient(ellipse at 50% 30%, #d4ab5735, #122d3000 75%); }
 @media (prefers-reduced-motion: reduce) { .workshop-tool circle { transition: none; } }

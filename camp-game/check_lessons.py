@@ -8,6 +8,7 @@ from camp.chapters import CHAPTERS, chapter_of
 from camp.progress import judge
 from camp.runner import DockerRunner
 from camp.chapters.forest_content import BATTLE_SEED
+from camp.chapters.services_content import GUIDE_SEED
 
 SOLUTIONS = {
     "robot": 'print("小灯，一起出发吧")',
@@ -44,6 +45,10 @@ SOLUTIONS = {
     "temperature_span": 'print(max(temperatures) - min(temperatures))',
     "rain_table": 'import csv\ntotal = 0\nwith open(data_path, encoding="utf-8", newline="") as file:\n    for row in csv.DictReader(file):\n        total += int(row["rainfall"])\nprint(total)',
     "water_plan": 'for rain in rainfall:\n    print(max(0, daily_need - rain))',
+    "guide_data": 'import json\ndata = {"camp": camp_name, "message": welcome}\nprint(json.dumps(data, ensure_ascii=False))',
+    "route_desk": 'def route(path):\n    if path == "/":\n        return welcome\n    if path == "/water":\n        return "水渠通畅"\n    return "没有这个入口"\nprint(route(request_path))',
+    "wsgi_gate": 'import camp_web\ndef app(environ, start_response):\n    start_response("200 OK", [("Content-Type", "text/plain; charset=utf-8")])\n    return [message.encode("utf-8")]\nresponse = camp_web.request(app, "/")\nprint(response.status_code)\nprint(response.text)',
+    "camp_guide": GUIDE_SEED.replace('"theme": theme}', '"theme": theme, "message": guide_message}').replace('"ready": False', '"ready": True').replace('else:\n        status = "200 OK"', 'else:\n        status = "404 Not Found"'),
 }
 
 

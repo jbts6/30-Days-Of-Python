@@ -1,4 +1,8 @@
-.task-panel { background: linear-gradient(155deg, #1d3b3d, #173234); border: 1px solid #47615b; border-radius: 16px; padding: 20px 26px; box-shadow: 0 12px 35px #081a1c25; min-width: 0; max-height: calc(100dvh - 152px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4e6d62 transparent; }
+.task-panel, .results-panel { background: linear-gradient(155deg, #1d3b3d, #173234); border: 1px solid #47615b; border-radius: 16px; padding: 20px 24px; box-shadow: 0 12px 35px #081a1c25; min-width: 0; max-height: calc(100dvh - 152px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4e6d62 transparent; }
+.task-panel:where(:has(#programming:not([hidden]))) { height: calc(100dvh - 152px); display: flex; flex-direction: column; overflow: hidden; }
+.task-panel:where(:has(#programming:not([hidden]))) > :not(.task-content) { flex-shrink: 0; }
+.task-panel:where(:has(#programming:not([hidden]))) .task-content { flex: 1; min-height: 0; gap: 0; }
+.task-panel:where(:has(#programming:not([hidden]))) .panel-footnote { display: none; }
 .panel-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .panel-topline > .eyebrow { font-size: 10px; }
 .panel-topline > button { font-size: 11px; }
@@ -49,7 +53,7 @@
 .activation p { font-size: 13px; }
 .done-label { color: var(--success); display: flex; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 12px; }
 .done-label svg { width: 18px; height: 18px; }
-.next-facilities { display: flex; gap: 10px; margin-top: 14px; }
+.next-facilities { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 .next-facilities .button { flex: 1; font-size: 12px; padding: 9px; }
 .panel-footnote { font-size: 10px; color: var(--muted); text-align: center; margin-top: 28px; letter-spacing: .04em; }
 .connection-state { min-height: 160px; padding: 20px 0; color: var(--muted); font-size: 14px; }

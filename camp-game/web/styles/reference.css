@@ -1,5 +1,3 @@
-.reference-entry { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); }
-.reference-entry .text-button { min-height: 44px; text-align: left; }
 .reference-dialog { position: fixed; inset: 20px 20px 20px auto; margin: 0; width: 760px; max-width: calc(100vw - 40px); height: calc(100dvh - 40px); max-height: none; padding: 28px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
 .reference-dialog[open] { display: flex; flex-direction: column; }
 .reference-dialog::backdrop { background: #061c20bb; backdrop-filter: blur(4px); }

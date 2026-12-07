@@ -12,6 +12,7 @@ export class TaskPanel {
   }
 
   render(save, catalog, id) {
+    const changed = this.id !== id;
     this.save = save;
     this.catalog = catalog;
     this.id = id;
@@ -26,12 +27,21 @@ export class TaskPanel {
     $("preparation").replaceChildren();
     $("activation").replaceChildren();
     $("programming").hidden = !ready || !lesson.goal;
+    $("results-panel").hidden = $("programming").hidden;
     this.renderSteps(!inspected ? 0 : !ready ? 1 : save.ready[id] || done ? 3 : 2);
     this.renderPreparation(lesson, inspected, ready);
     this.renderInventory();
     if (ready && lesson.goal) this.renderCode(lesson);
     if (done) this.renderComplete(lesson);
     else if (save.ready[id]) this.renderActivate(lesson);
+    if (changed) {
+      // 切换地点时面板尚未展开，等它可见后再复位独立滚动区域。
+      requestAnimationFrame(() => {
+        if (this.id !== id) return;
+        document.querySelector('.learning-guide').scrollTop = 0;
+        document.querySelector('.results-body').scrollTop = 0;
+      });
+    }
   }
 
   renderSteps(step) {

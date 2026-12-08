@@ -1,0 +1,9 @@
+{
+  "feature": "algorithm-route",
+  "qaMode": "standard",
+  "qaFocus": ["41项真实执行", "算法过程与输出区分", "重复值与空输入", "旧55项和存档", "目录与轨迹回看", "场景地点辨识与热点对齐"],
+  "ui": {"visualValidation": {"required": true, "viewports": [{"width":1920,"height":960},{"width":1920,"height":1080},{"width":2560,"height":1440}],"maxEditorOutputTopDeltaPx":1}},
+  "delivery": {"requiredLessons":41,"totalLessons":96,"realDocker":true,"preservePlayerSave":true,"realLearningObservation":false,"sceneChapters":25,"sceneDirection":"docs/design/scene-art-direction.md"},
+  "scope": {"noSubagents":true,"noNewDependencies":true,"noRunnerChanges":true},
+  "closeout": {"required":true}
+}

@@ -1,6 +1,6 @@
 # 原版 30 天教程与游戏课程覆盖对照
 
-核对日期：2026-12-07（首批执行验收后更新）。扩充前基线：596d71f，10 章、38 项任务；当前 13 章、55 项任务。
+核对日期：2026-12-08。扩充前基线：596d71f，10章38项；首批13章55项，本批累计25章96项。新增41项共211组公开条件已通过真实执行；场景替换与玩家服务升级另行验收。
 
 本表是主题级对照，不是逐道练习题的复刻清单。依据原版正文、示例主题与游戏实际课程定义核对；设计总纲中的天数映射不能作为已完成证据。后续实施需在对应主题下补充实际任务、代码和验收记录，不能只把“计划”改成“完成”。
 
@@ -31,6 +31,18 @@
 | 十一：溪谷工具箱 | 6 | [长度、成员、切片与列表操作](../../camp-game/camp/chapters/valley_content.py) |
 | 十二：固定的路线记录 | 5 | [元组、解包、交换与草稿](../../camp-game/camp/chapters/route_records_content.py) |
 | 十三：物资分类所 | 6 | [集合增删、运算与包含关系](../../camp-game/camp/chapters/classification_content.py) |
+| 十四：回到基础工位 | 4 | [课程与公开条件](../../camp-game/camp/chapters/basics_return_content.py) |
+| 十五：量具与计数台 | 4 | [课程与公开条件](../../camp-game/camp/chapters/measurements_content.py) |
+| 十六：岔路上的判断 | 4 | [课程与公开条件](../../camp-game/camp/chapters/decisions_content.py) |
+| 十七：巡检调度台 | 4 | [课程与公开条件](../../camp-game/camp/chapters/scheduling_content.py) |
+| 十八：巡检工具架 | 3 | [课程与公开条件](../../camp-game/camp/chapters/patrol_tools_content.py) |
+| 十九：一盏一盏找过去 | 3 | [课程与公开条件](../../camp-game/camp/chapters/linear_search_content.py) |
+| 二十：相邻货箱的换位 | 3 | [课程与公开条件](../../camp-game/camp/chapters/bubble_step_content.py) |
+| 二十一：一趟之后还有下一趟 | 3 | [课程与公开条件](../../camp-game/camp/chapters/bubble_sort_content.py) |
+| 二十二：先找到，再换过去 | 3 | [课程与公开条件](../../camp-game/camp/chapters/selection_sort_content.py) |
+| 二十三：把新记录插进队伍 | 4 | [课程与公开条件](../../camp-game/camp/chapters/insertion_sort_content.py) |
+| 二十四：先看清一半在哪里 | 3 | [课程与公开条件](../../camp-game/camp/chapters/binary_window_content.py) |
+| 二十五：把范围缩到答案处 | 3 | [课程与公开条件](../../camp-game/camp/chapters/binary_search_content.py) |
 
 判题规则与多组输入检查见同目录的 `*_chapter.py`、`*_rules.py`，执行验收记录见 [VERIFICATION.md](../../camp-game/VERIFICATION.md)。
 
@@ -40,28 +52,28 @@
 
 | 原教程 | 覆盖状态 | 已有课程 | 仍需讲授 | 去向单元 |
 | --- | --- | --- | --- | --- |
-| [第 1 天：入门](../../readme.md) | 部分覆盖 | 第一章：输出、数字与字符串；第二章：缩进 | 注释、交互环境、脚本文件与独立运行、`type()` 类型检查；游戏在浏览器里运行，不能代替在本机安装 Python 和运行脚本 | 基础补课；独立开发环境 |
-| [第 2 天：变量与内置函数](../../02_Day_Variables_builtin_functions/02_variables_builtin_functions.md) | 部分覆盖 | 变量、赋值、加法，`print`、`max`、`min`；第十一章 `len`/`sorted`，第十二章多变量赋值与交换、`tuple`/`list` 转换 | 其他类型转换、常用内置函数、`input()`；区分现场提供的输入与 Python 的 `input()` | 基础补课；独立开发环境 |
-| [第 3 天：运算符](../../03_Day_Operators/03_operators.md) | 部分覆盖 | 加法、比较、布尔值；乘除在第五章出现；`-=`、`+=` 只作为可选写法出现 | 算术运算的系统讲解（含 `//`、`%`、`**`）、赋值运算、逻辑运算及组合表达式 | 基础补课；运算与分支 |
+| [第 1 天：入门](../../readme.md) | 部分覆盖 | 第一章输出、数字与字符串；第二章缩进；第十四章注释与type()类型检查 | 交互环境、脚本文件与独立运行；游戏在浏览器里运行，不能代替在本机安装Python和运行脚本 | 基础补课；独立开发环境 |
+| [第 2 天：变量与内置函数](../../02_Day_Variables_builtin_functions/02_variables_builtin_functions.md) | 部分覆盖 | 变量、赋值、print/max/min；第十一章len/sorted，第十二章打包解包；第十四、十五章int/float/str/bool、round/abs/sum | 其他常用内置函数、类型转换失败的边界、input()；现场提供输入不等于Python的input() | 基础补课；独立开发环境 |
+| [第 3 天：运算符](../../03_Day_Operators/03_operators.md) | 部分覆盖 | 算术与比较；第十五章整除、余数、乘方及+=、*=；第十六章and/or/not与组合表达式 | 其余复合赋值、对象同一性is/is not等运算语义 | 基础补课；运算与分支 |
 | [第 4 天：字符串](../../04_Day_Strings/04_strings.md) | 部分覆盖 | 拼接、`strip`、`encode`；第十一章日期木牌的索引、切片、负索引与留言板的 f-string | 转义、其余常用方法、反转与步长切片、`format` 与 `%` 旧式格式化的识读 | 文本整理 |
-| [第 5 天：列表](../../05_Day_Lists/05_lists.md) | 部分覆盖 | 索引、遍历和 `range`；第十一章 `len`、`in`、负下标切片、`append`/`remove` 原地修改与 `None`、`sorted` 返回新列表；第十二章从元组建列表草稿 | `sort` 原地排序及与 `sorted` 的区别；列表解包；`insert`、`pop`、`extend`、`index`、`count`、`reverse`、`clear`、`del`、复制与别名、合并 | 序列整理 |
+| [第 5 天：列表](../../05_Day_Lists/05_lists.md) | 部分覆盖 | 索引与遍历；第十一章长度、成员、负下标与切片、append/remove、sorted新列表；第十八章list复制与两个下标交换 | sort及与sorted的区别；列表解包；insert/pop/extend/index/count/reverse/clear/del、合并、别名与嵌套复制边界 | 序列整理 |
 | [第 6 天：元组](../../06_Day_Tuples/06_tuples.md) | 部分覆盖 | 第十二章：创建、长度、访问、切片、转换、成员判断、单项元组、连接、不可变性与可改草稿 | `del` 与名称的关系、嵌套可变条目的边界；延伸阅读不计覆盖 | 序列整理 |
 | [第 7 天：集合](../../07_Day_Sets/07_sets.md) | 部分覆盖 | 第十三章：列表转集合、去重、长度与成员判断、空集合、`add`/`update`、`remove`/`discard`、并交差与对称差、子集/超集、`isdisjoint`；按内容判题，不依赖打印顺序 | 集合转列表、`pop`、`clear`、`del`；延伸阅读不计覆盖 | 序列整理 |
 | [第 8 天：字典](../../08_Day_Dictionaries/08_dictionaries.md) | 部分覆盖 | 按键读取、计算后写回、遍历键 | `get` 安全查询、长度、用 `in` 判断键、`keys`/`values`/`items`、条目解包、`pop`/`popitem`/`del`、`copy`、`clear` | 序列整理 |
-| [第 9 天：条件](../../09_Day_Conditionals/09_conditionals.md) | 部分覆盖 | `if`、`else`；`elif` 只出现在第十章的种子代码里 | `elif`、嵌套、`and`/`or`/`not`、条件表达式及分支边界 | 运算与分支 |
-| [第 10 天：循环](../../10_Day_Loops/10_loops.md) | 部分覆盖 | `for`、`while`、`range` 与结束条件 | `break`、`continue`、嵌套循环、循环 `else`、`pass`；后续算法不能先用后教 | 巡检调度 |
+| [第 9 天：条件](../../09_Day_Conditionals/09_conditionals.md) | 已形成课程 | 第二章if/else；第十六章elif、嵌套、and/or/not、条件表达式及三组分支边界 | 核心语法已形成多组执行课程；后续综合迁移与真人学习效果继续观察 | 运算与分支 |
+| [第 10 天：循环](../../10_Day_Loops/10_loops.md) | 部分覆盖 | for/while/range；第十七章索引遍历、continue/pass、break与for...else；第十八章嵌套循环 | while...else、range步长等变体与独立综合迁移 | 巡检调度 |
 
 ## 第 11–19 天：复用、可靠性与记录
 
 | 原教程 | 覆盖状态 | 已有课程 | 仍需讲授 | 去向单元 |
 | --- | --- | --- | --- | --- |
-| [第 11 天：函数](../../11_Day_Functions/11_functions.md) | 部分覆盖 | 定义、调用、参数与返回值 | 关键字参数、默认参数、`*args`、调用时用 `**` 展开字典、函数作为参数 | 参数与解包；函数协作 |
+| [第 11 天：函数](../../11_Day_Functions/11_functions.md) | 部分覆盖 | 定义、调用、参数与返回值；第十八章在循环中return提前结束函数及未命中返回 | 关键字参数、默认参数、*args、调用时用**展开字典、函数作为参数 | 参数与解包；函数协作 |
 | [第 12 天：模块](../../12_Day_Modules/12_modules.md) | 部分覆盖 | 导入 `math` 并调用函数 | 自建模块、`from … import`、`as` 别名、`os`/`sys`/`statistics`/`string`/`random` 等常用模块、`sys.path`；不能用预装课程适配器替代这些概念 | 工具包作坊 |
 | [第 13 天：推导式](../../13_Day_List_comprehension/13_list_comprehension.md) | 未形成课程 | 无 | 列表推导式、过滤、嵌套结果的阅读，以及 `lambda` | 批量加工；函数协作 |
 | [第 14 天：高阶函数](../../14_Day_Higher_order_functions/14_higher_order_functions.md) | 未形成课程 | 无 | 函数作为参数和返回值、`map`、`filter`、`reduce`、闭包、装饰器及叠加和参数传递 | 函数协作；有记忆的工具；维修步骤包装 |
 | [第 15 天：错误类型](../../15_Day_Python_type_errors/15_python_type_errors.md) | 未形成课程 | 运行失败时的中文提示不等于错误教学 | SyntaxError、NameError、IndexError、ModuleNotFoundError、AttributeError、KeyError、TypeError、ImportError、ValueError、ZeroDivisionError 的定位与修复 | 故障诊断 |
 | [第 16 天：日期时间](../../16_Day_Python_date_time/16_python_datetime.md) | 部分覆盖 | `date.fromisoformat` 与日期相减 | `datetime`、`date`、`time` 的区别，`now`、`strftime`、`strptime`、时间格式与 `timedelta` | 排班记录 |
-| [第 17 天：异常与解包](../../17_Day_Exception_handling/17_exception_handling.md) | 部分覆盖 | 只捕获预期异常、超时后有界重试；第十二章元组打包、解包与交换 | `else`/`finally`、避免宽泛捕获；列表解包；`*args`/`**kwargs` 打包与展开；`enumerate`、`zip` | 故障诊断；序列整理；参数与解包；巡检调度 |
+| [第 17 天：异常与解包](../../17_Day_Exception_handling/17_exception_handling.md) | 部分覆盖 | 捕获预期异常与有界重试；第十二章打包解包交换；第十七章enumerate/zip与嵌套解包 | else/finally、避免宽泛捕获；列表解包；*args/**kwargs打包与展开 | 故障诊断；序列整理；参数与解包；巡检调度 |
 | [第 18 天：正则](../../18_Day_Regular_expressions/18_regular_expressions.md) | 未形成课程 | 无 | `match`、`search`、`findall`、`sub`、`split`；字符类、量词、转义、边界及模式组合 | 文本线索 |
 | [第 19 天：文件](../../19_Day_File_handling/19_file_handling.md) | 部分覆盖 | 读取文本行、`json.load`/`loads`/`dumps`、`csv.DictReader` | 写入、追加、更新、删除、`with` 与关闭、文件不存在；JSON 写回持久化；XLSX 与 XML 示例 | 记录工坊；结构化档案；格式识读 |
 
@@ -90,9 +102,9 @@
 | 溪谷工具箱（第十一章） | 第 4、5 天 | 执行验收通过 | [首批设计](../superpowers/specs/2026-12-07-curriculum-expansion-design.md#第十一章溪谷工具箱)；[逐组执行证据](../superpowers/plans/container-basics/execution-evidence.md)；学习效果待观察 |
 | 固定的路线记录（第十二章） | 第 2、5、6、17 天 | 执行验收通过 | [首批设计](../superpowers/specs/2026-12-07-curriculum-expansion-design.md#第十二章固定的路线记录)；[逐组执行证据](../superpowers/plans/container-basics/execution-evidence.md)；学习效果待观察 |
 | 物资分类所（第十三章） | 第 7 天 | 执行验收通过 | [首批设计](../superpowers/specs/2026-12-07-curriculum-expansion-design.md#第十三章物资分类所)；[逐组执行证据](../superpowers/plans/container-basics/execution-evidence.md)；学习效果待观察 |
-| 基础补课 | 第 1、2、3 天 | 方向已定 | — |
-| 运算与分支 | 第 3、9 天 | 方向已定 | — |
-| 巡检调度 | 第 10、17 天 | 方向已定 | — |
+| 基础补课（第十四、十五章） | 第 1、2、3 天 | 执行验收通过；场景替换与玩家升级待完成 | [第二批计划](../superpowers/plans/algorithm-route/plan.md)；[逐组执行证据](../superpowers/plans/algorithm-route/execution-evidence.md)，学习效果待观察 |
+| 运算与分支（第十六章） | 第 3、9 天 | 执行验收通过；场景替换与玩家升级待完成 | [第二批计划](../superpowers/plans/algorithm-route/plan.md)；[逐组执行证据](../superpowers/plans/algorithm-route/execution-evidence.md)，学习效果待观察 |
+| 巡检调度（第十七、十八章） | 第 10、11、17 天 | 执行验收通过；场景替换与玩家升级待完成 | [第二批计划](../superpowers/plans/algorithm-route/plan.md)；[逐组执行证据](../superpowers/plans/algorithm-route/execution-evidence.md)，学习效果待观察 |
 | 文本整理 | 第 4 天 | 方向已定 | — |
 | 序列整理 | 第 5、6、7、8、17 天 | 方向已定 | — |
 | 参数与解包 | 第 11、17 天 | 方向已定 | — |
@@ -123,6 +135,10 @@
 | 共享档案 | 第 27 天 | 方向已定 | — |
 | 档案维护 | 第 27、29 天 | 方向已定 | — |
 | 综合交付 | 第 30 天 | 方向已定 | — |
+
+## 算法拓展单独记账
+
+第十九至二十五章22项算法任务，不计入原教程1–30天覆盖分母。顺序查找、冒泡两章、选择支线、插入、二分两章均有逐步内容与7组公开条件，真实执行和界面回看已通过；独立迁移和真人学习效果仍按下表分别观察。证据见[本批课例](../superpowers/plans/algorithm-route/lessons.md)与[实际执行](../superpowers/plans/algorithm-route/execution-evidence.md)。
 
 ## 不能混同的完成状态
 

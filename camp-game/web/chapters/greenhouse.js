@@ -119,7 +119,11 @@ export default class GreenhouseLab {
       ? save.chapters.greenhouse.water_level + (save.chapters.greenhouse.water_level < 50 ? ' 小于 50，所以结果是 True。' : ' 不小于 50，所以结果是 False。') : '';
     const scene = $('map-stage');
     const tank = $('map-tank-water');
-    if (tank) { tank.setAttribute('height', String(save.chapters.greenhouse.water_level * 1.1)); tank.setAttribute('y', String(445 - save.chapters.greenhouse.water_level * 1.1)); }
+    if (tank) {
+      const height = save.chapters.greenhouse.water_level * .94;
+      tank.setAttribute('height', String(height));
+      tank.setAttribute('y', String(392 - height));
+    }
     scene.classList.toggle('is-watering', id === 'irrigation' && output === '浇水');
     scene.classList.toggle('is-shaded', id === 'shade' && output === '展开');
     scene.classList.toggle('has-sprout', save.completed.includes('shade'));

@@ -1,0 +1,27 @@
+/** 算法前置补课与算法章节按需加载。 */
+export const progressionChapters = {
+  "basics_return": { id: "basics_return", number: "第十四章", title: "回到基础工位", ids: ["type_desk","cast_labels","truth_labels","share_measure"],
+    controller: () => import("./basics-return.js"), experiment: true, editorLabel: "把规则写进工具", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "measurements": { id: "measurements", number: "第十五章", title: "量具与计数台", ids: ["crate_divide","power_check","charge_update","daily_total"],
+    controller: () => import("./measurements.js"), experiment: true, editorLabel: "把规则写进工具", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "decisions": { id: "decisions", number: "第十六章", title: "岔路上的判断", ids: ["weather_branch","gate_logic","warning_logic","route_choice"],
+    controller: () => import("./decisions.js"), experiment: true, editorLabel: "把规则写进工具", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "scheduling": { id: "scheduling", number: "第十七章", title: "巡检调度台", ids: ["index_route","paired_route","skip_stops","first_marker"],
+    controller: () => import("./scheduling.js"), experiment: true, editorLabel: "把规则写进工具", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "patrol_tools": { id: "patrol_tools", number: "第十八章", title: "巡检工具架", ids: ["grid_patrol","swap_posts","rescue_return"],
+    controller: () => import("./patrol-tools.js"), experiment: true, editorLabel: "把规则写进工具", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "linear_search": { id: "linear_search", number: "第十九章", title: "一盏一盏找过去", ids: ["compare_first","linear_position","linear_cost"],
+    controller: () => import("./linear-search.js"), experiment: true, editorLabel: "观察比较与状态", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "bubble_step": { id: "bubble_step", number: "第二十章", title: "相邻货箱的换位", ids: ["adjacent_swap","bubble_pass","bubble_peak"],
+    controller: () => import("./bubble-step.js"), experiment: true, editorLabel: "观察比较与状态", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "bubble_sort": { id: "bubble_sort", number: "第二十一章", title: "一趟之后还有下一趟", ids: ["bubble_rounds","bubble_stop","bubble_count"],
+    controller: () => import("./bubble-sort.js"), experiment: true, editorLabel: "观察比较与状态", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "selection_sort": { id: "selection_sort", number: "第二十二章", title: "先找到，再换过去", ids: ["minimum_position","selection_place","selection_rounds"],
+    controller: () => import("./selection-sort.js"), experiment: true, editorLabel: "观察比较与状态", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "insertion_sort": { id: "insertion_sort", number: "第二十三章", title: "把新记录插进队伍", ids: ["prefix_insert","shift_gap","insertion_rounds","insertion_transfer"],
+    controller: () => import("./insertion-sort.js"), experiment: true, editorLabel: "观察比较与状态", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "binary_window": { id: "binary_window", number: "第二十四章", title: "先看清一半在哪里", ids: ["sorted_gate","middle_window","halve_window"],
+    controller: () => import("./binary-window.js"), experiment: true, editorLabel: "观察比较与状态", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" },
+  "binary_search": { id: "binary_search", number: "第二十五章", title: "把范围缩到答案处", ids: ["binary_trace","binary_edges","binary_cost"],
+    controller: () => import("./binary-search.js"), experiment: true, editorLabel: "观察比较与状态", help: "输入由现场提供；全部公开条件都会运行。Ctrl / ⌘ + Enter 运行。", outputLabel: "程序实际输出 · 可在现场逐条回看" }
+};

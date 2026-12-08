@@ -1,7 +1,7 @@
 /** 溪口物资分类所 · 晨光：设施与步行路径。 */
 export const classificationMap = {
   "place": "溪口物资分类所 · 晨光",
-  "art": "/assets/classification-map.svg",
+  "art": "/assets/classification-art.webp",
   "title": "把物资归类，备好出发的行囊。",
   "description": "完成溪谷工具箱即可进入，不要求先完成元组章。集合按内容归类，不靠先后位置。",
   "doneTitle": "分类清楚了，可以出发了。",

@@ -1,4 +1,5 @@
 /** 章节内容与共享界面的约定。 */
+import { progressionChapters } from './progression-registry.js';
 export const chapters = {
   // 注册顺序在文件末尾保持公开章号顺序。
   camp: {
@@ -70,6 +71,7 @@ export const chapters = {
 };
 
 /** 查询章节，不依赖任务名称的专属分支。 */
+Object.assign(chapters, progressionChapters);
 export function chapterFor(id) {
   return Object.values(chapters).find(chapter => chapter.ids.includes(id)) || chapters[id];
 }

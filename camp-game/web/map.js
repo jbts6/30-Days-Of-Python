@@ -90,16 +90,39 @@ export class CampMap {
     if (changed) $('world-title').focus({ preventScroll: true });
   }
   renderTravel(current) {
-    const open = Object.values(chapters).filter(chapter => chapterTarget(chapter, this.save, this.catalog));
-    const travelKey = chapterFor(current).id + ':' + open.map(chapter => chapter.id).join(',');
+    const all = Object.values(chapters);
+    const travelKey = chapterFor(current).id + ':' + this.save.completed.join(',');
     if (this.travelKey === travelKey) return;
     this.travelKey = travelKey;
-    $('chapter-travel').replaceChildren(...open.map(chapter => {
-      const choice = button(chapter.number + ' · ' + chapter.title, 'chapter-destination', () => this.visit(chapter.id));
+    let reason = $('chapter-lock-reason');
+    if (!reason) {
+      reason = element('p', 'caption'); reason.id = 'chapter-lock-reason';
+      reason.setAttribute('role', 'status'); reason.hidden = true;
+      $('chapter-travel').after(reason);
+    }
+    reason.hidden = true;
+    $('chapter-travel').replaceChildren(...all.map(chapter => {
+      const open = !!chapterTarget(chapter, this.save, this.catalog);
+      const required = this.catalog[chapter.ids[0]].prerequisites;
+      const names = required.map(id => chapterFor(id).number + ' · ' + this.catalog[id].name);
+      const missing = required.filter(id => !this.save.completed.includes(id)).map(id => this.catalog[id].name);
+      const guidance = names.length ? '建议前置：' + names.join('、') : '从这里开始';
+      const message = guidance + (missing.length ? '。尚需完成：' + missing.join('、') : '。已可进入');
+      const choice = button(chapter.number + ' · ' + chapter.title + (open ? '' : ' · 未开放'), 'chapter-destination', () => {
+        if (open) this.visit(chapter.id);
+        else { reason.textContent = chapter.title + '：' + message; reason.hidden = false; }
+      });
+      choice.title = message;
+      choice.setAttribute('aria-label', chapter.number + ' · ' + chapter.title + '。' + message);
+      choice.setAttribute('aria-disabled', String(!open));
+      choice.addEventListener('focus', () => {
+        reason.hidden = open;
+        if (!open) reason.textContent = chapter.title + '：' + message;
+      });
       choice.setAttribute('aria-current', String(chapterFor(current).id === chapter.id));
       return choice;
     }));
-    $('chapter-travel').hidden = open.length < 2;
+    $('chapter-travel').hidden = false;
     this.revealChapter();
   }
   revealChapter() {

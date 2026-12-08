@@ -1,7 +1,7 @@
 /** 溪谷工具棚 · 午后：设施与步行路径。 */
 export const valleyMap = {
   "place": "溪谷工具棚 · 午后",
-  "art": "/assets/valley-map.svg",
+  "art": "/assets/valley-art.webp",
   "title": "沿溪谷，把常用工具放回手边。",
   "description": "建议完成第四章后前来。用长度、切片与原地修改，照料不同的清单。",
   "doneTitle": "工具箱齐了，前方有两条新路。",

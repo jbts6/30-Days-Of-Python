@@ -20,13 +20,9 @@ export class ScenarioLab {
     this.root.dataset.chapter = id;
     this.root.append(element('h3', '', '先选择一组现场条件'));
     this.choices = element('div', 'scenario-choices');
-    this.buttons = Array.from({ length: 3 }, (_, index) => {
-      const choice = button('', 'scenario-choice', () => this.change(index));
-      choice.dataset.scenario = index;
-      this.choices.append(choice);
-      return choice;
-    });
-    this.root.append(this.choices, element('p', 'caption', '运行会核对全部三组条件。切换只改变现场输入，保留你的代码。'));
+    this.buttons = [];
+    this.summary = element('p', 'caption');
+    this.root.append(this.choices, this.summary);
     $('experiment-controls').append(this.root);
     if (!document.querySelector('link[href="/styles/scenarios.css"]')) {
       const style = element('link');
@@ -49,6 +45,16 @@ export class ScenarioLab {
     this.current = id;
     const state = save.chapters[this.id];
     const scenario = lesson.scenarios[state.scenario];
+    if (this.buttons.length !== lesson.scenarios.length) {
+      this.choices.replaceChildren();
+      this.buttons = lesson.scenarios.map((_, index) => {
+        const choice = button('', 'scenario-choice', () => this.change(index));
+        choice.dataset.scenario = index;
+        this.choices.append(choice);
+        return choice;
+      });
+    }
+    this.summary.textContent = '运行会核对全部' + lesson.scenarios.length + '组公开条件。切换只改变现场输入，保留你的代码。';
     for (const key of ['experiment-controls', 'sensor-input', 'experiment-results', 'run-scene']) $(key).hidden = false;
     this.buttons.forEach((node, index) => {
       node.textContent = lesson.scenarios[index].label;
@@ -65,7 +71,7 @@ export class ScenarioLab {
   }
 
   renderChecks(lesson, checks) {
-    $('experiment-check-title').textContent = checks.length ? '同一个工具，换组条件再核对' : '运行前公开的三组条件';
+    $('experiment-check-title').textContent = checks.length ? '同一个工具，换组条件再核对' : '运行前公开的' + lesson.scenarios.length + '组条件';
     $('experiment-checks').replaceChildren();
     if (!checks.length) {
       for (const scenario of lesson.scenarios) {

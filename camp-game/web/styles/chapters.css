@@ -7,7 +7,7 @@
 .chapter-destination:hover { color: var(--text); border-color: var(--muted); }
 .map-effects { position: absolute; inset: 0; width: 1200px; height: 900px; pointer-events: none; z-index: 1; }
 .map-effects .map-spray, .map-effects .map-sprout { opacity: 0; transition: opacity 240ms; }
-.map-effects .map-shade { transform-origin: 925px 238px; transform: scaleY(.18); transition: transform 300ms; }
+.map-effects .map-shade { transform-origin: 925px 188px; transform: scaleY(.18); transition: transform 300ms; }
 .is-watering .map-spray { opacity: 1; animation: map-water 800ms linear infinite; }
 .is-shaded .map-shade { transform: scaleY(1); }
 .has-sprout .map-sprout { opacity: 1; }
@@ -41,3 +41,5 @@
 @keyframes waterwheel { to { transform: rotate(360deg); } }
 
 .game.has-panel:has(.waterway-replay:not([hidden])) .map-stage { height: clamp(330px, calc(100dvh - 590px), 580px); }
+.chapter-destination[aria-disabled="true"] { opacity: .6; border-style: dashed; }
+#chapter-lock-reason { margin: 6px 0; max-width: 65ch; }

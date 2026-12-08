@@ -1,6 +1,6 @@
 /** 广场围绕中央灯台，几条道路连接已恢复的营地服务。 */
 export const servicesMap = {
-  place: '营地服务广场 · 黄昏', art: '/assets/services-map.svg',
+  place: '营地服务广场 · 黄昏', art: '/assets/services-art.webp',
   title: '把这一路学会的，留给后来的人。', description: '写好告示、接通入口、试验响应，完成一份真正可调用的营地指南。',
   doneTitle: '灯亮着。下一位旅人，会找到这里。', doneDescription: '第一段旅程完成。营地、水渠、工坊与伙伴都还在；原教程仍有课程等待探索，你随时可以回访与实验。',
   points: { guide_data: { x: 255, y: 590 }, route_desk: { x: 500, y: 345 }, wsgi_gate: { x: 750, y: 590 }, camp_guide: { x: 980, y: 370 } },

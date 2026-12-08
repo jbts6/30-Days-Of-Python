@@ -1,6 +1,6 @@
 /** 开阔巡林地：林路通向一块可反复演练的石台。 */
 export const forestMap = {
-  place: '巡林训练地 · 雨后', art: '/assets/forest-map.svg',
+  place: '巡林训练地 · 雨后', art: '/assets/forest-art.webp',
   title: '这次，我们有了新的伙伴。', description: '按蓝图唤醒伙伴，保存各自状态，学会充能，再一起打开林间通路。',
   doneTitle: '伙伴们，准备好一起出发了。', doneDescription: '林间通路已打开。巡检和搬运伙伴会照看营地，你和小灯继续向通讯站前进。',
   points: { blueprint: { x: 230, y: 650 }, buddy_battery: { x: 430, y: 410 }, field_charge: { x: 680, y: 620 }, forest_battle: { x: 965, y: 540 } },

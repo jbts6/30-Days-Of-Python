@@ -1,6 +1,6 @@
 /** 高处通讯站通过三条信号线联络山谷。 */
 export const signalMap = {
-  place: '山谷通讯站 · 蓝调时刻', art: '/assets/signal-map.svg',
+  place: '山谷通讯站 · 蓝调时刻', art: '/assets/signal-art.webp',
   title: '远方，也有人在等一个回音。', description: '检查信号、读懂响应、处理断线，把山谷消息接到一起。',
   doneTitle: '第一声回音，穿过了山谷。', doneDescription: '北坡、水渠和营地重新建立联络。下一站整理气象记录，给大家安排用水。',
   points: { signal_status: { x: 250, y: 620 }, signal_data: { x: 475, y: 430 }, signal_retry: { x: 740, y: 610 }, relay_messages: { x: 985, y: 470 } },

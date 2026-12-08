@@ -1,6 +1,6 @@
 /** 雨夜档案室：窗外雨线、台灯和沿墙的时间线。 */
 export const archiveMap = {
-  place: '旧档案室 · 雨夜', art: '/assets/archive-map.svg',
+  place: '旧档案室 · 雨夜', art: '/assets/archive-art.webp',
   title: '雨声里，有人留下了路线。', description: '翻开值班簿、整理站点卡、接起时间线，再修复受潮的记录。',
   doneTitle: '通向山顶的线索，接起来了。', doneDescription: '档案室的台灯重新亮起。穿过巡林区，就能接近山顶联络站。',
   points: { logbook: { x: 270, y: 600 }, station_record: { x: 495, y: 360 }, date_trail: { x: 775, y: 350 }, record_repair: { x: 970, y: 590 } },

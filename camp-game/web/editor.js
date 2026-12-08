@@ -189,7 +189,7 @@ export class CodeEditor {
     const result = this.results.get(this.current);
     const previous = !this.drafts.get(this.current)?.dirty && save?.ready[this.current];
     const hasOutput = result && result.status !== 'running';
-    const output = hasOutput ? result.stdout || (chapterFor(this.current)?.experiment ? '（本次没有输出，装置保持关闭。）' : '（本次没有输出。）') : previous ? previous.output || '（本次没有输出，装置保持关闭。）' : "运行之后，设备会把结果显示在这里。";
+    const output = hasOutput ? result.stdout || '（本次没有输出。）' : previous ? previous.output || '（本次没有输出。）' : "运行之后，设备会把结果显示在这里。";
     showOutput($("run-output"), output);
     const labels = { running: "运行中", succeeded: "运行成功", failed: "出现错误", timeout: "运行已超时", cancelled: "已停止", output_limit: "输出过多", unavailable: "暂时不可用" };
     $("run-status").textContent = result?.stale ? "先前版本" : result ? labels[result.status] : previous ? "目标已达标" : "等待运行";

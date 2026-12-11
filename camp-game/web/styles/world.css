@@ -94,6 +94,25 @@
 .story-marker:hover, .story-marker:focus-visible { background: var(--surface); color: var(--text); }
 .story-marker.story-reply { color: var(--success); border-color: var(--success); }
 
+.story-person {
+  position: absolute; z-index: 7; transform: translate(-50%, -100%); display: grid; justify-items: center;
+  width: 108px; min-height: 138px; padding: 0; border: 0; border-radius: 6px; background: none;
+}
+.story-portrait {
+  width: 105px; height: 140px; background: url('/assets/characters/shore-crew.webp') no-repeat;
+  background-size: 300% 300%; filter: drop-shadow(1px 3px 2px #071c1d97);
+}
+.story-person-name {
+  position: absolute; inset-block-end: 0; transform: translateY(65%) scale(var(--label-scale, 1));
+  transform-origin: top center; white-space: nowrap; padding: 2px 7px; border: 1px solid var(--accent);
+  border-radius: 5px; background: var(--surface-deep); color: var(--accent); font-size: 12px;
+}
+.story-person:hover, .story-person:focus-visible { background: none; z-index: 8; }
+.story-person:hover .story-portrait, .story-person:focus-visible .story-portrait { filter: brightness(1.18) drop-shadow(0 1px 3px #f4daa6); }
+.story-person:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.story-receipt:empty { display: none; }
+.story-receipt { color: var(--success); }
+
 .story-dialog {
   width: min(520px, calc(100% - 28px)); max-height: calc(100dvh - 32px); padding: 0; color: var(--text);
   background: var(--surface-deep); border: 1px solid var(--border); border-radius: 15px; box-shadow: 0 22px 72px #071a1dc0;

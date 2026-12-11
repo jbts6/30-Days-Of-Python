@@ -139,7 +139,7 @@ export class CampMap {
     if (sameScene) this.walker.status(`仍在${map.place}，接着处理这一章的任务。`);
     this.wardrobe.sync(save, chapter.id);
     const visibleTop = map.floor ? Math.max(0, -this.camera.offset.y / this.camera.scale + 16) : 0;
-    this.encounters.sync(chapter, map, complete, visibleTop);
+    this.encounters.sync(chapter, map, complete, save.generation, visibleTop);
     this.objects.sync(save, current, catalog, chapter, map);
     const count = chapter.ids.filter(id => complete.has(id)).length;
     for (const hotspot of $('map-hotspots').querySelectorAll<HTMLButtonElement>('[data-facility]')) {

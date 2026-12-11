@@ -23,9 +23,12 @@ export interface ChapterMap extends MapArt {
   checkpoints?: Record<string, Point>;
 }
 export interface Homeward { open: string; after: string; motives: Record<string, string> }
+export interface StoryHandover { action: string; receipt: string }
 export interface StoryScene {
   anchor: string; title: string; requires: string[];
   lines: [string, string][]; next?: string; finale?: boolean;
+  onsite?: string | false;
+  handover?: StoryHandover;
 }
 export interface ContinuationStory extends Homeward {
   id: string; number: number; title: string; place: string;

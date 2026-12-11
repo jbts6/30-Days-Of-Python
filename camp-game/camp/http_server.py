@@ -38,7 +38,7 @@ STATIC_TYPES = {
         "chapter-index", "editor/robot-step", "editor/robot-guide-view", "editor/result-view", "editor/workspace-layout",
         "editor/run-feedback",
         "shared/lesson-access", "shared/svg", "shared/experiment", "shared/save-order", "shared/errors",
-        "scenes/story-encounters", "scenes/props-catalog", "scenes/marker-layout",
+        "scenes/story-encounters", "scenes/story-actors", "scenes/props-catalog", "scenes/marker-layout",
         "chapters/greenhouse-feedback", "chapters/homeward", "chapters/story-scenes", "chapters/scenario-controller",
         *(f"chapters/scenes/{name}-scene" for name in
           ("archive", "forest", "greenhouse", "services", "signal", "weather", "workshop")),
@@ -88,6 +88,7 @@ STATIC_TYPES = {
         *(sprite['url'] for sprite in SPRITES.values()), *scene_urls(),
     )},
     "assets/shared/room-workshop.webp": "image/webp",
+    "assets/characters/shore-crew.webp": "image/webp",
     # Generated raster scene assets.
     **{f"assets/{chapter}-{layer}.webp": "image/webp"
        for chapter in ("camp", "greenhouse", "waterway", "supply", "workshop", "archive") for layer in ("terrain", "props")},

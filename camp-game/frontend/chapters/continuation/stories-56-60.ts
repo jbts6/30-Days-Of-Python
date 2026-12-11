@@ -150,9 +150,18 @@ export const stories56: ContinuationStory[] = [
       {
         anchor: "webbrowser_open_request", title: "窗沿夹着新回执",
         requires: ["章末"],
+        onsite: "小禾",
         lines: [
           ["旅人","回执的时间对上了，是对面刚发的。接应船已经出发。"],
           ["小禾","我去告诉艾尔通。他今天又拄着拐杖到岸上等了一趟。"],
+        ],
+      },
+      {
+        anchor: "webbrowser_open_request", title: "艾尔通在门边等消息",
+        requires: ["章末"],
+        lines: [
+          ["艾尔通","我刚从岸边回来。那艘船什么时候出发的？"],
+          ["小禾","回执刚到，说船已经出发。下一班把靠岸时间带给你。"],
         ],
       },
     ],

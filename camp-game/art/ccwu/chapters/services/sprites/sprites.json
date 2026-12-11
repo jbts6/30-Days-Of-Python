@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "f22250ccb5e44b9e851c12090c0fc39c3ae302bf57592122946cbd688685621b",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "guide_data": {
+      "image": "guide_data.webp",
+      "rect": [
+        174,
+        62,
+        471,
+        368
+      ]
+    },
+    "route_desk": {
+      "image": "route_desk.webp",
+      "rect": [
+        898,
+        111,
+        533,
+        315
+      ]
+    },
+    "wsgi_gate": {
+      "image": "wsgi_gate.webp",
+      "rect": [
+        106,
+        617,
+        527,
+        299
+      ]
+    },
+    "camp_guide": {
+      "image": "camp_guide.webp",
+      "rect": [
+        863,
+        488,
+        578,
+        460
+      ]
+    }
+  }
+}

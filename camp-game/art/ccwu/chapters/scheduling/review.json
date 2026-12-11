@@ -1,0 +1,52 @@
+{
+  "crops": {
+    "index_route": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "paired_route": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "skip_stops": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "first_marker": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "index_route": {
+      "x": 220,
+      "y": 390
+    },
+    "paired_route": {
+      "x": 500,
+      "y": 590
+    },
+    "skip_stops": {
+      "x": 790,
+      "y": 370
+    },
+    "first_marker": {
+      "x": 1060,
+      "y": 570
+    }
+  },
+  "terrainReview": "四个室内到站点落在地板上；原进场线贴近新台阶左边缘，入口需校准后复测。 候选不接入试玩地图。",
+  "terrainSource": {
+    "job": "scheduling-terrain",
+    "provider": "52ccl",
+    "alignment": "needs-calibration"
+  }
+}

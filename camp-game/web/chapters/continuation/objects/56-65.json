@@ -1,0 +1,804 @@
+[
+  {
+    "id": "file_io_workshop",
+    "number": 56,
+    "title": "关灯后还在的记录",
+    "lessons": [
+      {
+        "lesson": "file_read_methods",
+        "chapter": "file_io_workshop",
+        "number": 56,
+        "name": "阅读方式页签",
+        "receiver": "文件阅读盒",
+        "mode": "sequence",
+        "purpose": "用三种文件读取方式检查同一份真实来信。",
+        "slots": [
+          "文件阅读盒"
+        ],
+        "items": [
+          {
+            "label": "打开文件",
+            "slot": 0,
+            "id": "scene_file_read_methods_0"
+          },
+          {
+            "label": "读取内容",
+            "slot": 0,
+            "id": "scene_file_read_methods_1"
+          },
+          {
+            "label": "关闭文件",
+            "slot": 0,
+            "id": "scene_file_read_methods_2"
+          }
+        ],
+        "instruction": "依次放入：打开文件 → 读取内容 → 关闭文件。",
+        "success": "文件阅读盒已按顺序准备好。",
+        "sourceSprite": "loose_sheet",
+        "targetSprite": "open_case"
+      },
+      {
+        "lesson": "file_modes_and_delete",
+        "chapter": "file_io_workshop",
+        "number": 56,
+        "name": "文件模式钥匙",
+        "receiver": "文件操作锁盒",
+        "mode": "sort",
+        "purpose": "分别验证追加、覆盖和删除对实验文件的影响。",
+        "slots": [
+          "保留旧内容",
+          "替换旧内容"
+        ],
+        "items": [
+          {
+            "label": "追加模式",
+            "slot": 0,
+            "id": "scene_file_modes_and_delete_0"
+          },
+          {
+            "label": "写入模式",
+            "slot": 1,
+            "id": "scene_file_modes_and_delete_1"
+          },
+          {
+            "label": "读取模式",
+            "slot": 0,
+            "id": "scene_file_modes_and_delete_2"
+          }
+        ],
+        "instruction": "把每件文件模式钥匙拖入对应的收纳位，留意物件上的说明。",
+        "success": "文件模式钥匙已按用途归位。",
+        "sourceSprite": "brass_key",
+        "targetSprite": "guarded_lockbox"
+      },
+      {
+        "lesson": "json_persistence_lab",
+        "chapter": "file_io_workshop",
+        "number": 56,
+        "name": "持久记录晶片",
+        "receiver": "断电记录座",
+        "mode": "fit",
+        "purpose": "保存结构化记录并重新读取，核对关门前后的字段和值。",
+        "slots": [
+          "断电记录座"
+        ],
+        "items": [
+          {
+            "label": "持久记录晶片",
+            "slot": 0,
+            "id": "scene_json_persistence_lab_0"
+          }
+        ],
+        "instruction": "把持久记录晶片拖到断电记录座的承接位置。",
+        "success": "持久记录晶片已装入断电记录座。",
+        "sourceSprite": "persistence_chip",
+        "targetSprite": "persistence_dock"
+      }
+    ]
+  },
+  {
+    "id": "structured_file_formats",
+    "number": 57,
+    "title": "三种外形的一份单",
+    "lessons": [
+      {
+        "lesson": "csv_schema_reader",
+        "chapter": "structured_file_formats",
+        "number": 57,
+        "name": "分列记录纸",
+        "receiver": "逗号分列夹",
+        "mode": "fit",
+        "purpose": "按字段和引号规则解析真实 CSV 文件，核对行列。",
+        "slots": [
+          "逗号分列夹"
+        ],
+        "items": [
+          {
+            "label": "分列记录纸",
+            "slot": 0,
+            "id": "scene_csv_schema_reader_0"
+          }
+        ],
+        "instruction": "把分列记录纸拖到逗号分列夹的承接位置。",
+        "success": "分列记录纸已装入逗号分列夹。",
+        "sourceSprite": "table_sheet",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "excel_real_workbook",
+        "chapter": "structured_file_formats",
+        "number": 57,
+        "name": "工作表册",
+        "receiver": "表格阅读架",
+        "mode": "fit",
+        "purpose": "打开真实工作簿读取指定页与单元格，验证取到的值。",
+        "slots": [
+          "表格阅读架"
+        ],
+        "items": [
+          {
+            "label": "工作表册",
+            "slot": 0,
+            "id": "scene_excel_real_workbook_0"
+          }
+        ],
+        "instruction": "把工作表册拖到表格阅读架的承接位置。",
+        "success": "工作表册已装入表格阅读架。",
+        "sourceSprite": "workbook",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "xml_tree_reader",
+        "chapter": "structured_file_formats",
+        "number": 57,
+        "name": "树形木签",
+        "receiver": "层级文档架",
+        "mode": "sequence",
+        "purpose": "遍历 XML 层级，保留元素、字段和补给记录之间的对应。",
+        "slots": [
+          "层级文档架"
+        ],
+        "items": [
+          {
+            "label": "根节点",
+            "slot": 0,
+            "id": "scene_xml_tree_reader_0"
+          },
+          {
+            "label": "子节点",
+            "slot": 0,
+            "id": "scene_xml_tree_reader_1"
+          },
+          {
+            "label": "字段内容",
+            "slot": 0,
+            "id": "scene_xml_tree_reader_2"
+          }
+        ],
+        "instruction": "依次放入：根节点 → 子节点 → 字段内容。",
+        "success": "层级文档架已按顺序准备好。",
+        "sourceSprite": "tree_marker",
+        "targetSprite": "tree_shelf"
+      }
+    ]
+  },
+  {
+    "id": "file_analysis_pipeline",
+    "number": 58,
+    "title": "把两份来信放一起",
+    "lessons": [
+      {
+        "lesson": "text_file_statistics",
+        "chapter": "file_analysis_pipeline",
+        "number": 58,
+        "name": "统计纸签",
+        "receiver": "文本计数盒",
+        "mode": "sort",
+        "purpose": "从真实文本文件统计行、词等指标并复算。",
+        "slots": [
+          "计入词数",
+          "忽略空白"
+        ],
+        "items": [
+          {
+            "label": "词语营地",
+            "slot": 0,
+            "id": "scene_text_file_statistics_0"
+          },
+          {
+            "label": "空格",
+            "slot": 1,
+            "id": "scene_text_file_statistics_1"
+          },
+          {
+            "label": "词语溪流",
+            "slot": 0,
+            "id": "scene_text_file_statistics_2"
+          }
+        ],
+        "instruction": "把每件统计纸签拖入对应的收纳位，留意物件上的说明。",
+        "success": "统计纸签已按用途归位。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "country_json_ranking",
+        "chapter": "file_analysis_pipeline",
+        "number": 58,
+        "name": "国家数据页",
+        "receiver": "排名资料柜",
+        "mode": "fit",
+        "purpose": "读取真实国家资料 JSON，并按任务要求排序与取值。",
+        "slots": [
+          "排名资料柜"
+        ],
+        "items": [
+          {
+            "label": "国家数据页",
+            "slot": 0,
+            "id": "scene_country_json_ranking_0"
+          }
+        ],
+        "instruction": "把国家数据页拖到排名资料柜的承接位置。",
+        "success": "国家数据页已装入排名资料柜。",
+        "sourceSprite": "bound_manual",
+        "targetSprite": "query_cabinet"
+      },
+      {
+        "lesson": "text_similarity_pipeline",
+        "chapter": "file_analysis_pipeline",
+        "number": 58,
+        "name": "双信比对夹",
+        "receiver": "相似度工作架",
+        "mode": "sequence",
+        "purpose": "用两份原文执行相似度流程，保留能解释比较结果的依据。",
+        "slots": [
+          "相似度工作架"
+        ],
+        "items": [
+          {
+            "label": "清理两封信",
+            "slot": 0,
+            "id": "scene_text_similarity_pipeline_0"
+          },
+          {
+            "label": "提取词集合",
+            "slot": 0,
+            "id": "scene_text_similarity_pipeline_1"
+          },
+          {
+            "label": "比较共同词",
+            "slot": 0,
+            "id": "scene_text_similarity_pipeline_2"
+          }
+        ],
+        "instruction": "依次放入：清理两封信 → 提取词集合 → 比较共同词。",
+        "success": "相似度工作架已按顺序准备好。",
+        "sourceSprite": "clear_record_clip",
+        "targetSprite": "double_clear_stand"
+      }
+    ]
+  },
+  {
+    "id": "real_http_clients",
+    "number": 59,
+    "title": "窗口那边真的有回话",
+    "lessons": [
+      {
+        "lesson": "requests_real_text",
+        "chapter": "real_http_clients",
+        "number": 59,
+        "name": "通讯接线头",
+        "receiver": "真实请求插座",
+        "mode": "fit",
+        "purpose": "发出真实 HTTP 请求，检查文本、响应信息和来源。",
+        "slots": [
+          "真实请求插座"
+        ],
+        "items": [
+          {
+            "label": "通讯接线头",
+            "slot": 0,
+            "id": "scene_requests_real_text_0"
+          }
+        ],
+        "instruction": "把通讯接线头拖到真实请求插座的承接位置。",
+        "success": "通讯接线头已装入真实请求插座。",
+        "sourceSprite": "pin_connector",
+        "targetSprite": "pin_socket"
+      },
+      {
+        "lesson": "requests_json_analysis",
+        "chapter": "real_http_clients",
+        "number": 59,
+        "name": "回应数据签",
+        "receiver": "响应核对盒",
+        "mode": "sort",
+        "purpose": "读取真实 JSON 响应并按任务分析实际字段。",
+        "slots": [
+          "可解析响应",
+          "先处理错误"
+        ],
+        "items": [
+          {
+            "label": "成功JSON",
+            "slot": 0,
+            "id": "scene_requests_json_analysis_0"
+          },
+          {
+            "label": "错误页面",
+            "slot": 1,
+            "id": "scene_requests_json_analysis_1"
+          },
+          {
+            "label": "成功数组",
+            "slot": 0,
+            "id": "scene_requests_json_analysis_2"
+          }
+        ],
+        "instruction": "把每件回应数据签拖入对应的收纳位，留意物件上的说明。",
+        "success": "回应数据签已按用途归位。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "open_case"
+      },
+      {
+        "lesson": "webbrowser_open_request",
+        "chapter": "real_http_clients",
+        "number": 59,
+        "name": "窗口拉柄",
+        "receiver": "网址开启底座",
+        "mode": "fit",
+        "purpose": "按指定地址调用浏览器打开流程，核对请求的目标。",
+        "slots": [
+          "网址开启底座"
+        ],
+        "items": [
+          {
+            "label": "窗口拉柄",
+            "slot": 0,
+            "id": "scene_webbrowser_open_request_0"
+          }
+        ],
+        "instruction": "把窗口拉柄拖到网址开启底座的承接位置。",
+        "success": "窗口拉柄已装入网址开启底座。",
+        "sourceSprite": "door_handle",
+        "targetSprite": "door_base"
+      }
+    ]
+  },
+  {
+    "id": "local_package_workshop",
+    "number": 60,
+    "title": "整只工具箱借出去",
+    "lessons": [
+      {
+        "lesson": "local_package_modules",
+        "chapter": "local_package_workshop",
+        "number": 60,
+        "name": "工具箱模块牌",
+        "receiver": "整箱交接柜",
+        "mode": "sequence",
+        "purpose": "将本地功能拆成包内模块，从外部通过公开入口导入并验证运行。",
+        "slots": [
+          "整箱交接柜"
+        ],
+        "items": [
+          {
+            "label": "装好包目录",
+            "slot": 0,
+            "id": "scene_local_package_modules_0"
+          },
+          {
+            "label": "接好模块",
+            "slot": 0,
+            "id": "scene_local_package_modules_1"
+          },
+          {
+            "label": "验证外部导入",
+            "slot": 0,
+            "id": "scene_local_package_modules_2"
+          }
+        ],
+        "instruction": "依次放入：装好包目录 → 接好模块 → 验证外部导入。",
+        "success": "整箱交接柜已按顺序准备好。",
+        "sourceSprite": "memory_box",
+        "targetSprite": "query_cabinet"
+      }
+    ]
+  },
+  {
+    "id": "objects_state_models",
+    "number": 61,
+    "title": "各有各的账本",
+    "lessons": [
+      {
+        "lesson": "instance_defaults_isolation",
+        "chapter": "objects_state_models",
+        "number": 61,
+        "name": "独立账本",
+        "receiver": "双账本收纳柜",
+        "mode": "sort",
+        "purpose": "验证每个实例各有独立的默认可变状态。",
+        "slots": [
+          "甲的账本",
+          "乙的账本"
+        ],
+        "items": [
+          {
+            "label": "甲的收入",
+            "slot": 0,
+            "id": "scene_instance_defaults_isolation_0"
+          },
+          {
+            "label": "乙的支出",
+            "slot": 1,
+            "id": "scene_instance_defaults_isolation_1"
+          },
+          {
+            "label": "甲的余额",
+            "slot": 0,
+            "id": "scene_instance_defaults_isolation_2"
+          }
+        ],
+        "instruction": "把每件独立账本拖入对应的收纳位，留意物件上的说明。",
+        "success": "独立账本已按用途归位。",
+        "sourceSprite": "bound_manual",
+        "targetSprite": "partition_bin"
+      },
+      {
+        "lesson": "inheritance_dispatch",
+        "chapter": "objects_state_models",
+        "number": 61,
+        "name": "继承工具头",
+        "receiver": "分派工具底座",
+        "mode": "fit",
+        "purpose": "用继承与方法分派验证不同角色的实际行为。",
+        "slots": [
+          "分派工具底座"
+        ],
+        "items": [
+          {
+            "label": "继承工具头",
+            "slot": 0,
+            "id": "scene_inheritance_dispatch_0"
+          }
+        ],
+        "instruction": "把继承工具头拖到分派工具底座的承接位置。",
+        "success": "继承工具头已装入分派工具底座。",
+        "sourceSprite": "interchangeable_tool",
+        "targetSprite": "tool_socket"
+      },
+      {
+        "lesson": "statistics_class_report",
+        "chapter": "objects_state_models",
+        "number": 61,
+        "name": "统计账册夹",
+        "receiver": "统计账本架",
+        "mode": "fit",
+        "purpose": "让统计对象从实际记录生成可复算的汇总。",
+        "slots": [
+          "统计账本架"
+        ],
+        "items": [
+          {
+            "label": "统计账册夹",
+            "slot": 0,
+            "id": "scene_statistics_class_report_0"
+          }
+        ],
+        "instruction": "把统计账册夹拖到统计账本架的承接位置。",
+        "success": "统计账册夹已装入统计账本架。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "person_account_ledger",
+        "chapter": "objects_state_models",
+        "number": 61,
+        "name": "收支凭条",
+        "receiver": "个人账本盘",
+        "mode": "sort",
+        "purpose": "验证人物与账户的交易流水、余额与记录口径。",
+        "slots": [
+          "收入",
+          "支出"
+        ],
+        "items": [
+          {
+            "label": "补给收入",
+            "slot": 0,
+            "id": "scene_person_account_ledger_0"
+          },
+          {
+            "label": "灯油支出",
+            "slot": 1,
+            "id": "scene_person_account_ledger_1"
+          },
+          {
+            "label": "修理收入",
+            "slot": 0,
+            "id": "scene_person_account_ledger_2"
+          }
+        ],
+        "instruction": "把每件收支凭条拖入对应的收纳位，留意物件上的说明。",
+        "success": "收支凭条已按用途归位。",
+        "sourceSprite": "loose_sheet",
+        "targetSprite": "shallow_tray"
+      }
+    ]
+  },
+  {
+    "id": "html_scraping_workshop",
+    "number": 62,
+    "title": "墙上旧表的再利用",
+    "lessons": [
+      {
+        "lesson": "html_table_to_json",
+        "chapter": "html_scraping_workshop",
+        "number": 62,
+        "name": "旧表拆取签",
+        "receiver": "表格提取架",
+        "mode": "sequence",
+        "purpose": "解析真实 HTML 表格并导出 JSON，逐行核对实际单元格。",
+        "slots": [
+          "表格提取架"
+        ],
+        "items": [
+          {
+            "label": "找到表格",
+            "slot": 0,
+            "id": "scene_html_table_to_json_0"
+          },
+          {
+            "label": "读取各行",
+            "slot": 0,
+            "id": "scene_html_table_to_json_1"
+          },
+          {
+            "label": "保存JSON",
+            "slot": 0,
+            "id": "scene_html_table_to_json_2"
+          }
+        ],
+        "instruction": "依次放入：找到表格 → 读取各行 → 保存JSON。",
+        "success": "表格提取架已按顺序准备好。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "sequence_rack"
+      }
+    ]
+  },
+  {
+    "id": "isolated_python_environment",
+    "number": 63,
+    "title": "换间屋也能开工",
+    "lessons": [
+      {
+        "lesson": "venv_dependency_lifecycle",
+        "chapter": "isolated_python_environment",
+        "number": 63,
+        "name": "环境隔离钥匙",
+        "receiver": "独立工具房门锁",
+        "mode": "sequence",
+        "purpose": "用独立解释器完成环境和依赖生命周期，验证安装、使用、移除后的真实状态。",
+        "slots": [
+          "独立工具房门锁"
+        ],
+        "items": [
+          {
+            "label": "建立环境",
+            "slot": 0,
+            "id": "scene_venv_dependency_lifecycle_0"
+          },
+          {
+            "label": "安装依赖",
+            "slot": 0,
+            "id": "scene_venv_dependency_lifecycle_1"
+          },
+          {
+            "label": "验证解释器",
+            "slot": 0,
+            "id": "scene_venv_dependency_lifecycle_2"
+          }
+        ],
+        "instruction": "依次放入：建立环境 → 安装依赖 → 验证解释器。",
+        "success": "独立工具房门锁已按顺序准备好。",
+        "sourceSprite": "brass_key",
+        "targetSprite": "lock_socket"
+      }
+    ]
+  },
+  {
+    "id": "numpy_array_basics",
+    "number": 64,
+    "title": "把读数排成阵列",
+    "lessons": [
+      {
+        "lesson": "numpy_array_types",
+        "chapter": "numpy_array_basics",
+        "number": 64,
+        "name": "阵列类型片",
+        "receiver": "类型插槽盒",
+        "mode": "fit",
+        "purpose": "用 NumPy 建立不同类型的数组并核对形状。",
+        "slots": [
+          "类型插槽盒"
+        ],
+        "items": [
+          {
+            "label": "阵列类型片",
+            "slot": 0,
+            "id": "scene_numpy_array_types_0"
+          }
+        ],
+        "instruction": "把阵列类型片拖到类型插槽盒的承接位置。",
+        "success": "阵列类型片已装入类型插槽盒。",
+        "sourceSprite": "brass_nameplate",
+        "targetSprite": "open_case"
+      },
+      {
+        "lesson": "numpy_vector_operations",
+        "chapter": "numpy_array_basics",
+        "number": 64,
+        "name": "向量刻度轮",
+        "receiver": "向量测量仪",
+        "mode": "dial",
+        "purpose": "对真实阵列执行向量化运算并验证结果。",
+        "slots": [
+          "向量测量仪"
+        ],
+        "items": [
+          {
+            "label": "向量刻度轮",
+            "slot": 0,
+            "id": "scene_numpy_vector_operations_0"
+          }
+        ],
+        "dial": {
+          "label": "统一增量",
+          "goal": 2,
+          "unit": "格",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将统一增量调到 2 格，再按“确认刻度”。",
+        "success": "向量测量仪的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      },
+      {
+        "lesson": "numpy_index_grids",
+        "chapter": "numpy_array_basics",
+        "number": 64,
+        "name": "网格定位针",
+        "receiver": "矩阵索引盘",
+        "mode": "dial",
+        "purpose": "用索引和网格定位所需区域，检查取值或修改的范围。",
+        "slots": [
+          "矩阵索引盘"
+        ],
+        "items": [
+          {
+            "label": "网格定位针",
+            "slot": 0,
+            "id": "scene_numpy_index_grids_0"
+          }
+        ],
+        "dial": {
+          "label": "行索引",
+          "goal": 1,
+          "unit": "行",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将行索引调到 1 行，再按“确认刻度”。",
+        "success": "矩阵索引盘的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      }
+    ]
+  },
+  {
+    "id": "numpy_shape_patterns",
+    "number": 65,
+    "title": "阵列换个摆法",
+    "lessons": [
+      {
+        "lesson": "numpy_reshape_copy",
+        "chapter": "numpy_shape_patterns",
+        "number": 65,
+        "name": "形状调节轮",
+        "receiver": "阵列整形框",
+        "mode": "dial",
+        "purpose": "改变数组形状并检查副本与共享数据的关系。",
+        "slots": [
+          "阵列整形框"
+        ],
+        "items": [
+          {
+            "label": "形状调节轮",
+            "slot": 0,
+            "id": "scene_numpy_reshape_copy_0"
+          }
+        ],
+        "dial": {
+          "label": "目标行数",
+          "goal": 3,
+          "unit": "行",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将目标行数调到 3 行，再按“确认刻度”。",
+        "success": "阵列整形框的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      },
+      {
+        "lesson": "numpy_stack_repeat",
+        "chapter": "numpy_shape_patterns",
+        "number": 65,
+        "name": "堆叠阵列块",
+        "receiver": "阵列堆叠座",
+        "mode": "sequence",
+        "purpose": "用堆叠和重复构造目标阵列，核对轴与顺序。",
+        "slots": [
+          "阵列堆叠座"
+        ],
+        "items": [
+          {
+            "label": "第一层",
+            "slot": 0,
+            "id": "scene_numpy_stack_repeat_0"
+          },
+          {
+            "label": "第二层",
+            "slot": 0,
+            "id": "scene_numpy_stack_repeat_1"
+          },
+          {
+            "label": "第三层",
+            "slot": 0,
+            "id": "scene_numpy_stack_repeat_2"
+          }
+        ],
+        "instruction": "依次放入：第一层 → 第二层 → 第三层。",
+        "success": "阵列堆叠座已按顺序准备好。",
+        "sourceSprite": "checker_stack",
+        "targetSprite": "stack_tray"
+      },
+      {
+        "lesson": "numpy_checkerboard",
+        "chapter": "numpy_shape_patterns",
+        "number": 65,
+        "name": "棋盘格木片",
+        "receiver": "棋盘阵列框",
+        "mode": "sort",
+        "purpose": "在真实数组中生成交错的棋盘格并检查首尾位置。",
+        "slots": [
+          "偶数格",
+          "奇数格"
+        ],
+        "items": [
+          {
+            "label": "第0格",
+            "slot": 0,
+            "id": "scene_numpy_checkerboard_0"
+          },
+          {
+            "label": "第1格",
+            "slot": 1,
+            "id": "scene_numpy_checkerboard_1"
+          },
+          {
+            "label": "第2格",
+            "slot": 0,
+            "id": "scene_numpy_checkerboard_2"
+          }
+        ],
+        "instruction": "把每件棋盘格木片拖入对应的收纳位，留意物件上的说明。",
+        "success": "棋盘格木片已按用途归位。",
+        "sourceSprite": "checker_tile",
+        "targetSprite": "checker_grid"
+      }
+    ]
+  }
+]

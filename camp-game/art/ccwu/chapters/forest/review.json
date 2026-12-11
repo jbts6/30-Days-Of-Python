@@ -1,0 +1,47 @@
+{
+  "crops": {
+    "blueprint": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "buddy_battery": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "field_charge": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "forest_battle": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "blueprint": {
+      "x": 230,
+      "y": 650
+    },
+    "buddy_battery": {
+      "x": 430,
+      "y": 410
+    },
+    "field_charge": {
+      "x": 680,
+      "y": 620
+    },
+    "forest_battle": {
+      "x": 965,
+      "y": 540
+    }
+  },
+  "terrainReview": "底图仍有伙伴蓝图亭和演练场围栏；后者可作为固定地基使用。"
+}

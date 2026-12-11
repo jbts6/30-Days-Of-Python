@@ -1,0 +1,12 @@
+{
+  "name": "restart-camp-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "verify:frontend": "python -X utf8 tools/verify_frontend.py",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:learning": "node --test tests/learning-play.test.mjs"
+  },
+  "devDependencies": { "typescript": "7.0.2" }
+}

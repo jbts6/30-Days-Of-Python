@@ -1,0 +1,1203 @@
+[
+  {
+    "id": "batch_work",
+    "number": 26,
+    "title": "第一摞回信",
+    "lessons": [
+      {
+        "lesson": "convert_readings",
+        "chapter": "batch_work",
+        "number": 26,
+        "name": "读数纸卷",
+        "receiver": "黄铜转换匣",
+        "mode": "fit",
+        "purpose": "各站用不同单位记尺寸；统一成厘米后师傅才能备料，原顺序保留来纸对应关系。",
+        "slots": [
+          "黄铜转换匣"
+        ],
+        "items": [
+          {
+            "label": "读数纸卷",
+            "slot": 0,
+            "id": "scene_convert_readings_0"
+          }
+        ],
+        "instruction": "把读数纸卷拖到黄铜转换匣的承接位置。",
+        "success": "读数纸卷已装入黄铜转换匣。",
+        "sourceSprite": "open_paper_roll",
+        "targetSprite": "open_case"
+      },
+      {
+        "lesson": "filter_readings",
+        "chapter": "batch_work",
+        "number": 26,
+        "name": "读数木签",
+        "receiver": "双格筛选盘",
+        "mode": "sort",
+        "purpose": "巡查员只带走达到门槛的读数；筛选必须保持原序，免得把较早的记录认成新的。",
+        "slots": [
+          "保留",
+          "移出"
+        ],
+        "items": [
+          {
+            "label": "有效读数",
+            "slot": 0,
+            "id": "scene_filter_readings_0"
+          },
+          {
+            "label": "空白读数",
+            "slot": 1,
+            "id": "scene_filter_readings_1"
+          },
+          {
+            "label": "有效备份",
+            "slot": 0,
+            "id": "scene_filter_readings_2"
+          }
+        ],
+        "instruction": "把每件读数木签拖入对应的收纳位，留意物件上的说明。",
+        "success": "读数木签已按用途归位。",
+        "sourceSprite": "wooden_tag",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "flatten_batches",
+        "chapter": "batch_work",
+        "number": 26,
+        "name": "批次信封",
+        "receiver": "展开信件架",
+        "mode": "sequence",
+        "purpose": "几批来纸要登记成一列；保留重复和批次次序，才能追到每张纸来自哪里。",
+        "slots": [
+          "展开信件架"
+        ],
+        "items": [
+          {
+            "label": "第一批",
+            "slot": 0,
+            "id": "scene_flatten_batches_0"
+          },
+          {
+            "label": "第二批",
+            "slot": 0,
+            "id": "scene_flatten_batches_1"
+          },
+          {
+            "label": "第三批",
+            "slot": 0,
+            "id": "scene_flatten_batches_2"
+          }
+        ],
+        "instruction": "依次放入：第一批 → 第二批 → 第三批。",
+        "success": "展开信件架已按顺序准备好。",
+        "sourceSprite": "envelope_bundle",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "order_labels",
+        "chapter": "batch_work",
+        "number": 26,
+        "name": "标签纸签",
+        "receiver": "有槽次序架",
+        "mode": "sequence",
+        "purpose": "短签先装进随身夹，按去空白后的长度排序；原文与同长次序不能改。",
+        "slots": [
+          "有槽次序架"
+        ],
+        "items": [
+          {
+            "label": "甲站",
+            "slot": 0,
+            "id": "scene_order_labels_0"
+          },
+          {
+            "label": "乙站",
+            "slot": 0,
+            "id": "scene_order_labels_1"
+          },
+          {
+            "label": "丙站",
+            "slot": 0,
+            "id": "scene_order_labels_2"
+          }
+        ],
+        "instruction": "依次放入：甲站 → 乙站 → 丙站。",
+        "success": "有槽次序架已按顺序准备好。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "sequence_rack"
+      }
+    ]
+  },
+  {
+    "id": "foundation_shapes",
+    "number": 27,
+    "title": "歪掉的测量架",
+    "lessons": [
+      {
+        "lesson": "repair_syntax",
+        "chapter": "foundation_shapes",
+        "number": 27,
+        "name": "断开的连接扣",
+        "receiver": "测量架接头",
+        "mode": "fit",
+        "purpose": "修正测量纸条的语法错误，让后续计算能够执行；不要改掉纸上真正要算的事。",
+        "slots": [
+          "测量架接头"
+        ],
+        "items": [
+          {
+            "label": "断开的连接扣",
+            "slot": 0,
+            "id": "scene_repair_syntax_0"
+          }
+        ],
+        "instruction": "把断开的连接扣拖到测量架接头的承接位置。",
+        "success": "断开的连接扣已装入测量架接头。",
+        "sourceSprite": "broken_link",
+        "targetSprite": "link_bracket"
+      },
+      {
+        "lesson": "complex_meter",
+        "chapter": "foundation_shapes",
+        "number": 27,
+        "name": "青铜相位旋钮",
+        "receiver": "双轴测量盘",
+        "mode": "dial",
+        "purpose": "双针测量记录含实部与虚部；正确读取复数，才不会把两个方向混成一个数。",
+        "slots": [
+          "双轴测量盘"
+        ],
+        "items": [
+          {
+            "label": "青铜相位旋钮",
+            "slot": 0,
+            "id": "scene_complex_meter_0"
+          }
+        ],
+        "dial": {
+          "label": "相位",
+          "goal": 90,
+          "unit": "度",
+          "min": 0,
+          "max": 180
+        },
+        "instruction": "将相位调到 90 度，再按“确认刻度”。",
+        "success": "双轴测量盘的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      },
+      {
+        "lesson": "container_shapes",
+        "chapter": "foundation_shapes",
+        "number": 27,
+        "name": "容器样签",
+        "receiver": "容器对照盒",
+        "mode": "sort",
+        "purpose": "零件盘分别用不同容器保存；辨清形状后，才能给后续操作选合适入口。",
+        "slots": [
+          "可变容器",
+          "不可变容器"
+        ],
+        "items": [
+          {
+            "label": "列表",
+            "slot": 0,
+            "id": "scene_container_shapes_0"
+          },
+          {
+            "label": "元组",
+            "slot": 1,
+            "id": "scene_container_shapes_1"
+          },
+          {
+            "label": "字典",
+            "slot": 0,
+            "id": "scene_container_shapes_2"
+          }
+        ],
+        "instruction": "把每件容器样签拖入对应的收纳位，留意物件上的说明。",
+        "success": "容器样签已按用途归位。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "coordinate_distance",
+        "chapter": "foundation_shapes",
+        "number": 27,
+        "name": "测距滑尺",
+        "receiver": "坐标测量座",
+        "mode": "dial",
+        "purpose": "用两桩坐标计算直线距离，给小禾一项可核对的数值，而不是凭画面猜长度。",
+        "slots": [
+          "坐标测量座"
+        ],
+        "items": [
+          {
+            "label": "测距滑尺",
+            "slot": 0,
+            "id": "scene_coordinate_distance_0"
+          }
+        ],
+        "dial": {
+          "label": "基准距离",
+          "goal": 5,
+          "unit": "格",
+          "min": 0,
+          "max": 11
+        },
+        "instruction": "将基准距离调到 5 格，再按“确认刻度”。",
+        "success": "坐标测量座的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      }
+    ]
+  },
+  {
+    "id": "value_operations",
+    "number": 28,
+    "title": "同名的木盒",
+    "lessons": [
+      {
+        "lesson": "identifier_gate",
+        "chapter": "value_operations",
+        "number": 28,
+        "name": "命名木牌",
+        "receiver": "名称检验柜",
+        "mode": "sort",
+        "purpose": "修配间用变量名索引盒子；辨认可用标识符，避免在开始加工时就找不到名字。",
+        "slots": [
+          "可用名称",
+          "待修改"
+        ],
+        "items": [
+          {
+            "label": "camp_name",
+            "slot": 0,
+            "id": "scene_identifier_gate_0"
+          },
+          {
+            "label": "2camp",
+            "slot": 1,
+            "id": "scene_identifier_gate_1"
+          },
+          {
+            "label": "water_level",
+            "slot": 0,
+            "id": "scene_identifier_gate_2"
+          }
+        ],
+        "instruction": "把每件命名木牌拖入对应的收纳位，留意物件上的说明。",
+        "success": "命名木牌已按用途归位。",
+        "sourceSprite": "wooden_tag",
+        "targetSprite": "query_cabinet"
+      },
+      {
+        "lesson": "cast_workbench",
+        "chapter": "value_operations",
+        "number": 28,
+        "name": "转换铜套",
+        "receiver": "数值转换台",
+        "mode": "fit",
+        "purpose": "盒内尺寸可能是文字或小数；执行真实类型转换并观察截断，避免把显示样子当精度。",
+        "slots": [
+          "数值转换台"
+        ],
+        "items": [
+          {
+            "label": "转换铜套",
+            "slot": 0,
+            "id": "scene_cast_workbench_0"
+          }
+        ],
+        "instruction": "把转换铜套拖到数值转换台的承接位置。",
+        "success": "转换铜套已装入数值转换台。",
+        "sourceSprite": "copper_sleeve",
+        "targetSprite": "tool_cradle"
+      },
+      {
+        "lesson": "minimum_arguments",
+        "chapter": "value_operations",
+        "number": 28,
+        "name": "参数封签",
+        "receiver": "参数装配槽",
+        "mode": "sequence",
+        "purpose": "师傅一次会带来数个独立尺寸；让最小值工具正确收取实参，不能假定只有一个列表。",
+        "slots": [
+          "参数装配槽"
+        ],
+        "items": [
+          {
+            "label": "先放必需项",
+            "slot": 0,
+            "id": "scene_minimum_arguments_0"
+          },
+          {
+            "label": "再放可选项",
+            "slot": 0,
+            "id": "scene_minimum_arguments_1"
+          },
+          {
+            "label": "检查缺项",
+            "slot": 0,
+            "id": "scene_minimum_arguments_2"
+          }
+        ],
+        "instruction": "依次放入：先放必需项 → 再放可选项 → 检查缺项。",
+        "success": "参数装配槽已按顺序准备好。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "sequence_rack"
+      }
+    ]
+  },
+  {
+    "id": "input_and_help",
+    "number": 29,
+    "title": "把话说清的量尺",
+    "lessons": [
+      {
+        "lesson": "stdin_geometry",
+        "chapter": "input_and_help",
+        "number": 29,
+        "name": "测量输入卷",
+        "receiver": "几何测量盒",
+        "mode": "sequence",
+        "purpose": "旅人的几何尺寸从标准输入到达；读取后计算，才能让同一程序应对不同来访者。",
+        "slots": [
+          "几何测量盒"
+        ],
+        "items": [
+          {
+            "label": "读入长度",
+            "slot": 0,
+            "id": "scene_stdin_geometry_0"
+          },
+          {
+            "label": "读入宽度",
+            "slot": 0,
+            "id": "scene_stdin_geometry_1"
+          },
+          {
+            "label": "核对单位",
+            "slot": 0,
+            "id": "scene_stdin_geometry_2"
+          }
+        ],
+        "instruction": "依次放入：读入长度 → 读入宽度 → 核对单位。",
+        "success": "几何测量盒已按顺序准备好。",
+        "sourceSprite": "sealed_scroll",
+        "targetSprite": "open_case"
+      },
+      {
+        "lesson": "builtin_help_lab",
+        "chapter": "input_and_help",
+        "number": 29,
+        "name": "工具说明册",
+        "receiver": "展开的阅读架",
+        "mode": "fit",
+        "purpose": "量尺旁不能永远站着讲解者；用内置帮助确认真实接口，为独立使用留下查询办法。",
+        "slots": [
+          "展开的阅读架"
+        ],
+        "items": [
+          {
+            "label": "工具说明册",
+            "slot": 0,
+            "id": "scene_builtin_help_lab_0"
+          }
+        ],
+        "instruction": "把工具说明册拖到展开的阅读架的承接位置。",
+        "success": "工具说明册已装入展开的阅读架。",
+        "sourceSprite": "bound_manual",
+        "targetSprite": "document_stand"
+      }
+    ]
+  },
+  {
+    "id": "operator_semantics",
+    "number": 30,
+    "title": "旧秤的五个疑问",
+    "lessons": [
+      {
+        "lesson": "augmented_arithmetic",
+        "chapter": "operator_semantics",
+        "number": 30,
+        "name": "增量砝码",
+        "receiver": "累计旧秤",
+        "mode": "dial",
+        "purpose": "旧秤连续调整配重；逐步执行复合算术赋值，才能判断偏差在哪一步产生。",
+        "slots": [
+          "累计旧秤"
+        ],
+        "items": [
+          {
+            "label": "增量砝码",
+            "slot": 0,
+            "id": "scene_augmented_arithmetic_0"
+          }
+        ],
+        "dial": {
+          "label": "起始读数",
+          "goal": 10,
+          "unit": "刻度",
+          "min": 0,
+          "max": 16
+        },
+        "instruction": "将起始读数调到 10 刻度，再按“确认刻度”。",
+        "success": "累计旧秤的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "scale_base"
+      },
+      {
+        "lesson": "augmented_bits",
+        "chapter": "operator_semantics",
+        "number": 30,
+        "name": "铜制位片",
+        "receiver": "位运算拨片座",
+        "mode": "fit",
+        "purpose": "拨片箱以二进制位保存状态；正确操作复合位赋值，避免误动相邻开关。",
+        "slots": [
+          "位运算拨片座"
+        ],
+        "items": [
+          {
+            "label": "铜制位片",
+            "slot": 0,
+            "id": "scene_augmented_bits_0"
+          }
+        ],
+        "instruction": "把铜制位片拖到位运算拨片座的承接位置。",
+        "success": "铜制位片已装入位运算拨片座。",
+        "sourceSprite": "brass_weight",
+        "targetSprite": "tool_cradle"
+      },
+      {
+        "lesson": "comparison_board",
+        "chapter": "operator_semantics",
+        "number": 30,
+        "name": "比较砝码",
+        "receiver": "双盘比重架",
+        "mode": "sort",
+        "purpose": "比较秤需要六种关系的真实布尔结果，巡查员据此区分相等、大小和边界。",
+        "slots": [
+          "小于基准",
+          "达到基准"
+        ],
+        "items": [
+          {
+            "label": "读数2",
+            "slot": 0,
+            "id": "scene_comparison_board_0"
+          },
+          {
+            "label": "读数5",
+            "slot": 1,
+            "id": "scene_comparison_board_1"
+          },
+          {
+            "label": "读数8",
+            "slot": 1,
+            "id": "scene_comparison_board_2"
+          }
+        ],
+        "instruction": "把每件比较砝码拖入对应的收纳位，留意物件上的说明。",
+        "success": "比较砝码已按用途归位。",
+        "sourceSprite": "brass_weight",
+        "targetSprite": "balance_scale"
+      },
+      {
+        "lesson": "identity_and_membership",
+        "chapter": "operator_semantics",
+        "number": 30,
+        "name": "盒子身份牌",
+        "receiver": "身份比对盘",
+        "mode": "sort",
+        "purpose": "相似零件未必是同一对象，物件也未必在指定集合中；分清身份与成员判断。",
+        "slots": [
+          "同一木盒",
+          "不同木盒"
+        ],
+        "items": [
+          {
+            "label": "原盒",
+            "slot": 0,
+            "id": "scene_identity_and_membership_0"
+          },
+          {
+            "label": "原盒别名",
+            "slot": 0,
+            "id": "scene_identity_and_membership_1"
+          },
+          {
+            "label": "另一只同款盒",
+            "slot": 1,
+            "id": "scene_identity_and_membership_2"
+          }
+        ],
+        "instruction": "把每件盒子身份牌拖入对应的收纳位，留意物件上的说明。",
+        "success": "盒子身份牌已按用途归位。",
+        "sourceSprite": "brass_nameplate",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "formula_models",
+        "chapter": "operator_semantics",
+        "number": 30,
+        "name": "公式测量轮",
+        "receiver": "坡面公式仪",
+        "mode": "dial",
+        "purpose": "模板尺寸换了条件；把公式迁移到新输入，验证工具没有记住旧样例答案。",
+        "slots": [
+          "坡面公式仪"
+        ],
+        "items": [
+          {
+            "label": "公式测量轮",
+            "slot": 0,
+            "id": "scene_formula_models_0"
+          }
+        ],
+        "dial": {
+          "label": "坡长基准",
+          "goal": 5,
+          "unit": "格",
+          "min": 0,
+          "max": 11
+        },
+        "instruction": "将坡长基准调到 5 格，再按“确认刻度”。",
+        "success": "坡面公式仪的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "scale_base"
+      }
+    ]
+  },
+  {
+    "id": "text_layout",
+    "number": 31,
+    "title": "折得下的便条",
+    "lessons": [
+      {
+        "lesson": "string_literals",
+        "chapter": "text_layout",
+        "number": 31,
+        "name": "折角便条",
+        "receiver": "信纸收纳夹",
+        "mode": "fit",
+        "purpose": "把多行便条和转义字符写成真实字符串，避免把换行说明误当成要印出的文字。",
+        "slots": [
+          "信纸收纳夹"
+        ],
+        "items": [
+          {
+            "label": "折角便条",
+            "slot": 0,
+            "id": "scene_string_literals_0"
+          }
+        ],
+        "instruction": "把折角便条拖到信纸收纳夹的承接位置。",
+        "success": "折角便条已装入信纸收纳夹。",
+        "sourceSprite": "loose_sheet",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "format_styles",
+        "chapter": "text_layout",
+        "number": 31,
+        "name": "版式木框",
+        "receiver": "便条排版座",
+        "mode": "fit",
+        "purpose": "便条有两种排版需要；用两种格式化方式组织相同输入，保证数值没有被写死。",
+        "slots": [
+          "便条排版座"
+        ],
+        "items": [
+          {
+            "label": "版式木框",
+            "slot": 0,
+            "id": "scene_format_styles_0"
+          }
+        ],
+        "instruction": "把版式木框拖到便条排版座的承接位置。",
+        "success": "版式木框已装入便条排版座。",
+        "sourceSprite": "wooden_frame",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "string_unpack",
+        "chapter": "text_layout",
+        "number": 31,
+        "name": "拆分字符签",
+        "receiver": "逐字取件槽",
+        "mode": "sequence",
+        "purpose": "折页位置对应字符位置；解包字符串，明确首尾和中段的真实内容。",
+        "slots": [
+          "逐字取件槽"
+        ],
+        "items": [
+          {
+            "label": "首字",
+            "slot": 0,
+            "id": "scene_string_unpack_0"
+          },
+          {
+            "label": "中段",
+            "slot": 0,
+            "id": "scene_string_unpack_1"
+          },
+          {
+            "label": "尾字",
+            "slot": 0,
+            "id": "scene_string_unpack_2"
+          }
+        ],
+        "instruction": "依次放入：首字 → 中段 → 尾字。",
+        "success": "逐字取件槽已按顺序准备好。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "string_steps",
+        "chapter": "text_layout",
+        "number": 31,
+        "name": "步长拨轮",
+        "receiver": "便条步进尺",
+        "mode": "dial",
+        "purpose": "小册要取隔行或反向片段；正确切片以保留所需顺序，而不是手抄一份结果。",
+        "slots": [
+          "便条步进尺"
+        ],
+        "items": [
+          {
+            "label": "步长拨轮",
+            "slot": 0,
+            "id": "scene_string_steps_0"
+          }
+        ],
+        "dial": {
+          "label": "取字步长",
+          "goal": 2,
+          "unit": "格",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将取字步长调到 2 格，再按“确认刻度”。",
+        "success": "便条步进尺的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      }
+    ]
+  },
+  {
+    "id": "text_search",
+    "number": 32,
+    "title": "找得到的站名",
+    "lessons": [
+      {
+        "lesson": "text_case_methods",
+        "chapter": "text_search",
+        "number": 32,
+        "name": "大小写活字",
+        "receiver": "站名整形盒",
+        "mode": "fit",
+        "purpose": "同站有不同大小写；实际调用转换方法，比较哪些变化适合规范站名而不改原件。",
+        "slots": [
+          "站名整形盒"
+        ],
+        "items": [
+          {
+            "label": "大小写活字",
+            "slot": 0,
+            "id": "scene_text_case_methods_0"
+          }
+        ],
+        "instruction": "把大小写活字拖到站名整形盒的承接位置。",
+        "success": "大小写活字已装入站名整形盒。",
+        "sourceSprite": "letter_type",
+        "targetSprite": "letter_slot_box"
+      },
+      {
+        "lesson": "count_and_edges",
+        "chapter": "text_search",
+        "number": 32,
+        "name": "首尾站牌",
+        "receiver": "边界检验盘",
+        "mode": "sort",
+        "purpose": "重复数量与前后边界决定牌片归属；检查计数、开头和结尾，避免只凭局部包含判断。",
+        "slots": [
+          "指定前缀",
+          "其他站名"
+        ],
+        "items": [
+          {
+            "label": "营地东站",
+            "slot": 0,
+            "id": "scene_count_and_edges_0"
+          },
+          {
+            "label": "山口站",
+            "slot": 1,
+            "id": "scene_count_and_edges_1"
+          },
+          {
+            "label": "营地西站",
+            "slot": 0,
+            "id": "scene_count_and_edges_2"
+          }
+        ],
+        "instruction": "把每件首尾站牌拖入对应的收纳位，留意物件上的说明。",
+        "success": "首尾站牌已按用途归位。",
+        "sourceSprite": "standing_sign",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "find_and_index",
+        "chapter": "text_search",
+        "number": 32,
+        "name": "检索指针",
+        "receiver": "站名定位尺",
+        "mode": "dial",
+        "purpose": "档案员需要位置也需要明确的失败行为；分别验证查找与索引方法。",
+        "slots": [
+          "站名定位尺"
+        ],
+        "items": [
+          {
+            "label": "检索指针",
+            "slot": 0,
+            "id": "scene_find_and_index_0"
+          }
+        ],
+        "dial": {
+          "label": "检索起点",
+          "goal": 3,
+          "unit": "格",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将检索起点调到 3 格，再按“确认刻度”。",
+        "success": "站名定位尺的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      },
+      {
+        "lesson": "tab_columns",
+        "chapter": "text_search",
+        "number": 32,
+        "name": "列距滑块",
+        "receiver": "对齐用木尺",
+        "mode": "dial",
+        "purpose": "不同宽度的站名要停在同一列；用真实制表符停靠规则，不能靠手填空格凑齐。",
+        "slots": [
+          "对齐用木尺"
+        ],
+        "items": [
+          {
+            "label": "列距滑块",
+            "slot": 0,
+            "id": "scene_tab_columns_0"
+          }
+        ],
+        "dial": {
+          "label": "制表间隔",
+          "goal": 4,
+          "unit": "格",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将制表间隔调到 4 格，再按“确认刻度”。",
+        "success": "对齐用木尺的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      }
+    ]
+  },
+  {
+    "id": "text_classification",
+    "number": 33,
+    "title": "雨渍里的地址",
+    "lessons": [
+      {
+        "lesson": "letter_predicates",
+        "chapter": "text_classification",
+        "number": 33,
+        "name": "沾雨地址签",
+        "receiver": "字母检验盒",
+        "mode": "sort",
+        "purpose": "先判断纸页字符是否属于约定文字类别，让清理依据真实字符串方法。",
+        "slots": [
+          "全部字母",
+          "含其他字符"
+        ],
+        "items": [
+          {
+            "label": "Camp",
+            "slot": 0,
+            "id": "scene_letter_predicates_0"
+          },
+          {
+            "label": "Camp2",
+            "slot": 1,
+            "id": "scene_letter_predicates_1"
+          },
+          {
+            "label": "Tree",
+            "slot": 0,
+            "id": "scene_letter_predicates_2"
+          }
+        ],
+        "instruction": "把每件沾雨地址签拖入对应的收纳位，留意物件上的说明。",
+        "success": "沾雨地址签已按用途归位。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "numeric_unicode",
+        "chapter": "text_classification",
+        "number": 33,
+        "name": "数字样签",
+        "receiver": "数字辨识盘",
+        "mode": "sort",
+        "purpose": "看似数字的字符范围不同；分辨十进制、数字和数值字符，避免误当同一种输入。",
+        "slots": [
+          "十进制数字",
+          "其他字符"
+        ],
+        "items": [
+          {
+            "label": "123",
+            "slot": 0,
+            "id": "scene_numeric_unicode_0"
+          },
+          {
+            "label": "营地",
+            "slot": 1,
+            "id": "scene_numeric_unicode_1"
+          },
+          {
+            "label": "空格",
+            "slot": 1,
+            "id": "scene_numeric_unicode_2"
+          }
+        ],
+        "instruction": "把每件数字样签拖入对应的收纳位，留意物件上的说明。",
+        "success": "数字样签已按用途归位。",
+        "sourceSprite": "brass_nameplate",
+        "targetSprite": "partition_bin"
+      },
+      {
+        "lesson": "join_strip_replace",
+        "chapter": "text_classification",
+        "number": 33,
+        "name": "清理小刷",
+        "receiver": "地址修整夹",
+        "mode": "sequence",
+        "purpose": "去边缘空白、替换污染再连接片段；按规则恢复可读文本，并保留内容的顺序。",
+        "slots": [
+          "地址修整夹"
+        ],
+        "items": [
+          {
+            "label": "去首尾污迹",
+            "slot": 0,
+            "id": "scene_join_strip_replace_0"
+          },
+          {
+            "label": "替换旧标记",
+            "slot": 0,
+            "id": "scene_join_strip_replace_1"
+          },
+          {
+            "label": "连成地址",
+            "slot": 0,
+            "id": "scene_join_strip_replace_2"
+          }
+        ],
+        "instruction": "依次放入：去首尾污迹 → 替换旧标记 → 连成地址。",
+        "success": "地址修整夹已按顺序准备好。",
+        "sourceSprite": "cleaning_brush",
+        "targetSprite": "tool_cradle"
+      }
+    ]
+  },
+  {
+    "id": "list_mutation_methods",
+    "number": 34,
+    "title": "迟到的小推车",
+    "lessons": [
+      {
+        "lesson": "list_construction",
+        "chapter": "list_mutation_methods",
+        "number": 34,
+        "name": "推车货箱",
+        "receiver": "空推车底架",
+        "mode": "fit",
+        "purpose": "新班次不能依赖别人预先建好的列表；主动构造清单，包含空队伍情况。",
+        "slots": [
+          "空推车底架"
+        ],
+        "items": [
+          {
+            "label": "推车货箱",
+            "slot": 0,
+            "id": "scene_list_construction_0"
+          }
+        ],
+        "instruction": "把推车货箱拖到空推车底架的承接位置。",
+        "success": "推车货箱已装入空推车底架。",
+        "sourceSprite": "wagon_body",
+        "targetSprite": "wagon_chassis"
+      },
+      {
+        "lesson": "list_star_and_step",
+        "chapter": "list_mutation_methods",
+        "number": 34,
+        "name": "分段货签",
+        "receiver": "拆包托盘",
+        "mode": "sequence",
+        "purpose": "旅人要分别拿到首尾和间隔车位；使用星号解包与跨步切片取得真实部分。",
+        "slots": [
+          "拆包托盘"
+        ],
+        "items": [
+          {
+            "label": "取出首件",
+            "slot": 0,
+            "id": "scene_list_star_and_step_0"
+          },
+          {
+            "label": "留下中段",
+            "slot": 0,
+            "id": "scene_list_star_and_step_1"
+          },
+          {
+            "label": "取出末件",
+            "slot": 0,
+            "id": "scene_list_star_and_step_2"
+          }
+        ],
+        "instruction": "依次放入：取出首件 → 留下中段 → 取出末件。",
+        "success": "拆包托盘已按顺序准备好。",
+        "sourceSprite": "wooden_tag",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "insert_and_pop",
+        "chapter": "list_mutation_methods",
+        "number": 34,
+        "name": "可抽取木箱",
+        "receiver": "货物插槽架",
+        "mode": "fit",
+        "purpose": "迟来车要进入指定位置，指定车要弹出并返回；同时核对列表真实改变。",
+        "slots": [
+          "货物插槽架"
+        ],
+        "items": [
+          {
+            "label": "可抽取木箱",
+            "slot": 0,
+            "id": "scene_insert_and_pop_0"
+          }
+        ],
+        "instruction": "把可抽取木箱拖到货物插槽架的承接位置。",
+        "success": "可抽取木箱已装入货物插槽架。",
+        "sourceSprite": "cargo_box",
+        "targetSprite": "cargo_rack"
+      },
+      {
+        "lesson": "list_delete_clear",
+        "chapter": "list_mutation_methods",
+        "number": 34,
+        "name": "清仓货签",
+        "receiver": "清理双格架",
+        "mode": "sort",
+        "purpose": "撤销的班段要删除，整班取消才清空；分别操作，避免误删仍要出发的车。",
+        "slots": [
+          "留在车上",
+          "移出推车"
+        ],
+        "items": [
+          {
+            "label": "待送包裹",
+            "slot": 0,
+            "id": "scene_list_delete_clear_0"
+          },
+          {
+            "label": "损坏空箱",
+            "slot": 1,
+            "id": "scene_list_delete_clear_1"
+          },
+          {
+            "label": "重复标签",
+            "slot": 1,
+            "id": "scene_list_delete_clear_2"
+          }
+        ],
+        "instruction": "把每件清仓货签拖入对应的收纳位，留意物件上的说明。",
+        "success": "清仓货签已按用途归位。",
+        "sourceSprite": "wooden_tag",
+        "targetSprite": "partition_bin"
+      },
+      {
+        "lesson": "list_copy_alias",
+        "chapter": "list_mutation_methods",
+        "number": 34,
+        "name": "推车副本牌",
+        "receiver": "双车核对座",
+        "mode": "sort",
+        "purpose": "另一班需要独立清单；比较复制和别名带来的影响，防止修改串到原件。",
+        "slots": [
+          "同一辆车",
+          "独立副本"
+        ],
+        "items": [
+          {
+            "label": "原车",
+            "slot": 0,
+            "id": "scene_list_copy_alias_0"
+          },
+          {
+            "label": "原车别名",
+            "slot": 0,
+            "id": "scene_list_copy_alias_1"
+          },
+          {
+            "label": "复制车",
+            "slot": 1,
+            "id": "scene_list_copy_alias_2"
+          }
+        ],
+        "instruction": "把每件推车副本牌拖入对应的收纳位，留意物件上的说明。",
+        "success": "推车副本牌已按用途归位。",
+        "sourceSprite": "brass_nameplate",
+        "targetSprite": "partition_bin"
+      }
+    ]
+  },
+  {
+    "id": "list_analysis_methods",
+    "number": 35,
+    "title": "四摞纸的次序",
+    "lessons": [
+      {
+        "lesson": "list_join_methods",
+        "chapter": "list_analysis_methods",
+        "number": 35,
+        "name": "连接纸夹",
+        "receiver": "拼接纸架",
+        "mode": "fit",
+        "purpose": "纸摞来源不同；比较连接、扩展与追加产生的形状，选择适合装订的合并方式。",
+        "slots": [
+          "拼接纸架"
+        ],
+        "items": [
+          {
+            "label": "连接纸夹",
+            "slot": 0,
+            "id": "scene_list_join_methods_0"
+          }
+        ],
+        "instruction": "把连接纸夹拖到拼接纸架的承接位置。",
+        "success": "连接纸夹已装入拼接纸架。",
+        "sourceSprite": "binder_clip",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "list_count_index",
+        "chapter": "list_analysis_methods",
+        "number": 35,
+        "name": "计数滚轮",
+        "receiver": "纸张计数器",
+        "mode": "dial",
+        "purpose": "重复来纸仍是有效记录；统计出现次数并找到第一次位置，便于追溯。",
+        "slots": [
+          "纸张计数器"
+        ],
+        "items": [
+          {
+            "label": "计数滚轮",
+            "slot": 0,
+            "id": "scene_list_count_index_0"
+          }
+        ],
+        "dial": {
+          "label": "初始计数",
+          "goal": 3,
+          "unit": "张",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将初始计数调到 3 张，再按“确认刻度”。",
+        "success": "纸张计数器的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      },
+      {
+        "lesson": "list_inplace_order",
+        "chapter": "list_analysis_methods",
+        "number": 35,
+        "name": "纸摞序签",
+        "receiver": "纸摞排列槽",
+        "mode": "sequence",
+        "purpose": "装订次序需要真实改变清单；执行原地排序与反转，理解它们的返回值。",
+        "slots": [
+          "纸摞排列槽"
+        ],
+        "items": [
+          {
+            "label": "薄纸摞",
+            "slot": 0,
+            "id": "scene_list_inplace_order_0"
+          },
+          {
+            "label": "中纸摞",
+            "slot": 0,
+            "id": "scene_list_inplace_order_1"
+          },
+          {
+            "label": "厚纸摞",
+            "slot": 0,
+            "id": "scene_list_inplace_order_2"
+          }
+        ],
+        "instruction": "依次放入：薄纸摞 → 中纸摞 → 厚纸摞。",
+        "success": "纸摞排列槽已按顺序准备好。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "median_partition",
+        "chapter": "list_analysis_methods",
+        "number": 35,
+        "name": "中位分隔片",
+        "receiver": "分区纸盒",
+        "mode": "sort",
+        "purpose": "用中位数和左右分组说明本批分布；兼顾奇偶长度，不能目测选中间纸片。",
+        "slots": [
+          "低于中位",
+          "不低于中位"
+        ],
+        "items": [
+          {
+            "label": "读数2",
+            "slot": 0,
+            "id": "scene_median_partition_0"
+          },
+          {
+            "label": "读数5",
+            "slot": 1,
+            "id": "scene_median_partition_1"
+          },
+          {
+            "label": "读数9",
+            "slot": 1,
+            "id": "scene_median_partition_2"
+          }
+        ],
+        "instruction": "把每件中位分隔片拖入对应的收纳位，留意物件上的说明。",
+        "success": "中位分隔片已按用途归位。",
+        "sourceSprite": "partition_board",
+        "targetSprite": "partition_bin"
+      }
+    ]
+  }
+]

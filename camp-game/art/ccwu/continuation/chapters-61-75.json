@@ -1,0 +1,167 @@
+[
+  {
+    "id": "objects_state_models",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/objects_state_models.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "html_scraping_workshop",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/html_scraping_workshop.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "isolated_python_environment",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/isolated_python_environment.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "numpy_array_basics",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/numpy_array_basics.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "numpy_shape_patterns",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/numpy_shape_patterns.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "numpy_numeric_tools",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/numpy_numeric_tools.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "numpy_samples_missing",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/numpy_samples_missing.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "scientific_plot_workshop",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/scientific_plot_workshop.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "pandas_table_basics",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/pandas_table_basics.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "pandas_transform_report",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/pandas_transform_report.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_flask",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_flask.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_mongodb",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_mongodb.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_http",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_http.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_rest",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_rest.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_capstone",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_capstone.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  }
+]

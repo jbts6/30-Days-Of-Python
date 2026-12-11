@@ -1,0 +1,62 @@
+[
+  {
+    "id": "set_method_operations",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/set_method_operations.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "dictionary_views_copy",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/dictionary_views_copy.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "768x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "loop_boundaries",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/loop_boundaries.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "collection_function_design",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/collection_function_design.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "768x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "dataset_function_reports",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/dataset_function_reports.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "384x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  }
+]

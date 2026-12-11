@@ -1,0 +1,791 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "number": 26,
+      "id": "batch_work",
+      "family": "paper",
+      "layout": 0,
+      "furniture": {
+        "convert_readings": "writing_desk",
+        "filter_readings": "sorting_counter",
+        "flatten_batches": "open_shelf",
+        "order_labels": "reading_lectern"
+      }
+    },
+    {
+      "number": 27,
+      "id": "foundation_shapes",
+      "family": "measurement",
+      "layout": 1,
+      "furniture": {
+        "repair_syntax": "repair_bench",
+        "complex_meter": "measurement_table",
+        "container_shapes": "sorting_counter",
+        "coordinate_distance": "measurement_table"
+      }
+    },
+    {
+      "number": 28,
+      "id": "value_operations",
+      "family": "workshop",
+      "layout": 2,
+      "furniture": {
+        "identifier_gate": "archive_cabinet",
+        "cast_workbench": "repair_bench",
+        "minimum_arguments": "open_shelf"
+      }
+    },
+    {
+      "number": 29,
+      "id": "input_and_help",
+      "family": "service",
+      "layout": 3,
+      "furniture": {
+        "stdin_geometry": "measurement_table",
+        "builtin_help_lab": "reading_lectern"
+      }
+    },
+    {
+      "number": 30,
+      "id": "operator_semantics",
+      "family": "measurement",
+      "layout": 2,
+      "furniture": {
+        "augmented_arithmetic": "measurement_table",
+        "augmented_bits": "repair_bench",
+        "comparison_board": "measurement_table",
+        "identity_and_membership": "sorting_counter",
+        "formula_models": "measurement_table"
+      }
+    },
+    {
+      "number": 31,
+      "id": "text_layout",
+      "family": "paper",
+      "layout": 0,
+      "furniture": {
+        "string_literals": "writing_desk",
+        "format_styles": "writing_desk",
+        "string_unpack": "reading_lectern",
+        "string_steps": "measurement_table"
+      },
+      "fixtures": [
+        "writing_desk",
+        "reading_lectern",
+        "sorting_counter",
+        "open_shelf"
+      ],
+      "landmarks": [
+        {
+          "sprite": "open_paper_roll",
+          "label": "岸站资料室",
+          "x": 600,
+          "y": 262,
+          "width": 110
+        }
+      ],
+      "slots": {
+        "string_literals": 0,
+        "format_styles": 1,
+        "string_unpack": 2,
+        "string_steps": 3
+      }
+    },
+    {
+      "number": 32,
+      "id": "text_search",
+      "family": "paper",
+      "furniture": {
+        "text_case_methods": "repair_bench",
+        "count_and_edges": "narrow_console",
+        "find_and_index": "measurement_table",
+        "tab_columns": "measurement_table"
+      },
+      "sameSceneAs": "text_layout",
+      "slots": {
+        "text_case_methods": 1,
+        "count_and_edges": 2,
+        "find_and_index": 3,
+        "tab_columns": 0
+      }
+    },
+    {
+      "number": 33,
+      "id": "text_classification",
+      "family": "paper",
+      "furniture": {
+        "letter_predicates": "sorting_counter",
+        "numeric_unicode": "sorting_counter",
+        "join_strip_replace": "writing_desk"
+      },
+      "sameSceneAs": "text_layout",
+      "slots": {
+        "letter_predicates": 2,
+        "numeric_unicode": 3,
+        "join_strip_replace": 0
+      }
+    },
+    {
+      "number": 34,
+      "id": "list_mutation_methods",
+      "family": "storage",
+      "layout": 1,
+      "furniture": {
+        "list_construction": "cargo_trolley",
+        "list_star_and_step": "sorting_counter",
+        "insert_and_pop": "open_shelf",
+        "list_delete_clear": "sorting_counter",
+        "list_copy_alias": "cargo_trolley"
+      }
+    },
+    {
+      "number": 35,
+      "id": "list_analysis_methods",
+      "family": "paper",
+      "layout": 3,
+      "furniture": {
+        "list_join_methods": "writing_desk",
+        "list_count_index": "measurement_table",
+        "list_inplace_order": "open_shelf",
+        "median_partition": "sorting_counter"
+      }
+    },
+    {
+      "number": 36,
+      "id": "tuple_operations",
+      "family": "paper",
+      "layout": 0,
+      "furniture": {
+        "tuple_methods": "reading_lectern",
+        "tuple_unpack_delete": "archive_cabinet"
+      }
+    },
+    {
+      "number": 37,
+      "id": "set_method_operations",
+      "family": "storage",
+      "layout": 2,
+      "furniture": {
+        "set_lifecycle": "sorting_counter",
+        "set_union_intersection": "repair_bench",
+        "set_relations_differences": "sorting_counter",
+        "unique_word_kinds": "open_shelf"
+      }
+    },
+    {
+      "number": 38,
+      "id": "dictionary_mutation",
+      "family": "storage",
+      "layout": 3,
+      "furniture": {
+        "dictionary_record": "writing_desk",
+        "dictionary_get_membership": "archive_cabinet",
+        "dictionary_pop_del": "sorting_counter",
+        "dictionary_popitem_clear": "archive_cabinet"
+      }
+    },
+    {
+      "number": 39,
+      "id": "dictionary_views_copy",
+      "family": "paper",
+      "layout": 2,
+      "furniture": {
+        "dictionary_views": "reading_lectern",
+        "dictionary_shallow_copy": "lab_table"
+      }
+    },
+    {
+      "number": 40,
+      "id": "guarded_records",
+      "family": "storage",
+      "layout": 1,
+      "furniture": {
+        "guarded_collection_update": "archive_cabinet"
+      }
+    },
+    {
+      "number": 41,
+      "id": "loop_boundaries",
+      "family": "outdoor",
+      "layout": 0,
+      "furniture": {
+        "while_control_else": "display_pedestal",
+        "for_iterable_shapes": "open_shelf",
+        "range_directions": "measurement_table",
+        "loop_filter_reverse": "narrow_console"
+      }
+    },
+    {
+      "number": 42,
+      "id": "function_contracts",
+      "family": "workshop",
+      "layout": 2,
+      "furniture": {
+        "function_return_types": "repair_bench",
+        "function_argument_binding": "repair_bench",
+        "function_varargs": "repair_bench",
+        "function_kwargs": "archive_cabinet"
+      }
+    },
+    {
+      "number": 43,
+      "id": "collection_function_design",
+      "family": "workshop",
+      "layout": 1,
+      "furniture": {
+        "collection_function_contract": "archive_cabinet",
+        "collection_edit_function": "writing_desk"
+      }
+    },
+    {
+      "number": 44,
+      "id": "numerical_function_design",
+      "family": "measurement",
+      "layout": 0,
+      "furniture": {
+        "factorial_prime_functions": "sorting_counter",
+        "quadratic_function": "measurement_table",
+        "statistics_functions": "measurement_table"
+      }
+    },
+    {
+      "number": 45,
+      "id": "dataset_function_reports",
+      "family": "service",
+      "layout": 3,
+      "furniture": {
+        "dataset_topn_functions": "reading_lectern"
+      }
+    },
+    {
+      "number": 46,
+      "id": "standard_library_tools",
+      "family": "measurement",
+      "layout": 1,
+      "furniture": {
+        "statistics_module": "repair_bench",
+        "math_module_tools": "measurement_table",
+        "string_character_pools": "sorting_counter",
+        "random_range_contract": "measurement_table",
+        "shuffle_sample_contract": "sorting_counter"
+      }
+    },
+    {
+      "number": 47,
+      "id": "module_workspace_labs",
+      "family": "workshop",
+      "layout": 3,
+      "furniture": {
+        "local_module_imports": "folding_table",
+        "os_workspace_lab": "archive_cabinet"
+      }
+    },
+    {
+      "number": 48,
+      "id": "runtime_generation_labs",
+      "family": "outdoor",
+      "layout": 2,
+      "furniture": {
+        "sys_process_lab": "folding_table",
+        "random_generation_lab": "lab_table"
+      }
+    },
+    {
+      "number": 49,
+      "id": "comprehension_transformations",
+      "family": "workshop",
+      "layout": 0,
+      "furniture": {
+        "combined_comprehension": "folding_table",
+        "comprehension_record_shapes": "repair_bench",
+        "nested_unpack_powers": "open_shelf",
+        "lambda_multiple_arguments": "repair_bench"
+      },
+      "fixtures": [
+        "folding_table",
+        "repair_bench",
+        "open_shelf",
+        "writing_desk",
+        "archive_cabinet"
+      ],
+      "landmarks": [
+        {
+          "sprite": "open_case",
+          "label": "岸站工具库",
+          "x": 600,
+          "y": 249,
+          "width": 110
+        }
+      ],
+      "slots": {
+        "combined_comprehension": 0,
+        "comprehension_record_shapes": 1,
+        "nested_unpack_powers": 2,
+        "lambda_multiple_arguments": 3
+      }
+    },
+    {
+      "number": 50,
+      "id": "higher_order_functions",
+      "family": "workshop",
+      "furniture": {
+        "function_objects": "repair_bench",
+        "closure_factories": "archive_cabinet",
+        "decorator_manual_syntax": "writing_desk",
+        "decorator_order": "open_shelf",
+        "decorator_forward_arguments": "repair_bench"
+      },
+      "sameSceneAs": "comprehension_transformations",
+      "slots": {
+        "function_objects": 3,
+        "closure_factories": 4,
+        "decorator_manual_syntax": 0,
+        "decorator_order": 1,
+        "decorator_forward_arguments": 2
+      }
+    },
+    {
+      "number": 51,
+      "id": "functional_pipelines",
+      "family": "stream",
+      "layout": 2,
+      "furniture": {
+        "map_iterators": "repair_bench",
+        "filter_predicates": "sorting_counter",
+        "reduce_accumulator": "measurement_table",
+        "functional_pipeline": "folding_table",
+        "group_and_rank_records": "narrow_console"
+      }
+    },
+    {
+      "number": 52,
+      "id": "error_diagnosis",
+      "family": "repair",
+      "layout": 3,
+      "furniture": {
+        "repair_syntax_names": "repair_bench",
+        "repair_lookup_errors": "archive_cabinet",
+        "repair_value_errors": "sorting_counter",
+        "repair_import_errors": "repair_bench"
+      }
+    },
+    {
+      "number": 53,
+      "id": "time_workbench",
+      "family": "measurement",
+      "layout": 1,
+      "furniture": {
+        "clock_components": "measurement_table",
+        "parse_schedule": "reading_lectern",
+        "date_time_parts": "sorting_counter",
+        "duration_arithmetic": "narrow_console"
+      }
+    },
+    {
+      "number": 54,
+      "id": "exception_and_unpacking",
+      "family": "repair",
+      "layout": 3,
+      "furniture": {
+        "exception_type_dispatch": "archive_cabinet",
+        "exception_event_flow": "narrow_console",
+        "starred_manifest": "sorting_counter",
+        "keyword_dispatch": "repair_bench"
+      }
+    },
+    {
+      "number": 55,
+      "id": "regex_fieldwork",
+      "family": "stream",
+      "layout": 2,
+      "furniture": {
+        "regex_signal_locations": "measurement_table",
+        "regex_pattern_boundaries": "writing_desk",
+        "regex_distance_report": "sorting_counter",
+        "regex_cleanup_frequency": "open_shelf"
+      },
+      "landmarks": [
+        {
+          "sprite": "open_paper_roll",
+          "label": "溪边拾页亭",
+          "x": 557,
+          "y": 233,
+          "width": 95
+        }
+      ]
+    },
+    {
+      "number": 56,
+      "id": "file_io_workshop",
+      "family": "paper",
+      "layout": 2,
+      "furniture": {
+        "file_read_methods": "archive_cabinet",
+        "file_modes_and_delete": "archive_cabinet",
+        "json_persistence_lab": "lab_table"
+      },
+      "fixtures": [
+        "archive_cabinet",
+        "reading_lectern",
+        "lab_table"
+      ],
+      "landmarks": [
+        {
+          "sprite": "letter_slot_box",
+          "label": "东岸值班室",
+          "x": 615,
+          "y": 233,
+          "width": 112
+        }
+      ],
+      "slots": {
+        "file_read_methods": 0,
+        "file_modes_and_delete": 1,
+        "json_persistence_lab": 2
+      }
+    },
+    {
+      "number": 57,
+      "id": "structured_file_formats",
+      "family": "paper",
+      "furniture": {
+        "csv_schema_reader": "reading_lectern",
+        "excel_real_workbook": "reading_lectern",
+        "xml_tree_reader": "open_shelf"
+      },
+      "sameSceneAs": "file_io_workshop",
+      "slots": {
+        "csv_schema_reader": 1,
+        "excel_real_workbook": 2,
+        "xml_tree_reader": 0
+      }
+    },
+    {
+      "number": 58,
+      "id": "file_analysis_pipeline",
+      "family": "paper",
+      "furniture": {
+        "text_file_statistics": "writing_desk",
+        "country_json_ranking": "archive_cabinet",
+        "text_similarity_pipeline": "lab_table"
+      },
+      "sameSceneAs": "file_io_workshop",
+      "slots": {
+        "text_file_statistics": 2,
+        "country_json_ranking": 0,
+        "text_similarity_pipeline": 1
+      }
+    },
+    {
+      "number": 59,
+      "id": "real_http_clients",
+      "family": "service",
+      "layout": 1,
+      "furniture": {
+        "requests_real_text": "repair_bench",
+        "requests_json_analysis": "sorting_counter",
+        "webbrowser_open_request": "narrow_console"
+      }
+    },
+    {
+      "number": 60,
+      "id": "local_package_workshop",
+      "family": "workshop",
+      "layout": 0,
+      "art": "/assets/shared/room-workshop.webp",
+      "furniture": {
+        "local_package_modules": "repair_bench"
+      }
+    },
+    {
+      "number": 61,
+      "id": "objects_state_models",
+      "family": "workshop",
+      "sameSceneAs": "local_package_workshop",
+      "furniture": {
+        "instance_defaults_isolation": "archive_cabinet",
+        "inheritance_dispatch": "repair_bench",
+        "statistics_class_report": "reading_lectern",
+        "person_account_ledger": "writing_desk"
+      }
+    },
+    {
+      "number": 62,
+      "id": "html_scraping_workshop",
+      "family": "service",
+      "layout": 1,
+      "furniture": {
+        "html_table_to_json": "reading_lectern"
+      }
+    },
+    {
+      "number": 63,
+      "id": "isolated_python_environment",
+      "family": "repair",
+      "layout": 2,
+      "furniture": {
+        "venv_dependency_lifecycle": "narrow_console"
+      }
+    },
+    {
+      "number": 64,
+      "id": "numpy_array_basics",
+      "family": "lab",
+      "layout": 3,
+      "furniture": {
+        "numpy_array_types": "lab_table",
+        "numpy_vector_operations": "measurement_table",
+        "numpy_index_grids": "lab_table"
+      }
+    },
+    {
+      "number": 65,
+      "id": "numpy_shape_patterns",
+      "family": "outdoor",
+      "layout": 0,
+      "furniture": {
+        "numpy_reshape_copy": "measurement_table",
+        "numpy_stack_repeat": "display_pedestal",
+        "numpy_checkerboard": "folding_table"
+      },
+      "landmarks": [
+        {
+          "sprite": "checker_grid",
+          "label": "育苗盘架",
+          "x": 595,
+          "y": 244,
+          "width": 160
+        },
+        {
+          "sprite": "seed_core",
+          "label": "温室的苗",
+          "x": 702,
+          "y": 250,
+          "width": 105
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "id": "numpy_numeric_tools",
+      "family": "measurement",
+      "layout": 3,
+      "furniture": {
+        "numpy_sequences_complex": "measurement_table",
+        "numpy_linear_algebra": "repair_bench",
+        "numpy_axis_statistics": "measurement_table"
+      },
+      "landmarks": [
+        {
+          "sprite": "flag_socket",
+          "label": "岸灯底座",
+          "x": 606,
+          "y": 249,
+          "width": 154
+        },
+        {
+          "sprite": "brass_pointer_dial",
+          "label": "受力测点",
+          "x": 747,
+          "y": 247,
+          "width": 95
+        }
+      ]
+    },
+    {
+      "number": 67,
+      "id": "numpy_samples_missing",
+      "family": "stream",
+      "layout": 2,
+      "furniture": {
+        "numpy_missing_values": "folding_table",
+        "numpy_uniform_random": "measurement_table",
+        "numpy_normal_samples": "measurement_table"
+      },
+      "mist": true,
+      "landmarks": [
+        {
+          "sprite": "terminal_flag",
+          "label": "外侧风标",
+          "x": 877,
+          "y": 252,
+          "width": 136
+        },
+        {
+          "sprite": "sample_face",
+          "label": "待补测点",
+          "x": 722,
+          "y": 253,
+          "width": 110
+        }
+      ]
+    },
+    {
+      "number": 68,
+      "id": "scientific_plot_workshop",
+      "family": "lab",
+      "layout": 2,
+      "furniture": {
+        "matplotlib_histogram": "measurement_table",
+        "matplotlib_relation_line": "narrow_console",
+        "seaborn_normal_distribution": "folding_table"
+      },
+      "fixtures": [
+        "measurement_table",
+        "archive_cabinet",
+        "reading_lectern"
+      ],
+      "landmarks": [
+        {
+          "sprite": "sample_face",
+          "label": "东岸观测站",
+          "x": 604,
+          "y": 237,
+          "width": 110
+        }
+      ],
+      "slots": {
+        "matplotlib_histogram": 0,
+        "matplotlib_relation_line": 1,
+        "seaborn_normal_distribution": 2
+      }
+    },
+    {
+      "number": 69,
+      "id": "pandas_table_basics",
+      "family": "lab",
+      "furniture": {
+        "pandas_series_sources": "archive_cabinet",
+        "pandas_dataframe_sources": "lab_table",
+        "pandas_csv_exploration": "reading_lectern"
+      },
+      "sameSceneAs": "scientific_plot_workshop",
+      "slots": {
+        "pandas_series_sources": 1,
+        "pandas_dataframe_sources": 2,
+        "pandas_csv_exploration": 0
+      }
+    },
+    {
+      "number": 70,
+      "id": "pandas_transform_report",
+      "family": "lab",
+      "furniture": {
+        "pandas_aligned_columns": "repair_bench",
+        "pandas_outlier_replacement": "sorting_counter",
+        "pandas_title_report": "reading_lectern"
+      },
+      "sameSceneAs": "scientific_plot_workshop",
+      "slots": {
+        "pandas_aligned_columns": 2,
+        "pandas_outlier_replacement": 0,
+        "pandas_title_report": 1
+      }
+    },
+    {
+      "number": 71,
+      "id": "complete_flask",
+      "family": "service",
+      "layout": 3,
+      "furniture": {
+        "flask_routes_templates": "narrow_console",
+        "flask_forms_layout": "writing_desk",
+        "flask_production_delivery": "display_pedestal"
+      },
+      "landmarks": [
+        {
+          "sprite": "standing_sign",
+          "label": "温室 · 沿岸小路",
+          "x": 700,
+          "y": 252,
+          "width": 133
+        }
+      ]
+    },
+    {
+      "number": 72,
+      "id": "complete_mongodb",
+      "family": "storage",
+      "layout": 1,
+      "furniture": {
+        "mongo_connect_documents": "repair_bench",
+        "mongo_filter_update": "archive_cabinet",
+        "mongo_delete_scope": "archive_cabinet"
+      }
+    },
+    {
+      "number": 73,
+      "id": "complete_http",
+      "family": "service",
+      "layout": 0,
+      "furniture": {
+        "http_resource_contract": "narrow_console",
+        "http_wire_headers": "open_shelf",
+        "http_methods_lifecycle": "sorting_counter"
+      },
+      "fixtures": [
+        "narrow_console",
+        "open_shelf",
+        "sorting_counter"
+      ],
+      "landmarks": [
+        {
+          "sprite": "letter_slot_box",
+          "label": "东岸服务站",
+          "x": 600,
+          "y": 244,
+          "width": 110
+        }
+      ],
+      "slots": {
+        "http_resource_contract": 0,
+        "http_wire_headers": 1,
+        "http_methods_lifecycle": 2
+      }
+    },
+    {
+      "number": 74,
+      "id": "complete_rest",
+      "family": "service",
+      "furniture": {
+        "rest_mongo_reads": "narrow_console",
+        "rest_validated_writes": "sorting_counter",
+        "rest_client_delivery": "open_shelf"
+      },
+      "sameSceneAs": "complete_http",
+      "slots": {
+        "rest_mongo_reads": 2,
+        "rest_validated_writes": 0,
+        "rest_client_delivery": 1
+      }
+    },
+    {
+      "number": 75,
+      "id": "complete_capstone",
+      "family": "plaza",
+      "layout": 1,
+      "furniture": {
+        "capstone_manifest": "writing_desk",
+        "capstone_failure_repair": "repair_bench",
+        "capstone_independent_delivery": "display_pedestal"
+      },
+      "landmarks": [
+        {
+          "sprite": "cargo_rack",
+          "label": "接应船的补给",
+          "x": 656,
+          "y": 250,
+          "width": 151
+        },
+        {
+          "sprite": "terminal_flag",
+          "label": "东岸交接旗",
+          "x": 843,
+          "y": 247,
+          "width": 119
+        }
+      ]
+    }
+  ]
+}

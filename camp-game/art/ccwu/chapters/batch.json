@@ -1,0 +1,434 @@
+[
+  {
+    "id": "greenhouse-terrain",
+    "prompt_file": "greenhouse/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/greenhouse-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "greenhouse-props",
+    "prompt_file": "greenhouse/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/greenhouse-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "waterway-terrain",
+    "prompt_file": "waterway/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/waterway-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "waterway-props",
+    "prompt_file": "waterway/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/waterway-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "supply-terrain",
+    "prompt_file": "supply/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/supply-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "supply-props",
+    "prompt_file": "supply/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/supply-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "workshop-terrain",
+    "prompt_file": "workshop/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/workshop-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "workshop-props",
+    "prompt_file": "workshop/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/workshop-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "archive-terrain",
+    "prompt_file": "archive/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/archive-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "archive-props",
+    "prompt_file": "archive/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/archive-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "forest-terrain",
+    "prompt_file": "forest/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/forest-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "forest-props",
+    "prompt_file": "forest/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/forest-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "signal-terrain",
+    "prompt_file": "signal/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/signal-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "signal-props",
+    "prompt_file": "signal/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/signal-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "weather-terrain",
+    "prompt_file": "weather/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/weather-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "weather-props",
+    "prompt_file": "weather/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/weather-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "services-terrain",
+    "prompt_file": "services/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/services-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "services-props",
+    "prompt_file": "services/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/services-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "valley-terrain",
+    "prompt_file": "valley/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/valley-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "valley-props",
+    "prompt_file": "valley/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/valley-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "route_records-terrain",
+    "prompt_file": "route_records/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/route-records-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "route_records-props",
+    "prompt_file": "route_records/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/route-records-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "classification-terrain",
+    "prompt_file": "classification/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/classification-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "classification-props",
+    "prompt_file": "classification/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/classification-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "basics_return-terrain",
+    "prompt_file": "basics_return/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/basics-return-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "basics_return-props",
+    "prompt_file": "basics_return/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/basics-return-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "measurements-terrain",
+    "prompt_file": "measurements/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/measurements-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "measurements-props",
+    "prompt_file": "measurements/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/measurements-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "decisions-terrain",
+    "prompt_file": "decisions/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/decisions-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "decisions-props",
+    "prompt_file": "decisions/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/decisions-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "scheduling-terrain",
+    "prompt_file": "scheduling/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/scheduling-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "scheduling-props",
+    "prompt_file": "scheduling/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/scheduling-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "patrol_tools-terrain",
+    "prompt_file": "patrol_tools/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/patrol-tools-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "patrol_tools-props",
+    "prompt_file": "patrol_tools/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/patrol-tools-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "linear_search-terrain",
+    "prompt_file": "linear_search/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/linear-search-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "linear_search-props",
+    "prompt_file": "linear_search/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/linear-search-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "bubble_step-terrain",
+    "prompt_file": "bubble_step/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/bubble-step-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "bubble_step-props",
+    "prompt_file": "bubble_step/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/bubble-step-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "bubble_sort-terrain",
+    "prompt_file": "bubble_sort/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/bubble-sort-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "bubble_sort-props",
+    "prompt_file": "bubble_sort/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/bubble-sort-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "selection_sort-terrain",
+    "prompt_file": "selection_sort/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/selection-sort-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "selection_sort-props",
+    "prompt_file": "selection_sort/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/selection-sort-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "insertion_sort-terrain",
+    "prompt_file": "insertion_sort/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/insertion-sort-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "insertion_sort-props",
+    "prompt_file": "insertion_sort/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/insertion-sort-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "binary_window-terrain",
+    "prompt_file": "binary_window/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/binary-window-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "binary_window-props",
+    "prompt_file": "binary_window/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/binary-window-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  },
+  {
+    "id": "binary_search-terrain",
+    "prompt_file": "binary_search/terrain-prompt.txt",
+    "image_file": [
+      "../../../web/assets/binary-search-art.webp"
+    ],
+    "size": "1200x900",
+    "output_format": "png"
+  },
+  {
+    "id": "binary_search-props",
+    "prompt_file": "binary_search/props-prompt.txt",
+    "image_file": [
+      "../../../web/assets/binary-search-art.webp"
+    ],
+    "size": "1536x1024",
+    "output_format": "png"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "batch_work",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/batch_work.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "error_diagnosis",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/error_diagnosis.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "real_http_clients",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/real_http_clients.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_capstone",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_capstone.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  }
+]

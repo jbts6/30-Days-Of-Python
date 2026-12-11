@@ -21,3 +21,13 @@ numpy.ipynb
 test.py
 
 /.worktrees/
+
+# 本地执行记录、测试报告和构建目录
+.superpowers/
+*.log
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo

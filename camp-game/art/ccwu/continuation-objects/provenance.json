@@ -1,0 +1,4568 @@
+[
+  {
+    "id": "batch_work",
+    "number": 26,
+    "source": ".test-artifacts/continuation-objects/generated/batch_work/image_1796790490762270400_3.png",
+    "sourceSha256": "407006c4906e6eeebdbc0204d34c38df893a1a5105d7d53cbb19a688ee222caa",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "移除无彩色棋盘格背景",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/batch_work/convert_readings-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "2d0406c328142216f6bfa40f3d1a7d505718c819f0268a5bfffcbeba82ae955d",
+        "bytes": 153116,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/batch_work/convert_readings-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "889bff7209a8c1c73bec7313d95eadfc967336483560e07945cf76c64ac738d3",
+        "bytes": 171425,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/batch_work/filter_readings-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "81d3357f7868d11c5009c00434b2ac9df9a4469896496f8ab7e0914bc69f33b5",
+        "bytes": 78763,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/batch_work/filter_readings-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "e1b75bca967c38efebe88d5b5950f6a28eed1655cff0deca732e46ded85af2b4",
+        "bytes": 125527,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/batch_work/flatten_batches-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "26a7f51e6cdbb9675ed972b71fac93d6debd312e57c92aa21e3ff1a8d74f5684",
+        "bytes": 165264,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/batch_work/flatten_batches-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "b5daf0706e99fbcefee463f35139dba1da33d9e923200cdb299f36609e33dc6a",
+        "bytes": 168652,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/batch_work/order_labels-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "42bb481fd23915c380cd89f7eb45d97feb521f6c070bb9706702a882fae905db",
+        "bytes": 88628,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/batch_work/order_labels-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "8316ceb4e5b28136de4d0b50dddf618fd077a9229ab67b8575806ec67e64189f",
+        "bytes": 176432,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "foundation_shapes",
+    "number": 27,
+    "source": ".test-artifacts/continuation-objects/generated/foundation_shapes/image_1796790795063176000_2.png",
+    "sourceSha256": "a26c17705252a1cd43202392ec56648cdec557def3011f64923cdb8e689c9c9a",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      768,
+      384
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/foundation_shapes/repair_syntax-source.png",
+        "box": [
+          0,
+          0,
+          202,
+          202
+        ],
+        "sha256": "be24ce33a749eb73f9e81720d72945df3ffd64bb1d49bc91c06a49edca166960",
+        "bytes": 99706,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/foundation_shapes/repair_syntax-target.png",
+        "box": [
+          0,
+          182,
+          202,
+          384
+        ],
+        "sha256": "8984f1d57eb4370db2e54ecb8a1a1d18099ee87a2940995e4775f23f1f1533fa",
+        "bytes": 105236,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/foundation_shapes/complex_meter-source.png",
+        "box": [
+          182,
+          0,
+          394,
+          202
+        ],
+        "sha256": "3eb465c8b0570d8687bc3cc1470aa40a70332a49d2b22603e3d5ee846366b74a",
+        "bytes": 150876,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/foundation_shapes/complex_meter-target.png",
+        "box": [
+          182,
+          182,
+          394,
+          384
+        ],
+        "sha256": "a1168257d83369b881e276ad8fa09d4220edc01e0a2f8d96ade74dfa7b9e2de0",
+        "bytes": 122956,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/foundation_shapes/container_shapes-source.png",
+        "box": [
+          374,
+          0,
+          586,
+          202
+        ],
+        "sha256": "1b8d1d9dc1cc0a3d1b0781915ce4a03ae63c4d9aca373129c095183b76ade6c6",
+        "bytes": 87632,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/foundation_shapes/container_shapes-target.png",
+        "box": [
+          374,
+          182,
+          586,
+          384
+        ],
+        "sha256": "0a9350e5c75e9caa6257703f062832929c9f88ef058fa7ee5f8bded50eb827bb",
+        "bytes": 104371,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/foundation_shapes/coordinate_distance-source.png",
+        "box": [
+          566,
+          0,
+          768,
+          202
+        ],
+        "sha256": "a00b6c99d46310d307824bf23ccf5ce3a3b664e9bd48b1e8670082965886dd6c",
+        "bytes": 152599,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/foundation_shapes/coordinate_distance-target.png",
+        "box": [
+          566,
+          182,
+          768,
+          384
+        ],
+        "sha256": "814d62b5acf590c4a02ec3c8c3def62297845c38eb355c861a9c5cf8e539ee26",
+        "bytes": 108074,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "value_operations",
+    "number": 28,
+    "source": ".test-artifacts/continuation-objects/generated/value_operations/image_1796790743056830900_1.png",
+    "sourceSha256": "c721a0796f5e7a958753cc4f9862749b799ec4feb41fc00048581b21d019b2da",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/value_operations/identifier_gate-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "1080d4c05a34f838dc8d15b9c1cbcb032b3df18080ba80abb866aa774e0ad424",
+        "bytes": 134402,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/value_operations/identifier_gate-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "76dfe2c11e87d1293c4f6b071fa08250a2a611cd5d21f6c9ce5abbf58c34112d",
+        "bytes": 187861,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/value_operations/cast_workbench-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "6b55431e5e1559c48e654efd8a33f680661784c6a310780757f932158275c316",
+        "bytes": 147497,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/value_operations/cast_workbench-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "bf0a902c0a08146e679727a130b425d564dc55fca14d0eafb05bd9b3ac46a7d8",
+        "bytes": 149261,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/value_operations/minimum_arguments-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "034a3da37b3fe71485483c0869ae02945976663f5bbfe76cedcc92c8e3548e6b",
+        "bytes": 110288,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/value_operations/minimum_arguments-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "128def4276f7566a48124f6edf45263f1a4e4a8b64e89c9a50228c58e3e7f418",
+        "bytes": 146704,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "input_and_help",
+    "number": 29,
+    "source": ".test-artifacts/continuation-objects/generated/input_and_help/image_1796790741378132900_1.png",
+    "sourceSha256": "42667a2ccc0882fba555fed5189c9f5462b158413948bd05ed311f9b14133765",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/input_and_help/stdin_geometry-source.png",
+        "box": [
+          0,
+          0,
+          658,
+          658
+        ],
+        "sha256": "5f4362329f29a86ab01b9af300811882e7bb7d6edcf61c8a3530c4610126ed97",
+        "bytes": 127419,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/input_and_help/stdin_geometry-target.png",
+        "box": [
+          0,
+          596,
+          658,
+          1254
+        ],
+        "sha256": "b4389e9f2665bdc8ae8ea5d0e3209b3ff33e1b1c2ca3b633086673b49261a0a6",
+        "bytes": 173034,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/input_and_help/builtin_help_lab-source.png",
+        "box": [
+          596,
+          0,
+          1254,
+          658
+        ],
+        "sha256": "f8841e1a087575884abbc5cd643551e00d35fb7268633cc80a3b13a243da1d6c",
+        "bytes": 182647,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/input_and_help/builtin_help_lab-target.png",
+        "box": [
+          596,
+          596,
+          1254,
+          1254
+        ],
+        "sha256": "3c967836ab2865900971dac43ea8978fa3eb194f7b0dbd6d00e365da45b427ca",
+        "bytes": 167957,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "operator_semantics",
+    "number": 30,
+    "source": ".test-artifacts/continuation-objects/generated/operator_semantics/image_1796790747817439800_1.png",
+    "sourceSha256": "a90b65b01eb59895fcfe073d27016ed3dfc0b01b1068b24a8724893d28d1b7a9",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/operator_semantics/augmented_arithmetic-source.png",
+        "box": [
+          0,
+          0,
+          322,
+          527
+        ],
+        "sha256": "8303ba2be2162872040f7bbfcc5aef2d672e6710260468bf22efb6dd3e5c5266",
+        "bytes": 174530,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/operator_semantics/augmented_arithmetic-target.png",
+        "box": [
+          0,
+          497,
+          322,
+          1024
+        ],
+        "sha256": "b965c78f665d782e6b858c7330c3d01d5b72bd02d3a6b1dad25381bf1c33aa94",
+        "bytes": 173818,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/operator_semantics/augmented_bits-source.png",
+        "box": [
+          292,
+          0,
+          629,
+          527
+        ],
+        "sha256": "02dba65d39e761b1081ae55b6c7d56cb4b361cc80b9fb9f4ef3262c479e1988b",
+        "bytes": 103246,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/operator_semantics/augmented_bits-target.png",
+        "box": [
+          292,
+          497,
+          629,
+          1024
+        ],
+        "sha256": "7ec34d0883944f5e5d0909dfd00d0d46e8f0900057b4ed976019b5414d42858f",
+        "bytes": 146214,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/operator_semantics/comparison_board-source.png",
+        "box": [
+          599,
+          0,
+          937,
+          527
+        ],
+        "sha256": "cd1c1ce44bed1ff3ecd72d8f4dc7b039b889dfb9af0a20a7e7b931ebdfc076ab",
+        "bytes": 111831,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/operator_semantics/comparison_board-target.png",
+        "box": [
+          599,
+          497,
+          937,
+          1024
+        ],
+        "sha256": "e6b0196de67b8d2b9e5e479614bd53a584af6c4768a4922b0fdaef1947f20a8d",
+        "bytes": 143647,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/operator_semantics/identity_and_membership-source.png",
+        "box": [
+          907,
+          0,
+          1244,
+          527
+        ],
+        "sha256": "bca0b466c44006f28bfe9035f293f2a24b09d9b05bdbbc14017121db6bd6225f",
+        "bytes": 132618,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/operator_semantics/identity_and_membership-target.png",
+        "box": [
+          907,
+          497,
+          1244,
+          1024
+        ],
+        "sha256": "5ec3f45e2a3acad122865e4780a794a9f0a2b2eb858461d5c68fb162c55b5db7",
+        "bytes": 170132,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/operator_semantics/formula_models-source.png",
+        "box": [
+          1214,
+          0,
+          1536,
+          527
+        ],
+        "sha256": "5b536e2c5cc3fba0293fc267aa15a33cedb6087d72f1dc117a2068ada11eae38",
+        "bytes": 180168,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/operator_semantics/formula_models-target.png",
+        "box": [
+          1214,
+          497,
+          1536,
+          1024
+        ],
+        "sha256": "f78c04dc521cb4bbaf3b12e61bd6ecacedb0b992234b780742ecde8963b47667",
+        "bytes": 150758,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "text_layout",
+    "number": 31,
+    "source": ".test-artifacts/continuation-objects/generated/text_layout/image_1796790759931590000_1.png",
+    "sourceSha256": "3b6a73a44a0e9a0f821d1e274958c7dc468d7fe7a695619f1b893d4950f498c2",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/text_layout/string_literals-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "6a3e4406f7d4eea2417e417281e293537772d4937146afea481a4fe45bc87c20",
+        "bytes": 132149,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_layout/string_literals-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "75e70a3715c4faa0a6be675dceaba3bcebc8ddfdf73ae66b116b41cd46939d39",
+        "bytes": 136520,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_layout/format_styles-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "96de2dc455a4bc93dd87ecd5d8a9f0aa13ada7d3e383cbc2c76bf969635a38a4",
+        "bytes": 123096,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_layout/format_styles-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "217c0f99651d6ba9f6c42dd12e8d9bb52fc6f0ec365156a94a07bc83a127f451",
+        "bytes": 101676,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_layout/string_unpack-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "c795570f3293facc9afc40476a3395a298e9e1a9b5c8e364b357fae9e81180a6",
+        "bytes": 101787,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_layout/string_unpack-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "01ffd2a2beb7bc73c3156af38c22512ef2be4a3018242d84e88e376b1d175649",
+        "bytes": 140189,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_layout/string_steps-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "875bb85a96828b8ab65eb896ec81662390dc3125dd2234720e09f2169b051f3f",
+        "bytes": 177255,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_layout/string_steps-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "e46e509682402a88b1128d5e0f7d394f2ac791ec45503b6f4af6dd77d1bd974c",
+        "bytes": 145411,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "text_search",
+    "number": 32,
+    "source": ".test-artifacts/continuation-objects/generated/text_search/image_1796791706277352300_2.png",
+    "sourceSha256": "acaf05cc61e07ea6447a123453130ade47f7343504ad26142b28ccc632ef4c2f",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/text_search/text_case_methods-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "bdd05319d8e5c6fdc721c69059f941bd7a56a27ca7a419c99b46599faa4326cb",
+        "bytes": 142640,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_search/text_case_methods-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "822ff337268f567834487ffb885e63ba5c803079b3a488203898adaa7374e9d0",
+        "bytes": 129978,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_search/count_and_edges-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "1332db028a5b8529029a70c890e4123d6ab1fbf0b9510cd03194bfa4497ee7f9",
+        "bytes": 127354,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_search/count_and_edges-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "61ca465ead1051de53b0af1582bdbd405c8671fe90b7669a8f21a47409cd4de7",
+        "bytes": 118914,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_search/find_and_index-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "4fe4dab781dd00a215a782e36e863d32d0c5f2cc4ed994d6fdf3798f1866cde2",
+        "bytes": 183313,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_search/find_and_index-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "9bd0ef0b384e60e8bcc5ef41c7b0ecd807f8991c4f74c902c1bfba2b7e7128ce",
+        "bytes": 133765,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_search/tab_columns-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "33a0dda6365a0d9096f451fa7f6a2a3b613334d3a6754898c1b9480809864ba6",
+        "bytes": 181850,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_search/tab_columns-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "86816d59d4c2a4c1f2c9d95418931d2774e167ce0cd8eabdc110543637d27ead",
+        "bytes": 133203,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "text_classification",
+    "number": 33,
+    "source": ".test-artifacts/continuation-objects/generated/text_classification/image_1796790754956977800_1.png",
+    "sourceSha256": "bb661b717abed438a387aec2fd712032d15136ce3cbacacf7a56e49b74e75968",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/text_classification/letter_predicates-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "50cc3c07e254a37070a84318363c9bfbf7c79bfe5b6507438a9dda957c35777a",
+        "bytes": 115596,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_classification/letter_predicates-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "74135e835c0e0162d0b23fd46c0b5951a6a2d166bc2bfa63363945e2da9b1d41",
+        "bytes": 179389,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_classification/numeric_unicode-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "f1f79f91f4612c1abe60b0865f7a9125c8887c82ca56dae29f4e86e6b369c23c",
+        "bytes": 131485,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_classification/numeric_unicode-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "2d26311ae2741008ec1dd9429bb7c024333f4f0a28c8f23ddd8a7e9150e8ec32",
+        "bytes": 135934,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_classification/join_strip_replace-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "1c97c0f882dc1bced7bd94901c172b73682881a0b96a262ed7435626bcfdb611",
+        "bytes": 99942,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/text_classification/join_strip_replace-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "8c8151ef2f4f0a4290432a5cf96f4af1dda54ffcee94f6719b9f2d2347bff646",
+        "bytes": 128869,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "list_mutation_methods",
+    "number": 34,
+    "source": ".test-artifacts/continuation-objects/generated/list_mutation_methods/image_1796790744519005600_1.png",
+    "sourceSha256": "fdc7d45d8cbcd7e0f82dc0cb890289f4bbbf4331e148005d2fc7d2ef9d033b69",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1983,
+      793
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/list_mutation_methods/list_construction-source.png",
+        "box": [
+          0,
+          0,
+          417,
+          416
+        ],
+        "sha256": "719bed11a17882ec9be3be9644c91e4b9f02719d22b0f7bd6a5f0af26568341f",
+        "bytes": 164780,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_mutation_methods/list_construction-target.png",
+        "box": [
+          0,
+          376,
+          417,
+          793
+        ],
+        "sha256": "9d34528ae5a2ad1b4867f3f747a2898ec73bd2fa65b990a44798f51c1d331e64",
+        "bytes": 118850,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_mutation_methods/list_star_and_step-source.png",
+        "box": [
+          377,
+          0,
+          813,
+          416
+        ],
+        "sha256": "3f0e8b83f1483667405a96d4dfe156f7b957c2b8f7886d92d7e91bb5826b15dc",
+        "bytes": 112282,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_mutation_methods/list_star_and_step-target.png",
+        "box": [
+          377,
+          376,
+          813,
+          793
+        ],
+        "sha256": "c652546088cb2fb4df801bf09d55bc2bcc53232b40510eaa371616f648db11e1",
+        "bytes": 98254,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_mutation_methods/insert_and_pop-source.png",
+        "box": [
+          773,
+          0,
+          1210,
+          416
+        ],
+        "sha256": "09b3944afa0de09a98ec5c576f2fb4161c073b189b5a430b8c9e43722ffd0bef",
+        "bytes": 167652,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_mutation_methods/insert_and_pop-target.png",
+        "box": [
+          773,
+          376,
+          1210,
+          793
+        ],
+        "sha256": "925d6e76469e85f54d26347047a1264493b3c928fb9b052540e6e2b8512ff6e8",
+        "bytes": 157263,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_mutation_methods/list_delete_clear-source.png",
+        "box": [
+          1170,
+          0,
+          1606,
+          416
+        ],
+        "sha256": "2bb39bbdd7334564cc5f2a457e3f576651ce385476956423a1404f4c6a495f09",
+        "bytes": 113016,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_mutation_methods/list_delete_clear-target.png",
+        "box": [
+          1170,
+          376,
+          1606,
+          793
+        ],
+        "sha256": "2f446e78019050f27a2444824278113c247231a8588cd8625b27dc6e358dfcbb",
+        "bytes": 121877,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_mutation_methods/list_copy_alias-source.png",
+        "box": [
+          1566,
+          0,
+          1983,
+          416
+        ],
+        "sha256": "26d68fe99a0135c1de9ee984d3b58a644cd5b5b9a68ba4a98e0ee41653437cee",
+        "bytes": 136000,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_mutation_methods/list_copy_alias-target.png",
+        "box": [
+          1566,
+          376,
+          1983,
+          793
+        ],
+        "sha256": "6801beecd6fa9afbc2d6b0cd7eebcb85f0711c71da4f0e619d53cf940ab8ae98",
+        "bytes": 143165,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "list_analysis_methods",
+    "number": 35,
+    "source": ".test-artifacts/continuation-objects/generated/list_analysis_methods/image_1796790797936052100_1.png",
+    "sourceSha256": "d56b1e51138fb196b1b9f172959275da75575d3a289bc852f1e9645f7a6fed0a",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/list_analysis_methods/list_join_methods-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "02da242b44f64a3aa3dac3bf9ad1e5778ed4845a607567ace5a917fc86c28d7d",
+        "bytes": 115252,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_analysis_methods/list_join_methods-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "ff510fac150a506e4da19dfdbfc0cb133315470530fb498d8f251c5a15904561",
+        "bytes": 143996,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_analysis_methods/list_count_index-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "dc47a5627134a217e3531ca5092faaee1571ff1f73cd7e6eaf1ef203be0218da",
+        "bytes": 166331,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_analysis_methods/list_count_index-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "b014ed9701a877f5b8213e7f75fd2dbcb9b8be8e865f006807ac96e47199801c",
+        "bytes": 153235,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_analysis_methods/list_inplace_order-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "4361e950071d4eb5d760fd28f51e53ef5ea0ccf99d87b06e0a9653978051b0dc",
+        "bytes": 134014,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_analysis_methods/list_inplace_order-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "cde79268f32334819677723d2b9411d4c33cea196fed8203da9395e2ed46ac69",
+        "bytes": 152179,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_analysis_methods/median_partition-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "cb82f1279afc54d1974a2de7952e65703769ec286633f3aa80a331cac00a6a55",
+        "bytes": 129859,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/list_analysis_methods/median_partition-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "f0ca4c155ed7e8e6dda95d73a27206b77189b789ed38325d9db20a7d39741fba",
+        "bytes": 155784,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "tuple_operations",
+    "number": 36,
+    "source": ".test-artifacts/continuation-objects/generated/tuple_operations/image_1796791754067072400_1.png",
+    "sourceSha256": "93e05189b5cc7a6e780218632533f09c4aa7653bede7130272f215da1008217d",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/tuple_operations/tuple_methods-source.png",
+        "box": [
+          0,
+          0,
+          658,
+          658
+        ],
+        "sha256": "12e28c76042997a8ae44191c92210c4f3e1b073f2668dec66be33876601774d8",
+        "bytes": 125073,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/tuple_operations/tuple_methods-target.png",
+        "box": [
+          0,
+          596,
+          658,
+          1254
+        ],
+        "sha256": "7e1a8661b6061cefe0cb6c31d4a2d5402ed8bd249760b8d162d0b3e5ba5203af",
+        "bytes": 185059,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/tuple_operations/tuple_unpack_delete-source.png",
+        "box": [
+          596,
+          0,
+          1254,
+          658
+        ],
+        "sha256": "f0edae46bac1ccc14e72250a98ffc979020cdd8c5ce14c4dc7db8b8f6c2c3e88",
+        "bytes": 120521,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/tuple_operations/tuple_unpack_delete-target.png",
+        "box": [
+          596,
+          596,
+          1254,
+          1254
+        ],
+        "sha256": "f9cf987cbe9000d9da42e0c0afcaf465fda2b92f9dc8325d8700237de7ac0ce1",
+        "bytes": 162584,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "set_method_operations",
+    "number": 37,
+    "source": ".test-artifacts/continuation-objects/generated/set_method_operations/image_1796791142323356700_2.png",
+    "sourceSha256": "fd2c00ff2eb92e254bb30f0c70d400e7797e30d2f5b05949deb9abc60901631b",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/set_method_operations/set_lifecycle-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "e226dceb714644b23c45f355e761a984accc0eb32ee6c7be7beb7a15dfba31dd",
+        "bytes": 122918,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/set_method_operations/set_lifecycle-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "aa2e074d96651d237256370bc057b7d4595043dba82b8f4b7960e0f81372bdd5",
+        "bytes": 123907,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/set_method_operations/set_union_intersection-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "bf2c77b3e85ff02f2872bbdb3752c9b6dee2f444246053c925fb968c7c576646",
+        "bytes": 97037,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/set_method_operations/set_union_intersection-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "c4005b71f4bafe8046ac295ccce7f054ee1ad57c04599d42bff96d5e7273c934",
+        "bytes": 135378,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/set_method_operations/set_relations_differences-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "bcb9a5331c2b19e175b83793b281ba9bd475ed6d91db32f807a3ee7cc386d539",
+        "bytes": 71079,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/set_method_operations/set_relations_differences-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "6b91c4c52a0cbad256090ef917b6f162cd70ee67e10c621c3004173c3a97beb2",
+        "bytes": 156552,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/set_method_operations/unique_word_kinds-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "5b3fa6a06433f5413bfbf6caf7ca19f6899b66f436c47c5526c8ae976ca152a4",
+        "bytes": 73682,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/set_method_operations/unique_word_kinds-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "70770eb9de1edba810996d92bdaf764c62fabfe6afc4fd8901939a425118e2fb",
+        "bytes": 162093,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "dictionary_mutation",
+    "number": 38,
+    "source": ".test-artifacts/continuation-objects/generated/dictionary_mutation/image_1796792345864703600_1.png",
+    "sourceSha256": "128bf26b4abedcfe49f720932a8a998047da8a7a75be2af9c4c9e9059f138e26",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/dictionary_mutation/dictionary_record-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "a41c035eed30751bbdec5bfe65ef3139a9938fd868e1f82ad6bdf914fd5aa1ae",
+        "bytes": 153036,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dictionary_mutation/dictionary_record-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "aca4e12ea6e903c1ef75d1cf80b0c84f9e92049a1944bd7d06da87085848c77b",
+        "bytes": 160904,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dictionary_mutation/dictionary_get_membership-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "fcba3c8190a612a6c80c2bf7ffb4fe2571698ed3ebbc6179ad98d8dc800a8c50",
+        "bytes": 76711,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dictionary_mutation/dictionary_get_membership-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "5c6d2431ea40353e3f15adc9363ad513ac20bf16b555232bc6b2a2e93efef6e7",
+        "bytes": 145154,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dictionary_mutation/dictionary_pop_del-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "bb6d854d080157cb3d188e1aea2abf9b6e708ead85690d5af875ff15c791cfc1",
+        "bytes": 129758,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dictionary_mutation/dictionary_pop_del-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "fe95956553820bf1e680bb2371000211b6967b3edf3f9225c1de311135c82322",
+        "bytes": 129263,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dictionary_mutation/dictionary_popitem_clear-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "433e44f3db227a2c44dfb3a3c4491760ca9b441d14781c3cff637e17462bc857",
+        "bytes": 135015,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dictionary_mutation/dictionary_popitem_clear-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "df7d86ef65fd2bd452c737e0aa129964ad68df609fb4a8c085da4c0068ff2bde",
+        "bytes": 157503,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "dictionary_views_copy",
+    "number": 39,
+    "source": ".test-artifacts/continuation-objects/generated/dictionary_views_copy/image_1796791085569962000_1.png",
+    "sourceSha256": "a844d7170b0c6dc01f72744e06392319ccbc147a3e659c84bb577c282e28323f",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/dictionary_views_copy/dictionary_views-source.png",
+        "box": [
+          0,
+          0,
+          658,
+          658
+        ],
+        "sha256": "223712fef5bd540e480004bd555e0d374ad429d176a2bca7686b02f2cb77e7fa",
+        "bytes": 137300,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dictionary_views_copy/dictionary_views-target.png",
+        "box": [
+          0,
+          596,
+          658,
+          1254
+        ],
+        "sha256": "c35b854df617ae200cd241e94cfa62ac7cb67aa6fb23f641c8793d02ef575483",
+        "bytes": 174182,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dictionary_views_copy/dictionary_shallow_copy-source.png",
+        "box": [
+          596,
+          0,
+          1254,
+          658
+        ],
+        "sha256": "cd675197dcf19ee4529f742e4ab2e0d35207aa2992625110c815155db6f5d5ce",
+        "bytes": 107231,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dictionary_views_copy/dictionary_shallow_copy-target.png",
+        "box": [
+          596,
+          596,
+          1254,
+          1254
+        ],
+        "sha256": "c38f6ad35f1edb09d797146c80eca7e170eae04f7d6b8f27b9f51806afb6e2db",
+        "bytes": 180315,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "guarded_records",
+    "number": 40,
+    "source": ".test-artifacts/continuation-objects/generated/guarded_records_png/image_1796792428500942900_1.png",
+    "sourceSha256": "9e4ae38f2bae790eda7ded75233d140df80387976579a57bf47b14df2d0dc619",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "移除无彩色棋盘格背景",
+    "sourceSize": [
+      1024,
+      1536
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/guarded_records/guarded_collection_update-source.png",
+        "box": [
+          0,
+          0,
+          1024,
+          819
+        ],
+        "sha256": "c7a4d8b9455fca3985e20edc25f321144e4304981f6ac13e9ab2fbda7bb34345",
+        "bytes": 96817,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/guarded_records/guarded_collection_update-target.png",
+        "box": [
+          0,
+          717,
+          1024,
+          1536
+        ],
+        "sha256": "9e1bd3bd411e023e3b5ab394e426b3a83e42253ef3ca394c3632e7bd0a861b9c",
+        "bytes": 207577,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "loop_boundaries",
+    "number": 41,
+    "source": ".test-artifacts/continuation-objects/generated/loop_boundaries/image_1796791102260067700_1.png",
+    "sourceSha256": "481fb1ef888c21e1819ba042aa4da1331f1e1a6ac962a503842206f477b4672d",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/loop_boundaries/while_control_else-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "1afd816767cab2fe09b85c56a224e64bdeba6adedf4a8c37f0407da0bed9edbd",
+        "bytes": 79242,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/loop_boundaries/while_control_else-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "c2467759050cba0083ebaaa93742e277d3aaa1553f967b7857eac056d659d6d6",
+        "bytes": 159870,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/loop_boundaries/for_iterable_shapes-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "acebb4bc3941c3bc89ee1d48b3798dc1d8d8721c75c090f4da26c9893d7b241d",
+        "bytes": 107777,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/loop_boundaries/for_iterable_shapes-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "d126d0180a75265f8557c2f3674e6d82cc11575dba9bb3bb38b7295a7a276b87",
+        "bytes": 121299,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/loop_boundaries/range_directions-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "45861d41f9a8f00f8c63ceed8bd79705365d515c9e89e77a400858b0a6ba141b",
+        "bytes": 162640,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/loop_boundaries/range_directions-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "8368796f0f3acb734f6113f28b332f948cd5df11bd46b92d43c9b6da02e240ad",
+        "bytes": 128556,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/loop_boundaries/loop_filter_reverse-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "d52bda41b9c094c0213452569254af6f93116ca0472757f7763f574333168528",
+        "bytes": 103540,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/loop_boundaries/loop_filter_reverse-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "5185aed18a8b8cf363a6bbfcf8b4aa7c5b8622b96cb0b50f6af39eafc3736a85",
+        "bytes": 128293,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "function_contracts",
+    "number": 42,
+    "source": ".test-artifacts/continuation-objects/generated/function_contracts/image_1796791798589114900_1.png",
+    "sourceSha256": "d9e278ebe918888cd30ddff3d3fb105311e2a5e884e51df3995ffb617d5992ff",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/function_contracts/function_return_types-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "1e05837fc43edcbb5e7990a3d877f0b660b5cab09342a56aa414e9f77e969bda",
+        "bytes": 136756,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/function_contracts/function_return_types-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "f5976667a1bb4db5cbd8535beacb963f1fb734aa7bc33a10b8d8c05cc513139f",
+        "bytes": 118754,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/function_contracts/function_argument_binding-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "80191cd9722832a37607bc0ee285979a4605e8e71045244feaf75905f55df753",
+        "bytes": 145335,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/function_contracts/function_argument_binding-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "11d1b86ed58ee049fc229d315882f3399ef6c27f325e77b0ee210a7c5857d441",
+        "bytes": 128571,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/function_contracts/function_varargs-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "f27185962b72a600cf7ecd92c4b70969acbbd20b968d6954f78c1ccc779e600e",
+        "bytes": 149706,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/function_contracts/function_varargs-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "11e142773232c75e5e09320cf8097578ff7d1961366bba19b5982c6f4abe62e9",
+        "bytes": 134463,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/function_contracts/function_kwargs-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "ad31a007de9f03d55b2065fbc9e7cfa2208607da4736ec848e7c080877982e09",
+        "bytes": 128295,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/function_contracts/function_kwargs-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "bf9311a01ae3ef6bce71b74e5336ebd5b10ddba15b070fdfac563f5ae9a34581",
+        "bytes": 163680,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "collection_function_design",
+    "number": 43,
+    "source": ".test-artifacts/continuation-objects/generated/collection_function_design/image_1796791625388317400_1.png",
+    "sourceSha256": "40223c9c3bbabee43a39311b7b8617f7fcde028393ab264a391752ed4e857502",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/collection_function_design/collection_function_contract-source.png",
+        "box": [
+          0,
+          0,
+          658,
+          658
+        ],
+        "sha256": "540b2556838091e8b206edbbb3d31f35bb4a01c55efc87d02b88f8127a52050d",
+        "bytes": 165237,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/collection_function_design/collection_function_contract-target.png",
+        "box": [
+          0,
+          596,
+          658,
+          1254
+        ],
+        "sha256": "3ac89f9737d8c1dc5c5071c3ad9b649b830a7db134825ba7bdf7248e8a559d82",
+        "bytes": 190207,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/collection_function_design/collection_edit_function-source.png",
+        "box": [
+          596,
+          0,
+          1254,
+          658
+        ],
+        "sha256": "f1f2f55d332980175b899d9496799bd1cdb905d1d4b408dcc833557bbb5f6094",
+        "bytes": 149407,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/collection_function_design/collection_edit_function-target.png",
+        "box": [
+          596,
+          596,
+          1254,
+          1254
+        ],
+        "sha256": "6b2c0bb0c7893e7fcaec4940bb5065e0a0e354586a41db29eaf2c6e20c9efa9f",
+        "bytes": 155381,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "numerical_function_design",
+    "number": 44,
+    "source": ".test-artifacts/continuation-objects/generated/numerical_function_design/image_1796791797592780400_1.png",
+    "sourceSha256": "7ed3f35ff10bd4a6f53816929c738116be7bc8226a3031cd306a33997e1a09d2",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/numerical_function_design/factorial_prime_functions-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "e74b2df3541788b5ba7f514adbdbba0ab19defe2d7795b4213530c09cce14c94",
+        "bytes": 131821,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numerical_function_design/factorial_prime_functions-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "62e35c44cec028196d4ad3e27505b725ce3e059bef64da4fded70a9ea71e30f2",
+        "bytes": 170522,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numerical_function_design/quadratic_function-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "fa9ba7b796626adb96fa8f1a6b1e7dfec4221b1604d0e2a60b95d6f5babd334a",
+        "bytes": 188610,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numerical_function_design/quadratic_function-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "7e476469cbcc8e0ea8b946fab09b5ea4bc5841ba4d3a62f7774d639d8dbe48fb",
+        "bytes": 165604,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numerical_function_design/statistics_functions-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "6d971a9946776057b49eeb8a8740bba397fadc365a3c2db1907bdb52310b71a8",
+        "bytes": 186641,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numerical_function_design/statistics_functions-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "74c8d7a084b743b68e5c313a995e15f627ae2f0b60f541175ffc3117154852d4",
+        "bytes": 166482,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "dataset_function_reports",
+    "number": 45,
+    "source": ".test-artifacts/continuation-objects/generated/dataset_function_reports/image_1796791130854937000_1.png",
+    "sourceSha256": "9c49e0d3ee9c45f6302a187ff962b17272f18541ef74ccae2a80d632ae5d9627",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1024,
+      1536
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/dataset_function_reports/dataset_topn_functions-source.png",
+        "box": [
+          0,
+          0,
+          1024,
+          819
+        ],
+        "sha256": "fa3630d18d2c7528478fecca9884b326bfff3b1a0a3d0a869a3616766152e87a",
+        "bytes": 122206,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/dataset_function_reports/dataset_topn_functions-target.png",
+        "box": [
+          0,
+          717,
+          1024,
+          1536
+        ],
+        "sha256": "ace04e100401db18e70835f55e4aaa98ae56ed75dd0ffcbbc9837be10d85d0c7",
+        "bytes": 177844,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "standard_library_tools",
+    "number": 46,
+    "source": ".test-artifacts/continuation-objects/generated/standard_library_tools/image_1796792349650134500_1.png",
+    "sourceSha256": "147f3a996b301d3e5917f14681065a0fab901b362f30316237d293f7d236b7a2",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/standard_library_tools/statistics_module-source.png",
+        "box": [
+          0,
+          0,
+          322,
+          527
+        ],
+        "sha256": "7442e837df68e10f8cf312e73072b2fe7ebdb5c88e8b5ee0b04ccf0f25144143",
+        "bytes": 122956,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/standard_library_tools/statistics_module-target.png",
+        "box": [
+          0,
+          497,
+          322,
+          1024
+        ],
+        "sha256": "9a0347d3a5871372629a140dd295008b5ff0fe5740d66daed26dfa6ce037e63d",
+        "bytes": 159982,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/standard_library_tools/math_module_tools-source.png",
+        "box": [
+          292,
+          0,
+          629,
+          527
+        ],
+        "sha256": "3ff64979fc6305b58b8f86a9b283be1ab42cc134c42844f9fae3e473815e16e6",
+        "bytes": 182832,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/standard_library_tools/math_module_tools-target.png",
+        "box": [
+          292,
+          497,
+          629,
+          1024
+        ],
+        "sha256": "68e5d7afc63dcada316196763d1114febd6e55654762559a7b4ac402b482e09a",
+        "bytes": 144529,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/standard_library_tools/string_character_pools-source.png",
+        "box": [
+          599,
+          0,
+          937,
+          527
+        ],
+        "sha256": "f65efcc437497231fc0ad7ff514708e0d16c604fdf31a11c9aff23278d9aa1db",
+        "bytes": 115127,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/standard_library_tools/string_character_pools-target.png",
+        "box": [
+          599,
+          497,
+          937,
+          1024
+        ],
+        "sha256": "fecd8ee01fe59f92c36839674b6eba4f05084c85e12fdd3e6526a3f443737831",
+        "bytes": 160616,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/standard_library_tools/random_range_contract-source.png",
+        "box": [
+          907,
+          0,
+          1244,
+          527
+        ],
+        "sha256": "f81b43dbd42a0ea555782e34ea75735392900373a9fe7712f6fdad484bd38e8e",
+        "bytes": 179746,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/standard_library_tools/random_range_contract-target.png",
+        "box": [
+          907,
+          497,
+          1244,
+          1024
+        ],
+        "sha256": "2d70acef891600e9dd841aa62445e582a6cb5abae52fa7cdd33626a9a021ce07",
+        "bytes": 143054,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/standard_library_tools/shuffle_sample_contract-source.png",
+        "box": [
+          1214,
+          0,
+          1536,
+          527
+        ],
+        "sha256": "6be4c5193929d2a296cda83354369242ed9472316b7be87d8f71f26a3060e119",
+        "bytes": 121636,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/standard_library_tools/shuffle_sample_contract-target.png",
+        "box": [
+          1214,
+          497,
+          1536,
+          1024
+        ],
+        "sha256": "3e0d9f5d01d7c54358006af239b271a5aeefdff23f4823adc6726201d167b2f2",
+        "bytes": 134205,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "module_workspace_labs",
+    "number": 47,
+    "source": ".test-artifacts/continuation-objects/generated/module_workspace_labs/image_1796791780216522200_1.png",
+    "sourceSha256": "fbee981091bf8bcbe66f69d50d3cdbf9129a91b337c124d421be32c692b1ef25",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/module_workspace_labs/local_module_imports-source.png",
+        "box": [
+          0,
+          0,
+          658,
+          658
+        ],
+        "sha256": "ce3cacc731c3bf0114a0f713316fc4b9f232053030266a527645453f5c114191",
+        "bytes": 182279,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/module_workspace_labs/local_module_imports-target.png",
+        "box": [
+          0,
+          596,
+          658,
+          1254
+        ],
+        "sha256": "ef203ff086e085003411e1aacae911e1a2a24fe6d6ef38c634eaf194638266f9",
+        "bytes": 89192,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/module_workspace_labs/os_workspace_lab-source.png",
+        "box": [
+          596,
+          0,
+          1254,
+          658
+        ],
+        "sha256": "51ac7e75cdbae5debb6cfe2f56fdd14f1d84b68b482239839bde2f2c35c84353",
+        "bytes": 108898,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/module_workspace_labs/os_workspace_lab-target.png",
+        "box": [
+          596,
+          596,
+          1254,
+          1254
+        ],
+        "sha256": "d2a11c5df5a53ad5833abe4d0d1bcf475e325cc33857d8555190061c4b03ef1a",
+        "bytes": 155265,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "runtime_generation_labs",
+    "number": 48,
+    "source": ".test-artifacts/continuation-objects/generated/runtime_generation_labs/image_1796792342359395100_1.png",
+    "sourceSha256": "bf387092a48a0c85e4918b2a43499317f34194df2f8fdc1cb849a0ca1b82a4e9",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/runtime_generation_labs/sys_process_lab-source.png",
+        "box": [
+          0,
+          0,
+          658,
+          658
+        ],
+        "sha256": "e91c01d1fb131a454e66ee73f6153dcf66fc443a3f0da5b268586b9d6d99ded2",
+        "bytes": 128290,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/runtime_generation_labs/sys_process_lab-target.png",
+        "box": [
+          0,
+          596,
+          658,
+          1254
+        ],
+        "sha256": "e5c91f26fd24fe4c63c633359c6f7d82c590a6a613b9d557d4326cc4ec860f1b",
+        "bytes": 168798,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/runtime_generation_labs/random_generation_lab-source.png",
+        "box": [
+          596,
+          0,
+          1254,
+          658
+        ],
+        "sha256": "2499760fbe52efe53cb4bb5a4dba8c5544dd4f9d3584d0757b0ade970659b171",
+        "bytes": 177781,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/runtime_generation_labs/random_generation_lab-target.png",
+        "box": [
+          596,
+          596,
+          1254,
+          1254
+        ],
+        "sha256": "eda5c672036f70d263ad77bf25eda7f5d12b9524cb433585a96efd7054e872ae",
+        "bytes": 144237,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "comprehension_transformations",
+    "number": 49,
+    "source": ".test-artifacts/continuation-objects/generated/comprehension_transformations/image_1796791858957006300_2.png",
+    "sourceSha256": "3f49d922aa81c9ade0ed3e54dad8fac26ee1bcbbb46d942b3e707241f0be8ad7",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/comprehension_transformations/combined_comprehension-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "9c29d64a6a62cb6d9914f736ef71f8949543c066cb10be5b5ecb26ac63f832db",
+        "bytes": 168473,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/comprehension_transformations/combined_comprehension-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "160315bf0ff82f4cd6264ebb9c5f41b873533de26cdb2f0ee015ffe770d931d7",
+        "bytes": 131979,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/comprehension_transformations/comprehension_record_shapes-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "cd98331b1042bb9721b2c4a438cc2076902493344d9b4ad7dc96797e3e07deaa",
+        "bytes": 122424,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/comprehension_transformations/comprehension_record_shapes-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "3b72a44f98ed68be0428aae0fe491927a53544292822cac5fff64ad328a51711",
+        "bytes": 147086,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/comprehension_transformations/nested_unpack_powers-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "3437edd837b052bb977269beeb99e736e7c9b8cf1a483c08fd4c715de60ff723",
+        "bytes": 144260,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/comprehension_transformations/nested_unpack_powers-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "6a2e7cb3f2c5daca7d23a33e73f29b03af41c45fe4694e1fe4ac235e765439ac",
+        "bytes": 145209,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/comprehension_transformations/lambda_multiple_arguments-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "b9bc741beb8cf18366c22aac862d9bf294bc4d2a28e94f094d34e25d77d62137",
+        "bytes": 104334,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/comprehension_transformations/lambda_multiple_arguments-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "0ff553061b4c4463f0c4590b3f158c7a920632f748aeb3da08be193aa140558f",
+        "bytes": 118619,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "higher_order_functions",
+    "number": 50,
+    "source": ".test-artifacts/continuation-objects/generated/higher_order_functions/image_1796792388244703900_1.png",
+    "sourceSha256": "2da1cc9a297dd175a74fe506010b9fc72d1598dc44f4d1df41295dfd0ee88f25",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1983,
+      793
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/higher_order_functions/function_objects-source.png",
+        "box": [
+          0,
+          0,
+          417,
+          416
+        ],
+        "sha256": "59188f4e86e497f880f2ec83de9debf3e3dc46ffbf615eb417f48a181d04aad9",
+        "bytes": 92065,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/higher_order_functions/function_objects-target.png",
+        "box": [
+          0,
+          376,
+          417,
+          793
+        ],
+        "sha256": "53521263004294a5923588ebe516ea07e6bad8add6d51e3712dbf3c992e771a9",
+        "bytes": 146666,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/higher_order_functions/closure_factories-source.png",
+        "box": [
+          377,
+          0,
+          813,
+          416
+        ],
+        "sha256": "8bdcf5df13ba288683b1fc8210c1db0175a1c1aeeceeda64ae293929a3b2436c",
+        "bytes": 161580,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/higher_order_functions/closure_factories-target.png",
+        "box": [
+          377,
+          376,
+          813,
+          793
+        ],
+        "sha256": "b87729a384d56adcdcb495cde834015c08ee67e51ce10be77b76a44ce49d005d",
+        "bytes": 151505,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/higher_order_functions/decorator_manual_syntax-source.png",
+        "box": [
+          773,
+          0,
+          1210,
+          416
+        ],
+        "sha256": "6e5d67e486b43ba3cbb3ce495a1401598aaa81d3f7b50d436db685893578f88f",
+        "bytes": 129687,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/higher_order_functions/decorator_manual_syntax-target.png",
+        "box": [
+          773,
+          376,
+          1210,
+          793
+        ],
+        "sha256": "b9ba7d629721005b4f32549409ff42daae295727788a4d397ff6a9c23742f05a",
+        "bytes": 127710,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/higher_order_functions/decorator_order-source.png",
+        "box": [
+          1170,
+          0,
+          1606,
+          416
+        ],
+        "sha256": "f514f7959bc4d021cfe848b185b343b060bbae3df46c442181435d6732428f38",
+        "bytes": 95422,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/higher_order_functions/decorator_order-target.png",
+        "box": [
+          1170,
+          376,
+          1606,
+          793
+        ],
+        "sha256": "778de8a3e2278d5099fc975c0d8d1da46b2c9237c5da0f6f37ec0ae71d3036f1",
+        "bytes": 172027,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/higher_order_functions/decorator_forward_arguments-source.png",
+        "box": [
+          1566,
+          0,
+          1983,
+          416
+        ],
+        "sha256": "0aca6918bfc86b652a8642c8c3acdd0f2e04f2a3230fb5bca146e2819c5d5fae",
+        "bytes": 95327,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/higher_order_functions/decorator_forward_arguments-target.png",
+        "box": [
+          1566,
+          376,
+          1983,
+          793
+        ],
+        "sha256": "e6bac0f6746a96096fee48e99b6d819d4f5bc46ebe865813e95b9b72e15669bb",
+        "bytes": 132862,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "functional_pipelines",
+    "number": 51,
+    "source": ".test-artifacts/continuation-objects/generated/functional_pipelines/image_1796791795325569600_1.png",
+    "sourceSha256": "33078e1c3838f29f5d3fbce5e8f9a2c8e8d2d5e69b19f333022b65232d4a43de",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/functional_pipelines/map_iterators-source.png",
+        "box": [
+          0,
+          0,
+          322,
+          527
+        ],
+        "sha256": "ae90c018462219f92ad0423d4d42202d0d1ac9a9985696199f64514bea552566",
+        "bytes": 78229,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/functional_pipelines/map_iterators-target.png",
+        "box": [
+          0,
+          497,
+          322,
+          1024
+        ],
+        "sha256": "2d7353cda94a69ceb9517d613a783e0ffae2f85ed54cb9f7e410c38c912e87f9",
+        "bytes": 168575,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/functional_pipelines/filter_predicates-source.png",
+        "box": [
+          292,
+          0,
+          629,
+          527
+        ],
+        "sha256": "da16d775f0e66c18da4f0c7751b767c06bfd0021f1a1b8ef5277dafe2858ddfe",
+        "bytes": 142292,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/functional_pipelines/filter_predicates-target.png",
+        "box": [
+          292,
+          497,
+          629,
+          1024
+        ],
+        "sha256": "2a5d45d27565d5569c1ed721a909caca2ad918f26a6dc3baee5fda3acaaa8e7e",
+        "bytes": 177026,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/functional_pipelines/reduce_accumulator-source.png",
+        "box": [
+          599,
+          0,
+          937,
+          527
+        ],
+        "sha256": "521245ffed1a3231be5135e9c063d788d45a4b714e83cd5cf0385147663de227",
+        "bytes": 163767,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/functional_pipelines/reduce_accumulator-target.png",
+        "box": [
+          599,
+          497,
+          937,
+          1024
+        ],
+        "sha256": "b37eb5e36a5b0382f85ef5222e3db6835d3c40d924146b6f696631d2da0f0d6b",
+        "bytes": 150237,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/functional_pipelines/functional_pipeline-source.png",
+        "box": [
+          907,
+          0,
+          1244,
+          527
+        ],
+        "sha256": "f63d8d03b922cc06f3045e0e89dae73a2cf02d26067724c8d6caf041fcd92d45",
+        "bytes": 129161,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/functional_pipelines/functional_pipeline-target.png",
+        "box": [
+          907,
+          497,
+          1244,
+          1024
+        ],
+        "sha256": "c2ad0e45996400d0ece8b43ade76e9edded69227b23b6963dd777deba0aed75b",
+        "bytes": 162061,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/functional_pipelines/group_and_rank_records-source.png",
+        "box": [
+          1214,
+          0,
+          1536,
+          527
+        ],
+        "sha256": "43474e8da7e5334d67deac1be18a03d551f8d7e0ddba01a548e389cf82fde979",
+        "bytes": 109174,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/functional_pipelines/group_and_rank_records-target.png",
+        "box": [
+          1214,
+          497,
+          1536,
+          1024
+        ],
+        "sha256": "682fc5c04f93bab729e4ac451c0ca67be6728f14bdfc12d78479a7cdf3e345ca",
+        "bytes": 127587,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "error_diagnosis",
+    "number": 52,
+    "source": ".test-artifacts/continuation-objects/generated/error_diagnosis/image_1796793073105277100_1.png",
+    "sourceSha256": "e5dc70ee9d7455e0806ab0286bf180e7466bcd71b9d3a3b8c28214a43794ccc6",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/error_diagnosis/repair_syntax_names-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "fb9a6d6abc7ad090cf8b13c0c25a1e3a1513584b199809400c2724e8b4033d30",
+        "bytes": 145757,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/error_diagnosis/repair_syntax_names-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "b79c3ce51d62c2e98667aa99e4d96f910f9340f43d9d416ffa5a40f55724b2f1",
+        "bytes": 125638,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/error_diagnosis/repair_lookup_errors-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "90f067260df3965e283b0267ba0631785bac3fd7f45d10ed6d3ea0c6c63161c9",
+        "bytes": 103752,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/error_diagnosis/repair_lookup_errors-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "a0d623e226e1cdb6066eb4abf3b2f466e611d95ade7153ed8711a0b24c1db352",
+        "bytes": 155048,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/error_diagnosis/repair_value_errors-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "c5052a6736bd4e9854cb0604d4aece1d85938d39687d1d50a393df27e2233b87",
+        "bytes": 89249,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/error_diagnosis/repair_value_errors-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "a642ec361d9e00a8056b16c3048c34e830a83b2fdc6f02fa8a1614f0cabecf98",
+        "bytes": 149740,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/error_diagnosis/repair_import_errors-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "916d44c4c2359ddf36dc8e7fa716deb614096b58072f803a626e31ec4287c020",
+        "bytes": 151810,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/error_diagnosis/repair_import_errors-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "e5e0c37aa9c1f07a78cac5421da2701f51900f9b632cebaffd2fc9915ba19786",
+        "bytes": 142556,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "time_workbench",
+    "number": 53,
+    "source": ".test-artifacts/continuation-objects/generated/time_workbench/image_1796791801549056200_1.png",
+    "sourceSha256": "bf4b8fc27951bd21b00e81163b4477d48b42e60d53cebee0082ed2fedd0d7691",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/time_workbench/clock_components-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "d0b45b53d2c44aa23b7755be41e0c87f6e88d14bbc9fc65d6243478471922450",
+        "bytes": 179832,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/time_workbench/clock_components-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "fab62a72e9ba0db049ecb2f69f439918b8ed1b72256ff3ca6d52d4204c241919",
+        "bytes": 196257,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/time_workbench/parse_schedule-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "56f453e7188e9c0e66b1ff1a7747fafa3896936204363e7858c1175d4919fa31",
+        "bytes": 115465,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/time_workbench/parse_schedule-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "f561908c1207e3010dd521e4bd245c585b1b06febce35ce31248401380ba88fe",
+        "bytes": 168140,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/time_workbench/date_time_parts-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "45e27144d6c1b2637271c80948fd23d5d18bfc9fe1e946d77634831f214dc0a0",
+        "bytes": 154021,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/time_workbench/date_time_parts-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "759777274728e5fa96cf4e291796da572b7332a023534cd42994bca404888aa0",
+        "bytes": 170952,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/time_workbench/duration_arithmetic-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "31bd663674190abc4b4a5f726a8f43c43cb0ed464ed3ea1d4d8582e9507fb23c",
+        "bytes": 119690,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/time_workbench/duration_arithmetic-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "4247ff25cc4be9f7d243d80cc49debc7b84d7eae6be63887526cea15950f2622",
+        "bytes": 109510,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "exception_and_unpacking",
+    "number": 54,
+    "source": ".test-artifacts/continuation-objects/generated/exception_and_unpacking/image_1796792402500936900_1.png",
+    "sourceSha256": "6675a16a73ec105d1ed333544a24c4c4c4480507010a1e7d2a770a9e5ca0a67a",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/exception_and_unpacking/exception_type_dispatch-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "0d8faf8fa53a8496bfbb3d08feb5fc19b2690db03252a2a6fbd585a0eb5d4538",
+        "bytes": 146907,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/exception_and_unpacking/exception_type_dispatch-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "9ab9d3504302590a516c678e70205afc7533878534e2b66b23b5ce09ec001a15",
+        "bytes": 154360,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/exception_and_unpacking/exception_event_flow-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "c670a52509f2cc729133b1b41906b53efa55e6855d8ee17ee0a3d24e73a36a3f",
+        "bytes": 108392,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/exception_and_unpacking/exception_event_flow-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "3436bcaf2301faa63be35f70960a08d310836028c18affd1c4b546f625fbad5b",
+        "bytes": 119120,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/exception_and_unpacking/starred_manifest-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "a65e3c992b6e2a6ed739bb4c75f865e6c546ed7066a1443dc9d08aeb40811451",
+        "bytes": 150188,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/exception_and_unpacking/starred_manifest-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "3646d97ee352c708a5c9e05ba3c81aa17a0a561ae8fc21202f2e72e024bb4f02",
+        "bytes": 161145,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/exception_and_unpacking/keyword_dispatch-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "4c8284a4e7d0dadd3031d5b1a182d7650a43e6b595f3f2ab7e12bb3499723478",
+        "bytes": 139640,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/exception_and_unpacking/keyword_dispatch-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "3368be00b4fa421e0e1f0064130e11477b04ff4045884b7004aa76badf000c9e",
+        "bytes": 135996,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "regex_fieldwork",
+    "number": 55,
+    "source": ".test-artifacts/continuation-objects/generated/regex_fieldwork/image_1796791874095680600_1.png",
+    "sourceSha256": "a1944dc8d84dbb2e81b2486b3a48a05b387fd1d1b3f838cc11e62880ef13a9d1",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/regex_fieldwork/regex_signal_locations-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "941c8a9e4ef02a1867199493cc470c4ebc1f6e764d29611efb53d5ade0e41dd1",
+        "bytes": 180213,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/regex_fieldwork/regex_signal_locations-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "44422ac61200a55b6a3119f57f7f69995498476b0fb3fb599f4c9047a529d5c4",
+        "bytes": 153576,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/regex_fieldwork/regex_pattern_boundaries-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "2ff95ace4983ab3ee3e8f96a327dbe74489339d2eda18ab02f65262c310b5fed",
+        "bytes": 130411,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/regex_fieldwork/regex_pattern_boundaries-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "39ebca9cda267e584c732fb29354c84fd6e2db78db611dfec850d3eb8cc2fedb",
+        "bytes": 135521,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/regex_fieldwork/regex_distance_report-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "31740c350a4199d564d754ad098e2867ad5476fefffeace30261b226bc682709",
+        "bytes": 151152,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/regex_fieldwork/regex_distance_report-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "77d9de09018843a02e689605ca436df303d8b1cc4fa99b16ca53260408c4e605",
+        "bytes": 136095,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/regex_fieldwork/regex_cleanup_frequency-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "ce0783e8c0508285ac70f5475baa79b05b03794c1fba16adafd3480552e4afd6",
+        "bytes": 138226,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/regex_fieldwork/regex_cleanup_frequency-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "71f07da0ecf85c7c403d29eb06047a3f8e9f2e2dd0d78fd0296daa9a978bc8d7",
+        "bytes": 155426,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "file_io_workshop",
+    "number": 56,
+    "source": ".test-artifacts/continuation-objects/generated/file_io_workshop/image_1796792198137423100_1.png",
+    "sourceSha256": "5513c218cde5271bd87d47546023555f203bb96a580aa7305537ea547c9109e6",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/file_io_workshop/file_read_methods-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "678e191241ba0fcd87c431ad0fa2cf126faa01bffbfa732419b67105417c78f9",
+        "bytes": 140563,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/file_io_workshop/file_read_methods-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "0171ebdc97590c25965523ab179428f5090e3079b804ee0fdc704a18b1841b74",
+        "bytes": 165763,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/file_io_workshop/file_modes_and_delete-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "2943c20d1a6d4dd8c8a3611b07e193957dc94e26880881c75d750615a6ba2804",
+        "bytes": 90739,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/file_io_workshop/file_modes_and_delete-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "e9a428e04eb78fb4a984dc51bc5585f9acc4d8dfeb2d8dad965a6cdb0dfb7e5a",
+        "bytes": 167381,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/file_io_workshop/json_persistence_lab-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "86a1d12e8ffa95bafb1aea7f5d836e8454be110d6887307c81641eef4a38923d",
+        "bytes": 147600,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/file_io_workshop/json_persistence_lab-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "059d11af212205b32ecdf5c2200f7e04b395742a2f02418c47bddca34b8a7ecd",
+        "bytes": 142265,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "structured_file_formats",
+    "number": 57,
+    "source": ".test-artifacts/continuation-objects/generated/structured_file_formats/image_1796793054517478300_1.png",
+    "sourceSha256": "08197320ed0e4012b57490b4b445643145c8a687e9238a591616915774c79f89",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/structured_file_formats/csv_schema_reader-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "6848d76e83e204258c3a02ca1af479592bd99ff2c4663ce25085d719587645e4",
+        "bytes": 122203,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/structured_file_formats/csv_schema_reader-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "7935ec557c9d30b4f2ecdbc09403c4b16218253b0217bd469607cceef9142d42",
+        "bytes": 125729,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/structured_file_formats/excel_real_workbook-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "8abaedb5d6bf99782318f10a0f6763a7ddd3bebf44c2a7933b603a308bf38074",
+        "bytes": 177047,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/structured_file_formats/excel_real_workbook-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "e13a9bce06e1f94a056ca13f6f4c3973dde69c359fa1ec119c7cead0d10107aa",
+        "bytes": 160375,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/structured_file_formats/xml_tree_reader-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "19082663d34c904b6a577583d06c4986a9c3683e3d44ef862d72e77ad98125ab",
+        "bytes": 77163,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/structured_file_formats/xml_tree_reader-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "5684f455fc9fcc192de2bf1c744342b78e92a441a46bf36a802d4a749f94f35b",
+        "bytes": 172407,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "file_analysis_pipeline",
+    "number": 58,
+    "source": ".test-artifacts/continuation-objects/generated/file_analysis_pipeline/image_1796792243798948400_1.png",
+    "sourceSha256": "cf5fc9ad6b7c708fba0111a9b0b52f43fc0062666aa078ce777fde9c52898179",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "移除无彩色棋盘格背景",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/file_analysis_pipeline/text_file_statistics-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "87cea295d2136ca42b09edc91e362c3a461c819a614edcd6a0fb1fe9d5ef4d41",
+        "bytes": 128651,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/file_analysis_pipeline/text_file_statistics-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "7d1b6affb22afc175a84328effd86f2dd098ec403a5c949a41e8b025678d10a0",
+        "bytes": 157485,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/file_analysis_pipeline/country_json_ranking-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "c82369cd40873d8fc145a39614fffa9b87643f4dbba4fa3dd4971d45c0528761",
+        "bytes": 181183,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/file_analysis_pipeline/country_json_ranking-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "ae1c900ae0891d5fad33f237fce6b9ba84bfdbfd72db5d82949b3b2a5d64c279",
+        "bytes": 179302,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/file_analysis_pipeline/text_similarity_pipeline-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "b02bc9adb4090129b5a9399ce84949bc56b692737ff21620823b027171e85692",
+        "bytes": 161834,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/file_analysis_pipeline/text_similarity_pipeline-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "e155751dadf01659fe57ec17b37bb64a8a31278fd38a6bf219052145b434b8fc",
+        "bytes": 158916,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "real_http_clients",
+    "number": 59,
+    "source": ".test-artifacts/continuation-objects/generated/real_http_clients/image_1796793083340996700_1.png",
+    "sourceSha256": "6b1e4f448a976063ac28277c4316cb8b672ea0a1822fb8b6d96ae077c5c143a1",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/real_http_clients/requests_real_text-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "be6b0bd3e89e1be4e2774964b0dacaf594db18007b48211d853062109f9968e3",
+        "bytes": 109429,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/real_http_clients/requests_real_text-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "0863a9dd99109d20176ef6062c45d3af7ba4671c59daf1a6e261f564525472f6",
+        "bytes": 158600,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/real_http_clients/requests_json_analysis-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "c13b79e4cd5fcc2f5027fef1ef5a9f617f7006a542c020b1781bf306b9c4dad7",
+        "bytes": 116301,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/real_http_clients/requests_json_analysis-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "6438994b6a2879c7baa71763558b432e2d5fa519a8051f6f138f276e90fcdf23",
+        "bytes": 164092,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/real_http_clients/webbrowser_open_request-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "df129f198960f6154c3689028b9a09000323d5ab5a605ffc9ad0608388ba20e1",
+        "bytes": 118369,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/real_http_clients/webbrowser_open_request-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "4567e3a26ea200f44592e7893ee875ea41fb72a65ce4d23b9eab78f031d1b75e",
+        "bytes": 108660,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "local_package_workshop",
+    "number": 60,
+    "source": ".test-artifacts/continuation-objects/generated/local_package_workshop/image_1796792212299620300_1.png",
+    "sourceSha256": "29680f6639da05edf9fa05d998f23ed37ca1618f2301a9987bdeaae8467fe9e6",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1024,
+      1536
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/local_package_workshop/local_package_modules-source.png",
+        "box": [
+          0,
+          0,
+          1024,
+          819
+        ],
+        "sha256": "8787f661affe60f849f76683bab4bce1a35f7db00af2dbe846513a5f295caacd",
+        "bytes": 132748,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/local_package_workshop/local_package_modules-target.png",
+        "box": [
+          0,
+          717,
+          1024,
+          1536
+        ],
+        "sha256": "3681c49fb129b7d4a7416174c6e57d2b3d5b39d8ab03df0053a2707d40a96d51",
+        "bytes": 166386,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "objects_state_models",
+    "number": 61,
+    "source": ".test-artifacts/continuation-objects/generated/objects_state_models/image_1796793062592652500_1.png",
+    "sourceSha256": "c59e7c92fd9c1ea9ab70fda8a080e49f9aa48507471df7a25a5c5fe8507553d1",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/objects_state_models/instance_defaults_isolation-source.png",
+        "box": [
+          0,
+          0,
+          403,
+          531
+        ],
+        "sha256": "3ed7e997ebbbec4889551033c31fc0905fa909736500f04abc56ec143ecccb90",
+        "bytes": 169130,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/objects_state_models/instance_defaults_isolation-target.png",
+        "box": [
+          0,
+          493,
+          403,
+          1024
+        ],
+        "sha256": "596906df7e68e30297a727e2c47a2701b02a78de67b5bdfa49ec8fed413a01b0",
+        "bytes": 187402,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/objects_state_models/inheritance_dispatch-source.png",
+        "box": [
+          365,
+          0,
+          787,
+          531
+        ],
+        "sha256": "14c209b66333fa86ef26596a166fafd9cf452167141131a43e59e6bf87cf92d1",
+        "bytes": 77421,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/objects_state_models/inheritance_dispatch-target.png",
+        "box": [
+          365,
+          493,
+          787,
+          1024
+        ],
+        "sha256": "fe8fbe1f80ef1c3e8a3afe0f3c9644a8e86da9605c5d734bea63a6456552554d",
+        "bytes": 145829,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/objects_state_models/statistics_class_report-source.png",
+        "box": [
+          749,
+          0,
+          1171,
+          531
+        ],
+        "sha256": "29f03887538a5012ae9cc59aad54a0527bbaa39cbbd29a3d0bba6a32d1ba3531",
+        "bytes": 150971,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/objects_state_models/statistics_class_report-target.png",
+        "box": [
+          749,
+          493,
+          1171,
+          1024
+        ],
+        "sha256": "78aff6bab43d6a6d296442b6f7981d3279690a31af5484ca1717f38d785278c8",
+        "bytes": 174086,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/objects_state_models/person_account_ledger-source.png",
+        "box": [
+          1133,
+          0,
+          1536,
+          531
+        ],
+        "sha256": "ebaf150a28afec338232e06db77ad5e27edf072328d5fd866fad7e9037f46822",
+        "bytes": 123023,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/objects_state_models/person_account_ledger-target.png",
+        "box": [
+          1133,
+          493,
+          1536,
+          1024
+        ],
+        "sha256": "6c9e17fde1417b4f392dfa7af8445e08b2bc31a16b0e81ece074d10eb5c02360",
+        "bytes": 146702,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "html_scraping_workshop",
+    "number": 62,
+    "source": ".test-artifacts/continuation-objects/generated/html_scraping_workshop/image_1796792194253371400_1.png",
+    "sourceSha256": "6cdab8ef08e895857e9e6da277a9153b3f0cf8495c8f851bb6708a07ed2aa135",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1024,
+      1536
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/html_scraping_workshop/html_table_to_json-source.png",
+        "box": [
+          0,
+          0,
+          1024,
+          819
+        ],
+        "sha256": "8ce83c0d22008548b6d18c75cc17ca200c3ffedacd8bb315da6a3f56821eaf8c",
+        "bytes": 105034,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/html_scraping_workshop/html_table_to_json-target.png",
+        "box": [
+          0,
+          717,
+          1024,
+          1536
+        ],
+        "sha256": "e70d0cc6d6a95dca8f17d6407d69f9ad3c5140e16347edcd46b18fd3825dcc05",
+        "bytes": 140769,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "isolated_python_environment",
+    "number": 63,
+    "source": ".test-artifacts/continuation-objects/generated/isolated_python_environment/image_1796793152598908200_2.png",
+    "sourceSha256": "df3047714d8d4829116a0aed96aba07e953e638bc4bd19c5cc83bc4d9580d950",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      192,
+      384
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/isolated_python_environment/venv_dependency_lifecycle-source.png",
+        "box": [
+          0,
+          0,
+          192,
+          202
+        ],
+        "sha256": "e8e394acf06876252e78da4c1a537b6fbc7356e67fc28a47ab35e2c1bfe0fd4e",
+        "bytes": 86041,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/isolated_python_environment/venv_dependency_lifecycle-target.png",
+        "box": [
+          0,
+          182,
+          192,
+          384
+        ],
+        "sha256": "59cf6939d8edb053f5eb7626c0a2d07747af1e30ab9c671c3e4a1bf995c0c8e8",
+        "bytes": 112537,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "numpy_array_basics",
+    "number": 64,
+    "source": ".test-artifacts/continuation-objects/generated/numpy_array_basics/image_1796792238968464900_1.png",
+    "sourceSha256": "2e3594373cea0561eaceb7299c8deee7dead1fd5c53313fe1c18cac1b1b502cc",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/numpy_array_basics/numpy_array_types-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "e3c0b85e87db0c2487c534925a94e8946ca646cd9c64e5fe346b1c6974e13b40",
+        "bytes": 135321,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_array_basics/numpy_array_types-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "2f7f6a37135df130984718846ece4c3866a441bc3e91ae1a84cf6e327665b492",
+        "bytes": 137659,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_array_basics/numpy_vector_operations-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "b6ae7b52e4618cb689d1125644aaff91fc39fe67e6b4cca0989867bfa6ce5f18",
+        "bytes": 172603,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_array_basics/numpy_vector_operations-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "9cc48458dbc4ef971bdde989c774541ced54163cae33a769b4c2898c61a2811a",
+        "bytes": 145466,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_array_basics/numpy_index_grids-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "2ded3367ccca6f25c732749c425309d578fb630cd202fc4f82d9a65b64a8b9d9",
+        "bytes": 176231,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_array_basics/numpy_index_grids-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "28ecf6207b7d46674135b20a59fbba312771b64e71fd080e337c76e579e643eb",
+        "bytes": 145266,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "numpy_shape_patterns",
+    "number": 65,
+    "source": ".test-artifacts/continuation-objects/generated/numpy_shape_patterns/image_1796793123528984700_1.png",
+    "sourceSha256": "61b913fb4cc97c3c1c002f69fef4b597e850d09ca4e79749a00a29519a5445ca",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/numpy_shape_patterns/numpy_reshape_copy-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "6fc950ebab654ad9c59ce8642abd4020008ce0d03aad06e69eb1d759c1b73438",
+        "bytes": 177833,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_shape_patterns/numpy_reshape_copy-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "631d5d63c72af7047efd180b7a597b48f810577bace06f12a5a759f7acf38209",
+        "bytes": 179164,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_shape_patterns/numpy_stack_repeat-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "face05993fca06c22bb7fc20fee8630ffda89defcae2b024a4297a42cc55c9cc",
+        "bytes": 183387,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_shape_patterns/numpy_stack_repeat-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "36b48a63c9e4bb4030679b358ff4cb67398e8ad0b5b5a3f95e78671ea50f485b",
+        "bytes": 156457,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_shape_patterns/numpy_checkerboard-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "e5cd97198b1088e839d14f99c2c543c058f27398a1514df5f4ba13f1d508be86",
+        "bytes": 121348,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_shape_patterns/numpy_checkerboard-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "7c08bddcc3d952de3ac51aa1a575424f369e5fe830ea862186aacb8103c1d399",
+        "bytes": 148969,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "numpy_numeric_tools",
+    "number": 66,
+    "source": ".test-artifacts/continuation-objects/generated/numpy_numeric_tools/image_1796790449310751800_1.png",
+    "sourceSha256": "387902413914a63c3b2f5b491588853b356138dc2329d1197708a9986bfa1884",
+    "model": "gpt-image-2.6",
+    "provider": "ccwu",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/numpy_numeric_tools/numpy_sequences_complex-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "dc81e3bd7af55e65e67a23b8146e605c6482b323b4061e92d8ab2bc589a099ea",
+        "bytes": 181815,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_numeric_tools/numpy_sequences_complex-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "bb344e0767a884f91f9b611e78b97bfadac917b8cd96b0ab27c66425f0129aa9",
+        "bytes": 141473,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_numeric_tools/numpy_linear_algebra-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "c1e57a41320af751d8fe28f83d9ce2178539246d6b9b9c95bd0e21344d45af08",
+        "bytes": 131754,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_numeric_tools/numpy_linear_algebra-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "1216f088ba6b7c936bfc3326143c4ec7d57c22ed83bcffe0e5c1ad9045d80d27",
+        "bytes": 143641,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_numeric_tools/numpy_axis_statistics-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "e90099d0fc6bb2c4b8b2d0cc80d2cfc834fcdc0d805eb91d15c70d79820f10ff",
+        "bytes": 174297,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_numeric_tools/numpy_axis_statistics-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "b44f5586b42c9dacc1c76e932ed77fe6e9546c01ee5c682886f9dc136586991d",
+        "bytes": 148107,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "numpy_samples_missing",
+    "number": 67,
+    "source": ".test-artifacts/continuation-objects/generated/numpy_samples_missing/image_1796793907420546300_2.png",
+    "sourceSha256": "f7bb60fd8907b0ea004f06392e1b247d6b3a7a71aa87602107459abd8e7b1975",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/numpy_samples_missing/numpy_missing_values-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "0d690aa139eb121815d435b56e74925063c82d79de01927fcac687482b39672c",
+        "bytes": 127820,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_samples_missing/numpy_missing_values-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "294dbad35baa199fa9e6900c262e19af255829758636b714037cb92122f19264",
+        "bytes": 154982,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_samples_missing/numpy_uniform_random-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "defb4cebf72281b0f848f8bbcc2deb90828bda2b5e68bb026595f5f9fb07c099",
+        "bytes": 179352,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_samples_missing/numpy_uniform_random-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "b494b9b97cbba31efb41477808821fddd2f62107dd8043983fd1d3017fdeca7c",
+        "bytes": 159172,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_samples_missing/numpy_normal_samples-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "5b6212b0c6b0d0d6a34275d97ff670deff5844ddd44617bb2bf63d1471e2aab4",
+        "bytes": 180125,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/numpy_samples_missing/numpy_normal_samples-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "890d8e670c7ce822358d9d7c26f762bdf216a3b1981c7241bf62adc352576e80",
+        "bytes": 160738,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "scientific_plot_workshop",
+    "number": 68,
+    "source": ".test-artifacts/continuation-objects/generated/scientific_plot_workshop/image_1796793798707042200_1.png",
+    "sourceSha256": "27a7be921e9c658ff24ab89f02b1d9e51357d954135b01208c921f3696b96f8c",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/scientific_plot_workshop/matplotlib_histogram-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "91cb71280040eba0cbc3fb388f6455da729c55724338d39af3717d2e244ac3d4",
+        "bytes": 195076,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/scientific_plot_workshop/matplotlib_histogram-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "e102c238d6c09fb5ec7a7954f9e5b9b0dec2c7cf71e919e969e89cd38303f706",
+        "bytes": 167515,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/scientific_plot_workshop/matplotlib_relation_line-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "a855a7ef25f666880e1fa4d5041cb5c46b64ae65cb727541c6bdf481f0349355",
+        "bytes": 98834,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/scientific_plot_workshop/matplotlib_relation_line-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "0d9742dc306dfda2b46df493e5e490b2ef40cf1b626de1ec54269b1bf78a0865",
+        "bytes": 66723,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/scientific_plot_workshop/seaborn_normal_distribution-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "d9831720fc40491add32b32a0d49b7945ed9e75b02f485d6423244eaed345dc6",
+        "bytes": 71362,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/scientific_plot_workshop/seaborn_normal_distribution-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "890786053acb7000492a26063d2796aa62429b43d8c119df9bda30fd69c37793",
+        "bytes": 123683,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "pandas_table_basics",
+    "number": 69,
+    "source": ".test-artifacts/continuation-objects/generated/pandas_table_basics/image_1796793870662074000_1.png",
+    "sourceSha256": "47e5c15e02ea361c90db396187203db2c388a06fbcd51f685057e3dd449e49a8",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/pandas_table_basics/pandas_series_sources-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "3e6a20101da9be263bc54d2f92edf8ffe4c6e28ab7b05c9922e3d242421f9d12",
+        "bytes": 103953,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/pandas_table_basics/pandas_series_sources-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "c032782f83592f26ce2938a765582329da5a0d4344e07e3c8b39bf465dca3cd5",
+        "bytes": 182682,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/pandas_table_basics/pandas_dataframe_sources-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "e3e14d6572e0a8eb20993ae21c1453bcc5dc07bbb8d322498979a67294927ed2",
+        "bytes": 150747,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/pandas_table_basics/pandas_dataframe_sources-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "bad6fc45bee51062b455e8501da9e9fd8760e7bb040b45d2419ae93bccf77f50",
+        "bytes": 126998,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/pandas_table_basics/pandas_csv_exploration-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "825e7d0014fbd308dfb93dbc4d91c9676d09cb897b5f9485cade1fda5bb19efa",
+        "bytes": 148070,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/pandas_table_basics/pandas_csv_exploration-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "ee3ec0aeac8eac564ccf3a1f2b54e7f95eadceacec7e56cee013c5993fcbc32e",
+        "bytes": 144558,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "pandas_transform_report",
+    "number": 70,
+    "source": ".test-artifacts/continuation-objects/generated/pandas_transform_report/image_1796793785507611200_1.png",
+    "sourceSha256": "23b6c09b7c8678df8b0cdcde34712a1df89a6bee925c4f708f457d5e6fd2fa99",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/pandas_transform_report/pandas_aligned_columns-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "57f8dabc2cbdcbc3e7bed782f68ac3416f77cdd716faa7e6de31e9d83bb18625",
+        "bytes": 150618,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/pandas_transform_report/pandas_aligned_columns-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "387b7d0ce4cc399708dc911d6f5274c1b897f91eac29d0c7d1c0037a6f4551ec",
+        "bytes": 142913,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/pandas_transform_report/pandas_outlier_replacement-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "926644eddcea98b60ce93541024600c2924cad3fbabc1bbd930315b8c68505aa",
+        "bytes": 127786,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/pandas_transform_report/pandas_outlier_replacement-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "e53dbaf8b88513fc2dc1a58afcc3470b365f4d25820ebc42f4963a7bd92e933b",
+        "bytes": 145070,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/pandas_transform_report/pandas_title_report-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "ef83ff5c3c489ee3cb576e680896b3534a0a8a6fc96db62efab95871128b119d",
+        "bytes": 148180,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/pandas_transform_report/pandas_title_report-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "18299b8e59cfd8e2d7990991f710776951d22ef5209b2f1a1b0379f0df12f1a4",
+        "bytes": 147190,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "complete_flask",
+    "number": 71,
+    "source": ".test-artifacts/continuation-objects/generated/complete_flask/image_1796793881583620000_1.png",
+    "sourceSha256": "cb228c69daa0c1239aecf482c7e083a94a090305c3a10b76862dd92244e9a4a2",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/complete_flask/flask_routes_templates-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "48ef329f4feab8b0c40675598176c0b0ec244ab55b8556d003dc438ca9d867b7",
+        "bytes": 155443,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_flask/flask_routes_templates-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "37cb541578d8be3086be98c2901204c5b84a668bded90215adda5f27a83edbab",
+        "bytes": 161780,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_flask/flask_forms_layout-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "abf78cde2be01981a33a2832f217ffe71b8b74d27f847a5d7d90c803a76793b9",
+        "bytes": 160068,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_flask/flask_forms_layout-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "ce8365faf22069309c53ab2293fb12bf6fe373954132103e43f4dd3def78b261",
+        "bytes": 160328,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_flask/flask_production_delivery-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "a436ac5d926689c1957289c30140211b3c7edbd764244cd0bb0fd3f625ea3caa",
+        "bytes": 88727,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_flask/flask_production_delivery-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "66335406e2015e4441655459cbdb3bbbe3a5cebf66ca2711e04d3dadbfee3eb1",
+        "bytes": 154217,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "complete_mongodb",
+    "number": 72,
+    "source": ".test-artifacts/continuation-objects/generated/complete_mongodb/image_1796793779225793700_1.png",
+    "sourceSha256": "8ab3f4816124744caf047d24bcaedc7dfe88c75173e1506578291b4f47b37303",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/complete_mongodb/mongo_connect_documents-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "1c18d1883d544abe71efde58763783b521422cfb4198ceafe3877a29f7f2ed84",
+        "bytes": 102861,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_mongodb/mongo_connect_documents-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "a315d2c74b0c17b3d8737f674a7c97ef3d9dbba00c1c168e22657dec4fcf0df0",
+        "bytes": 126705,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_mongodb/mongo_filter_update-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "bd366bf605ec845f918d4db23125c1095fa50b574d4c502b26a90e288d0464fc",
+        "bytes": 116204,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_mongodb/mongo_filter_update-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "a2afac57b863adab1112c2a1978c1b5e3f998d3002186e87e4c6c69cf53de5c5",
+        "bytes": 173201,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_mongodb/mongo_delete_scope-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "5350aff2aa461228412e97b258c89ebc1b84b5ee922f534921127d099f7ba3bc",
+        "bytes": 133320,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_mongodb/mongo_delete_scope-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "a16840bc410fb41ef8fd6cf355e63b2488f5cdba371364d195220858eea46a95",
+        "bytes": 163555,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "complete_http",
+    "number": 73,
+    "source": ".test-artifacts/continuation-objects/generated/complete_http/image_1796793901894028900_2.png",
+    "sourceSha256": "603aeb49ede187f935d4515b320e10485d664b5de2cfed8df84ad4a07aac001e",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/complete_http/http_resource_contract-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "6c5d9583e5e8f83937c6e668cd2106a53dfbb2dbb0abf2786dce8ec5c0bc3570",
+        "bytes": 137134,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_http/http_resource_contract-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "dbc7f0617afbb15228f2061834b7f4af3ba847b15ef093073d4e5bac0ce4d707",
+        "bytes": 97097,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_http/http_wire_headers-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "1f692faa71f559d971562181aa5e580bd07995fc88661d1dffb6a95bf2650c16",
+        "bytes": 113530,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_http/http_wire_headers-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "4376e1baef5850599dd31fc0b08c3eedb63faa78dd582c984f21f5b92ae21ea1",
+        "bytes": 136737,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_http/http_methods_lifecycle-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "b62b863fa5521ba15d92c6c8ac683afe3ded2d2f285a909cdc29b0ba0b585915",
+        "bytes": 136002,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_http/http_methods_lifecycle-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "8086b1171f44cbd6d8ff262cc972106dcc374e05b82d974fa34e7e8150bc0bdd",
+        "bytes": 136238,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "complete_rest",
+    "number": 74,
+    "source": ".test-artifacts/continuation-objects/generated/complete_rest/image_1796793782349128300_1.png",
+    "sourceSha256": "55f564778a98e02aad97ec12cf3a14affe6207a65cd4c7c5fbc75a7e69b66f6c",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/complete_rest/rest_mongo_reads-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "3ff892faf908a80916a36413d14de4d5d7d772bf9210e1fd98f461b391264d4d",
+        "bytes": 122724,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_rest/rest_mongo_reads-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "7532274484feb47a585d2c7d563f32122a9cd4ee6823c6e8d6875aeaeb01d698",
+        "bytes": 162141,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_rest/rest_validated_writes-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "e8d7db6733853ad1dd18f0f87af899ee1fcd41aad91e03a5dd23bbea151c458d",
+        "bytes": 138396,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_rest/rest_validated_writes-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "afb12a78f549147b021a820642723feba8756f5a555bafac82af0acf665c20bc",
+        "bytes": 133856,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_rest/rest_client_delivery-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "cbfb5fe0e5f586f20387892b0e4164417391e597a946f7f879629b8dd047c526",
+        "bytes": 107243,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_rest/rest_client_delivery-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "705473b13591d4747af011e54d3fbc85c8d4bf1cfc774d481dca73b38912cf2d",
+        "bytes": 163183,
+        "edgeReview": false
+      }
+    ]
+  },
+  {
+    "id": "complete_capstone",
+    "number": 75,
+    "source": ".test-artifacts/continuation-objects/generated/complete_capstone/image_1796793935699289500_1.png",
+    "sourceSha256": "d755bfdc539a984c58d4eafd13e708ba760a7fe7a0ac332f58ff4d6bdbf8b273",
+    "model": "gpt-image-2.6",
+    "provider": "55520",
+    "processing": "保留原始透明通道，移除低透明度背景噪声",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "file": "web/assets/continuation/objects/complete_capstone/capstone_manifest-source.png",
+        "box": [
+          0,
+          0,
+          538,
+          538
+        ],
+        "sha256": "eeaf5a837c3b0e72f36e28906803e4576551a3f0e253c03166fa298546786ddc",
+        "bytes": 155833,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_capstone/capstone_manifest-target.png",
+        "box": [
+          0,
+          486,
+          538,
+          1024
+        ],
+        "sha256": "542a614c8c521037b348cde8121194efd99e5724118cae2cb28a73c590c515b4",
+        "bytes": 118431,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_capstone/capstone_failure_repair-source.png",
+        "box": [
+          486,
+          0,
+          1050,
+          538
+        ],
+        "sha256": "1ada9d2801bfdc6f812c731bbd705602f7b7ca7a0ecb443a371ba531365a1a81",
+        "bytes": 191990,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_capstone/capstone_failure_repair-target.png",
+        "box": [
+          486,
+          486,
+          1050,
+          1024
+        ],
+        "sha256": "b85ec4c9b40fe397ab9b0e4f6bd5ad8b693931c649d6a946f22db9bf5c8434a3",
+        "bytes": 145692,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_capstone/capstone_independent_delivery-source.png",
+        "box": [
+          998,
+          0,
+          1536,
+          538
+        ],
+        "sha256": "156fbe9b6315e2945dfd29e3ab24dabcae12fb251586e5f2ae10b95a72b9a4ef",
+        "bytes": 106013,
+        "edgeReview": false
+      },
+      {
+        "file": "web/assets/continuation/objects/complete_capstone/capstone_independent_delivery-target.png",
+        "box": [
+          998,
+          486,
+          1536,
+          1024
+        ],
+        "sha256": "f05e10e36845a72926e818785a5564efea74d75ff57d7f0f8ecfbe10adc07f01",
+        "bytes": 144106,
+        "edgeReview": false
+      }
+    ]
+  }
+]

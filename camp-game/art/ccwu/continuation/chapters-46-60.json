@@ -1,0 +1,167 @@
+[
+  {
+    "id": "standard_library_tools",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/standard_library_tools.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "module_workspace_labs",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/module_workspace_labs.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "runtime_generation_labs",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/runtime_generation_labs.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "comprehension_transformations",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/comprehension_transformations.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "higher_order_functions",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/higher_order_functions.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "functional_pipelines",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/functional_pipelines.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "error_diagnosis",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/error_diagnosis.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "time_workbench",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/time_workbench.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "exception_and_unpacking",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/exception_and_unpacking.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "regex_fieldwork",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/regex_fieldwork.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "file_io_workshop",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/file_io_workshop.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "structured_file_formats",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/structured_file_formats.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "file_analysis_pipeline",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/file_analysis_pipeline.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "real_http_clients",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/real_http_clients.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  },
+  {
+    "id": "local_package_workshop",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/local_package_workshop.txt",
+    "image_file": [
+      "style-reference.webp"
+    ],
+    "size": "1200x900",
+    "quality": "high",
+    "output_format": "png"
+  }
+]

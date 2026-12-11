@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "f36002ca99f948eeff9f6d6b4d211ec584ee0dcf3f0278b518e967029aec5be9",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "water": {
+      "image": "water.webp",
+      "rect": [
+        226,
+        42,
+        423,
+        423
+      ]
+    },
+    "irrigation": {
+      "image": "irrigation.webp",
+      "rect": [
+        844,
+        71,
+        592,
+        394
+      ]
+    },
+    "shade": {
+      "image": "shade.webp",
+      "rect": [
+        93,
+        536,
+        598,
+        435
+      ]
+    }
+  }
+}

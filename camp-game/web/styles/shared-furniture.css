@@ -1,0 +1,13 @@
+.shared-furniture {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 13px 8px #34200f35);
+}
+.shared-furniture-art { width: 100%; height: 100%; }
+.shared-furniture-object {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  transform: translate(-50%, -50%);
+}
+.shared-furniture.is-active .shared-furniture-object { visibility: hidden; }

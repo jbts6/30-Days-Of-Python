@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "3d16d30576125f84cc39c8c5b6ef787e83febeb8f00e11edc5559c1b069ef0de",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "sorted_gate": {
+      "image": "sorted_gate.webp",
+      "rect": [
+        72,
+        49,
+        664,
+        418
+      ]
+    },
+    "middle_window": {
+      "image": "middle_window.webp",
+      "rect": [
+        796,
+        149,
+        700,
+        223
+      ]
+    },
+    "halve_window": {
+      "image": "halve_window.webp",
+      "rect": [
+        46,
+        647,
+        697,
+        252
+      ]
+    }
+  }
+}

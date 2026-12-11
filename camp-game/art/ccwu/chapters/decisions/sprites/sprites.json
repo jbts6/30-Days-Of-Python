@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "2e0369ba1c7d6042c45925a580c20d3f6e4afcf5bcfe84a620425698889a4a2f",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "weather_branch": {
+      "image": "weather_branch.webp",
+      "rect": [
+        264,
+        12,
+        256,
+        446
+      ]
+    },
+    "gate_logic": {
+      "image": "gate_logic.webp",
+      "rect": [
+        852,
+        162,
+        583,
+        214
+      ]
+    },
+    "warning_logic": {
+      "image": "warning_logic.webp",
+      "rect": [
+        268,
+        527,
+        248,
+        473
+      ]
+    },
+    "route_choice": {
+      "image": "route_choice.webp",
+      "rect": [
+        908,
+        521,
+        461,
+        474
+      ]
+    }
+  }
+}

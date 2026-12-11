@@ -1,0 +1,62 @@
+[
+  {
+    "id": "standard_library_tools",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/standard_library_tools.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1920x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "runtime_generation_labs",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/runtime_generation_labs.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "768x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "higher_order_functions",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/higher_order_functions.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1920x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "error_diagnosis",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/error_diagnosis.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "exception_and_unpacking",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/exception_and_unpacking.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  }
+]

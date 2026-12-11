@@ -1,0 +1,52 @@
+{
+  "crops": {
+    "logbook": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "station_record": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "date_trail": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "record_repair": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "logbook": {
+      "x": 270,
+      "y": 600
+    },
+    "station_record": {
+      "x": 495,
+      "y": 360
+    },
+    "date_trail": {
+      "x": 775,
+      "y": 350
+    },
+    "record_repair": {
+      "x": 970,
+      "y": 590
+    }
+  },
+  "terrainSource": {
+    "job": "archive-terrain",
+    "provider": "52ccl",
+    "alignment": "needs-calibration"
+  },
+  "terrainReview": "室内主要到站点落在空木地板上；原西南入口穿过前墙，候选入口位于中央。 候选不接入试玩地图。"
+}

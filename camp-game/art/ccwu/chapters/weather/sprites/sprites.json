@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "7759933e480db56d34dbdc5cd6cce3390a740cb5cb5e5515a7263287727f9b39",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "temperature_mean": {
+      "image": "temperature_mean.webp",
+      "rect": [
+        287,
+        71,
+        440,
+        371
+      ]
+    },
+    "temperature_span": {
+      "image": "temperature_span.webp",
+      "rect": [
+        900,
+        105,
+        353,
+        350
+      ]
+    },
+    "rain_table": {
+      "image": "rain_table.webp",
+      "rect": [
+        215,
+        565,
+        448,
+        385
+      ]
+    },
+    "water_plan": {
+      "image": "water_plan.webp",
+      "rect": [
+        866,
+        565,
+        471,
+        374
+      ]
+    }
+  }
+}

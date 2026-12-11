@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "backgrounds": [
+    {
+      "id": "paper",
+      "prompt": "prompts/background_paper.txt"
+    },
+    {
+      "id": "workshop",
+      "prompt": "prompts/background_workshop.txt"
+    },
+    {
+      "id": "measurement",
+      "prompt": "prompts/background_measurement.txt"
+    },
+    {
+      "id": "storage",
+      "prompt": "prompts/background_storage.txt"
+    },
+    {
+      "id": "outdoor",
+      "prompt": "prompts/background_outdoor.txt"
+    },
+    {
+      "id": "service",
+      "prompt": "prompts/background_service.txt"
+    },
+    {
+      "id": "lab",
+      "prompt": "prompts/background_lab.txt"
+    },
+    {
+      "id": "repair",
+      "prompt": "prompts/background_repair.txt"
+    },
+    {
+      "id": "stream",
+      "prompt": "prompts/background_stream.txt"
+    },
+    {
+      "id": "plaza",
+      "prompt": "prompts/background_plaza.txt"
+    }
+  ],
+  "sheets": [
+    {
+      "id": "furniture_01",
+      "prompt": "prompts/furniture_01.txt",
+      "sprites": [
+        "writing_desk",
+        "reading_lectern",
+        "repair_bench",
+        "measurement_table"
+      ]
+    },
+    {
+      "id": "furniture_02",
+      "prompt": "prompts/furniture_02.txt",
+      "sprites": [
+        "sorting_counter",
+        "archive_cabinet",
+        "cargo_trolley",
+        "narrow_console"
+      ]
+    },
+    {
+      "id": "furniture_03",
+      "prompt": "prompts/furniture_03.txt",
+      "sprites": [
+        "open_shelf",
+        "folding_table",
+        "lab_table",
+        "display_pedestal"
+      ]
+    }
+  ]
+}

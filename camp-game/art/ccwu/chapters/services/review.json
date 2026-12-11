@@ -1,0 +1,47 @@
+{
+  "crops": {
+    "guide_data": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "route_desk": [
+      768,
+      0,
+      1536,
+      456
+    ],
+    "wsgi_gate": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "camp_guide": [
+      768,
+      477,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "guide_data": {
+      "x": 255,
+      "y": 590
+    },
+    "route_desk": {
+      "x": 500,
+      "y": 345
+    },
+    "wsgi_gate": {
+      "x": 750,
+      "y": 590
+    },
+    "camp_guide": {
+      "x": 980,
+      "y": 370
+    }
+  },
+  "terrainReview": "底图仍有告示牌和指南亭的外壳；装独立图前需清理。"
+}

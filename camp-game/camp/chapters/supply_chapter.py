@@ -7,7 +7,7 @@ from . import supply_rules as rules
 class SupplyChapter:
     """以真实 Python 输出核对可反复试配的物资。"""
     id = "supply"
-    title = "给旅人留一份补给"
+    title = "给救援队备补给"
     lessons = LESSONS
     prerequisites = rules.PREREQUISITES
 

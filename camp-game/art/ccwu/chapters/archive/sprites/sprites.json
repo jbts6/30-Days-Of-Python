@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "22152432c18a26c1ffc9d793459d04112021841332549401ba17d43b9753c1c9",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "logbook": {
+      "image": "logbook.webp",
+      "rect": [
+        192,
+        108,
+        476,
+        340
+      ]
+    },
+    "station_record": {
+      "image": "station_record.webp",
+      "rect": [
+        904,
+        68,
+        427,
+        372
+      ]
+    },
+    "date_trail": {
+      "image": "date_trail.webp",
+      "rect": [
+        166,
+        532,
+        530,
+        408
+      ]
+    },
+    "record_repair": {
+      "image": "record_repair.webp",
+      "rect": [
+        890,
+        532,
+        467,
+        396
+      ]
+    }
+  }
+}

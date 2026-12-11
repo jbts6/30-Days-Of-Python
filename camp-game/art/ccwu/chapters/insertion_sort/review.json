@@ -1,0 +1,47 @@
+{
+  "crops": {
+    "prefix_insert": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "shift_gap": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "insertion_rounds": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "insertion_transfer": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "prefix_insert": {
+      "x": 240,
+      "y": 465
+    },
+    "shift_gap": {
+      "x": 493.33333333333337,
+      "y": 385
+    },
+    "insertion_rounds": {
+      "x": 746.6666666666667,
+      "y": 465
+    },
+    "insertion_transfer": {
+      "x": 1000,
+      "y": 385
+    }
+  },
+  "terrainReview": "四张桌子均已从底图移除；后排沿墙书柜保留为固定布景。"
+}

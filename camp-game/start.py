@@ -50,6 +50,7 @@ def main():
     """绑定回环地址后运行本机个人游戏。"""
     parser = argparse.ArgumentParser(description="重启营地 · Python 的第一盏灯")
     parser.add_argument("--prepare", action="store_true", help="准备 Python 镜像后退出")
+    parser.add_argument("--prepare-lab", action="store_true", help="准备多文件、数据分析与数据库实验镜像后退出")
     parser.add_argument("--no-browser", action="store_true", help="只启动服务")
     parser.add_argument("--data-dir", type=Path, default=default_data_dir(), help="指定独立存档目录")
     parser.add_argument("--port", type=int, default=8765, help="本机端口，默认 8765")
@@ -59,6 +60,10 @@ def main():
     configure_logging()
     if args.prepare:
         prepare()
+        return
+    if args.prepare_lab:
+        from prepare_lab import prepare_lab
+        prepare_lab()
         return
     if not 0 <= args.port <= 65535:
         raise SystemExit("端口应在 0 到 65535 之间。")

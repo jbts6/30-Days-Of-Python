@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "f2b93102314f899c451a5e261fa0c65c115e81afd6c5006514a4d8ca3bfdc191",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "prefix_insert": {
+      "image": "prefix_insert.webp",
+      "rect": [
+        101,
+        46,
+        612,
+        414
+      ]
+    },
+    "shift_gap": {
+      "image": "shift_gap.webp",
+      "rect": [
+        826,
+        132,
+        618,
+        300
+      ]
+    },
+    "insertion_rounds": {
+      "image": "insertion_rounds.webp",
+      "rect": [
+        81,
+        589,
+        642,
+        323
+      ]
+    },
+    "insertion_transfer": {
+      "image": "insertion_transfer.webp",
+      "rect": [
+        872,
+        538,
+        573,
+        400
+      ]
+    }
+  }
+}

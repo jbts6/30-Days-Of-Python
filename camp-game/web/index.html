@@ -9,12 +9,17 @@
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/layout.css">
   <link rel="stylesheet" href="/styles/world.css">
+  <link rel="stylesheet" href="/styles/scene-objects.css">
+  <link rel="stylesheet" href="/styles/shared-furniture.css">
+  <link rel="stylesheet" href="/styles/learning-play.css">
   <link rel="stylesheet" href="/styles/companion.css">
   <link rel="stylesheet" href="/styles/panel.css">
   <link rel="stylesheet" href="/styles/editor.css">
+  <link rel="stylesheet" href="/styles/project.css">
   <link rel="stylesheet" href="/styles/greenhouse.css">
   <link rel="stylesheet" href="/styles/chapters.css">
   <link rel="stylesheet" href="/styles/reference.css">
+  <link rel="stylesheet" href="/styles/workspace.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -26,6 +31,8 @@
     </a>
     <div class="chapter"><span class="chapter-label">第一章</span><span>营地的第一盏灯</span></div>
     <div class="top-actions">
+      <button id="chapter-index-button" class="chapter-nav-button" aria-haspopup="dialog" aria-controls="chapter-index" disabled>章节目录</button>
+      <button id="local-guide-button" class="text-button" aria-haspopup="dialog" aria-controls="reference-dialog">本机实践</button>
       <span id="save-status" class="save-status" role="status">正在连接营地</span>
       <button id="retry-save" class="text-button" hidden>重试保存</button>
       <button id="reconnect-service" class="text-button" hidden>重新连接</button>
@@ -49,19 +56,36 @@
       <p id="recovery-status" class="recovery-status" role="status" aria-live="polite"></p>
     </section>
     <section id="world" class="world" aria-label="营地地图">
-      <div class="world-heading"><span class="eyebrow">林间营地 · 傍晚</span><h1 id="world-title" tabindex="-1">天色暗了。<br>我们从一盏灯开始。</h1><p id="world-description">先看看旧工作台上的小机器人。</p></div>
-      <nav id="chapter-travel" class="chapter-travel" aria-label="前往已开放的地图" hidden></nav>
-      <div class="map-toolbar" aria-label="地图视角">
+      <div class="world-heading"><span class="eyebrow">林间营地 · 傍晚</span><h1 id="world-title" tabindex="-1">风暴后的林肯岛</h1><p id="world-description">气球在暴风雨中坠落，你被冲上了林肯岛。林边营地断了电，工作台上有一台叫小灯的机器人。</p></div>
+      <nav class="chapter-pager" aria-label="章节翻页">
+        <button id="previous-chapter" class="chapter-nav-button" type="button" disabled>‹ 上一章</button>
+        <button id="chapter-jump-button" class="chapter-nav-button chapter-jump-button" type="button" aria-haspopup="dialog" aria-controls="chapter-jump" title="输入章号跳转" disabled><span id="chapter-page-number" aria-live="polite">第一章</span></button>
+        <button id="next-chapter" class="chapter-nav-button" type="button" disabled>下一章 ›</button>
+      </nav>
+      <div class="map-toolbar" role="group" aria-label="地图操作">
         <span class="map-place">林间营地 <span>· 小灯的散步地图</span></span>
-        <div class="map-camera-actions"><button id="follow-robot" class="map-tool" aria-pressed="true" disabled>跟随小灯</button><button id="map-overview" class="map-tool" aria-pressed="false">全景</button><button id="zoom-out" class="map-tool zoom-tool" aria-label="缩小地图">−</button><button id="zoom-in" class="map-tool zoom-tool" aria-label="放大地图">+</button></div>
+        <div class="map-camera-actions">
+          <button id="walk-speed" class="map-tool" type="button" aria-label="步速加倍" aria-pressed="false">步速 <span aria-hidden="true">1×</span></button>
+          <button id="follow-robot" class="map-tool" aria-pressed="true" disabled>跟随小灯</button>
+          <button id="map-overview" class="map-tool" aria-pressed="false">全景</button>
+          <button id="zoom-out" class="map-tool zoom-tool" aria-label="缩小地图">−</button>
+          <button id="zoom-in" class="map-tool zoom-tool" aria-label="放大地图">+</button>
+        </div>
       </div>
       <div id="map-stage" class="map-stage" tabindex="0" role="region" aria-label="可探索的营地地图" aria-describedby="walk-help walk-status">
         <div id="map-world" class="map-world">
         <img class="camp-art" src="/assets/camp.svg" alt="" width="1200" height="900" draggable="false">
+        <div id="scene-props"></div>
         <div class="world-glow robot-glow" aria-hidden="true"></div><div class="world-glow lamp-glow" aria-hidden="true"></div><div class="world-glow radio-glow" aria-hidden="true"></div>
+        <div id="camp-sign" class="camp-sign" aria-live="polite" hidden>
+          <button id="camp-sign-read" type="button" class="camp-sign-read">
+            <b id="camp-sign-name">未命名营地</b>
+            <span id="camp-sign-welcome" hidden></span>
+          </button>
+        </div>
         <svg class="route-art" viewBox="0 0 1200 900" aria-hidden="true"><path id="walking-route" d=""/></svg>
         <span id="walk-destination" class="walk-destination" hidden aria-hidden="true"></span>
-        <div id="walking-robot" class="walking-robot dormant" role="img" aria-label="森林维护员小灯">
+        <div id="walking-robot" class="walking-robot dormant" data-coat="rust" role="img" aria-label="森林维护员小灯">
           <span class="robot-shadow"></span>
           <svg class="robot-figure" viewBox="0 0 100 130" aria-hidden="true">
             <g class="robot-facing">
@@ -74,14 +98,19 @@
                 <path class="robot-shell" d="M26 61h47l-4 36q-20 9-39 0Z"/>
                 <path class="robot-seam" d="M36 84h27m-23 7h16"/>
                 <path class="robot-scarf-tail" d="m65 61 14 30-15-5-5-25Z"/>
+                <path class="coat-rain" d="m27 57 47 1 12 31-20-5-15 12-15-9-20 2Z"/>
+                <path class="coat-courier" d="M68 67Q92 63 96 76l-2 22H72Z M77 79h16M82 76v8"/>
                 <path class="robot-scarf" d="m23 58 53-1-3 15-25 9-23-12Z"/><path class="robot-scarf-fold" d="m32 64 17 7 19-7"/>
                 <g class="robot-arm arm-front"><path d="m28 76-9 21"/><circle cx="18" cy="99" r="6"/></g>
                 <rect class="robot-shell" x="9" y="19" width="80" height="46" rx="18"/>
+                <path class="coat-rain" d="M10 47Q5 6 49 11q43-3 39 36l-8-9Q71 22 49 23 29 21 18 38Z"/>
                 <rect class="robot-screen" x="17" y="27" width="64" height="30" rx="12"/>
                 <path class="robot-screen-shine" d="M23 39q0-6 7-6h13"/>
                 <g class="robot-eyes"><ellipse cx="36" cy="42" rx="4.5" ry="6"/><ellipse cx="62" cy="42" rx="4.5" ry="6"/></g>
                 <path class="robot-smile" d="M45 49q4 3 8 0"/>
                 <path class="robot-leaf" d="M78 22q10-10 15-6-3 10-15 6Z"/>
+                <path class="coat-rust" d="m13 35 4 4-2 8-5-1zm8 19 6 1-3 7-6-2zm53-34 7 3 1 6-8-4zm-44 69 8 2 1 7-8-2zm34-7 5 2-2 8-4-2z"/>
+                <path class="coat-polish" d="M75 14v12m-6-6h12M23 68v8m-4-4h8"/>
               </g>
             </g>
           </svg>
@@ -89,9 +118,11 @@
         </div>
         <svg id="map-effects" class="map-effects" viewBox="0 0 1200 900" aria-hidden="true"></svg>
         <div id="map-hotspots"></div>
+        <div id="story-markers"></div>
         </div>
       </div>
-      <div class="walk-feedback"><p id="walk-status" role="status">正在寻找小灯……</p><p id="walk-help">点小路走动 · 拖动地图 · 聚焦地图后可用方向键，Esc 停下</p></div>
+      <p id="scene-observation" class="scene-observation" role="status" hidden></p>
+      <div class="walk-feedback"><p id="walk-status" role="status">正在寻找小灯……</p><p id="walk-help">点故事牌看对白 · 点小路走动 · 拖动地图 · 方向键散步，Esc 停下</p></div>
       <div class="world-footer"><div id="camp-progress" class="camp-progress"><span class="progress-dots" aria-hidden="true"><i></i><i></i><i></i><i id="greenhouse-progress-dot" hidden></i></span><span>0 / 3 处设施已恢复</span></div><span class="quiet-note">随时停下，营地会等你。</span></div>
       <div id="companion" class="companion"><span class="robot-avatar" aria-hidden="true"><i></i><i></i></span><p id="companion-message">它的名字好像叫“小灯”。先给它装上电池吧。</p></div>
     </section>
@@ -102,10 +133,14 @@
       <div id="connection-state" class="connection-state"><p>正在打开你的营地……</p><button id="reconnect" class="button secondary" hidden>重新连接营地</button></div>
       <div id="task-content" class="task-content" hidden>
         <div id="preparation"></div>
-        <div id="inventory" class="inventory" hidden><span class="eyebrow">随身工具栏</span><div id="inventory-items" class="inventory-items"></div><p id="selected-item" class="caption">先选物件，再点击安装位置。</p></div>
         <section id="programming" class="programming" aria-label="Python 编程" hidden>
           <div class="learning-guide" tabindex="0" role="region" aria-label="任务说明、提示与试验条件">
             <p id="code-goal" class="code-goal"></p>
+            <section id="learning-play" class="learning-play" aria-label="知识操作实验" hidden></section>
+            <details id="lesson-syntax" class="lesson-syntax" hidden>
+              <summary>本关语法</summary>
+              <div id="syntax-notes" class="syntax-notes"></div>
+            </details>
             <div class="hint-area">
               <div class="hint-tools">
                 <button id="hint-button" class="text-button" aria-controls="hints" aria-expanded="false">给我一点提示</button>
@@ -117,14 +152,36 @@
               <div id="experiment-controls" class="experiment-controls" hidden></div>
               <section id="sensor-input" class="sensor-input" aria-label="传感器提供的只读输入" hidden><span class="caption">传感器自动提供 · 代码中可直接使用这两个变量</span><pre id="sensor-source"></pre></section>
             </div>
+            <p id="code-story" class="task-story"></p>
+            <div id="installed-parts" hidden></div>
+            <section id="project-controls" class="project-controls" aria-label="项目文件与运行设置" hidden>
+              <div class="project-file-tools"><span class="caption">项目文件</span><button id="project-add-file" class="text-button" type="button">新增文件</button><button id="project-delete-file" class="text-button" type="button">删除当前文件</button></div>
+              <form id="project-file-form" class="project-file-form" hidden>
+                <label for="project-file-name">新文件路径</label><input id="project-file-name" type="text" placeholder="例如 helpers.py 或 tools/readings.py" maxlength="180" autocomplete="off" spellcheck="false">
+                <select id="project-file-choice" aria-label="本课可新增的文件" hidden></select>
+                <div><button id="project-create-file" class="button secondary" type="submit">创建文件</button><button id="project-cancel-file" class="text-button" type="button">取消</button></div>
+              </form>
+              <details class="project-run-settings">
+                <summary>运行设置</summary>
+                <label for="project-commands">运行命令</label><textarea id="project-commands" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="project-command-help"></textarea>
+                <p id="project-command-help" class="caption">命令按顺序执行。Ctrl / ⌘ + Enter 运行整个项目。</p>
+                <label for="project-stdin">传给程序的文字（标准输入）</label><textarea id="project-stdin" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="project-stdin-help"></textarea>
+                <p id="project-stdin-help" class="caption">程序可以用 input() 或 sys.stdin 读取；不需要时留空。</p>
+              </details>
+              <p id="project-editor-message" class="project-message" role="status" hidden></p>
+            </section>
           </div>
           <div class="editor-workspace">
-            <div class="editor-heading"><label for="code-input">试着写一句 Python</label><span class="caption">Python 3.14</span></div>
-            <div class="code-editor"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="code-help" wrap="off"></textarea></div>
-            <div class="editor-footer">
-              <span id="code-help" class="caption code-help">括号和引号也要保留。Ctrl / ⌘ + Enter 运行。</span>
-              <div class="editor-actions"><button id="run-code" class="button run-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg><span>运行代码</span></button><button id="cancel-run" class="button secondary" hidden>停止运行</button><button id="reset-code" class="text-button">恢复示例</button></div>
+            <div class="editor-heading"><label for="code-input">试着写一句 Python</label><div id="project-filebar" class="project-filebar" role="tablist" aria-label="项目文件" hidden></div><span class="caption">Python 3.14</span></div>
+            <div id="project-code-panel" class="code-editor"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="code-help" wrap="off"></textarea></div>
+            <div class="editor-feedback">
+              <p id="code-help" class="caption code-help">括号和引号也要保留。Ctrl / ⌘ + Enter 运行。</p>
+              <div id="robot-run-guide" class="robot-run-guide" hidden>
+                <div role="status" aria-atomic="true"><strong id="robot-run-title"></strong><p id="robot-run-note"></p></div>
+                <button id="select-greeting" class="button secondary" type="button" hidden>选中问候语</button>
+              </div>
             </div>
+            <div class="workspace-actions editor-actions"><button id="run-code" class="button run-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg><span>运行代码</span></button><button id="cancel-run" class="button secondary" hidden>停止运行</button><button id="reset-code" class="text-button">恢复示例</button></div>
           </div>
         </section>
       </div>
@@ -137,19 +194,59 @@
         <div id="executor-warning" class="notice warning" hidden></div>
         <p id="run-scene" class="run-scene" role="status" hidden></p>
         <section id="experiment-results" class="experiment-results" aria-label="公开条件检查" hidden><h3 id="experiment-check-title">规则将接受哪些检查？</h3><ul id="experiment-checks"></ul></section>
-        <div id="activation"></div>
+        <section id="project-results" class="project-results" aria-label="本次运行生成的图片" hidden><h3>生成的图片</h3><div id="project-artifacts"></div><p id="project-artifact-message" class="project-message" role="status"></p></section>
       </div>
       <section class="output-workspace" aria-label="真实运行结果">
         <div class="output-heading"><h2 id="output-title">设备屏幕</h2><span id="run-status" class="caption">等待运行</span></div>
         <pre id="run-output" class="run-output" tabindex="0">运行之后，设备会把结果显示在这里。</pre>
-        <div class="output-feedback" tabindex="0" role="region" aria-label="运行说明"><p id="run-message" class="run-message" role="status"></p></div>
+        <div id="activation" class="workspace-actions"></div>
       </section>
     </aside>
+        <section class="run-overview" aria-label="本次运行与设施状态" aria-live="polite">
+          <dl class="run-steps"></dl>
+          <p id="run-message" class="run-next-step" hidden></p>
+        </section>
   </main>
   <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="chapter-jump" class="chapter-index chapter-jump" aria-labelledby="chapter-jump-title">
+    <form id="chapter-jump-form">
+      <div class="chapter-index-header"><h2 id="chapter-jump-title">跳转章节</h2></div>
+      <label class="chapter-search" for="chapter-jump-number">章号
+        <input id="chapter-jump-number" type="text" inputmode="numeric" autocomplete="off" aria-describedby="chapter-jump-status" autofocus>
+      </label>
+      <p id="chapter-jump-status" role="status"></p>
+      <div class="chapter-jump-actions">
+        <button id="chapter-jump-cancel" class="chapter-nav-button" type="button">取消</button>
+        <button class="chapter-nav-button" type="submit">前往</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="chapter-index" class="chapter-index" aria-labelledby="chapter-index-title">
+    <div class="chapter-index-header">
+      <div class="dialog-heading">
+        <div id="completion"></div>
+        <div><span class="eyebrow">营地手记</span><h2 id="chapter-index-title">章节目录</h2></div>
+        <button id="chapter-index-close" class="text-button" type="button" autofocus>关闭目录</button>
+      </div>
+      <div class="chapter-index-controls">
+        <button id="test-mode" class="chapter-nav-button" type="button" aria-pressed="false" disabled>测试模式</button>
+        <span id="test-mode-note">开启后可试玩任意章节，正式存档不受影响。</span>
+      </div>
+      <p id="chapter-index-status" role="status" hidden></p>
+    </div>
+    <div id="chapter-index-list" class="chapter-index-list"></div>
+  </dialog>
+  <dialog id="story-dialog" class="story-dialog" aria-labelledby="story-title">
+    <div class="story-heading"><span id="story-location" class="eyebrow"></span><h2 id="story-title"></h2></div>
+    <div id="story-lines" class="story-lines"></div>
+    <footer>
+      <button id="story-close" class="button" type="button" autofocus>继续探索</button>
+      <button id="story-next" class="button" type="button" hidden></button>
+    </footer>
+  </dialog>
   <dialog id="reference-dialog" class="reference-dialog" aria-labelledby="reference-title">
     <div class="dialog-heading"><h2 id="reference-title">中文原教程</h2><button id="close-reference" class="text-button" autofocus>关闭教材</button></div>
-    <p class="caption">原教程 · 本地阅读</p>
+    <p id="reference-caption" class="caption">原教程 · 本地阅读</p>
     <p id="reference-message" role="status"></p>
     <button id="reference-retry" class="button secondary" hidden>重新打开</button>
     <pre id="reference-content" class="reference-content" tabindex="0" aria-label="中文教材原文"></pre>
@@ -160,6 +257,12 @@
     <div class="save-options"><section><h3>带走营地存档</h3><p>导出一个 JSON 文件，包含修复进度和每关代码草稿。</p><button id="export-save" class="button secondary">导出存档</button></section><section><h3>从存档继续</h3><p>恢复会覆盖当前进度。确认前会先备份现在的营地。</p><button id="choose-save" class="button secondary">选择存档文件</button><input id="save-file" type="file" accept=".json,application/json" hidden></section></div>
     <div id="import-preview" class="import-preview" hidden><h3>确认恢复这份存档？</h3><p id="import-description"></p><div class="dialog-actions"><button id="confirm-import" class="button">覆盖并恢复</button><button id="cancel-import" class="button secondary">取消</button></div></div>
     <p id="settings-message" class="settings-message" role="status"></p>
+  </dialog>
+  <dialog id="wardrobe" class="save-dialog wardrobe" aria-labelledby="wardrobe-title">
+    <div class="dialog-heading"><h2 id="wardrobe-title">小灯的衣箱</h2><button id="close-wardrobe" class="text-button" type="button" autofocus>合上衣箱</button></div>
+    <p>这些衣装来自你和小灯一起做完的事。挑一件穿上，或者让小灯自己选。</p>
+    <div id="wardrobe-choices" class="wardrobe-choices"></div>
+    <p id="wardrobe-status" role="status"></p>
   </dialog>
   <noscript><p>营地需要启用 JavaScript 才能探索和编程。代码会交给本机 Docker 中的 Python 运行。</p></noscript>
 </body>

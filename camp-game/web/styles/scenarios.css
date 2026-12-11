@@ -22,16 +22,36 @@
 .map-stage[data-chapter="workshop"] { background: radial-gradient(ellipse at 50% 30%, #aa89533a, #122d3000 75%); }
 .archive-original { margin: 0; white-space: pre-wrap; color: #c8d6d7; font: 12px/1.7 var(--code-font); }
 .archive-preview p { margin: 0; }
+.scene-lamp-glow { opacity: .82; animation: scene-lamp-light 6.4s ease-in-out infinite; }
+.scene-lamp-glow + .scene-lamp-glow { animation-delay: -1.9s; }
+@keyframes scene-lamp-light {
+  0%, 100% { opacity: .68; }
+  48% { opacity: 1; }
+  76% { opacity: .82; }
+}
 .archive-light { opacity: .05; transition: opacity 300ms; }
 .archive-light.lit { opacity: .5; }
 .map-stage[data-chapter="archive"] { background: radial-gradient(ellipse at 20% 25%, #7194af40, #122d3000 70%); }
-.archive-rain { animation: archive-rain 2s linear infinite; }
-@keyframes archive-rain { from { transform: translateY(-8px); } to { transform: translateY(8px); } }
+/* 每次移动一个图案高度，循环接缝两端的雨丝重合。 */
+.archive-rain-far { --rain-travel: 89px; animation: archive-rain-slide 1.65s linear infinite; }
+.archive-rain-near { --rain-travel: 109px; animation: archive-rain-slide 1.05s linear infinite; }
+@keyframes archive-rain-slide {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--rain-travel)); }
+}
 .forest-preview p { margin: 0; white-space: pre-wrap; }
 .battle-replay { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 26px; padding: 8px 0; border-bottom: 1px solid var(--border); }
 .battle-replay p { flex: 1 1 100%; margin: 0; color: var(--accent); font-size: 13px; }
 .battle-replay button { font-size: 12px; }
 .game.has-panel:has(#battle-replay:not([hidden])) .map-stage { height: clamp(300px, calc(100dvh - 690px), 500px); }
+.forest-puddle-ripple { opacity: .22; animation: forest-puddle-spread 4.8s ease-out infinite; }
+.forest-puddles > :nth-child(2) .forest-puddle-ripple { animation-delay: -1.6s; }
+.forest-puddles > :nth-child(3) .forest-puddle-ripple { animation-delay: -3.2s; }
+@keyframes forest-puddle-spread {
+  0% { opacity: 0; transform: scale(.35); }
+  13% { opacity: .62; }
+  56%, 100% { opacity: 0; transform: scale(1.34); }
+}
 .forest-arena { opacity: .45; }
 .battle-active .forest-arena { opacity: 1; }
 .forest-shield, .forest-strike { opacity: 0; }
@@ -70,3 +90,7 @@
 .services-complete .services-celebration { opacity: 1; }
 .map-stage[data-chapter="services"] { background: radial-gradient(ellipse at 50% 30%, #d4ab5735, #122d3000 75%); }
 @media (prefers-reduced-motion: reduce) { .workshop-tool circle { transition: none; } }
+.reshape-tray, .reshape-row { display: flex; gap: 4px; }
+.reshape-tray { flex-direction: column; }
+.reshape-row { flex-wrap: wrap; }
+.reshape-row code { padding: 3px 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-deep); }

@@ -50,7 +50,7 @@ LESSONS = {
         "goal": "按rainfall顺序逐行打印补水量：每日需求daily_need减当天降雨，结果最低为0。",
         "syntax": [{"code": "max(0, need - supplied)", "text": "把不足量限制为非负数，已经足够时返回0。"}],
         "hints": ["目前每天都补同样的水，等于没有使用降雨数据。", "每一轮用当天rain抵扣daily_need，再把负数限制到0。", '另一处补货：\nfor arrived in deliveries:\n    print(max(0, target - arrived))\n已到货量足够时，不再补货。'],
-        "activate": "启用气象供水安排", "done": "记录成了可执行的安排。最后把这些恢复的设施连成一份给旅人的营地服务。", "concept": "你学会了：把数据、循环和边界条件组合成安排规则",
+        "activate": "启用气象供水安排", "done": "岸上供水安排已记下。气象员说船明早能从东岸靠过去，阿岚去广场安排接应。", "concept": "你学会了：把数据、循环和边界条件组合成安排规则",
         "reference": "Chinese/24_statistics_cn.md", "reference_title": "第 24 天 · 数据与判断",
         "roles": {"rainfall": "按天排列的降雨量", "daily_need": "每天需要的水量，与降雨使用同一计量单位"},
         "scenarios": [{"label": "渐渐有雨", "inputs": {"rainfall": [0, 8, 15], "daily_need": 10}}, {"label": "需求较少", "inputs": {"rainfall": [3, 0, 6], "daily_need": 5}}, {"label": "雨水充足", "inputs": {"rainfall": [12, 10, 18], "daily_need": 10}}]

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "notes": "格序左上、右上、左下、右下；null为全透明空格，不导出、不新增原型。",
+  "sheets": [
+    {
+      "id": "repair_set_01",
+      "prompt": "prompts/repair_set_01.txt",
+      "sprites": [
+        "sequence_rack",
+        "letter_slot_box",
+        "query_cabinet",
+        "tree_shelf"
+      ]
+    },
+    {
+      "id": "repair_set_02",
+      "prompt": "prompts/repair_set_02.txt",
+      "sprites": [
+        "sealed_lid_box",
+        "guarded_lockbox",
+        "door_base",
+        "checker_grid"
+      ]
+    },
+    {
+      "id": "repair_set_03",
+      "prompt": "prompts/repair_set_03.txt",
+      "sprites": [
+        "brass_key",
+        "persistence_chip",
+        "matrix_socket",
+        "double_clear_stand"
+      ]
+    },
+    {
+      "id": "repair_set_04",
+      "prompt": "prompts/repair_set_04.txt",
+      "sprites": [
+        "through_coupler",
+        "clear_record_clip",
+        null,
+        null
+      ]
+    }
+  ]
+}

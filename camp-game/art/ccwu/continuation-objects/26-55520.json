@@ -1,0 +1,62 @@
+[
+  {
+    "id": "foundation_shapes",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/foundation_shapes.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "input_and_help",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/input_and_help.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "768x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "text_layout",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/text_layout.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "text_classification",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/text_classification.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "list_analysis_methods",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/list_analysis_methods.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  }
+]

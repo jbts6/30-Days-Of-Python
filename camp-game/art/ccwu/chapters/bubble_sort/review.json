@@ -1,0 +1,37 @@
+{
+  "crops": {
+    "bubble_rounds": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "bubble_stop": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "bubble_count": [
+      0,
+      512,
+      768,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "bubble_rounds": {
+      "x": 240,
+      "y": 465
+    },
+    "bubble_stop": {
+      "x": 620,
+      "y": 385
+    },
+    "bubble_count": {
+      "x": 1000,
+      "y": 465
+    }
+  },
+  "terrainReview": "底图继续保留码头、轨道与货船；显示台、停机牌和计数板可另放。"
+}

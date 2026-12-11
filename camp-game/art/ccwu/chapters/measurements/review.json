@@ -1,0 +1,47 @@
+{
+  "crops": {
+    "crate_divide": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "power_check": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "charge_update": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "daily_total": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "crate_divide": {
+      "x": 220,
+      "y": 390
+    },
+    "power_check": {
+      "x": 500,
+      "y": 590
+    },
+    "charge_update": {
+      "x": 790,
+      "y": 370
+    },
+    "daily_total": {
+      "x": 1060,
+      "y": 570
+    }
+  },
+  "terrainReview": "保留棚架、步道和工作台落脚区，四项移动设施已清空。"
+}

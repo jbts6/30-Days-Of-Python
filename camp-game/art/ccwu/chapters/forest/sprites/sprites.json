@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "940a02e3a2b16aec3902263fb6704d0922ed6b7c5a4449eb71feba934cd13f39",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "blueprint": {
+      "image": "blueprint.webp",
+      "rect": [
+        152,
+        54,
+        508,
+        364
+      ]
+    },
+    "buddy_battery": {
+      "image": "buddy_battery.webp",
+      "rect": [
+        823,
+        69,
+        643,
+        350
+      ]
+    },
+    "field_charge": {
+      "image": "field_charge.webp",
+      "rect": [
+        123,
+        542,
+        560,
+        399
+      ]
+    },
+    "forest_battle": {
+      "image": "forest_battle.webp",
+      "rect": [
+        815,
+        527,
+        681,
+        433
+      ]
+    }
+  }
+}

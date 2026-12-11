@@ -1,0 +1,65 @@
+.learning-play { margin: 0 0 20px; padding: 14px 0 18px; border-block: 1px solid var(--border); }
+.learning-dialog { color: var(--text); background: var(--surface); width: min(920px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); padding: 28px; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 20px 80px #0008; overflow: auto; }
+.learning-dialog::backdrop { background: #07191ce6; }
+.learning-dialog-close { display: block; margin-left: auto; margin-bottom: 12px; }
+.learning-workbench h2 { font: 600 28px/1.5 var(--display-font); }
+.learning-workbench > .button { margin: 8px 10px 0 0; }
+.learning-workbench .learning-lab { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+.learning-workbench .learning-controls { display: grid; gap: 12px; grid-row: span 3; }
+.learning-workbench .learning-code, .learning-workbench .learning-lab-feedback, .learning-workbench .learning-scene, .learning-workbench .learning-empty { grid-column: 2; }
+.learning-workbench .learning-question { max-width: 700px; }
+.learning-workbench .learning-controls .button { width: 100%; }
+.learning-workbench input:focus-visible, .learning-workbench select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.learning-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.learning-heading h3 { font: 600 21px/1.5 var(--display-font); }
+.learning-stage { color: var(--accent); font-size: 12px; }
+.learning-intro { color: var(--muted); font-size: 14px; margin: 6px 0 12px; }
+.learning-fold { border-top: 1px solid var(--border); }
+.learning-fold summary { min-height: 44px; padding: 10px 2px; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
+.learning-fold summary:focus-visible, .learning-play select:focus-visible, .learning-play input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.learning-lab, .learning-question { display: grid; gap: 10px; padding: 4px 0 16px; font-size: 14px; }
+.learning-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.learning-controls .button { flex: 1 1 140px; font-size: 13px; }
+.learning-field { display: grid; gap: 5px; flex: 1 1 150px; color: var(--muted); font-size: 13px; }
+.learning-field select { width: 100%; min-width: 0; min-height: 44px; background: var(--surface-deep); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px; font: inherit; }
+.learning-field input[type="range"] { width: 100%; min-height: 32px; accent-color: var(--accent); }
+.learning-field output { color: var(--accent); font: 600 20px var(--code-font); }
+.learning-code { margin: 0; background: var(--surface-deep); border-left: 2px solid var(--border); padding: 10px; font: 13px/1.6 var(--code-font); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+.learning-choices { border: 0; margin: 8px 0; padding: 0; min-width: 0; }
+.learning-choices legend { color: var(--muted); font-size: 13px; }
+.learning-option { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px; cursor: pointer; }
+.learning-option input { flex: 0 0 18px; width: 18px; height: 18px; accent-color: var(--accent); }
+.learning-option:has(input:checked) { background: var(--instruction-tint); border-radius: 5px; }
+.learning-feedback { padding: 10px 12px; border-left: 3px solid var(--error); background: var(--surface-deep); }
+.learning-feedback[data-correct="true"] { border-color: var(--success); }
+.learning-feedback p { margin: 5px 0; }
+.learning-feedback small, .learning-note, .learning-empty, .learning-evidence-note { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.learning-note { flex-basis: 100%; }
+.learning-evidence-note { margin-top: 10px; }
+.learning-error { color: var(--error); font-size: 13px; }
+.learning-error:empty, .learning-saving:empty { display: none; }
+.learning-saving, .learning-hint { color: var(--accent); font-size: 13px; }
+.learning-play > .button { margin: 8px 10px 0 0; }
+.learning-scene { padding: 12px; background: linear-gradient(135deg, #102a2d, #24423a); border: 1px solid var(--border); border-radius: 8px; display: grid; gap: 10px; }
+.learning-object { display: grid; gap: 4px; min-width: 0; padding: 8px; border-left: 2px solid var(--border); }
+.learning-object small { color: var(--muted); font-size: 12px; }
+.learning-object strong { font: 600 15px/1.6 var(--code-font); overflow-wrap: anywhere; }
+.learning-object.is-good { border-color: var(--success); }
+.learning-object.is-warning { border-color: var(--error); }
+.learning-scene meter { width: 100%; height: 20px; }
+.learning-route { list-style: none; display: flex; justify-content: space-between; gap: 6px; padding: 0; margin: 0; }
+.learning-route li { flex: 1; text-align: center; padding: 8px 2px; border: 1px dashed var(--border); border-radius: 8px 8px 2px 2px; font: 600 23px var(--code-font); }
+.learning-route li small { display: block; font: 12px/1.6 var(--body-font); color: var(--muted); }
+.learning-route li.visited { border: 1px solid var(--success); background: #b5d6b019; }
+.learning-handoff { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.learning-alias-map, .learning-file-diff { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.learning-shared { padding: 8px; border-top: 2px solid var(--accent); font: 13px/1.6 var(--code-font); overflow-wrap: anywhere; }
+.learning-file small { color: var(--muted); }
+.learning-file pre { margin: 4px 0 0; padding: 10px; min-height: 78px; white-space: pre-wrap; background: var(--surface-deep); font: 14px/1.6 var(--code-font); overflow-wrap: anywhere; }
+.learning-file-diff > .learning-error { grid-column: 1 / -1; }
+@media (max-width: 600px) { .learning-handoff { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .learning-dialog { padding: 18px; }
+  .learning-workbench .learning-lab { display: flex; flex-direction: column; }
+  .learning-workbench .learning-controls, .learning-workbench .learning-scene, .learning-workbench .learning-code { width: 100%; }
+}

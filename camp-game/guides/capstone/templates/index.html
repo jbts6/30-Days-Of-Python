@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>补给调度站</title><link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}"></head>
+<body><main><h1>补给调度站</h1><p>导入清单，核对库存，再提交预约。</p>
+<table><caption>当前库存</caption><thead><tr><th>站点</th><th>物资</th><th>数量</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.station }}</td><td>{{ row.item }}</td><td>{{ row.quantity }}</td></tr>
+{% else %}<tr><td colspan="3">暂无有效物资</td></tr>{% endfor %}</tbody></table>
+<p><a href="{{ url_for('inventory') }}">查看库存JSON</a> · <a href="{{ url_for('summary') }}">查看汇总</a></p></main></body></html>

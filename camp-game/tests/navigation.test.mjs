@@ -58,23 +58,22 @@ test('补给站循环报错不会被解释成温室条件判断', () => {
 });
 
 test('地面目标投影到小路而不是屋内', () => {
-  const projected = projectToPath({ x: 900, y: 500 });
+  const projected = projectToPath({ x: 919, y: 358 });
   assert.ok(projected.distance > 100);
-  assert.ok(projected.point.y >= 620);
+  assert.deepEqual(projected.point, FACILITY_POINTS.radio);
 });
 
 test('同一段小路上的移动不绕到端点', () => {
-  const route = findPath({ x: 410, y: 677 }, { x: 450, y: 682 });
+  const route = findPath({ x: 542, y: 571 }, { x: 549, y: 560 });
   assert.equal(route.length, 1);
-  assert.ok(Math.hypot(route[0].x - 450, route[0].y - 682) < 1);
+  assert.ok(Math.hypot(route[0].x - 549, route[0].y - 560) < 1);
 });
 
 test('工作台到广播小屋经过交叉路和灯下', () => {
-  const route = findPath({ x: 390, y: 675 }, { x: 908, y: 625 });
-  assert.ok(route.some(p => p.x === 595 && p.y === 680));
-  assert.ok(route.some(p => p.x === 665 && p.y === 620));
-  assert.deepEqual(route.at(-1), { x: 908, y: 625 });
-  assert.ok(route.every(p => p.y >= 620));
+  const route = findPath(FACILITY_POINTS.robot, FACILITY_POINTS.radio);
+  assert.ok(route.some(p => p.x === 553 && p.y === 553));
+  assert.ok(route.some(p => p.x === 669 && p.y === 450));
+  assert.deepEqual(route.at(-1), { x: 885, y: 478 });
 });
 
 test('行走能跨越多段路径并精确停在终点', () => {

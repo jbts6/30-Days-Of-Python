@@ -5,6 +5,10 @@ import uuid
 
 from .catalog import LESSONS, material_map
 from .chapters import chapter_of, initial_states, opened_targets
+from .chapters.camp_rules import radio_sign
+from .scene_objects import apply_scene_action, material_targets
+from .learning_play import apply_learning_action, record_run, mark_hint
+from .learning_play_content import PILOTS
 
 
 def initial_save():
@@ -16,6 +20,7 @@ def initial_save():
         "hints": {key: 0 for key in LESSONS},
         "drafts": {key: {"code": item["seed"], "revision": 0} for key, item in LESSONS.items()},
         "chapters": initial_states(),
+        "learning": {},
     }
 
 
@@ -38,9 +43,9 @@ def ensure_open(save, target):
 
 def prepared(save, target):
     """设施已经查看，且所需物件均已装好。"""
-    return target in save["inspected"] and all(
+    return target in PILOTS or (target in save["inspected"] and all(
         f"{target}:{m['id']}" in save["installed"] for m in LESSONS[target]["materials"]
-    )
+    ))
 
 
 def apply_action(save, action):
@@ -56,6 +61,16 @@ def apply_action(save, action):
     else:
         ensure_open(save, target)
     result = deepcopy(save)
+    if apply_learning_action(result, action):
+        return result
+    if kind in {"collect", "install", "fit"} and isinstance(action.get("item"), str) and action["item"] in material_targets():
+        raise ValueError("请在场景工位完成这件物品的实际操作。")
+    if apply_scene_action(result, action):
+        if kind == "scene_object" and target == "numpy_reshape_copy":
+            scenarios = LESSONS[target]["scenarios"]
+            index = next(index for index, case in enumerate(scenarios) if case["inputs"]["rows"] == action["value"])
+            chapter_of(target).apply_action(result, {"type": "scenario", "target": target, "scenario": index})
+        return result
     if target != "toolbox" and chapter_of(target).apply_action(result, action):
         return result
     if set(action) - {"type", "target", "item"}:
@@ -69,10 +84,13 @@ def apply_action(save, action):
         _collect(result, target, action.get("item"))
     elif kind == "install":
         _install(result, target, action.get("item"))
+    elif kind == "fit":
+        _fit(result, target, action.get("item"))
     elif kind == "activate":
         _activate(result, target)
     elif kind == "hint":
         result["hints"][target] = min(len(LESSONS[target]["hints"]), result["hints"][target] + 1)
+        mark_hint(result, target)
     else:
         raise ValueError("不认识这个操作，请刷新网页后重试。")
     return result
@@ -97,6 +115,17 @@ def _install(save, target, item):
         raise ValueError("先查看设施、取出物件，再安装到插槽。")
     save["inventory"].remove(item)
     save["installed"].append(f"{target}:{item}")
+
+
+def _fit(save, target, item):
+    """在同一次保存中记录观察和零件安装，兼容已取出的零件。"""
+    if not isinstance(item, str) or material_map().get(item) != target:
+        raise ValueError("这件零件装不到这里。")
+    for location in (target, "toolbox") if target == "robot" else (target,):
+        if location not in save["inspected"]:
+            save["inspected"].append(location)
+    _collect(save, target, item)
+    _install(save, target, item)
 
 
 def _activate(save, target):
@@ -125,11 +154,15 @@ def apply_run(save, lesson, code, stdout, exit_code, generation, experiment=None
     if exit_code == 0 and prepared(save, lesson) and achieved:
         proof = {
             "revision": save["drafts"][lesson]["revision"],
-            "code_hash": source_digest(code), "output": stdout.strip(),
+            "code_hash": source_digest(code),
+            "output": experiment.get("proof_output", stdout.strip()) if experiment else stdout.strip(),
             "state_revision": save["chapters"][chapter_of(lesson).id]["revision"],
             "checks": deepcopy(experiment["checks"]) if experiment else [],
         }
         result["ready"][lesson] = proof
+        record_run(result, lesson, code)
+        if lesson == "radio":
+            result["chapters"]["camp"]["sign"] = radio_sign(code, proof["output"])
     else:
         result["ready"].pop(lesson, None)
     return result

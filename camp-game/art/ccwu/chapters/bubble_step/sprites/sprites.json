@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "776dbc286b1198ff7745e8ce397ac56c6c86ccc2a4d6cde195ac14e1ff8457b3",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "adjacent_swap": {
+      "image": "adjacent_swap.webp",
+      "rect": [
+        41,
+        26,
+        691,
+        372
+      ]
+    },
+    "bubble_pass": {
+      "image": "bubble_pass.webp",
+      "rect": [
+        778,
+        166,
+        719,
+        206
+      ]
+    },
+    "bubble_peak": {
+      "image": "bubble_peak.webp",
+      "rect": [
+        274,
+        500,
+        223,
+        455
+      ]
+    }
+  }
+}

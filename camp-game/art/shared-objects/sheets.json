@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "sheets": [
+    {
+      "id": "sheet_01",
+      "prompt": "prompts/01_first_batch.txt",
+      "sprites": [
+        "open_paper_roll",
+        "open_case",
+        "wooden_tag",
+        "shallow_tray"
+      ]
+    },
+    {
+      "id": "sheet_02",
+      "prompt": "prompts/02_first_batch.txt",
+      "sprites": [
+        "envelope_bundle",
+        "sequence_rack",
+        "hanging_paper_tag",
+        "loose_sheet"
+      ]
+    },
+    {
+      "id": "sheet_03",
+      "prompt": "prompts/03_first_batch.txt",
+      "sprites": [
+        "document_stand",
+        "wooden_frame",
+        "brass_pointer_dial",
+        "gauge_base"
+      ]
+    },
+    {
+      "id": "sheet_04",
+      "prompt": "prompts/04_first_batch.txt",
+      "sprites": [
+        "interchangeable_tool",
+        "tool_socket",
+        "partition_bin",
+        "limit_face"
+      ]
+    },
+    {
+      "id": "sheet_05",
+      "prompt": "prompts/05_first_batch.txt",
+      "sprites": [
+        "clock_face",
+        "sealed_scroll",
+        "brass_nameplate",
+        "clear_record_clip"
+      ]
+    },
+    {
+      "id": "sheet_06",
+      "prompt": "prompts/06_extended.txt",
+      "sprites": [
+        "broken_link",
+        "copper_sleeve",
+        "bound_manual",
+        "brass_weight"
+      ]
+    },
+    {
+      "id": "sheet_07",
+      "prompt": "prompts/07_extended.txt",
+      "sprites": [
+        "letter_type",
+        "cleaning_brush",
+        "wagon_body",
+        "cargo_box"
+      ]
+    },
+    {
+      "id": "sheet_08",
+      "prompt": "prompts/08_extended.txt",
+      "sprites": [
+        "binder_clip",
+        "partition_board",
+        "standing_sign",
+        "snap_hook"
+      ]
+    },
+    {
+      "id": "sheet_09",
+      "prompt": "prompts/09_extended.txt",
+      "sprites": [
+        "compass_record_card",
+        "brass_key",
+        "wax_seal",
+        "terminal_flag"
+      ]
+    },
+    {
+      "id": "sheet_10",
+      "prompt": "prompts/10_extended.txt",
+      "sprites": [
+        "leather_pouch",
+        "copper_connector",
+        "flexible_hose",
+        "sieve_panel"
+      ]
+    },
+    {
+      "id": "sheet_11",
+      "prompt": "prompts/11_extended.txt",
+      "sprites": [
+        "twin_hole_mold",
+        "stair_block",
+        "pin_connector",
+        "memory_box"
+      ]
+    },
+    {
+      "id": "sheet_12",
+      "prompt": "prompts/12_extended.txt",
+      "sprites": [
+        "through_coupler",
+        "wooden_stylus",
+        "repair_bracket",
+        "wearable_label"
+      ]
+    },
+    {
+      "id": "sheet_13",
+      "prompt": "prompts/13_extended.txt",
+      "sprites": [
+        "persistence_chip",
+        "workbook",
+        "tree_marker",
+        "door_handle"
+      ]
+    },
+    {
+      "id": "sheet_14",
+      "prompt": "prompts/14_extended.txt",
+      "sprites": [
+        "checker_tile",
+        "checker_stack",
+        "matrix_joint",
+        "clipboard"
+      ]
+    },
+    {
+      "id": "sheet_15",
+      "prompt": "prompts/15_extended.txt",
+      "sprites": [
+        "table_sheet",
+        "seed_core",
+        "key_lock",
+        "link_bracket"
+      ]
+    },
+    {
+      "id": "sheet_16",
+      "prompt": "prompts/16_extended.txt",
+      "sprites": [
+        "scale_base",
+        "balance_scale",
+        "letter_slot_box",
+        "wagon_chassis"
+      ]
+    },
+    {
+      "id": "sheet_17",
+      "prompt": "prompts/17_extended.txt",
+      "sprites": [
+        "cargo_rack",
+        "query_cabinet",
+        "sealed_lid_box",
+        "double_clear_stand"
+      ]
+    },
+    {
+      "id": "sheet_18",
+      "prompt": "prompts/18_extended.txt",
+      "sprites": [
+        "guarded_lockbox",
+        "flag_socket",
+        "tool_cradle",
+        "connector_frame"
+      ]
+    },
+    {
+      "id": "sheet_19",
+      "prompt": "prompts/19_extended.txt",
+      "sprites": [
+        "manifold",
+        "mold_frame",
+        "stair_base",
+        "pin_socket"
+      ]
+    },
+    {
+      "id": "sheet_20",
+      "prompt": "prompts/20_extended.txt",
+      "sprites": [
+        "memory_slot",
+        "through_socket",
+        "roller_frame",
+        "persistence_dock"
+      ]
+    },
+    {
+      "id": "sheet_21",
+      "prompt": "prompts/21_extended.txt",
+      "sprites": [
+        "tree_shelf",
+        "door_base",
+        "checker_grid",
+        "stack_tray"
+      ]
+    },
+    {
+      "id": "sheet_22",
+      "prompt": "prompts/22_extended.txt",
+      "sprites": [
+        "matrix_socket",
+        "seed_socket",
+        "sample_face",
+        "lock_socket"
+      ]
+    }
+  ]
+}

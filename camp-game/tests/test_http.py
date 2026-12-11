@@ -45,6 +45,38 @@ class HTTPTests(unittest.TestCase):
         connection.close()
         return response.status, body
 
+    def test_chapter_preview_can_play_without_changing_the_regular_save(self):
+        before = self.service.store.load()
+        headers = {"X-Camp-Test-Chapter": "binary_search", "X-Camp-Token": self.server.token,
+                   "Content-Type": "application/json"}
+        status, body = self.request("GET", "/api/bootstrap", headers=headers)
+        self.assertEqual(status, 200)
+        preview = json.loads(body)["data"]["save"]
+        self.assertEqual(preview["selected"], "binary_trace")
+        self.assertNotIn("binary_trace", preview["completed"])
+        action = {"type": "inspect", "target": "binary_trace"}
+        status, body = self.request("POST", "/api/actions", action, headers)
+        self.assertEqual(status, 200)
+        self.assertIn("binary_trace", json.loads(body)["data"]["save"]["inspected"])
+        self.assertEqual(self.request("GET", "/api/save/export", headers=headers)[0], 403)
+        self.assertEqual(self.request("GET", "/api/bootstrap", headers={"X-Camp-Test-Chapter": "unknown"})[0], 404)
+        self.assertEqual(self.service.store.load(), before)
+
+    def test_scene_objects_use_preview_storage_and_reload_from_server(self):
+        before = self.service.store.load()
+        headers = {"X-Camp-Test-Chapter": "batch_work", "X-Camp-Token": self.server.token,
+                   "Content-Type": "application/json"}
+        action = {"type": "scene_object", "target": "convert_readings", "item": 0, "slot": 0}
+        status, body = self.request("POST", "/api/actions", action, headers)
+        self.assertEqual(status, 200)
+        installed = json.loads(body)["data"]["save"]["installed"]
+        self.assertIn("convert_readings:scene_convert_readings_0", installed)
+        status, body = self.request("GET", "/api/bootstrap", headers=headers)
+        self.assertEqual(json.loads(body)["data"]["save"]["installed"], installed)
+        self.assertEqual(self.service.store.load(), before)
+        for path in ["/scene-objects/index.js", "/scene-objects/gestures.js", "/styles/scene-objects.css"]:
+            self.assertEqual(self.request("GET", path)[0], 200)
+
     def test_foreign_origin_and_missing_token_cannot_change_save(self):
         status, body = self.request("GET", "/api/bootstrap")
         self.assertEqual(status, 200)

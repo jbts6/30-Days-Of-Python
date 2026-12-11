@@ -1,0 +1,6 @@
+{
+  "csv": "station,item,quantity\nnorth,rope,5\nnorth,rope,3\nsouth,lamp,2\nnorth,water,-1\n",
+  "station": "north",
+  "item": "rope",
+  "quantity": 2
+}

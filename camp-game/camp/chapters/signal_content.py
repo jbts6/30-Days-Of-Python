@@ -52,7 +52,7 @@ LESSONS = {
         "goal": "按node_urls顺序请求各节点，每行打印“站名：消息”，分别取station和message字段。",
         "syntax": [{"code": "for url in urls:", "text": "当前url每轮会变成列表中的下一项，把它交给请求方法。"}],
         "hints": ["循环已经保留了清单顺序，但每行只有站名。还缺哪一段内容？", "把station、中文冒号和message拼接后打印；每次都使用本轮解析的数据。", '另一份通知清单：\nfor card in cards:\n    print(card["sender"] + "：" + card["text"])\n保持逐项读取和逐行展示。'],
-        "activate": "让通讯站收到回声", "done": "山谷节点彼此连通了。气象站送来的连续记录，终于可以开始整理。", "concept": "你学会了：把循环、请求、解析与消息拼接组成完整流程",
+        "activate": "让通讯站收到回声", "done": "东岸哨点确认，艾尔通还在北边石屋。阿岚去找气象员和船主商量出发时间。", "concept": "你学会了：把循环、请求、解析与消息拼接组成完整流程",
         "reference": "Chinese/20_python_package_manager_cn.md", "reference_title": "第 20 天 · 包与请求工具",
         "roles": {"node_urls": "本次需要联系的离线节点，按列表顺序处理"},
         "scenarios": [{"label": "北坡到水渠", "inputs": {"node_urls": ["https://north.camp/status", "https://river.camp/status"]}}, {"label": "先营地再北坡", "inputs": {"node_urls": ["https://camp.camp/status", "https://north.camp/status"]}}, {"label": "三站联络", "inputs": {"node_urls": ["https://river.camp/status", "https://camp.camp/status", "https://north.camp/status"]}}]

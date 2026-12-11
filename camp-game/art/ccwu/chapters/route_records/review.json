@@ -1,0 +1,57 @@
+{
+  "crops": {
+    "waypoint": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "route_check": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "route_join": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "shift_swap": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "draft_route": [
+      512,
+      512,
+      1024,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "waypoint": {
+      "x": 220,
+      "y": 360
+    },
+    "route_check": {
+      "x": 600,
+      "y": 335
+    },
+    "route_join": {
+      "x": 980,
+      "y": 360
+    },
+    "shift_swap": {
+      "x": 815,
+      "y": 665
+    },
+    "draft_route": {
+      "x": 350,
+      "y": 650
+    }
+  },
+  "terrainReview": "北侧三件设施仍在底图，叠放前需移除。"
+}

@@ -3,7 +3,7 @@ LESSONS = {
     "parcel_label": {
         "id": "parcel_label", "name": "来访便条", "label": "林边补给站", "chapter": 4, "number": "11",
         "title": "把名字写在包裹上",
-        "description": "水车恢复后，旅人重新走过林间。旧便条的名字两旁多了空格，先把包裹标签整理好。",
+        "description": "阿岚去找船，留了清单让大家帮忙装包。便条上的署名多了空格，先把包裹标签写清楚。",
         "clue": "名字中间的空格可能有意义，只去掉首尾的空白。引号能帮助你看清原始内容。",
         "materials": [], "scaffold": "modify",
         "seed": 'print("给" + visitor_name + "的补给")',
@@ -23,7 +23,7 @@ LESSONS = {
     "stockroom": {
         "id": "stockroom", "name": "物资货架", "label": "林边补给站", "chapter": 4, "number": "12",
         "title": "按名称找到那格物资",
-        "description": "货架按用品名称登记数量。旅人换一种用品时，查询也应跟着换。",
+        "description": "按清单上的用品名称查货架，看看每样还剩多少。",
         "clue": "列表用位置编号找一项，字典用名称这样的“键”找对应的“值”。这里的键是用品名，值是库存数。",
         "materials": [], "scaffold": "modify",
         "seed": 'print(stock["干粮"])',
@@ -63,7 +63,7 @@ LESSONS = {
     "handover": {
         "id": "handover", "name": "交接柜", "label": "林边补给站", "chapter": 4, "number": "14",
         "title": "逐项核对整份清单",
-        "description": "有的旅人需要饮水和干粮，有的还需要绷带。用一段程序核对任意一份需求，再把包裹留在柜台。",
+        "description": "开船前得把整份补给核对一遍。照当前清单打印每样物资和份数，然后把包裹放进交接柜。",
         "clue": "for 遍历字典时，每轮得到一个键。用当前键回到字典，就能取出这一项的份数。",
         "materials": [], "scaffold": "write",
         "seed": "# 按 manifest 的顺序逐项核对：每行显示用品名称和份数",
@@ -77,7 +77,7 @@ LESSONS = {
             "for 当前键 in 字典 会逐个给出名称。缩进里，用同一个键查出份数，再用 print(名称, 份数) 显示这一行。",
             '另一张座位表这样逐项查看：\nfor area in seats:\n    print(area, seats[area])\narea 每轮是一个区域名称。你的字典叫什么，怎样用当前用品名取出份数？',
         ],
-        "activate": "开放补给站", "done": "补给站开放了。柜台留下一份包裹和来访者的便条：“谢谢，前面的山路又能走了。”小灯也记下了下一站的维修清单。",
+        "activate": "交接救援补给", "done": "补给放进了交接柜。阿岚去联系船，小灯准备去工坊找工具。",
         "concept": "你学会了：遍历字典的键，并读取每一项对应的值", "reference": "Chinese/08_dictionaries.md", "reference_title": "第 8 天 · 字典",
     },
 }

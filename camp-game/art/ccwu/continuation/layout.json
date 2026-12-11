@@ -1,0 +1,5346 @@
+[
+  {
+    "number": 26,
+    "id": "batch_work",
+    "points": {
+      "convert_readings": {
+        "x": 265,
+        "y": 574
+      },
+      "filter_readings": {
+        "x": 500,
+        "y": 358
+      },
+      "flatten_batches": {
+        "x": 730,
+        "y": 574
+      },
+      "order_labels": {
+        "x": 970,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "convert_readings": {
+        "x": 270,
+        "y": 535
+      },
+      "filter_readings": {
+        "x": 500,
+        "y": 313
+      },
+      "flatten_batches": {
+        "x": 735,
+        "y": 536
+      },
+      "order_labels": {
+        "x": 970,
+        "y": 315
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 27,
+    "id": "foundation_shapes",
+    "points": {
+      "repair_syntax": {
+        "x": 265,
+        "y": 574
+      },
+      "complex_meter": {
+        "x": 500,
+        "y": 358
+      },
+      "container_shapes": {
+        "x": 730,
+        "y": 574
+      },
+      "coordinate_distance": {
+        "x": 970,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "repair_syntax": {
+        "x": 265,
+        "y": 532
+      },
+      "complex_meter": {
+        "x": 500,
+        "y": 316
+      },
+      "container_shapes": {
+        "x": 730,
+        "y": 532
+      },
+      "coordinate_distance": {
+        "x": 970,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 28,
+    "id": "value_operations",
+    "points": {
+      "identifier_gate": {
+        "x": 265,
+        "y": 574
+      },
+      "cast_workbench": {
+        "x": 500,
+        "y": 358
+      },
+      "minimum_arguments": {
+        "x": 730,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "identifier_gate": {
+        "x": 265,
+        "y": 532
+      },
+      "cast_workbench": {
+        "x": 500,
+        "y": 316
+      },
+      "minimum_arguments": {
+        "x": 730,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 29,
+    "id": "input_and_help",
+    "points": {
+      "stdin_geometry": {
+        "x": 265,
+        "y": 574
+      },
+      "builtin_help_lab": {
+        "x": 500,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "stdin_geometry": {
+        "x": 265,
+        "y": 532
+      },
+      "builtin_help_lab": {
+        "x": 500,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 30,
+    "id": "operator_semantics",
+    "points": {
+      "augmented_arithmetic": {
+        "x": 265,
+        "y": 574
+      },
+      "augmented_bits": {
+        "x": 500,
+        "y": 358
+      },
+      "comparison_board": {
+        "x": 730,
+        "y": 574
+      },
+      "identity_and_membership": {
+        "x": 970,
+        "y": 358
+      },
+      "formula_models": {
+        "x": 500,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "augmented_arithmetic": {
+        "x": 265,
+        "y": 532
+      },
+      "augmented_bits": {
+        "x": 500,
+        "y": 316
+      },
+      "comparison_board": {
+        "x": 730,
+        "y": 532
+      },
+      "identity_and_membership": {
+        "x": 970,
+        "y": 316
+      },
+      "formula_models": {
+        "x": 500,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 31,
+    "id": "text_layout",
+    "points": {
+      "string_literals": {
+        "x": 265,
+        "y": 574
+      },
+      "format_styles": {
+        "x": 500,
+        "y": 358
+      },
+      "string_unpack": {
+        "x": 730,
+        "y": 574
+      },
+      "string_steps": {
+        "x": 970,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "string_literals": {
+        "x": 265,
+        "y": 532
+      },
+      "format_styles": {
+        "x": 500,
+        "y": 316
+      },
+      "string_unpack": {
+        "x": 730,
+        "y": 532
+      },
+      "string_steps": {
+        "x": 970,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 32,
+    "id": "text_search",
+    "points": {
+      "text_case_methods": {
+        "x": 265,
+        "y": 574
+      },
+      "count_and_edges": {
+        "x": 500,
+        "y": 358
+      },
+      "find_and_index": {
+        "x": 730,
+        "y": 574
+      },
+      "tab_columns": {
+        "x": 970,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "text_case_methods": {
+        "x": 265,
+        "y": 532
+      },
+      "count_and_edges": {
+        "x": 500,
+        "y": 316
+      },
+      "find_and_index": {
+        "x": 730,
+        "y": 532
+      },
+      "tab_columns": {
+        "x": 970,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 33,
+    "id": "text_classification",
+    "points": {
+      "letter_predicates": {
+        "x": 265,
+        "y": 574
+      },
+      "numeric_unicode": {
+        "x": 500,
+        "y": 358
+      },
+      "join_strip_replace": {
+        "x": 730,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "letter_predicates": {
+        "x": 265,
+        "y": 532
+      },
+      "numeric_unicode": {
+        "x": 500,
+        "y": 316
+      },
+      "join_strip_replace": {
+        "x": 730,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 34,
+    "id": "list_mutation_methods",
+    "points": {
+      "list_construction": {
+        "x": 265,
+        "y": 574
+      },
+      "list_star_and_step": {
+        "x": 500,
+        "y": 358
+      },
+      "insert_and_pop": {
+        "x": 730,
+        "y": 574
+      },
+      "list_delete_clear": {
+        "x": 970,
+        "y": 358
+      },
+      "list_copy_alias": {
+        "x": 500,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "list_construction": {
+        "x": 265,
+        "y": 532
+      },
+      "list_star_and_step": {
+        "x": 500,
+        "y": 316
+      },
+      "insert_and_pop": {
+        "x": 730,
+        "y": 532
+      },
+      "list_delete_clear": {
+        "x": 970,
+        "y": 316
+      },
+      "list_copy_alias": {
+        "x": 500,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 35,
+    "id": "list_analysis_methods",
+    "points": {
+      "list_join_methods": {
+        "x": 265,
+        "y": 574
+      },
+      "list_count_index": {
+        "x": 500,
+        "y": 358
+      },
+      "list_inplace_order": {
+        "x": 730,
+        "y": 574
+      },
+      "median_partition": {
+        "x": 970,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "list_join_methods": {
+        "x": 265,
+        "y": 532
+      },
+      "list_count_index": {
+        "x": 500,
+        "y": 316
+      },
+      "list_inplace_order": {
+        "x": 730,
+        "y": 532
+      },
+      "median_partition": {
+        "x": 970,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 36,
+    "id": "tuple_operations",
+    "points": {
+      "tuple_methods": {
+        "x": 265,
+        "y": 574
+      },
+      "tuple_unpack_delete": {
+        "x": 500,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "tuple_methods": {
+        "x": 265,
+        "y": 532
+      },
+      "tuple_unpack_delete": {
+        "x": 500,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 37,
+    "id": "set_method_operations",
+    "points": {
+      "set_lifecycle": {
+        "x": 265,
+        "y": 574
+      },
+      "set_union_intersection": {
+        "x": 500,
+        "y": 358
+      },
+      "set_relations_differences": {
+        "x": 730,
+        "y": 574
+      },
+      "unique_word_kinds": {
+        "x": 970,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "set_lifecycle": {
+        "x": 265,
+        "y": 532
+      },
+      "set_union_intersection": {
+        "x": 500,
+        "y": 316
+      },
+      "set_relations_differences": {
+        "x": 730,
+        "y": 532
+      },
+      "unique_word_kinds": {
+        "x": 970,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 38,
+    "id": "dictionary_mutation",
+    "points": {
+      "dictionary_record": {
+        "x": 265,
+        "y": 574
+      },
+      "dictionary_get_membership": {
+        "x": 500,
+        "y": 358
+      },
+      "dictionary_pop_del": {
+        "x": 730,
+        "y": 574
+      },
+      "dictionary_popitem_clear": {
+        "x": 970,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "dictionary_record": {
+        "x": 265,
+        "y": 532
+      },
+      "dictionary_get_membership": {
+        "x": 500,
+        "y": 316
+      },
+      "dictionary_pop_del": {
+        "x": 730,
+        "y": 532
+      },
+      "dictionary_popitem_clear": {
+        "x": 970,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 39,
+    "id": "dictionary_views_copy",
+    "points": {
+      "dictionary_views": {
+        "x": 265,
+        "y": 574
+      },
+      "dictionary_shallow_copy": {
+        "x": 500,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "dictionary_views": {
+        "x": 265,
+        "y": 532
+      },
+      "dictionary_shallow_copy": {
+        "x": 500,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 40,
+    "id": "guarded_records",
+    "points": {
+      "guarded_collection_update": {
+        "x": 265,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "guarded_collection_update": {
+        "x": 265,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 41,
+    "id": "loop_boundaries",
+    "points": {
+      "while_control_else": {
+        "x": 265,
+        "y": 574
+      },
+      "for_iterable_shapes": {
+        "x": 500,
+        "y": 358
+      },
+      "range_directions": {
+        "x": 730,
+        "y": 574
+      },
+      "loop_filter_reverse": {
+        "x": 970,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "while_control_else": {
+        "x": 265,
+        "y": 532
+      },
+      "for_iterable_shapes": {
+        "x": 500,
+        "y": 316
+      },
+      "range_directions": {
+        "x": 730,
+        "y": 532
+      },
+      "loop_filter_reverse": {
+        "x": 970,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 42,
+    "id": "function_contracts",
+    "points": {
+      "function_return_types": {
+        "x": 265,
+        "y": 574
+      },
+      "function_argument_binding": {
+        "x": 500,
+        "y": 358
+      },
+      "function_varargs": {
+        "x": 730,
+        "y": 574
+      },
+      "function_kwargs": {
+        "x": 970,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "function_return_types": {
+        "x": 265,
+        "y": 532
+      },
+      "function_argument_binding": {
+        "x": 500,
+        "y": 316
+      },
+      "function_varargs": {
+        "x": 730,
+        "y": 532
+      },
+      "function_kwargs": {
+        "x": 970,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 43,
+    "id": "collection_function_design",
+    "points": {
+      "collection_function_contract": {
+        "x": 265,
+        "y": 574
+      },
+      "collection_edit_function": {
+        "x": 500,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "collection_function_contract": {
+        "x": 265,
+        "y": 532
+      },
+      "collection_edit_function": {
+        "x": 500,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 44,
+    "id": "numerical_function_design",
+    "points": {
+      "factorial_prime_functions": {
+        "x": 265,
+        "y": 574
+      },
+      "quadratic_function": {
+        "x": 500,
+        "y": 358
+      },
+      "statistics_functions": {
+        "x": 730,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "factorial_prime_functions": {
+        "x": 265,
+        "y": 532
+      },
+      "quadratic_function": {
+        "x": 500,
+        "y": 316
+      },
+      "statistics_functions": {
+        "x": 730,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 45,
+    "id": "dataset_function_reports",
+    "points": {
+      "dataset_topn_functions": {
+        "x": 265,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "dataset_topn_functions": {
+        "x": 265,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 46,
+    "id": "standard_library_tools",
+    "points": {
+      "statistics_module": {
+        "x": 265,
+        "y": 574
+      },
+      "math_module_tools": {
+        "x": 500,
+        "y": 358
+      },
+      "string_character_pools": {
+        "x": 730,
+        "y": 574
+      },
+      "random_range_contract": {
+        "x": 970,
+        "y": 358
+      },
+      "shuffle_sample_contract": {
+        "x": 500,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "statistics_module": {
+        "x": 265,
+        "y": 532
+      },
+      "math_module_tools": {
+        "x": 500,
+        "y": 316
+      },
+      "string_character_pools": {
+        "x": 730,
+        "y": 532
+      },
+      "random_range_contract": {
+        "x": 970,
+        "y": 316
+      },
+      "shuffle_sample_contract": {
+        "x": 500,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 47,
+    "id": "module_workspace_labs",
+    "points": {
+      "local_module_imports": {
+        "x": 265,
+        "y": 574
+      },
+      "os_workspace_lab": {
+        "x": 500,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "local_module_imports": {
+        "x": 265,
+        "y": 532
+      },
+      "os_workspace_lab": {
+        "x": 500,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 48,
+    "id": "runtime_generation_labs",
+    "points": {
+      "sys_process_lab": {
+        "x": 265,
+        "y": 574
+      },
+      "random_generation_lab": {
+        "x": 500,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "sys_process_lab": {
+        "x": 265,
+        "y": 532
+      },
+      "random_generation_lab": {
+        "x": 500,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 49,
+    "id": "comprehension_transformations",
+    "points": {
+      "combined_comprehension": {
+        "x": 265,
+        "y": 574
+      },
+      "comprehension_record_shapes": {
+        "x": 500,
+        "y": 358
+      },
+      "nested_unpack_powers": {
+        "x": 730,
+        "y": 574
+      },
+      "lambda_multiple_arguments": {
+        "x": 970,
+        "y": 358
+      }
+    },
+    "anchors": {
+      "combined_comprehension": {
+        "x": 265,
+        "y": 532
+      },
+      "comprehension_record_shapes": {
+        "x": 500,
+        "y": 316
+      },
+      "nested_unpack_powers": {
+        "x": 730,
+        "y": 532
+      },
+      "lambda_multiple_arguments": {
+        "x": 970,
+        "y": 316
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 50,
+    "id": "higher_order_functions",
+    "points": {
+      "function_objects": {
+        "x": 265,
+        "y": 574
+      },
+      "closure_factories": {
+        "x": 500,
+        "y": 358
+      },
+      "decorator_manual_syntax": {
+        "x": 730,
+        "y": 574
+      },
+      "decorator_order": {
+        "x": 970,
+        "y": 358
+      },
+      "decorator_forward_arguments": {
+        "x": 500,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "function_objects": {
+        "x": 265,
+        "y": 532
+      },
+      "closure_factories": {
+        "x": 500,
+        "y": 316
+      },
+      "decorator_manual_syntax": {
+        "x": 730,
+        "y": 532
+      },
+      "decorator_order": {
+        "x": 970,
+        "y": 316
+      },
+      "decorator_forward_arguments": {
+        "x": 500,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 51,
+    "id": "functional_pipelines",
+    "points": {
+      "map_iterators": {
+        "x": 265,
+        "y": 574
+      },
+      "filter_predicates": {
+        "x": 500,
+        "y": 358
+      },
+      "reduce_accumulator": {
+        "x": 730,
+        "y": 574
+      },
+      "functional_pipeline": {
+        "x": 970,
+        "y": 358
+      },
+      "group_and_rank_records": {
+        "x": 500,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "map_iterators": {
+        "x": 265,
+        "y": 532
+      },
+      "filter_predicates": {
+        "x": 500,
+        "y": 316
+      },
+      "reduce_accumulator": {
+        "x": 730,
+        "y": 532
+      },
+      "functional_pipeline": {
+        "x": 970,
+        "y": 316
+      },
+      "group_and_rank_records": {
+        "x": 500,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 52,
+    "id": "error_diagnosis",
+    "points": {
+      "repair_syntax_names": {
+        "x": 260,
+        "y": 585
+      },
+      "repair_lookup_errors": {
+        "x": 495,
+        "y": 410
+      },
+      "repair_value_errors": {
+        "x": 775,
+        "y": 325
+      },
+      "repair_import_errors": {
+        "x": 970,
+        "y": 585
+      }
+    },
+    "anchors": {
+      "repair_syntax_names": {
+        "x": 260,
+        "y": 543
+      },
+      "repair_lookup_errors": {
+        "x": 495,
+        "y": 368
+      },
+      "repair_value_errors": {
+        "x": 775,
+        "y": 283
+      },
+      "repair_import_errors": {
+        "x": 970,
+        "y": 543
+      }
+    },
+    "nodes": [
+      {
+        "x": 220,
+        "y": 775
+      },
+      {
+        "x": 260,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 410
+      },
+      {
+        "x": 775,
+        "y": 585
+      },
+      {
+        "x": 775,
+        "y": 325
+      },
+      {
+        "x": 970,
+        "y": 585
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ]
+  },
+  {
+    "number": 53,
+    "id": "time_workbench",
+    "points": {
+      "clock_components": {
+        "x": 250,
+        "y": 518
+      },
+      "parse_schedule": {
+        "x": 475,
+        "y": 307
+      },
+      "date_time_parts": {
+        "x": 735,
+        "y": 505
+      },
+      "duration_arithmetic": {
+        "x": 970,
+        "y": 338
+      }
+    },
+    "anchors": {
+      "clock_components": {
+        "x": 250,
+        "y": 476
+      },
+      "parse_schedule": {
+        "x": 475,
+        "y": 265
+      },
+      "date_time_parts": {
+        "x": 735,
+        "y": 463
+      },
+      "duration_arithmetic": {
+        "x": 970,
+        "y": 296
+      }
+    },
+    "nodes": [
+      {
+        "x": 168,
+        "y": 786
+      },
+      {
+        "x": 195,
+        "y": 697
+      },
+      {
+        "x": 215,
+        "y": 585
+      },
+      {
+        "x": 250,
+        "y": 518
+      },
+      {
+        "x": 355,
+        "y": 412
+      },
+      {
+        "x": 430,
+        "y": 345
+      },
+      {
+        "x": 475,
+        "y": 307
+      },
+      {
+        "x": 520,
+        "y": 430
+      },
+      {
+        "x": 635,
+        "y": 490
+      },
+      {
+        "x": 735,
+        "y": 505
+      },
+      {
+        "x": 820,
+        "y": 466
+      },
+      {
+        "x": 900,
+        "y": 402
+      },
+      {
+        "x": 970,
+        "y": 338
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ]
+    ]
+  },
+  {
+    "number": 54,
+    "id": "exception_and_unpacking",
+    "points": {
+      "exception_type_dispatch": {
+        "x": 260,
+        "y": 585
+      },
+      "exception_event_flow": {
+        "x": 495,
+        "y": 410
+      },
+      "starred_manifest": {
+        "x": 775,
+        "y": 325
+      },
+      "keyword_dispatch": {
+        "x": 970,
+        "y": 585
+      }
+    },
+    "anchors": {
+      "exception_type_dispatch": {
+        "x": 260,
+        "y": 543
+      },
+      "exception_event_flow": {
+        "x": 495,
+        "y": 368
+      },
+      "starred_manifest": {
+        "x": 775,
+        "y": 283
+      },
+      "keyword_dispatch": {
+        "x": 970,
+        "y": 543
+      }
+    },
+    "nodes": [
+      {
+        "x": 220,
+        "y": 775
+      },
+      {
+        "x": 260,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 410
+      },
+      {
+        "x": 775,
+        "y": 585
+      },
+      {
+        "x": 775,
+        "y": 325
+      },
+      {
+        "x": 970,
+        "y": 585
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ]
+  },
+  {
+    "number": 55,
+    "id": "regex_fieldwork",
+    "points": {
+      "regex_signal_locations": {
+        "x": 260,
+        "y": 585
+      },
+      "regex_pattern_boundaries": {
+        "x": 495,
+        "y": 410
+      },
+      "regex_distance_report": {
+        "x": 775,
+        "y": 325
+      },
+      "regex_cleanup_frequency": {
+        "x": 970,
+        "y": 585
+      }
+    },
+    "anchors": {
+      "regex_signal_locations": {
+        "x": 260,
+        "y": 543
+      },
+      "regex_pattern_boundaries": {
+        "x": 495,
+        "y": 368
+      },
+      "regex_distance_report": {
+        "x": 775,
+        "y": 283
+      },
+      "regex_cleanup_frequency": {
+        "x": 970,
+        "y": 543
+      }
+    },
+    "nodes": [
+      {
+        "x": 220,
+        "y": 775
+      },
+      {
+        "x": 260,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 410
+      },
+      {
+        "x": 775,
+        "y": 585
+      },
+      {
+        "x": 775,
+        "y": 325
+      },
+      {
+        "x": 970,
+        "y": 585
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ]
+  },
+  {
+    "number": 56,
+    "id": "file_io_workshop",
+    "points": {
+      "file_read_methods": {
+        "x": 260,
+        "y": 585
+      },
+      "file_modes_and_delete": {
+        "x": 495,
+        "y": 410
+      },
+      "json_persistence_lab": {
+        "x": 775,
+        "y": 325
+      }
+    },
+    "anchors": {
+      "file_read_methods": {
+        "x": 260,
+        "y": 543
+      },
+      "file_modes_and_delete": {
+        "x": 495,
+        "y": 368
+      },
+      "json_persistence_lab": {
+        "x": 775,
+        "y": 283
+      }
+    },
+    "nodes": [
+      {
+        "x": 220,
+        "y": 775
+      },
+      {
+        "x": 260,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 410
+      },
+      {
+        "x": 775,
+        "y": 585
+      },
+      {
+        "x": 775,
+        "y": 325
+      },
+      {
+        "x": 970,
+        "y": 585
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ]
+  },
+  {
+    "number": 57,
+    "id": "structured_file_formats",
+    "points": {
+      "csv_schema_reader": {
+        "x": 260,
+        "y": 585
+      },
+      "excel_real_workbook": {
+        "x": 495,
+        "y": 410
+      },
+      "xml_tree_reader": {
+        "x": 775,
+        "y": 325
+      }
+    },
+    "anchors": {
+      "csv_schema_reader": {
+        "x": 260,
+        "y": 543
+      },
+      "excel_real_workbook": {
+        "x": 495,
+        "y": 368
+      },
+      "xml_tree_reader": {
+        "x": 775,
+        "y": 283
+      }
+    },
+    "nodes": [
+      {
+        "x": 220,
+        "y": 775
+      },
+      {
+        "x": 260,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 410
+      },
+      {
+        "x": 775,
+        "y": 585
+      },
+      {
+        "x": 775,
+        "y": 325
+      },
+      {
+        "x": 970,
+        "y": 585
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ]
+  },
+  {
+    "number": 58,
+    "id": "file_analysis_pipeline",
+    "points": {
+      "text_file_statistics": {
+        "x": 260,
+        "y": 585
+      },
+      "country_json_ranking": {
+        "x": 495,
+        "y": 410
+      },
+      "text_similarity_pipeline": {
+        "x": 775,
+        "y": 325
+      }
+    },
+    "anchors": {
+      "text_file_statistics": {
+        "x": 260,
+        "y": 543
+      },
+      "country_json_ranking": {
+        "x": 495,
+        "y": 368
+      },
+      "text_similarity_pipeline": {
+        "x": 775,
+        "y": 283
+      }
+    },
+    "nodes": [
+      {
+        "x": 220,
+        "y": 775
+      },
+      {
+        "x": 260,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 585
+      },
+      {
+        "x": 495,
+        "y": 410
+      },
+      {
+        "x": 775,
+        "y": 585
+      },
+      {
+        "x": 775,
+        "y": 325
+      },
+      {
+        "x": 970,
+        "y": 585
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ]
+  },
+  {
+    "number": 59,
+    "id": "real_http_clients",
+    "points": {
+      "requests_real_text": {
+        "x": 255,
+        "y": 515
+      },
+      "requests_json_analysis": {
+        "x": 500,
+        "y": 285
+      },
+      "webbrowser_open_request": {
+        "x": 750,
+        "y": 515
+      }
+    },
+    "anchors": {
+      "requests_real_text": {
+        "x": 255,
+        "y": 473
+      },
+      "requests_json_analysis": {
+        "x": 500,
+        "y": 243
+      },
+      "webbrowser_open_request": {
+        "x": 750,
+        "y": 473
+      }
+    },
+    "nodes": [
+      {
+        "x": 210,
+        "y": 805
+      },
+      {
+        "x": 205,
+        "y": 685
+      },
+      {
+        "x": 240,
+        "y": 550
+      },
+      {
+        "x": 255,
+        "y": 515
+      },
+      {
+        "x": 500,
+        "y": 545
+      },
+      {
+        "x": 500,
+        "y": 395
+      },
+      {
+        "x": 500,
+        "y": 285
+      },
+      {
+        "x": 750,
+        "y": 545
+      },
+      {
+        "x": 750,
+        "y": 515
+      },
+      {
+        "x": 980,
+        "y": 545
+      },
+      {
+        "x": 980,
+        "y": 345
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "number": 60,
+    "id": "local_package_workshop",
+    "points": {
+      "local_package_modules": {
+        "x": 265,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "local_package_modules": {
+        "x": 265,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 61,
+    "id": "objects_state_models",
+    "points": {
+      "instance_defaults_isolation": {
+        "x": 220,
+        "y": 550
+      },
+      "inheritance_dispatch": {
+        "x": 460,
+        "y": 348
+      },
+      "statistics_class_report": {
+        "x": 700,
+        "y": 520
+      },
+      "person_account_ledger": {
+        "x": 960,
+        "y": 536
+      }
+    },
+    "anchors": {
+      "instance_defaults_isolation": {
+        "x": 220,
+        "y": 508
+      },
+      "inheritance_dispatch": {
+        "x": 460,
+        "y": 306
+      },
+      "statistics_class_report": {
+        "x": 700,
+        "y": 478
+      },
+      "person_account_ledger": {
+        "x": 960,
+        "y": 494
+      }
+    },
+    "nodes": [
+      {
+        "x": 165,
+        "y": 750
+      },
+      {
+        "x": 190,
+        "y": 650
+      },
+      {
+        "x": 220,
+        "y": 550
+      },
+      {
+        "x": 310,
+        "y": 466
+      },
+      {
+        "x": 393,
+        "y": 400
+      },
+      {
+        "x": 460,
+        "y": 348
+      },
+      {
+        "x": 470,
+        "y": 480
+      },
+      {
+        "x": 610,
+        "y": 515
+      },
+      {
+        "x": 700,
+        "y": 520
+      },
+      {
+        "x": 790,
+        "y": 510
+      },
+      {
+        "x": 875,
+        "y": 510
+      },
+      {
+        "x": 960,
+        "y": 536
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ]
+    ]
+  },
+  {
+    "number": 62,
+    "id": "html_scraping_workshop",
+    "points": {
+      "html_table_to_json": {
+        "x": 255,
+        "y": 515
+      }
+    },
+    "anchors": {
+      "html_table_to_json": {
+        "x": 255,
+        "y": 473
+      }
+    },
+    "nodes": [
+      {
+        "x": 210,
+        "y": 805
+      },
+      {
+        "x": 205,
+        "y": 685
+      },
+      {
+        "x": 240,
+        "y": 550
+      },
+      {
+        "x": 255,
+        "y": 515
+      },
+      {
+        "x": 500,
+        "y": 545
+      },
+      {
+        "x": 500,
+        "y": 395
+      },
+      {
+        "x": 500,
+        "y": 285
+      },
+      {
+        "x": 750,
+        "y": 545
+      },
+      {
+        "x": 750,
+        "y": 515
+      },
+      {
+        "x": 980,
+        "y": 545
+      },
+      {
+        "x": 980,
+        "y": 345
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "number": 63,
+    "id": "isolated_python_environment",
+    "points": {
+      "venv_dependency_lifecycle": {
+        "x": 265,
+        "y": 574
+      }
+    },
+    "anchors": {
+      "venv_dependency_lifecycle": {
+        "x": 265,
+        "y": 532
+      }
+    },
+    "nodes": [
+      {
+        "x": 250,
+        "y": 790
+      },
+      {
+        "x": 250,
+        "y": 698
+      },
+      {
+        "x": 265,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 574
+      },
+      {
+        "x": 500,
+        "y": 358
+      },
+      {
+        "x": 730,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 574
+      },
+      {
+        "x": 970,
+        "y": 358
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "number": 64,
+    "id": "numpy_array_basics",
+    "points": {
+      "numpy_array_types": {
+        "x": 250,
+        "y": 518
+      },
+      "numpy_vector_operations": {
+        "x": 475,
+        "y": 307
+      },
+      "numpy_index_grids": {
+        "x": 735,
+        "y": 505
+      }
+    },
+    "anchors": {
+      "numpy_array_types": {
+        "x": 250,
+        "y": 476
+      },
+      "numpy_vector_operations": {
+        "x": 475,
+        "y": 265
+      },
+      "numpy_index_grids": {
+        "x": 735,
+        "y": 463
+      }
+    },
+    "nodes": [
+      {
+        "x": 168,
+        "y": 786
+      },
+      {
+        "x": 195,
+        "y": 697
+      },
+      {
+        "x": 215,
+        "y": 585
+      },
+      {
+        "x": 250,
+        "y": 518
+      },
+      {
+        "x": 355,
+        "y": 412
+      },
+      {
+        "x": 430,
+        "y": 345
+      },
+      {
+        "x": 475,
+        "y": 307
+      },
+      {
+        "x": 520,
+        "y": 430
+      },
+      {
+        "x": 635,
+        "y": 490
+      },
+      {
+        "x": 735,
+        "y": 505
+      },
+      {
+        "x": 820,
+        "y": 466
+      },
+      {
+        "x": 900,
+        "y": 402
+      },
+      {
+        "x": 970,
+        "y": 338
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ]
+    ]
+  },
+  {
+    "number": 65,
+    "id": "numpy_shape_patterns",
+    "points": {
+      "numpy_reshape_copy": {
+        "x": 250,
+        "y": 518
+      },
+      "numpy_stack_repeat": {
+        "x": 475,
+        "y": 307
+      },
+      "numpy_checkerboard": {
+        "x": 735,
+        "y": 505
+      }
+    },
+    "anchors": {
+      "numpy_reshape_copy": {
+        "x": 250,
+        "y": 476
+      },
+      "numpy_stack_repeat": {
+        "x": 475,
+        "y": 265
+      },
+      "numpy_checkerboard": {
+        "x": 735,
+        "y": 463
+      }
+    },
+    "nodes": [
+      {
+        "x": 168,
+        "y": 786
+      },
+      {
+        "x": 195,
+        "y": 697
+      },
+      {
+        "x": 215,
+        "y": 585
+      },
+      {
+        "x": 250,
+        "y": 518
+      },
+      {
+        "x": 355,
+        "y": 412
+      },
+      {
+        "x": 430,
+        "y": 345
+      },
+      {
+        "x": 475,
+        "y": 307
+      },
+      {
+        "x": 520,
+        "y": 430
+      },
+      {
+        "x": 635,
+        "y": 490
+      },
+      {
+        "x": 735,
+        "y": 505
+      },
+      {
+        "x": 820,
+        "y": 466
+      },
+      {
+        "x": 900,
+        "y": 402
+      },
+      {
+        "x": 970,
+        "y": 338
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ]
+    ]
+  },
+  {
+    "number": 66,
+    "id": "numpy_numeric_tools",
+    "points": {
+      "numpy_sequences_complex": {
+        "x": 250,
+        "y": 518
+      },
+      "numpy_linear_algebra": {
+        "x": 475,
+        "y": 307
+      },
+      "numpy_axis_statistics": {
+        "x": 735,
+        "y": 505
+      }
+    },
+    "anchors": {
+      "numpy_sequences_complex": {
+        "x": 250,
+        "y": 476
+      },
+      "numpy_linear_algebra": {
+        "x": 475,
+        "y": 265
+      },
+      "numpy_axis_statistics": {
+        "x": 735,
+        "y": 463
+      }
+    },
+    "nodes": [
+      {
+        "x": 168,
+        "y": 786
+      },
+      {
+        "x": 195,
+        "y": 697
+      },
+      {
+        "x": 215,
+        "y": 585
+      },
+      {
+        "x": 250,
+        "y": 518
+      },
+      {
+        "x": 355,
+        "y": 412
+      },
+      {
+        "x": 430,
+        "y": 345
+      },
+      {
+        "x": 475,
+        "y": 307
+      },
+      {
+        "x": 520,
+        "y": 430
+      },
+      {
+        "x": 635,
+        "y": 490
+      },
+      {
+        "x": 735,
+        "y": 505
+      },
+      {
+        "x": 820,
+        "y": 466
+      },
+      {
+        "x": 900,
+        "y": 402
+      },
+      {
+        "x": 970,
+        "y": 338
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ]
+    ]
+  },
+  {
+    "number": 67,
+    "id": "numpy_samples_missing",
+    "points": {
+      "numpy_missing_values": {
+        "x": 250,
+        "y": 518
+      },
+      "numpy_uniform_random": {
+        "x": 475,
+        "y": 307
+      },
+      "numpy_normal_samples": {
+        "x": 735,
+        "y": 505
+      }
+    },
+    "anchors": {
+      "numpy_missing_values": {
+        "x": 250,
+        "y": 476
+      },
+      "numpy_uniform_random": {
+        "x": 475,
+        "y": 265
+      },
+      "numpy_normal_samples": {
+        "x": 735,
+        "y": 463
+      }
+    },
+    "nodes": [
+      {
+        "x": 168,
+        "y": 786
+      },
+      {
+        "x": 195,
+        "y": 697
+      },
+      {
+        "x": 215,
+        "y": 585
+      },
+      {
+        "x": 250,
+        "y": 518
+      },
+      {
+        "x": 355,
+        "y": 412
+      },
+      {
+        "x": 430,
+        "y": 345
+      },
+      {
+        "x": 475,
+        "y": 307
+      },
+      {
+        "x": 520,
+        "y": 430
+      },
+      {
+        "x": 635,
+        "y": 490
+      },
+      {
+        "x": 735,
+        "y": 505
+      },
+      {
+        "x": 820,
+        "y": 466
+      },
+      {
+        "x": 900,
+        "y": 402
+      },
+      {
+        "x": 970,
+        "y": 338
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ]
+    ]
+  },
+  {
+    "number": 68,
+    "id": "scientific_plot_workshop",
+    "points": {
+      "matplotlib_histogram": {
+        "x": 250,
+        "y": 518
+      },
+      "matplotlib_relation_line": {
+        "x": 475,
+        "y": 307
+      },
+      "seaborn_normal_distribution": {
+        "x": 735,
+        "y": 505
+      }
+    },
+    "anchors": {
+      "matplotlib_histogram": {
+        "x": 250,
+        "y": 476
+      },
+      "matplotlib_relation_line": {
+        "x": 475,
+        "y": 265
+      },
+      "seaborn_normal_distribution": {
+        "x": 735,
+        "y": 463
+      }
+    },
+    "nodes": [
+      {
+        "x": 168,
+        "y": 786
+      },
+      {
+        "x": 195,
+        "y": 697
+      },
+      {
+        "x": 215,
+        "y": 585
+      },
+      {
+        "x": 250,
+        "y": 518
+      },
+      {
+        "x": 355,
+        "y": 412
+      },
+      {
+        "x": 430,
+        "y": 345
+      },
+      {
+        "x": 475,
+        "y": 307
+      },
+      {
+        "x": 520,
+        "y": 430
+      },
+      {
+        "x": 635,
+        "y": 490
+      },
+      {
+        "x": 735,
+        "y": 505
+      },
+      {
+        "x": 820,
+        "y": 466
+      },
+      {
+        "x": 900,
+        "y": 402
+      },
+      {
+        "x": 970,
+        "y": 338
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ]
+    ]
+  },
+  {
+    "number": 69,
+    "id": "pandas_table_basics",
+    "points": {
+      "pandas_series_sources": {
+        "x": 250,
+        "y": 518
+      },
+      "pandas_dataframe_sources": {
+        "x": 475,
+        "y": 307
+      },
+      "pandas_csv_exploration": {
+        "x": 735,
+        "y": 505
+      }
+    },
+    "anchors": {
+      "pandas_series_sources": {
+        "x": 250,
+        "y": 476
+      },
+      "pandas_dataframe_sources": {
+        "x": 475,
+        "y": 265
+      },
+      "pandas_csv_exploration": {
+        "x": 735,
+        "y": 463
+      }
+    },
+    "nodes": [
+      {
+        "x": 168,
+        "y": 786
+      },
+      {
+        "x": 195,
+        "y": 697
+      },
+      {
+        "x": 215,
+        "y": 585
+      },
+      {
+        "x": 250,
+        "y": 518
+      },
+      {
+        "x": 355,
+        "y": 412
+      },
+      {
+        "x": 430,
+        "y": 345
+      },
+      {
+        "x": 475,
+        "y": 307
+      },
+      {
+        "x": 520,
+        "y": 430
+      },
+      {
+        "x": 635,
+        "y": 490
+      },
+      {
+        "x": 735,
+        "y": 505
+      },
+      {
+        "x": 820,
+        "y": 466
+      },
+      {
+        "x": 900,
+        "y": 402
+      },
+      {
+        "x": 970,
+        "y": 338
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ]
+    ]
+  },
+  {
+    "number": 70,
+    "id": "pandas_transform_report",
+    "points": {
+      "pandas_aligned_columns": {
+        "x": 250,
+        "y": 518
+      },
+      "pandas_outlier_replacement": {
+        "x": 475,
+        "y": 307
+      },
+      "pandas_title_report": {
+        "x": 735,
+        "y": 505
+      }
+    },
+    "anchors": {
+      "pandas_aligned_columns": {
+        "x": 250,
+        "y": 476
+      },
+      "pandas_outlier_replacement": {
+        "x": 475,
+        "y": 265
+      },
+      "pandas_title_report": {
+        "x": 735,
+        "y": 463
+      }
+    },
+    "nodes": [
+      {
+        "x": 168,
+        "y": 786
+      },
+      {
+        "x": 195,
+        "y": 697
+      },
+      {
+        "x": 215,
+        "y": 585
+      },
+      {
+        "x": 250,
+        "y": 518
+      },
+      {
+        "x": 355,
+        "y": 412
+      },
+      {
+        "x": 430,
+        "y": 345
+      },
+      {
+        "x": 475,
+        "y": 307
+      },
+      {
+        "x": 520,
+        "y": 430
+      },
+      {
+        "x": 635,
+        "y": 490
+      },
+      {
+        "x": 735,
+        "y": 505
+      },
+      {
+        "x": 820,
+        "y": 466
+      },
+      {
+        "x": 900,
+        "y": 402
+      },
+      {
+        "x": 970,
+        "y": 338
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ]
+    ]
+  },
+  {
+    "number": 71,
+    "id": "complete_flask",
+    "points": {
+      "flask_routes_templates": {
+        "x": 255,
+        "y": 515
+      },
+      "flask_forms_layout": {
+        "x": 500,
+        "y": 285
+      },
+      "flask_production_delivery": {
+        "x": 750,
+        "y": 515
+      }
+    },
+    "anchors": {
+      "flask_routes_templates": {
+        "x": 255,
+        "y": 473
+      },
+      "flask_forms_layout": {
+        "x": 500,
+        "y": 243
+      },
+      "flask_production_delivery": {
+        "x": 750,
+        "y": 473
+      }
+    },
+    "nodes": [
+      {
+        "x": 210,
+        "y": 805
+      },
+      {
+        "x": 205,
+        "y": 685
+      },
+      {
+        "x": 240,
+        "y": 550
+      },
+      {
+        "x": 255,
+        "y": 515
+      },
+      {
+        "x": 500,
+        "y": 545
+      },
+      {
+        "x": 500,
+        "y": 395
+      },
+      {
+        "x": 500,
+        "y": 285
+      },
+      {
+        "x": 750,
+        "y": 545
+      },
+      {
+        "x": 750,
+        "y": 515
+      },
+      {
+        "x": 980,
+        "y": 545
+      },
+      {
+        "x": 980,
+        "y": 345
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "number": 72,
+    "id": "complete_mongodb",
+    "points": {
+      "mongo_connect_documents": {
+        "x": 255,
+        "y": 515
+      },
+      "mongo_filter_update": {
+        "x": 500,
+        "y": 285
+      },
+      "mongo_delete_scope": {
+        "x": 750,
+        "y": 515
+      }
+    },
+    "anchors": {
+      "mongo_connect_documents": {
+        "x": 255,
+        "y": 473
+      },
+      "mongo_filter_update": {
+        "x": 500,
+        "y": 243
+      },
+      "mongo_delete_scope": {
+        "x": 750,
+        "y": 473
+      }
+    },
+    "nodes": [
+      {
+        "x": 210,
+        "y": 805
+      },
+      {
+        "x": 205,
+        "y": 685
+      },
+      {
+        "x": 240,
+        "y": 550
+      },
+      {
+        "x": 255,
+        "y": 515
+      },
+      {
+        "x": 500,
+        "y": 545
+      },
+      {
+        "x": 500,
+        "y": 395
+      },
+      {
+        "x": 500,
+        "y": 285
+      },
+      {
+        "x": 750,
+        "y": 545
+      },
+      {
+        "x": 750,
+        "y": 515
+      },
+      {
+        "x": 980,
+        "y": 545
+      },
+      {
+        "x": 980,
+        "y": 345
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "number": 73,
+    "id": "complete_http",
+    "points": {
+      "http_resource_contract": {
+        "x": 255,
+        "y": 515
+      },
+      "http_wire_headers": {
+        "x": 500,
+        "y": 285
+      },
+      "http_methods_lifecycle": {
+        "x": 750,
+        "y": 515
+      }
+    },
+    "anchors": {
+      "http_resource_contract": {
+        "x": 255,
+        "y": 473
+      },
+      "http_wire_headers": {
+        "x": 500,
+        "y": 243
+      },
+      "http_methods_lifecycle": {
+        "x": 750,
+        "y": 473
+      }
+    },
+    "nodes": [
+      {
+        "x": 210,
+        "y": 805
+      },
+      {
+        "x": 205,
+        "y": 685
+      },
+      {
+        "x": 240,
+        "y": 550
+      },
+      {
+        "x": 255,
+        "y": 515
+      },
+      {
+        "x": 500,
+        "y": 545
+      },
+      {
+        "x": 500,
+        "y": 395
+      },
+      {
+        "x": 500,
+        "y": 285
+      },
+      {
+        "x": 750,
+        "y": 545
+      },
+      {
+        "x": 750,
+        "y": 515
+      },
+      {
+        "x": 980,
+        "y": 545
+      },
+      {
+        "x": 980,
+        "y": 345
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "number": 74,
+    "id": "complete_rest",
+    "points": {
+      "rest_mongo_reads": {
+        "x": 255,
+        "y": 515
+      },
+      "rest_validated_writes": {
+        "x": 500,
+        "y": 285
+      },
+      "rest_client_delivery": {
+        "x": 750,
+        "y": 515
+      }
+    },
+    "anchors": {
+      "rest_mongo_reads": {
+        "x": 255,
+        "y": 473
+      },
+      "rest_validated_writes": {
+        "x": 500,
+        "y": 243
+      },
+      "rest_client_delivery": {
+        "x": 750,
+        "y": 473
+      }
+    },
+    "nodes": [
+      {
+        "x": 210,
+        "y": 805
+      },
+      {
+        "x": 205,
+        "y": 685
+      },
+      {
+        "x": 240,
+        "y": 550
+      },
+      {
+        "x": 255,
+        "y": 515
+      },
+      {
+        "x": 500,
+        "y": 545
+      },
+      {
+        "x": 500,
+        "y": 395
+      },
+      {
+        "x": 500,
+        "y": 285
+      },
+      {
+        "x": 750,
+        "y": 545
+      },
+      {
+        "x": 750,
+        "y": 515
+      },
+      {
+        "x": 980,
+        "y": 545
+      },
+      {
+        "x": 980,
+        "y": 345
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "number": 75,
+    "id": "complete_capstone",
+    "points": {
+      "capstone_manifest": {
+        "x": 255,
+        "y": 515
+      },
+      "capstone_failure_repair": {
+        "x": 500,
+        "y": 285
+      },
+      "capstone_independent_delivery": {
+        "x": 750,
+        "y": 515
+      }
+    },
+    "anchors": {
+      "capstone_manifest": {
+        "x": 255,
+        "y": 473
+      },
+      "capstone_failure_repair": {
+        "x": 500,
+        "y": 243
+      },
+      "capstone_independent_delivery": {
+        "x": 750,
+        "y": 473
+      }
+    },
+    "nodes": [
+      {
+        "x": 210,
+        "y": 805
+      },
+      {
+        "x": 205,
+        "y": 685
+      },
+      {
+        "x": 240,
+        "y": 550
+      },
+      {
+        "x": 255,
+        "y": 515
+      },
+      {
+        "x": 500,
+        "y": 545
+      },
+      {
+        "x": 500,
+        "y": 395
+      },
+      {
+        "x": 500,
+        "y": 285
+      },
+      {
+        "x": 750,
+        "y": 545
+      },
+      {
+        "x": 750,
+        "y": 515
+      },
+      {
+        "x": 980,
+        "y": 545
+      },
+      {
+        "x": 980,
+        "y": 345
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  }
+]

@@ -72,7 +72,7 @@ LESSONS = {
         "goal": "修好三处：/guide的JSON补入message=guide_message；/health报告ready为True；未知入口使用404状态。保持真实请求调用和每行“状态码 正文”的输出。",
         "syntax": [{"code": 'data["message"] = text', "text": "把已有内容加入结构化数据。"}, {"code": 'start_response("404 Not Found", headers)', "text": "未知入口应明确报告404，不能仍声称200成功。"}],
         "hints": ["对照三条公开请求：指南少了内容、健康检查没就绪、未知入口却报告成功。逐个修，不用重写整个服务。", "修改guide分支的数据、health分支的布尔值，以及else分支的状态文字。编码和客户端已经接好。", '另一份活动服务：\ndata = {"event": event_name, "message": notice}\nstatus = "200 OK"\n# 找不到活动时：\nstatus = "404 Not Found"\n返回的数据与状态要共同说明真实结果。'],
-        "activate": "保存营地指南，迎接旅人", "done": "营地指南已经就绪。灯光、水流、补给、伙伴和远方的回声，都由你写下的程序连接起来。第一段旅程完成，所有地图仍可回访，原教程还有后续课程等待探索。", "concept": "你完成了：把数据、函数、条件、JSON和请求响应组合成营地服务",
+        "activate": "保存营地指南，迎接旅人", "done": "营地指南交给了夜班的人。船回来后，他们照着指南去岸边接应，阿岚把艾尔通带回了营地。", "concept": "你完成了：把数据、函数、条件、JSON和请求响应组合成营地服务",
         "reference": "Chinese/26_python_web_cn.md", "reference_title": "第 26 天 · Web与服务",
         "roles": {"camp_name": "营地名称", "theme": "这份指南的主题", "guide_message": "该主题要提供给旅人的指引", "request_paths": "将逐个实际调用应用的三个入口"},
         "scenarios": [{"label": "饮水指南", "inputs": {"camp_name": "微光营地", "theme": "饮水", "guide_message": "沿水车小路取水", "request_paths": ["/guide", "/health", "/missing"]}}, {"label": "补给指南", "inputs": {"camp_name": "溪边营地", "theme": "补给", "guide_message": "交接柜里留着包裹", "request_paths": ["/guide", "/health", "/unknown"]}}, {"label": "巡林指南", "inputs": {"camp_name": "林间营地", "theme": "巡林", "guide_message": "跟随伙伴走过石桥", "request_paths": ["/guide", "/health", "/lost"]}}]

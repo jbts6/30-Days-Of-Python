@@ -1,0 +1,800 @@
+{
+  "version": 1,
+  "lessons": {
+    "convert_readings": {
+      "sourceSprite": "open_paper_roll",
+      "targetSprite": "open_case",
+      "reason": "读数纸卷装入转换匣，保留连续记录形态"
+    },
+    "filter_readings": {
+      "sourceSprite": "wooden_tag",
+      "targetSprite": "shallow_tray",
+      "reason": "木签承载读数，两个单盘由保留和移出标签区分"
+    },
+    "flatten_batches": {
+      "sourceSprite": "envelope_bundle",
+      "targetSprite": "sequence_rack",
+      "reason": "信封束表达批次，交接次序仍由课程决定"
+    },
+    "order_labels": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "sequence_rack",
+      "reason": "纸签逐项入架，保留标签排序语义"
+    },
+    "repair_syntax": {
+      "sourceSprite": "broken_link",
+      "targetSprite": "link_bracket",
+      "reason": "断扣与开放接头配合，保留修复缺口"
+    },
+    "complex_meter": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "共享居中旋钮和测量盘，复数刻度由界面表达"
+    },
+    "container_shapes": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "shallow_tray",
+      "reason": "类型标签进入对照盘，各容器名称保持独立"
+    },
+    "coordinate_distance": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "共享测量机构，坐标和距离由读数标签表达"
+    },
+    "identifier_gate": {
+      "sourceSprite": "wooden_tag",
+      "targetSprite": "query_cabinet",
+      "reason": "命名木签进入检验柜，合法性类别不变"
+    },
+    "cast_workbench": {
+      "sourceSprite": "copper_sleeve",
+      "targetSprite": "tool_cradle",
+      "reason": "转换铜套与宽口转换台配合，保留转换器实体"
+    },
+    "minimum_arguments": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "sequence_rack",
+      "reason": "参数封签逐项装配，参数数量由课程保存"
+    },
+    "stdin_geometry": {
+      "sourceSprite": "sealed_scroll",
+      "targetSprite": "open_case",
+      "reason": "测量输入以纸卷承载，装入几何盒的序列不变"
+    },
+    "builtin_help_lab": {
+      "sourceSprite": "bound_manual",
+      "targetSprite": "document_stand",
+      "reason": "说明册与单页阅读架配对，保留文档查阅语义"
+    },
+    "augmented_arithmetic": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "scale_base",
+      "reason": "旋转累计机构配机械秤，增量由界面读数表达"
+    },
+    "augmented_bits": {
+      "sourceSprite": "brass_weight",
+      "targetSprite": "tool_cradle",
+      "reason": "铜制位片用实体砝码表达，配宽口位片座"
+    },
+    "comparison_board": {
+      "sourceSprite": "brass_weight",
+      "targetSprite": "balance_scale",
+      "reason": "砝码配双盘比较秤，保留比较关系"
+    },
+    "identity_and_membership": {
+      "sourceSprite": "brass_nameplate",
+      "targetSprite": "shallow_tray",
+      "reason": "身份牌进入比对盘，身份与成员分类保持独立"
+    },
+    "formula_models": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "scale_base",
+      "reason": "公式转轮配工作秤，数值和条件保留原配置"
+    },
+    "string_literals": {
+      "sourceSprite": "loose_sheet",
+      "targetSprite": "document_stand",
+      "reason": "单张便条与文档收纳架配对，折角不是字面量语义的唯一载体"
+    },
+    "format_styles": {
+      "sourceSprite": "wooden_frame",
+      "targetSprite": "document_stand",
+      "reason": "空木框定位版式边界，配宽面排版架"
+    },
+    "string_unpack": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "sequence_rack",
+      "reason": "字符签逐项入槽，逐字顺序由课程表达"
+    },
+    "string_steps": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "旋钮驱动步长，测量尺的数值仍由界面表达"
+    },
+    "text_case_methods": {
+      "sourceSprite": "letter_type",
+      "targetSprite": "letter_slot_box",
+      "reason": "活字块与方形活字插槽成对，大小写由标签表达"
+    },
+    "count_and_edges": {
+      "sourceSprite": "standing_sign",
+      "targetSprite": "shallow_tray",
+      "reason": "站牌进入边界检验盘，首尾条件独立保留"
+    },
+    "find_and_index": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "居中指针共享测量盘，检索位置由原值域表达"
+    },
+    "tab_columns": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "列距使用共享旋转机构，列宽读数不变"
+    },
+    "letter_predicates": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "shallow_tray",
+      "reason": "地址纸签分类，字母判断由原标签表达"
+    },
+    "numeric_unicode": {
+      "sourceSprite": "brass_nameplate",
+      "targetSprite": "partition_bin",
+      "reason": "样签与分区辨识盘配合，保留字符类型分类"
+    },
+    "join_strip_replace": {
+      "sourceSprite": "cleaning_brush",
+      "targetSprite": "tool_cradle",
+      "reason": "保留清理刷，修整动作不替换为纸签"
+    },
+    "list_construction": {
+      "sourceSprite": "wagon_body",
+      "targetSprite": "wagon_chassis",
+      "reason": "货箱与推车底架配合，保留构建语义"
+    },
+    "list_star_and_step": {
+      "sourceSprite": "wooden_tag",
+      "targetSprite": "shallow_tray",
+      "reason": "分段木签进入拆包盘，拆包顺序由配置表达"
+    },
+    "insert_and_pop": {
+      "sourceSprite": "cargo_box",
+      "targetSprite": "cargo_rack",
+      "reason": "完整货箱插入货架，不能改为窄纸槽"
+    },
+    "list_delete_clear": {
+      "sourceSprite": "wooden_tag",
+      "targetSprite": "partition_bin",
+      "reason": "清仓签分类，清空与保留条件沿用原课"
+    },
+    "list_copy_alias": {
+      "sourceSprite": "brass_nameplate",
+      "targetSprite": "partition_bin",
+      "reason": "副本牌进入双区核对盒，别名关系不合并"
+    },
+    "list_join_methods": {
+      "sourceSprite": "binder_clip",
+      "targetSprite": "sequence_rack",
+      "reason": "保留纸夹连接形态，纸架承接拼接步骤"
+    },
+    "list_count_index": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "旋转计数轮共享指针，计数与索引标签不变"
+    },
+    "list_inplace_order": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "sequence_rack",
+      "reason": "纸摞序签按原序列入槽"
+    },
+    "median_partition": {
+      "sourceSprite": "partition_board",
+      "targetSprite": "partition_bin",
+      "reason": "隔板与分区盒成对，保留中位分界"
+    },
+    "tuple_methods": {
+      "sourceSprite": "sealed_scroll",
+      "targetSprite": "open_case",
+      "reason": "封存卷与带盖匣成对，保留路线不可变语义"
+    },
+    "tuple_unpack_delete": {
+      "sourceSprite": "standing_sign",
+      "targetSprite": "sequence_rack",
+      "reason": "路线段牌逐项入架，解包和删除名称语义不变"
+    },
+    "set_lifecycle": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "shallow_tray",
+      "reason": "补给单用夹板，两目标分别表达装包和去重"
+    },
+    "set_union_intersection": {
+      "sourceSprite": "snap_hook",
+      "targetSprite": "link_bracket",
+      "reason": "联接扣配开放托架，保留两组连接语义"
+    },
+    "set_relations_differences": {
+      "sourceSprite": "standing_sign",
+      "targetSprite": "partition_bin",
+      "reason": "归属签配分区盒，共有与仅一队有仍分开"
+    },
+    "unique_word_kinds": {
+      "sourceSprite": "standing_sign",
+      "targetSprite": "partition_bin",
+      "reason": "词语木签共用分类盒，新词与重复词标签保留"
+    },
+    "dictionary_record": {
+      "sourceSprite": "compass_record_card",
+      "targetSprite": "document_stand",
+      "reason": "指南针登记牌保留特殊纹样，放在登记斜架"
+    },
+    "dictionary_get_membership": {
+      "sourceSprite": "brass_key",
+      "targetSprite": "query_cabinet",
+      "reason": "查询钥匙与带标准接口的查询柜配对"
+    },
+    "dictionary_pop_del": {
+      "sourceSprite": "loose_sheet",
+      "targetSprite": "shallow_tray",
+      "reason": "借还凭条分类，注销与保留不能合并"
+    },
+    "dictionary_popitem_clear": {
+      "sourceSprite": "wax_seal",
+      "targetSprite": "sealed_lid_box",
+      "reason": "封印配封存盒，保留清点收尾而非普通收纳"
+    },
+    "dictionary_views": {
+      "sourceSprite": "clear_record_clip",
+      "targetSprite": "document_stand",
+      "reason": "透明记录夹配单页架，保留实时透明页形态"
+    },
+    "dictionary_shallow_copy": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "double_clear_stand",
+      "reason": "保留双透明页对照架，独立外页与共享内页分开"
+    },
+    "guarded_collection_update": {
+      "sourceSprite": "brass_key",
+      "targetSprite": "guarded_lockbox",
+      "reason": "授权钥匙配受保护锁盒，不使用无锁开放盒"
+    },
+    "while_control_else": {
+      "sourceSprite": "terminal_flag",
+      "targetSprite": "flag_socket",
+      "reason": "终点旗和窄旗杆插座配对"
+    },
+    "for_iterable_shapes": {
+      "sourceSprite": "standing_sign",
+      "targetSprite": "sequence_rack",
+      "reason": "路形签进入路线架，可行走分类仍由槽名表达"
+    },
+    "range_directions": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "方向旋钮居中旋转，方向值与步进范围保持原配置"
+    },
+    "loop_filter_reverse": {
+      "sourceSprite": "standing_sign",
+      "targetSprite": "sequence_rack",
+      "reason": "回程牌逐项入架，保留反向序列"
+    },
+    "function_return_types": {
+      "sourceSprite": "leather_pouch",
+      "targetSprite": "tool_cradle",
+      "reason": "结果工具套与宽承接座配合，类型由标签表达"
+    },
+    "function_argument_binding": {
+      "sourceSprite": "copper_connector",
+      "targetSprite": "connector_frame",
+      "reason": "单口参数接头配同接口架，参数绑定顺序不变"
+    },
+    "function_varargs": {
+      "sourceSprite": "flexible_hose",
+      "targetSprite": "manifold",
+      "reason": "扩展软管配多口座，不能替换单口刚性接头"
+    },
+    "function_kwargs": {
+      "sourceSprite": "brass_nameplate",
+      "targetSprite": "query_cabinet",
+      "reason": "命名牌进入具名工具柜，命名参数不改为位置参数"
+    },
+    "collection_function_contract": {
+      "sourceSprite": "bound_manual",
+      "targetSprite": "open_case",
+      "reason": "完整册与保护匣表达原件保护，副本条件不变"
+    },
+    "collection_edit_function": {
+      "sourceSprite": "loose_sheet",
+      "targetSprite": "document_stand",
+      "reason": "替换页芯与编辑架配对，保留逐步编辑"
+    },
+    "factorial_prime_functions": {
+      "sourceSprite": "brass_weight",
+      "targetSprite": "shallow_tray",
+      "reason": "检验砝码进入分类盘，数论条件仍按原标签"
+    },
+    "quadratic_function": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "共享旋钮测量底座，方程值域不变"
+    },
+    "statistics_functions": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "scale_base",
+      "reason": "统计测量轮配秤座，保留汇总测量语义"
+    },
+    "dataset_topn_functions": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "sequence_rack",
+      "reason": "排名清单夹按原顺序进入排名架"
+    },
+    "statistics_module": {
+      "sourceSprite": "interchangeable_tool",
+      "targetSprite": "tool_socket",
+      "reason": "统计工具头配通用柄部工具座，保留工具装入语义"
+    },
+    "math_module_tools": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "数学旋钮配普通测量盘，刻度文字由界面输出"
+    },
+    "string_character_pools": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "partition_bin",
+      "reason": "字符签分类盒保留字母池与数字池"
+    },
+    "random_range_contract": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "limit_face",
+      "reason": "随机边界旋钮配带限位盘，区别普通测量仪"
+    },
+    "shuffle_sample_contract": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "shallow_tray",
+      "reason": "抽样票签以两个独立盘表达尚未取过和已经取过"
+    },
+    "local_module_imports": {
+      "sourceSprite": "memory_box",
+      "targetSprite": "cargo_rack",
+      "reason": "模块工具盒放宽货架交接，避免把方匣硬配圆形接口"
+    },
+    "os_workspace_lab": {
+      "sourceSprite": "brass_key",
+      "targetSprite": "query_cabinet",
+      "reason": "目录钥匙配查询柜，实际路径仍由课程表达"
+    },
+    "sys_process_lab": {
+      "sourceSprite": "wearable_label",
+      "targetSprite": "document_stand",
+      "reason": "带皮带行囊牌放检查架，保留进程交接序列"
+    },
+    "random_generation_lab": {
+      "sourceSprite": "seed_core",
+      "targetSprite": "seed_socket",
+      "reason": "种子铜芯与专用生成器底座成对"
+    },
+    "combined_comprehension": {
+      "sourceSprite": "sieve_panel",
+      "targetSprite": "shallow_tray",
+      "reason": "筛选网板保留过滤轮廓，与浅盘配合"
+    },
+    "comprehension_record_shapes": {
+      "sourceSprite": "twin_hole_mold",
+      "targetSprite": "mold_frame",
+      "reason": "双孔记录模具与专用成形架配对"
+    },
+    "nested_unpack_powers": {
+      "sourceSprite": "stair_block",
+      "targetSprite": "stair_base",
+      "reason": "阶梯块和对应阶梯座成对，保留层级幂次"
+    },
+    "lambda_multiple_arguments": {
+      "sourceSprite": "pin_connector",
+      "targetSprite": "pin_socket",
+      "reason": "多针插头和多针座配对，保留多参数合并"
+    },
+    "function_objects": {
+      "sourceSprite": "through_coupler",
+      "targetSprite": "through_socket",
+      "reason": "可交换双端工具柄配透传座，保留可调用交接"
+    },
+    "closure_factories": {
+      "sourceSprite": "memory_box",
+      "targetSprite": "memory_slot",
+      "reason": "带记忆匣放专用封装槽，区别普通纸盒"
+    },
+    "decorator_manual_syntax": {
+      "sourceSprite": "open_paper_roll",
+      "targetSprite": "sequence_rack",
+      "reason": "展开纸带表达包装层，装配顺序仍由配置表达"
+    },
+    "decorator_order": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "sequence_rack",
+      "reason": "层次签与多层架共享，包装次序不变"
+    },
+    "decorator_forward_arguments": {
+      "sourceSprite": "through_coupler",
+      "targetSprite": "through_socket",
+      "reason": "透传接头配通孔承接座，保留参数通路"
+    },
+    "map_iterators": {
+      "sourceSprite": "wooden_stylus",
+      "targetSprite": "roller_frame",
+      "reason": "加工笔配滚轴工作架，保留加工流程"
+    },
+    "filter_predicates": {
+      "sourceSprite": "wooden_tag",
+      "targetSprite": "partition_bin",
+      "reason": "筛料木签分到双区盒，谓词结果由槽名表达"
+    },
+    "reduce_accumulator": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "scale_base",
+      "reason": "累加转轮配累计秤，不合并为普通观察盘"
+    },
+    "functional_pipeline": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "sequence_rack",
+      "reason": "工序清单按原流水线顺序交接"
+    },
+    "group_and_rank_records": {
+      "sourceSprite": "brass_nameplate",
+      "targetSprite": "sequence_rack",
+      "reason": "分组名牌放排名架，分组排名条件独立"
+    },
+    "repair_syntax_names": {
+      "sourceSprite": "repair_bracket",
+      "targetSprite": "link_bracket",
+      "reason": "缺口修复扣配开放连接托架，保留修复形态"
+    },
+    "repair_lookup_errors": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "open_case",
+      "reason": "索引诊断签放诊断盒，错误类型不合并"
+    },
+    "repair_value_errors": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "shallow_tray",
+      "reason": "值域诊断签进入分类盘，值域规则保留"
+    },
+    "repair_import_errors": {
+      "sourceSprite": "pin_connector",
+      "targetSprite": "pin_socket",
+      "reason": "模块连接头使用同族多针插头和插座"
+    },
+    "clock_components": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "clock_face",
+      "reason": "旋钮与无字时钟盘配对，时钟十二刻线保留"
+    },
+    "parse_schedule": {
+      "sourceSprite": "sealed_scroll",
+      "targetSprite": "document_stand",
+      "reason": "时刻表卷放阅读斜架，保留时间表载体"
+    },
+    "date_time_parts": {
+      "sourceSprite": "loose_sheet",
+      "targetSprite": "partition_bin",
+      "reason": "日历插页分到日期和时间两区，标签不可合并"
+    },
+    "duration_arithmetic": {
+      "sourceSprite": "brass_nameplate",
+      "targetSprite": "sequence_rack",
+      "reason": "跨日顺序牌放时间轨，保留跨日次序"
+    },
+    "exception_type_dispatch": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "query_cabinet",
+      "reason": "诊断夹板进入故障柜，各异常类别由槽位表达"
+    },
+    "exception_event_flow": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "sequence_rack",
+      "reason": "事件签按异常交接序列入架"
+    },
+    "starred_manifest": {
+      "sourceSprite": "bound_manual",
+      "targetSprite": "open_case",
+      "reason": "伸缩清单册与拆分盒配合，拆包内容由配置表达"
+    },
+    "keyword_dispatch": {
+      "sourceSprite": "wearable_label",
+      "targetSprite": "document_stand",
+      "reason": "腕式命名扣保留传递牌形态，配交接斜座"
+    },
+    "regex_signal_locations": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "定位针共用居中旋钮，定位范围仍按原值域"
+    },
+    "regex_pattern_boundaries": {
+      "sourceSprite": "binder_clip",
+      "targetSprite": "sequence_rack",
+      "reason": "边界夹扣配纸条架，保留夹住边界语义"
+    },
+    "regex_distance_report": {
+      "sourceSprite": "open_paper_roll",
+      "targetSprite": "shallow_tray",
+      "reason": "连续距离纸卷进入汇总盘，不替换封存卷"
+    },
+    "regex_cleanup_frequency": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "sequence_rack",
+      "reason": "清理频次清单放整理架，顺序保留"
+    },
+    "file_read_methods": {
+      "sourceSprite": "loose_sheet",
+      "targetSprite": "open_case",
+      "reason": "文件页签进入阅读盒，不改变读取方法顺序"
+    },
+    "file_modes_and_delete": {
+      "sourceSprite": "brass_key",
+      "targetSprite": "guarded_lockbox",
+      "reason": "文件模式钥匙配锁盒，保留访问与删除权限区别"
+    },
+    "json_persistence_lab": {
+      "sourceSprite": "persistence_chip",
+      "targetSprite": "persistence_dock",
+      "reason": "触点晶片与专用持久记录座配对"
+    },
+    "csv_schema_reader": {
+      "sourceSprite": "table_sheet",
+      "targetSprite": "document_stand",
+      "reason": "表格结构纸与阅读架配对，保留分列形态"
+    },
+    "excel_real_workbook": {
+      "sourceSprite": "workbook",
+      "targetSprite": "document_stand",
+      "reason": "活页工作簿使用宽面阅读斜架，保留多页结构"
+    },
+    "xml_tree_reader": {
+      "sourceSprite": "tree_marker",
+      "targetSprite": "tree_shelf",
+      "reason": "树形签配层级文档架，不能换普通纸签"
+    },
+    "text_file_statistics": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "shallow_tray",
+      "reason": "统计清单进入分类盘，计数分类仍独立"
+    },
+    "country_json_ranking": {
+      "sourceSprite": "bound_manual",
+      "targetSprite": "query_cabinet",
+      "reason": "数据册进入资料柜，保留完整文件载体"
+    },
+    "text_similarity_pipeline": {
+      "sourceSprite": "clear_record_clip",
+      "targetSprite": "double_clear_stand",
+      "reason": "两份透明夹在双页架上对照，保留双信比较"
+    },
+    "requests_real_text": {
+      "sourceSprite": "pin_connector",
+      "targetSprite": "pin_socket",
+      "reason": "通讯插头与同族插座成对，真实请求语义不变"
+    },
+    "requests_json_analysis": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "open_case",
+      "reason": "回应记录清单进入核对盒，合法分类由原槽名表达"
+    },
+    "webbrowser_open_request": {
+      "sourceSprite": "door_handle",
+      "targetSprite": "door_base",
+      "reason": "完整拉柄配安装座，保留打开窗口的动作"
+    },
+    "local_package_modules": {
+      "sourceSprite": "memory_box",
+      "targetSprite": "query_cabinet",
+      "reason": "工具模块盒交接到柜，保留包内模块次序"
+    },
+    "instance_defaults_isolation": {
+      "sourceSprite": "bound_manual",
+      "targetSprite": "partition_bin",
+      "reason": "独立账本放分区收纳盒，不能合并实例状态"
+    },
+    "inheritance_dispatch": {
+      "sourceSprite": "interchangeable_tool",
+      "targetSprite": "tool_socket",
+      "reason": "可交换工具头配同接口工具座，保留分派"
+    },
+    "statistics_class_report": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "document_stand",
+      "reason": "统计账册夹配阅读架，类报告内容由界面输出"
+    },
+    "person_account_ledger": {
+      "sourceSprite": "loose_sheet",
+      "targetSprite": "shallow_tray",
+      "reason": "收支凭条进入账本盘，收支类别保持独立"
+    },
+    "html_table_to_json": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "sequence_rack",
+      "reason": "表格拆取签按提取步骤入架，结构字段保留"
+    },
+    "venv_dependency_lifecycle": {
+      "sourceSprite": "brass_key",
+      "targetSprite": "lock_socket",
+      "reason": "隔离环境钥匙配独立锁座，不能用普通开口盒"
+    },
+    "numpy_array_types": {
+      "sourceSprite": "brass_nameplate",
+      "targetSprite": "open_case",
+      "reason": "阵列类型片进入类型盒，类型由标签表达"
+    },
+    "numpy_vector_operations": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "向量旋钮配普通测量底座，轴向值域保持配置"
+    },
+    "numpy_index_grids": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "索引指针共享测量机构，矩阵索引由读数与界面表格表达"
+    },
+    "numpy_reshape_copy": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "形状轮配测量盘，形状与副本条件仍独立"
+    },
+    "numpy_stack_repeat": {
+      "sourceSprite": "checker_stack",
+      "targetSprite": "stack_tray",
+      "reason": "堆叠棋盘块配方形堆叠座，保留层次"
+    },
+    "numpy_checkerboard": {
+      "sourceSprite": "checker_tile",
+      "targetSprite": "checker_grid",
+      "reason": "二乘二棋盘片配方格框，不改为普通托盘"
+    },
+    "numpy_sequences_complex": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "序列步长旋钮共享测量仪，复数和步长值域由配置表达"
+    },
+    "numpy_linear_algebra": {
+      "sourceSprite": "matrix_joint",
+      "targetSprite": "matrix_socket",
+      "reason": "多轴矩阵接头配受力底座，保留方向接口"
+    },
+    "numpy_axis_statistics": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "gauge_base",
+      "reason": "轴向旋钮共享居中测量底座，轴标签和汇总语义不变"
+    },
+    "numpy_missing_values": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "shallow_tray",
+      "reason": "缺测读数清单分类盘保留有效观测与保留缺测，不套用删除规则"
+    },
+    "numpy_uniform_random": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "sample_face",
+      "reason": "均匀采样旋钮配采样观测盘，分布参数由原值域表达"
+    },
+    "numpy_normal_samples": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "sample_face",
+      "reason": "正态采样共用观测盘，正态语义由课程和标签保持"
+    },
+    "matplotlib_histogram": {
+      "sourceSprite": "brass_pointer_dial",
+      "targetSprite": "sample_face",
+      "reason": "分箱轮配观测盘，图表数据仍由实际运行生成"
+    },
+    "matplotlib_relation_line": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "sequence_rack",
+      "reason": "关系观测签进入展示轨，不在图片预画数据"
+    },
+    "seaborn_normal_distribution": {
+      "sourceSprite": "wooden_stylus",
+      "targetSprite": "tool_cradle",
+      "reason": "保留绘图笔与宽口笔座，分布由真实图表表达"
+    },
+    "pandas_series_sources": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "open_case",
+      "reason": "序列标签进入索引盒，索引对照不变"
+    },
+    "pandas_dataframe_sources": {
+      "sourceSprite": "table_sheet",
+      "targetSprite": "sequence_rack",
+      "reason": "表格结构纸按列组装，保留二维形态"
+    },
+    "pandas_csv_exploration": {
+      "sourceSprite": "table_sheet",
+      "targetSprite": "document_stand",
+      "reason": "表格查验页配预览架，保留网格结构"
+    },
+    "pandas_aligned_columns": {
+      "sourceSprite": "binder_clip",
+      "targetSprite": "link_bracket",
+      "reason": "对齐夹扣配开放托架，索引对齐仍由真实数据表达"
+    },
+    "pandas_outlier_replacement": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "shallow_tray",
+      "reason": "异常签进入修订盘，替换规则保持原配置"
+    },
+    "pandas_title_report": {
+      "sourceSprite": "bound_manual",
+      "targetSprite": "document_stand",
+      "reason": "标题检索册进入报告架，报告步骤不变"
+    },
+    "flask_routes_templates": {
+      "sourceSprite": "brass_nameplate",
+      "targetSprite": "document_stand",
+      "reason": "路由牌放门牌斜座，路由名称由界面文字输出"
+    },
+    "flask_forms_layout": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "shallow_tray",
+      "reason": "表单夹板进入收件盘，各表单类别保留"
+    },
+    "flask_production_delivery": {
+      "sourceSprite": "brass_key",
+      "targetSprite": "lock_socket",
+      "reason": "服务钥匙配启动锁座，保留独立启动次序"
+    },
+    "mongo_connect_documents": {
+      "sourceSprite": "pin_connector",
+      "targetSprite": "pin_socket",
+      "reason": "数据库插头与同族多针座配对，持久连接语义不变"
+    },
+    "mongo_filter_update": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "query_cabinet",
+      "reason": "更新清单进入记录柜，更新范围标签独立"
+    },
+    "mongo_delete_scope": {
+      "sourceSprite": "key_lock",
+      "targetSprite": "guarded_lockbox",
+      "reason": "保护挂锁配受保护锁盒，保留删除范围边界"
+    },
+    "http_resource_contract": {
+      "sourceSprite": "brass_nameplate",
+      "targetSprite": "document_stand",
+      "reason": "资源地址牌配门牌座，保留资源地址标签"
+    },
+    "http_wire_headers": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "sequence_rack",
+      "reason": "报文顺序签入线路架，头部次序仍按原课"
+    },
+    "http_methods_lifecycle": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "shallow_tray",
+      "reason": "方法清单进入分类盘，请求方法类别不合并"
+    },
+    "rest_mongo_reads": {
+      "sourceSprite": "brass_key",
+      "targetSprite": "lock_socket",
+      "reason": "持久查询钥匙配重开锁座，保留服务重启语义"
+    },
+    "rest_validated_writes": {
+      "sourceSprite": "loose_sheet",
+      "targetSprite": "shallow_tray",
+      "reason": "校验凭条分类，允许写入与应当拒绝严格分开"
+    },
+    "rest_client_delivery": {
+      "sourceSprite": "hanging_paper_tag",
+      "targetSprite": "sequence_rack",
+      "reason": "客户端流程签按创建读取删除次序入架"
+    },
+    "capstone_manifest": {
+      "sourceSprite": "clipboard",
+      "targetSprite": "shallow_tray",
+      "reason": "交接清单进入分类盘，合法库存与待修正标签保留"
+    },
+    "capstone_failure_repair": {
+      "sourceSprite": "repair_bracket",
+      "targetSprite": "link_bracket",
+      "reason": "故障修复扣配开放托座，保留恢复故障动作"
+    },
+    "capstone_independent_delivery": {
+      "sourceSprite": "brass_key",
+      "targetSprite": "lock_socket",
+      "reason": "值守钥匙配独立锁座，保留独立交付次序"
+    }
+  }
+}

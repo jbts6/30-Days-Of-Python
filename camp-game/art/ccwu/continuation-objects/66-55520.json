@@ -1,0 +1,62 @@
+[
+  {
+    "id": "numpy_samples_missing",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/numpy_samples_missing.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "pandas_table_basics",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/pandas_table_basics.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_flask",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_flask.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_http",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_http.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_capstone",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_capstone.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  }
+]

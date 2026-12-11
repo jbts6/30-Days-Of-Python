@@ -1,0 +1,27 @@
+{
+  "job": "workshop-measuring",
+  "sourceSha256": "ae4912e2c52fdf51bb20dc0804be525bec7ed34b3c244569caf61a27749644aa",
+  "atlasSize": [
+    1254,
+    1254
+  ],
+  "sprites": {
+    "measuring": {
+      "image": "sprites/measuring.webp",
+      "rect": [
+        30,
+        187,
+        1196,
+        968
+      ]
+    }
+  },
+  "crops": {
+    "measuring": [
+      0,
+      0,
+      1254,
+      1254
+    ]
+  }
+}

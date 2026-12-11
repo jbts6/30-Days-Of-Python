@@ -1,0 +1,37 @@
+{
+  "crops": {
+    "sorted_gate": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "middle_window": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "halve_window": [
+      0,
+      512,
+      768,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "sorted_gate": {
+      "x": 240,
+      "y": 465
+    },
+    "middle_window": {
+      "x": 620,
+      "y": 385
+    },
+    "halve_window": {
+      "x": 1000,
+      "y": 465
+    }
+  },
+  "terrainReview": "底图仍保留最左的有序检查门，用独立门图前需去重。"
+}

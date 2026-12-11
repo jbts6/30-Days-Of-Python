@@ -12,7 +12,7 @@ test('实际轨迹只接受有界整数列表，不求值输出', () => {
 });
 
 test('目录包含未开放课程，前置未满足不能跳关', () => {
-  assert.equal(Object.keys(chapters).length, 25);
+  assert.equal(Object.keys(chapters).length, 26);
   const chapter = chapters.binary_search;
   const catalog = Object.fromEntries(chapter.ids.map((id, index) => [id, { prerequisites: index ? [chapter.ids[index - 1]] : ['halve_window', 'linear_cost'] }]));
   assert.equal(chapterTarget(chapter, { completed: [] }, catalog), undefined);

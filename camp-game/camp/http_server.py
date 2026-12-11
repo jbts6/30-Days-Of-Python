@@ -1,5 +1,7 @@
 """仅供本机个人游戏使用的 HTTP 服务与同源保护。"""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from functools import lru_cache
+import hashlib
 import json
 import logging
 from pathlib import Path
@@ -9,20 +11,46 @@ import sqlite3
 import threading
 from urllib.parse import urlsplit
 
+from .chapters import CHAPTERS
 from .errors import ConflictError, RequestError
 from .limits import REQUEST_BYTES
 from .routes import dispatch
+from .preview import ChapterPreviews
+from .scene_objects import SPECS as SCENE_OBJECTS
+from .shared_art import SPRITES, art_url, scene_urls
 
 LOGGER = logging.getLogger(__name__)
 WEB_ROOT = Path(__file__).resolve().parents[1] / "web"
+IMAGE_TYPES = {".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml"}
+
+
+@lru_cache(maxsize=96)
+def _asset_etag(path, modified, size):
+    """文件更新时重新计算内容标识，重复请求无需再次读取图集。"""
+    digest = hashlib.blake2s(path.read_bytes(), digest_size=16).hexdigest()
+    return f'"{digest}"'
+
+
 STATIC_TYPES = {
     "index.html": "text/html; charset=utf-8",
     **{name + ".js": "text/javascript; charset=utf-8" for name in [
         "app", "api", "map", "panel", "editor", "settings", "dom",
-        "navigation", "camera", "companion", "map-input", "error-explainer", "reference",
-        "chapters/registry", "chapters/controllers", "chapters/greenhouse", "chapters/maps",
+        "chapter-index", "editor/robot-step", "editor/robot-guide-view", "editor/result-view", "editor/workspace-layout",
+        "editor/run-feedback",
+        "shared/lesson-access", "shared/svg", "shared/experiment", "shared/save-order", "shared/errors",
+        "scenes/story-encounters", "scenes/props-catalog", "scenes/marker-layout",
+        "chapters/greenhouse-feedback", "chapters/homeward", "chapters/story-scenes", "chapters/scenario-controller",
+        *(f"chapters/scenes/{name}-scene" for name in
+          ("archive", "forest", "greenhouse", "services", "signal", "weather", "workshop")),
+        "project-workspace", "project-editor", "project-results",
+        "scene-furniture", "scene-objects/index", "scene-objects/view", "scene-objects/sprite-view", "scene-objects/gestures", "scene-objects/rules",
+        "learning-play/index", "learning-play/view", "learning-play/labs", "learning-play/scenes", "learning-play/progress",
+        "chapters/curriculum-registry", "chapters/curriculum-lab",
+        "navigation", "walk-floor", "walk-overlay", "camera", "companion", "map-input", "error-explainer", "reference", "scene-props", "scene-silhouettes", "wardrobe", "material-board", "object-drop",
+        "chapters/registry", "chapters/controllers", "chapters/greenhouse", "chapters/maps", "chapters/camp-map",
         "chapters/waterway", "chapters/waterway-replay",
         "chapters/supply", "chapters/supply-data", "chapters/supply-scene", "chapters/supply-map",
+        "chapters/supply-display", "chapters/supply-shelves", "chapters/supply-notice", "chapters/supply-packing",
         "chapters/scenario-lab", "chapters/workshop", "chapters/workshop-map",
         "chapters/archive", "chapters/archive-map",
         "chapters/forest", "chapters/forest-map", "chapters/battle-replay",
@@ -45,12 +73,27 @@ STATIC_TYPES = {
         "chapters/insertion-sort", "chapters/insertion-sort-map",
         "chapters/binary-window", "chapters/binary-window-map",
         "chapters/binary-search", "chapters/binary-search-map",
+        "chapters/batch-work", "chapters/batch-work-map",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
-        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "algorithms",
+        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "algorithms", "project", "scene-objects", "shared-furniture", "learning-play",
+        "workspace",
     ]},
+    **{f"chapters/continuation/{name}.js": "text/javascript; charset=utf-8" for name in (
+        "index", "art", "shared-scenes",
+        *(f"stories-{start}-{start + 4}" for start in range(26, 76, 5)),
+    )},
+    **{url.lstrip('/'): IMAGE_TYPES[Path(url).suffix] for url in (
+        *(art_url(spec[field]) for spec in SCENE_OBJECTS.values() for field in ("sourceArt", "targetArt")),
+        *(sprite['url'] for sprite in SPRITES.values()), *scene_urls(),
+    )},
+    "assets/shared/room-workshop.webp": "image/webp",
     # Generated raster scene assets.
+    **{f"assets/{chapter}-{layer}.webp": "image/webp"
+       for chapter in ("camp", "greenhouse", "waterway", "supply", "workshop", "archive") for layer in ("terrain", "props")},
     "assets/supply-art.webp": "image/webp",
+    "assets/supply-live-art.webp": "image/webp",
+    **{"assets/supply-" + name + ".webp": "image/webp" for name in ["water", "food", "bandage"]},
     "assets/workshop-art.webp": "image/webp",
     "assets/archive-art.webp": "image/webp",
     "assets/forest-art.webp": "image/webp",
@@ -75,6 +118,12 @@ STATIC_TYPES = {
     "assets/camp-art.webp": "image/webp",
     "assets/greenhouse-art.webp": "image/webp",
     "assets/waterway-art.webp": "image/webp",
+    **{f"assets/wardrobe/{coat}.webp": "image/webp"
+       for coat in ("rust", "clean", "polished", "rain", "courier")},
+    **{f"assets/objects/{item}.webp": "image/webp" for item in (
+        "battery", "battery-bay", "antenna", "sensor", "lamp-bay",
+        "radio-jack", "sensor-mount", "parcel",
+    )},
     # End generated raster scene assets.
     "assets/camp.svg": "image/svg+xml",
     "assets/greenhouse.svg": "image/svg+xml",
@@ -121,10 +170,16 @@ class LocalServer(ThreadingHTTPServer):
         if address[0] != "127.0.0.1":
             raise ValueError("营地服务只允许监听 127.0.0.1。")
         self.service = service
+        self.test_chapters = ChapterPreviews(service.runner)
         self.token = secrets.token_urlsafe(32)
         self.slots = threading.BoundedSemaphore(16)
         super().__init__(address, Handler)
         self.origin = f"http://127.0.0.1:{self.server_port}"
+
+    def server_close(self):
+        """停止监听，并清理测试模式中的运行和进度。"""
+        super().server_close()
+        self.test_chapters.shutdown()
 
     def process_request(self, request, client_address):
         if not self.slots.acquire(blocking=False):
@@ -168,19 +223,26 @@ class Handler(BaseHTTPRequestHandler):
         self._json(403, {"ok": False, "error": {"code": "forbidden", "message": "不接受跨来源请求。"}})
 
     def _handle(self, method):
+        service = self.server.service
         try:
             self._check_source(method)
             path = urlsplit(self.path).path
             if method == "GET" and not path.startswith("/api/"):
                 self._static(path)
                 return
+            test_chapter = self.headers.get("X-Camp-Test-Chapter")
+            if test_chapter is not None:
+                if path.startswith("/api/save/"):
+                    raise RequestError(403, "test_save_disabled", "测试模式不能导入或导出正式存档。")
+                service = self.server.test_chapters.select(test_chapter)
             body = self._read_json() if method in ("POST", "PUT") else None
-            status, data = dispatch(self.server, method, path, body)
+            compact = self.headers.get("X-Camp-View") == "compact"
+            status, data = dispatch(self.server, method, path, body, service=service, compact=compact)
             self._json(status, {"ok": True, "data": data})
         except RequestError as error:
             self._error(error.status, error.code, str(error))
         except ConflictError as error:
-            self._error(409, "conflict", str(error), self.server.service.store.load())
+            self._error(409, "conflict", str(error), service.store.load())
         except (ValueError, UnicodeError, RecursionError) as error:
             self._error(422, "invalid_input", str(error) if isinstance(error, ValueError) else "请求格式不正确。")
         except KeyError as error:
@@ -236,7 +298,14 @@ class Handler(BaseHTTPRequestHandler):
         name = "index.html" if path == "/" else path.removeprefix("/")
         if name not in STATIC_TYPES or not (WEB_ROOT / name).is_file():
             raise RequestError(404, "not_found", "没有找到这个页面或文件。")
-        self._reply(200, (WEB_ROOT / name).read_bytes(), STATIC_TYPES[name])
+        file = WEB_ROOT / name
+        if name.startswith("assets/"):
+            info = file.stat()
+            etag = _asset_etag(file, info.st_mtime_ns, info.st_size)
+            if self.headers.get("If-None-Match") == etag:
+                return self._reply(304, b"", STATIC_TYPES[name], etag=etag)
+            return self._reply(200, file.read_bytes(), STATIC_TYPES[name], etag=etag)
+        self._reply(200, file.read_bytes(), STATIC_TYPES[name])
 
     def _json(self, status, value):
         self._reply(status, json.dumps(value, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
@@ -247,11 +316,14 @@ class Handler(BaseHTTPRequestHandler):
             error["save"] = save
         self._json(status, {"ok": False, "error": error})
 
-    def _reply(self, status, body, content_type):
+    def _reply(self, status, body, content_type, *, etag=None):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
+        if status != 304:
+            self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "private, no-cache" if etag else "no-store")
+        if etag:
+            self.send_header("ETag", etag)
         self.send_header("Content-Security-Policy", CSP)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")

@@ -1,0 +1,95 @@
+{
+  "source": "CCWu",
+  "model": "gpt-image-2.6",
+  "prompt": "prompts/wardrobe-outfits.txt",
+  "reference": "references/xiaodeng.png",
+  "atlas": "atlases/wardrobe-outfits.webp",
+  "portraitSize": [
+    152,
+    200
+  ],
+  "sourceSha256": "3765db8f63a69187b3280ac18709a8bd153c52fc076221f0cfb608838f0005ff",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "rust": {
+      "image": "../../web/assets/wardrobe/rust.webp",
+      "rect": [
+        138,
+        14,
+        291,
+        454
+      ]
+    },
+    "clean": {
+      "image": "../../web/assets/wardrobe/clean.webp",
+      "rect": [
+        623,
+        14,
+        293,
+        455
+      ]
+    },
+    "polished": {
+      "image": "../../web/assets/wardrobe/polished.webp",
+      "rect": [
+        1112,
+        14,
+        295,
+        455
+      ]
+    },
+    "rain": {
+      "image": "../../web/assets/wardrobe/rain.webp",
+      "rect": [
+        126,
+        516,
+        314,
+        464
+      ]
+    },
+    "courier": {
+      "image": "../../web/assets/wardrobe/courier.webp",
+      "rect": [
+        629,
+        517,
+        292,
+        468
+      ]
+    }
+  },
+  "crops": {
+    "rust": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "clean": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "polished": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "rain": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "courier": [
+      512,
+      512,
+      1024,
+      1024
+    ]
+  }
+}

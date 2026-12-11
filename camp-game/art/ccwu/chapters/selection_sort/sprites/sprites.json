@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "7569e4b79ec5c7010d590c3e9341ea5b326f538edadd5ddf29b3b6e454f5d8ad",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "minimum_position": {
+      "image": "minimum_position.webp",
+      "rect": [
+        204,
+        45,
+        334,
+        420
+      ]
+    },
+    "selection_place": {
+      "image": "selection_place.webp",
+      "rect": [
+        774,
+        102,
+        681,
+        343
+      ]
+    },
+    "selection_rounds": {
+      "image": "selection_rounds.webp",
+      "rect": [
+        61,
+        516,
+        790,
+        455
+      ]
+    }
+  }
+}

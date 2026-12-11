@@ -1,0 +1,47 @@
+{
+  "crops": {
+    "temperature_mean": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "temperature_span": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "rain_table": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "water_plan": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "temperature_mean": {
+      "x": 250,
+      "y": 605
+    },
+    "temperature_span": {
+      "x": 470,
+      "y": 370
+    },
+    "rain_table": {
+      "x": 730,
+      "y": 570
+    },
+    "water_plan": {
+      "x": 980,
+      "y": 410
+    }
+  },
+  "terrainReview": "底图已去掉温度记录台，其他任务设施仍在。"
+}

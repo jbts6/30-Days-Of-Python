@@ -96,9 +96,9 @@ class RecoveryService:
     def recovery_mode(self):
         return self.delegate is None
 
-    def bootstrap(self):
+    def bootstrap(self, *, compact=False):
         if self.delegate:
-            return self.delegate.bootstrap()
+            return self.delegate.bootstrap(compact=compact)
         return {"recovery": {"message": self.store.message, "backups": self.store.backups()}}
 
     def export_raw(self):

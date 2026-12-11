@@ -1,0 +1,873 @@
+[
+  {
+    "id": "tuple_operations",
+    "number": 36,
+    "title": "不能改的旧路线",
+    "lessons": [
+      {
+        "lesson": "tuple_methods",
+        "chapter": "tuple_operations",
+        "number": 36,
+        "name": "封存路线卷",
+        "receiver": "固定路线匣",
+        "mode": "fit",
+        "purpose": "查询固定路线的次数与位置，再建立改版；不靠强改元组来覆盖历史。",
+        "slots": [
+          "固定路线匣"
+        ],
+        "items": [
+          {
+            "label": "封存路线卷",
+            "slot": 0,
+            "id": "scene_tuple_methods_0"
+          }
+        ],
+        "instruction": "把封存路线卷拖到固定路线匣的承接位置。",
+        "success": "封存路线卷已装入固定路线匣。",
+        "sourceSprite": "sealed_scroll",
+        "targetSprite": "open_case"
+      },
+      {
+        "lesson": "tuple_unpack_delete",
+        "chapter": "tuple_operations",
+        "number": 36,
+        "name": "路线段签",
+        "receiver": "路线拆封架",
+        "mode": "sequence",
+        "purpose": "旅人需要按组携带路线；解包出正确部分，并明确删除名字不会变成编辑元组内容。",
+        "slots": [
+          "路线拆封架"
+        ],
+        "items": [
+          {
+            "label": "起点段",
+            "slot": 0,
+            "id": "scene_tuple_unpack_delete_0"
+          },
+          {
+            "label": "中途段",
+            "slot": 0,
+            "id": "scene_tuple_unpack_delete_1"
+          },
+          {
+            "label": "终点段",
+            "slot": 0,
+            "id": "scene_tuple_unpack_delete_2"
+          }
+        ],
+        "instruction": "依次放入：起点段 → 中途段 → 终点段。",
+        "success": "路线拆封架已按顺序准备好。",
+        "sourceSprite": "standing_sign",
+        "targetSprite": "sequence_rack"
+      }
+    ]
+  },
+  {
+    "id": "set_method_operations",
+    "number": 37,
+    "title": "两支队伍的背包",
+    "lessons": [
+      {
+        "lesson": "set_lifecycle",
+        "chapter": "set_method_operations",
+        "number": 37,
+        "name": "队伍补给签",
+        "receiver": "背包整理盘",
+        "mode": "sort",
+        "purpose": "背包要取出和清理种类；验证集合方法对现有值与空集合的实际行为。",
+        "slots": [
+          "装入背包",
+          "剔除重复"
+        ],
+        "items": [
+          {
+            "label": "绳索",
+            "slot": 0,
+            "id": "scene_set_lifecycle_0"
+          },
+          {
+            "label": "绳索重复件",
+            "slot": 1,
+            "id": "scene_set_lifecycle_1"
+          },
+          {
+            "label": "灯油",
+            "slot": 0,
+            "id": "scene_set_lifecycle_2"
+          }
+        ],
+        "instruction": "把每件队伍补给签拖入对应的收纳位，留意物件上的说明。",
+        "success": "队伍补给签已按用途归位。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "set_union_intersection",
+        "chapter": "set_method_operations",
+        "number": 37,
+        "name": "交会路线扣",
+        "receiver": "双背包联接架",
+        "mode": "fit",
+        "purpose": "两队要分清总共有哪些与共同有哪些；用并集和交集形成可核对的种类清单。",
+        "slots": [
+          "双背包联接架"
+        ],
+        "items": [
+          {
+            "label": "交会路线扣",
+            "slot": 0,
+            "id": "scene_set_union_intersection_0"
+          }
+        ],
+        "instruction": "把交会路线扣拖到双背包联接架的承接位置。",
+        "success": "交会路线扣已装入双背包联接架。",
+        "sourceSprite": "snap_hook",
+        "targetSprite": "link_bracket"
+      },
+      {
+        "lesson": "set_relations_differences",
+        "chapter": "set_method_operations",
+        "number": 37,
+        "name": "归属木签",
+        "receiver": "差异核对盒",
+        "mode": "sort",
+        "purpose": "检查包含关系和各自缺口，让补给只补真正缺的种类。",
+        "slots": [
+          "两队共有",
+          "仅一队有"
+        ],
+        "items": [
+          {
+            "label": "两队的水壶",
+            "slot": 0,
+            "id": "scene_set_relations_differences_0"
+          },
+          {
+            "label": "甲队罗盘",
+            "slot": 1,
+            "id": "scene_set_relations_differences_1"
+          },
+          {
+            "label": "乙队雨布",
+            "slot": 1,
+            "id": "scene_set_relations_differences_2"
+          }
+        ],
+        "instruction": "把每件归属木签拖入对应的收纳位，留意物件上的说明。",
+        "success": "归属木签已按用途归位。",
+        "sourceSprite": "standing_sign",
+        "targetSprite": "partition_bin"
+      },
+      {
+        "lesson": "unique_word_kinds",
+        "chapter": "set_method_operations",
+        "number": 37,
+        "name": "词语木签",
+        "receiver": "去重词匣",
+        "mode": "sort",
+        "purpose": "路册要统计不同词的种类，而非总出现次数，为索引准备去重结果。",
+        "slots": [
+          "新词",
+          "重复词"
+        ],
+        "items": [
+          {
+            "label": "首次营地",
+            "slot": 0,
+            "id": "scene_unique_word_kinds_0"
+          },
+          {
+            "label": "再次营地",
+            "slot": 1,
+            "id": "scene_unique_word_kinds_1"
+          },
+          {
+            "label": "首次溪谷",
+            "slot": 0,
+            "id": "scene_unique_word_kinds_2"
+          }
+        ],
+        "instruction": "把每件词语木签拖入对应的收纳位，留意物件上的说明。",
+        "success": "词语木签已按用途归位。",
+        "sourceSprite": "standing_sign",
+        "targetSprite": "partition_bin"
+      }
+    ]
+  },
+  {
+    "id": "dictionary_mutation",
+    "number": 38,
+    "title": "借出去的指南针",
+    "lessons": [
+      {
+        "lesson": "dictionary_record",
+        "chapter": "dictionary_mutation",
+        "number": 38,
+        "name": "指南针登记牌",
+        "receiver": "借用登记座",
+        "mode": "fit",
+        "purpose": "器具和借用者各有字段；建立真实嵌套字典，留下可查询的借还结构。",
+        "slots": [
+          "借用登记座"
+        ],
+        "items": [
+          {
+            "label": "指南针登记牌",
+            "slot": 0,
+            "id": "scene_dictionary_record_0"
+          }
+        ],
+        "instruction": "把指南针登记牌拖到借用登记座的承接位置。",
+        "success": "指南针登记牌已装入借用登记座。",
+        "sourceSprite": "compass_record_card",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "dictionary_get_membership",
+        "chapter": "dictionary_mutation",
+        "number": 38,
+        "name": "查询钥匙",
+        "receiver": "借用查询柜",
+        "mode": "fit",
+        "purpose": "缺少记录时仍要安全回答；区分成员检查、直接索引与带默认值查询。",
+        "slots": [
+          "借用查询柜"
+        ],
+        "items": [
+          {
+            "label": "查询钥匙",
+            "slot": 0,
+            "id": "scene_dictionary_get_membership_0"
+          }
+        ],
+        "instruction": "把查询钥匙拖到借用查询柜的承接位置。",
+        "success": "查询钥匙已装入借用查询柜。",
+        "sourceSprite": "brass_key",
+        "targetSprite": "query_cabinet"
+      },
+      {
+        "lesson": "dictionary_pop_del",
+        "chapter": "dictionary_mutation",
+        "number": 38,
+        "name": "借还凭条",
+        "receiver": "归还分类盘",
+        "mode": "sort",
+        "purpose": "归还只移除指定键；分别检查pop与del的结果和缺键行为。",
+        "slots": [
+          "保留借条",
+          "注销借条"
+        ],
+        "items": [
+          {
+            "label": "尚未归还",
+            "slot": 0,
+            "id": "scene_dictionary_pop_del_0"
+          },
+          {
+            "label": "已归还",
+            "slot": 1,
+            "id": "scene_dictionary_pop_del_1"
+          },
+          {
+            "label": "未到期",
+            "slot": 0,
+            "id": "scene_dictionary_pop_del_2"
+          }
+        ],
+        "instruction": "把每件借还凭条拖入对应的收纳位，留意物件上的说明。",
+        "success": "借还凭条已按用途归位。",
+        "sourceSprite": "loose_sheet",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "dictionary_popitem_clear",
+        "chapter": "dictionary_mutation",
+        "number": 38,
+        "name": "清点封签",
+        "receiver": "借用收尾盒",
+        "mode": "sequence",
+        "purpose": "清理末次登记与清空整表适用情形不同；核对popitem与clear，也区分删除名字。",
+        "slots": [
+          "借用收尾盒"
+        ],
+        "items": [
+          {
+            "label": "取出最后一条",
+            "slot": 0,
+            "id": "scene_dictionary_popitem_clear_0"
+          },
+          {
+            "label": "核对余项",
+            "slot": 0,
+            "id": "scene_dictionary_popitem_clear_1"
+          },
+          {
+            "label": "清空旧记录",
+            "slot": 0,
+            "id": "scene_dictionary_popitem_clear_2"
+          }
+        ],
+        "instruction": "依次放入：取出最后一条 → 核对余项 → 清空旧记录。",
+        "success": "借用收尾盒已按顺序准备好。",
+        "sourceSprite": "wax_seal",
+        "targetSprite": "sealed_lid_box"
+      }
+    ]
+  },
+  {
+    "id": "dictionary_views_copy",
+    "number": 39,
+    "title": "留住昨天的一页",
+    "lessons": [
+      {
+        "lesson": "dictionary_views",
+        "chapter": "dictionary_views_copy",
+        "number": 39,
+        "name": "透明记录夹",
+        "receiver": "实时页架",
+        "mode": "fit",
+        "purpose": "档案员需要当前视图也需要当时快照；比较keys、values、items与列表化后的变化。",
+        "slots": [
+          "实时页架"
+        ],
+        "items": [
+          {
+            "label": "透明记录夹",
+            "slot": 0,
+            "id": "scene_dictionary_views_0"
+          }
+        ],
+        "instruction": "把透明记录夹拖到实时页架的承接位置。",
+        "success": "透明记录夹已装入实时页架。",
+        "sourceSprite": "clear_record_clip",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "dictionary_shallow_copy",
+        "chapter": "dictionary_views_copy",
+        "number": 39,
+        "name": "副本纸签",
+        "receiver": "双页对照架",
+        "mode": "sort",
+        "purpose": "浅副本只分开外层；通过嵌套记录的真实修改，识别哪些内容仍由两份共享。",
+        "slots": [
+          "独立外页",
+          "共享内页"
+        ],
+        "items": [
+          {
+            "label": "复制封面",
+            "slot": 0,
+            "id": "scene_dictionary_shallow_copy_0"
+          },
+          {
+            "label": "内层记录",
+            "slot": 1,
+            "id": "scene_dictionary_shallow_copy_1"
+          },
+          {
+            "label": "副本页码",
+            "slot": 0,
+            "id": "scene_dictionary_shallow_copy_2"
+          }
+        ],
+        "instruction": "把每件副本纸签拖入对应的收纳位，留意物件上的说明。",
+        "success": "副本纸签已按用途归位。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "double_clear_stand"
+      }
+    ]
+  },
+  {
+    "id": "guarded_records",
+    "number": 40,
+    "title": "只改允许的一格",
+    "lessons": [
+      {
+        "lesson": "guarded_collection_update",
+        "chapter": "guarded_records",
+        "number": 40,
+        "name": "带锁授权钥匙",
+        "receiver": "单格修改锁盒",
+        "mode": "sort",
+        "purpose": "登记资料只有满足类型与内容条件才允许变更；失败时保持原记录，避免留下半成品。",
+        "slots": [
+          "允许修改",
+          "保持原样"
+        ],
+        "items": [
+          {
+            "label": "获准记录",
+            "slot": 0,
+            "id": "scene_guarded_collection_update_0"
+          },
+          {
+            "label": "其他人的记录",
+            "slot": 1,
+            "id": "scene_guarded_collection_update_1"
+          },
+          {
+            "label": "无授权记录",
+            "slot": 1,
+            "id": "scene_guarded_collection_update_2"
+          }
+        ],
+        "instruction": "把每件带锁授权钥匙拖入对应的收纳位，留意物件上的说明。",
+        "success": "带锁授权钥匙已按用途归位。",
+        "sourceSprite": "brass_key",
+        "targetSprite": "guarded_lockbox"
+      }
+    ]
+  },
+  {
+    "id": "loop_boundaries",
+    "number": 41,
+    "title": "走到真正的尽头",
+    "lessons": [
+      {
+        "lesson": "while_control_else",
+        "chapter": "loop_boundaries",
+        "number": 41,
+        "name": "巡检终点旗",
+        "receiver": "循环终点插座",
+        "mode": "fit",
+        "purpose": "试走的自然结束与break退出含义不同；执行while与else并记录真实走向。",
+        "slots": [
+          "循环终点插座"
+        ],
+        "items": [
+          {
+            "label": "巡检终点旗",
+            "slot": 0,
+            "id": "scene_while_control_else_0"
+          }
+        ],
+        "instruction": "把巡检终点旗拖到循环终点插座的承接位置。",
+        "success": "巡检终点旗已装入循环终点插座。",
+        "sourceSprite": "terminal_flag",
+        "targetSprite": "flag_socket"
+      },
+      {
+        "lesson": "for_iterable_shapes",
+        "chapter": "loop_boundaries",
+        "number": 41,
+        "name": "路面形状签",
+        "receiver": "可行走路线架",
+        "mode": "sort",
+        "purpose": "不同容器遍历时交出的内容不同；明确拿到的是元素、键还是成对信息。",
+        "slots": [
+          "可逐项行走",
+          "单个数值"
+        ],
+        "items": [
+          {
+            "label": "名单",
+            "slot": 0,
+            "id": "scene_for_iterable_shapes_0"
+          },
+          {
+            "label": "计数3",
+            "slot": 1,
+            "id": "scene_for_iterable_shapes_1"
+          },
+          {
+            "label": "站名字符串",
+            "slot": 0,
+            "id": "scene_for_iterable_shapes_2"
+          }
+        ],
+        "instruction": "把每件路面形状签拖入对应的收纳位，留意物件上的说明。",
+        "success": "路面形状签已按用途归位。",
+        "sourceSprite": "standing_sign",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "range_directions",
+        "chapter": "loop_boundaries",
+        "number": 41,
+        "name": "方向拨轮",
+        "receiver": "步进方向仪",
+        "mode": "dial",
+        "purpose": "木桩路线可能正向或反向；用合适起止与步长构造范围，检查端点是否包含。",
+        "slots": [
+          "步进方向仪"
+        ],
+        "items": [
+          {
+            "label": "方向拨轮",
+            "slot": 0,
+            "id": "scene_range_directions_0"
+          }
+        ],
+        "dial": {
+          "label": "前进步长",
+          "goal": 2,
+          "unit": "格",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将前进步长调到 2 格，再按“确认刻度”。",
+        "success": "步进方向仪的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      },
+      {
+        "lesson": "loop_filter_reverse",
+        "chapter": "loop_boundaries",
+        "number": 41,
+        "name": "回程站点签",
+        "receiver": "返程排列架",
+        "mode": "sequence",
+        "purpose": "从原路线筛选并建立反向新序列，让试走原件仍可回看。",
+        "slots": [
+          "返程排列架"
+        ],
+        "items": [
+          {
+            "label": "末站",
+            "slot": 0,
+            "id": "scene_loop_filter_reverse_0"
+          },
+          {
+            "label": "中站",
+            "slot": 0,
+            "id": "scene_loop_filter_reverse_1"
+          },
+          {
+            "label": "起站",
+            "slot": 0,
+            "id": "scene_loop_filter_reverse_2"
+          }
+        ],
+        "instruction": "依次放入：末站 → 中站 → 起站。",
+        "success": "返程排列架已按顺序准备好。",
+        "sourceSprite": "standing_sign",
+        "targetSprite": "sequence_rack"
+      }
+    ]
+  },
+  {
+    "id": "function_contracts",
+    "number": 42,
+    "title": "给每个人合手的工具",
+    "lessons": [
+      {
+        "lesson": "function_return_types",
+        "chapter": "function_contracts",
+        "number": 42,
+        "name": "工具出口套",
+        "receiver": "结果承接座",
+        "mode": "fit",
+        "purpose": "借用者要知道函数会返回什么；分别生成并接收不同形状返回值。",
+        "slots": [
+          "结果承接座"
+        ],
+        "items": [
+          {
+            "label": "工具出口套",
+            "slot": 0,
+            "id": "scene_function_return_types_0"
+          }
+        ],
+        "instruction": "把工具出口套拖到结果承接座的承接位置。",
+        "success": "工具出口套已装入结果承接座。",
+        "sourceSprite": "leather_pouch",
+        "targetSprite": "tool_cradle"
+      },
+      {
+        "lesson": "function_argument_binding",
+        "chapter": "function_contracts",
+        "number": 42,
+        "name": "参数接头",
+        "receiver": "合手工具架",
+        "mode": "sequence",
+        "purpose": "不同握柄用命名参数与默认值配置；验证位置绑定与关键字绑定的真实规则。",
+        "slots": [
+          "合手工具架"
+        ],
+        "items": [
+          {
+            "label": "定位参数",
+            "slot": 0,
+            "id": "scene_function_argument_binding_0"
+          },
+          {
+            "label": "命名参数",
+            "slot": 0,
+            "id": "scene_function_argument_binding_1"
+          },
+          {
+            "label": "核对绑定",
+            "slot": 0,
+            "id": "scene_function_argument_binding_2"
+          }
+        ],
+        "instruction": "依次放入：定位参数 → 命名参数 → 核对绑定。",
+        "success": "合手工具架已按顺序准备好。",
+        "sourceSprite": "copper_connector",
+        "targetSprite": "connector_frame"
+      },
+      {
+        "lesson": "function_varargs",
+        "chapter": "function_contracts",
+        "number": 42,
+        "name": "扩展软管",
+        "receiver": "多口工具座",
+        "mode": "fit",
+        "purpose": "一位伙伴会带来数个无名配件；用可变位置参数收集，不能只接固定数量。",
+        "slots": [
+          "多口工具座"
+        ],
+        "items": [
+          {
+            "label": "扩展软管",
+            "slot": 0,
+            "id": "scene_function_varargs_0"
+          }
+        ],
+        "instruction": "把扩展软管拖到多口工具座的承接位置。",
+        "success": "扩展软管已装入多口工具座。",
+        "sourceSprite": "flexible_hose",
+        "targetSprite": "manifold"
+      },
+      {
+        "lesson": "function_kwargs",
+        "chapter": "function_contracts",
+        "number": 42,
+        "name": "命名标签扣",
+        "receiver": "命名工具柜",
+        "mode": "fit",
+        "purpose": "具名配件需要保留对应关系；用可变关键字参数接收并检查键值。",
+        "slots": [
+          "命名工具柜"
+        ],
+        "items": [
+          {
+            "label": "命名标签扣",
+            "slot": 0,
+            "id": "scene_function_kwargs_0"
+          }
+        ],
+        "instruction": "把命名标签扣拖到命名工具柜的承接位置。",
+        "success": "命名标签扣已装入命名工具柜。",
+        "sourceSprite": "brass_nameplate",
+        "targetSprite": "query_cabinet"
+      }
+    ]
+  },
+  {
+    "id": "collection_function_design",
+    "number": 43,
+    "title": "借清单时不改原件",
+    "lessons": [
+      {
+        "lesson": "collection_function_contract",
+        "chapter": "collection_function_design",
+        "number": 43,
+        "name": "借阅副本夹",
+        "receiver": "原件保护匣",
+        "mode": "sort",
+        "purpose": "列表工具先守住输入契约与空列表边界，防止收到别的类型时误改资料。",
+        "slots": [
+          "可修改副本",
+          "保留原件"
+        ],
+        "items": [
+          {
+            "label": "工作副本",
+            "slot": 0,
+            "id": "scene_collection_function_contract_0"
+          },
+          {
+            "label": "借来的原件",
+            "slot": 1,
+            "id": "scene_collection_function_contract_1"
+          },
+          {
+            "label": "原件封条",
+            "slot": 1,
+            "id": "scene_collection_function_contract_2"
+          }
+        ],
+        "instruction": "把每件借阅副本夹拖入对应的收纳位，留意物件上的说明。",
+        "success": "借阅副本夹已按用途归位。",
+        "sourceSprite": "bound_manual",
+        "targetSprite": "open_case"
+      },
+      {
+        "lesson": "collection_edit_function",
+        "chapter": "collection_function_design",
+        "number": 43,
+        "name": "替换页芯",
+        "receiver": "清单编辑架",
+        "mode": "sequence",
+        "purpose": "增删函数返回新列表并保留原件，支持伙伴自行比较和决定是否采纳。",
+        "slots": [
+          "清单编辑架"
+        ],
+        "items": [
+          {
+            "label": "复制清单",
+            "slot": 0,
+            "id": "scene_collection_edit_function_0"
+          },
+          {
+            "label": "编辑副本",
+            "slot": 0,
+            "id": "scene_collection_edit_function_1"
+          },
+          {
+            "label": "交还结果",
+            "slot": 0,
+            "id": "scene_collection_edit_function_2"
+          }
+        ],
+        "instruction": "依次放入：复制清单 → 编辑副本 → 交还结果。",
+        "success": "清单编辑架已按顺序准备好。",
+        "sourceSprite": "loose_sheet",
+        "targetSprite": "document_stand"
+      }
+    ]
+  },
+  {
+    "id": "numerical_function_design",
+    "number": 44,
+    "title": "山坡上的三道量题",
+    "lessons": [
+      {
+        "lesson": "factorial_prime_functions",
+        "chapter": "numerical_function_design",
+        "number": 44,
+        "name": "数值检验砝码",
+        "receiver": "数论检验盒",
+        "mode": "sort",
+        "purpose": "气象员需要可复用整数工具；实现阶乘与质数判断，明确零、一及非法范围。",
+        "slots": [
+          "合法输入",
+          "待调整"
+        ],
+        "items": [
+          {
+            "label": "正整数5",
+            "slot": 0,
+            "id": "scene_factorial_prime_functions_0"
+          },
+          {
+            "label": "负数",
+            "slot": 1,
+            "id": "scene_factorial_prime_functions_1"
+          },
+          {
+            "label": "整数0",
+            "slot": 0,
+            "id": "scene_factorial_prime_functions_2"
+          }
+        ],
+        "instruction": "把每件数值检验砝码拖入对应的收纳位，留意物件上的说明。",
+        "success": "数值检验砝码已按用途归位。",
+        "sourceSprite": "brass_weight",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "quadratic_function",
+        "chapter": "numerical_function_design",
+        "number": 44,
+        "name": "曲线测量旋钮",
+        "receiver": "方程量题仪",
+        "mode": "dial",
+        "purpose": "坡弧计算需区分二次方程的实根情况，按输入与判别式返回正确结果形状。",
+        "slots": [
+          "方程量题仪"
+        ],
+        "items": [
+          {
+            "label": "曲线测量旋钮",
+            "slot": 0,
+            "id": "scene_quadratic_function_0"
+          }
+        ],
+        "dial": {
+          "label": "系数基准",
+          "goal": 2,
+          "unit": "刻度",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将系数基准调到 2 刻度，再按“确认刻度”。",
+        "success": "方程量题仪的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      },
+      {
+        "lesson": "statistics_functions",
+        "chapter": "numerical_function_design",
+        "number": 44,
+        "name": "统计测量轮",
+        "receiver": "统计量题秤",
+        "mode": "dial",
+        "purpose": "多项统计服务同一批观测；逐项实现并明确口径，不用一个均值冒充完整报告。",
+        "slots": [
+          "统计量题秤"
+        ],
+        "items": [
+          {
+            "label": "统计测量轮",
+            "slot": 0,
+            "id": "scene_statistics_functions_0"
+          }
+        ],
+        "dial": {
+          "label": "样本数",
+          "goal": 4,
+          "unit": "个",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将样本数调到 4 个，再按“确认刻度”。",
+        "success": "统计量题秤的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "scale_base"
+      }
+    ]
+  },
+  {
+    "id": "dataset_function_reports",
+    "number": 45,
+    "title": "路册留出空白页",
+    "lessons": [
+      {
+        "lesson": "dataset_topn_functions",
+        "chapter": "dataset_function_reports",
+        "number": 45,
+        "name": "排名路册签",
+        "receiver": "空白排名架",
+        "mode": "sequence",
+        "purpose": "旅行计划需要不同长度的国家数据报告；用参数控制Top N，按实际数据聚合排序而非写死名单。",
+        "slots": [
+          "空白排名架"
+        ],
+        "items": [
+          {
+            "label": "第一名",
+            "slot": 0,
+            "id": "scene_dataset_topn_functions_0"
+          },
+          {
+            "label": "第二名",
+            "slot": 0,
+            "id": "scene_dataset_topn_functions_1"
+          },
+          {
+            "label": "第三名",
+            "slot": 0,
+            "id": "scene_dataset_topn_functions_2"
+          }
+        ],
+        "instruction": "依次放入：第一名 → 第二名 → 第三名。",
+        "success": "空白排名架已按顺序准备好。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "sequence_rack"
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "scientific_plot_workshop",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/scientific_plot_workshop.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "pandas_transform_report",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/pandas_transform_report.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_mongodb",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_mongodb.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "complete_rest",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/complete_rest.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  }
+]

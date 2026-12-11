@@ -1,0 +1,63 @@
+{
+  "sourceSha256": "3fdbcf20d5661db3490f18c994a61607a9769a3fbce03b17d32de63e94993010",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "rack_count": {
+      "image": "rack_count.webp",
+      "rect": [
+        44,
+        68,
+        440,
+        345
+      ]
+    },
+    "trail_cut": {
+      "image": "trail_cut.webp",
+      "rect": [
+        558,
+        92,
+        432,
+        312
+      ]
+    },
+    "date_tag": {
+      "image": "date_tag.webp",
+      "rect": [
+        1069,
+        93,
+        419,
+        316
+      ]
+    },
+    "stock_note": {
+      "image": "stock_note.webp",
+      "rect": [
+        43,
+        580,
+        442,
+        323
+      ]
+    },
+    "pack_change": {
+      "image": "pack_change.webp",
+      "rect": [
+        565,
+        566,
+        423,
+        336
+      ]
+    },
+    "light_pick": {
+      "image": "light_pick.webp",
+      "rect": [
+        1090,
+        558,
+        398,
+        358
+      ]
+    }
+  }
+}

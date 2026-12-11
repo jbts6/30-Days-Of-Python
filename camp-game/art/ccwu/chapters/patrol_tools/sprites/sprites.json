@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "17a46d2fe9f93e250dc2bc6ef68b01a71735ea28b1b5262bc8628179997911cb",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "grid_patrol": {
+      "image": "grid_patrol.webp",
+      "rect": [
+        72,
+        58,
+        663,
+        375
+      ]
+    },
+    "swap_posts": {
+      "image": "swap_posts.webp",
+      "rect": [
+        834,
+        64,
+        662,
+        389
+      ]
+    },
+    "rescue_return": {
+      "image": "rescue_return.webp",
+      "rect": [
+        211,
+        554,
+        431,
+        393
+      ]
+    }
+  }
+}

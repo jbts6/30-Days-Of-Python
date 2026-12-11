@@ -1,0 +1,44 @@
+[
+  {
+    "id": "linear_search-props",
+    "prompt_file": "linear_search-props.txt",
+    "size": "1024x1024",
+    "output_format": "png",
+    "model": "gpt-image-2.6-sunburst"
+  },
+  {
+    "id": "workshop-measuring",
+    "prompt_file": "workshop-measuring.txt",
+    "size": "1024x1024",
+    "output_format": "png",
+    "model": "gpt-image-2.6-sunburst"
+  },
+  {
+    "id": "greenhouse-terrain",
+    "prompt_file": "greenhouse-terrain.txt",
+    "size": "1200x900",
+    "output_format": "png",
+    "model": "gpt-image-2.6-sunburst"
+  },
+  {
+    "id": "archive-terrain",
+    "prompt_file": "archive-terrain.txt",
+    "size": "1200x900",
+    "output_format": "png",
+    "model": "gpt-image-2.6-sunburst"
+  },
+  {
+    "id": "scheduling-terrain",
+    "prompt_file": "scheduling-terrain.txt",
+    "size": "1200x900",
+    "output_format": "png",
+    "model": "gpt-image-2.6-sunburst"
+  },
+  {
+    "id": "linear_search-terrain",
+    "prompt_file": "linear_search-terrain.txt",
+    "size": "1200x900",
+    "output_format": "png",
+    "model": "gpt-image-2.6-sunburst"
+  }
+]

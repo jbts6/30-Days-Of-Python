@@ -1,0 +1,46 @@
+{
+  "crops": {
+    "parcel_label": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "stockroom": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "packing": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "handover": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "parcel_label": {
+      "x": 240,
+      "y": 650
+    },
+    "stockroom": {
+      "x": 500,
+      "y": 415
+    },
+    "packing": {
+      "x": 765,
+      "y": 605
+    },
+    "handover": {
+      "x": 1010,
+      "y": 710
+    }
+  }
+}

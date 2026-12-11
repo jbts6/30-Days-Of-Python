@@ -1,0 +1,37 @@
+{
+  "crops": {
+    "binary_trace": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "binary_edges": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "binary_cost": [
+      0,
+      512,
+      768,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "binary_trace": {
+      "x": 240,
+      "y": 465
+    },
+    "binary_edges": {
+      "x": 620,
+      "y": 385
+    },
+    "binary_cost": {
+      "x": 1000,
+      "y": 465
+    }
+  },
+  "terrainReview": "底图继续保留门架，右侧操作灯也是固定布景。设施表沿用了第 24 章造型，接入前需复核第 25 章三件设备的用途和辨识度。"
+}

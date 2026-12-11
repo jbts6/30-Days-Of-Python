@@ -1,0 +1,62 @@
+[
+  {
+    "id": "structured_file_formats",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/structured_file_formats.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "real_http_clients",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/real_http_clients.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "objects_state_models",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/objects_state_models.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "isolated_python_environment",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/isolated_python_environment.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "384x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "numpy_shape_patterns",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/numpy_shape_patterns.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  }
+]

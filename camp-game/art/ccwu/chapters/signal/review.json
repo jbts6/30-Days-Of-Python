@@ -1,0 +1,47 @@
+{
+  "crops": {
+    "signal_status": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "signal_data": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "signal_retry": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "relay_messages": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "signal_status": {
+      "x": 250,
+      "y": 620
+    },
+    "signal_data": {
+      "x": 475,
+      "y": 430
+    },
+    "signal_retry": {
+      "x": 740,
+      "y": 610
+    },
+    "relay_messages": {
+      "x": 985,
+      "y": 470
+    }
+  },
+  "terrainReview": "多数试验设施仍画在底图内；保留中心通讯塔，另清理其余任务设施。"
+}

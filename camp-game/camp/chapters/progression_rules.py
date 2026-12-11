@@ -2,9 +2,50 @@
 import ast
 import io
 import tokenize
+from types import CodeType
 
 FORBIDDEN = {"sorted", "sort", "index", "bisect", "bisect_left", "bisect_right",
              "insort", "insort_left", "insort_right", "min", "max", "eval", "exec", "__import__"}
+
+
+def _returned_callable_names(function):
+    parents = {child: parent for parent in ast.walk(function)
+               for child in ast.iter_child_nodes(parent)}
+    names = set()
+    for node in ast.walk(function):
+        if not isinstance(node, ast.Return):
+            continue
+        scope = parents.get(node)
+        while scope is not None and not isinstance(scope, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+            scope = parents.get(scope)
+        if scope is function:
+            if isinstance(node.value, ast.Lambda):
+                names.add('<lambda>')
+            elif isinstance(node.value, ast.Name):
+                names.add(node.value.id)
+    return names
+
+
+def _function_features(tree):
+    features = set()
+    functions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+    for function in functions.values():
+        order = ','.join(ast.unparse(decorator) for decorator in function.decorator_list)
+        features.add('decorators:' + function.name + ':' + order)
+        try:
+            # 只编译作用域信息；不运行学生函数、默认参数或装饰器。
+            compiled = compile(ast.Module(body=[function], type_ignores=[]), '<lesson-structure>', 'exec')
+        except SyntaxError:
+            continue
+        factory = next(value for value in compiled.co_consts
+                       if isinstance(value, CodeType) and value.co_name == function.name)
+        parameters = {arg.arg for arg in function.args.posonlyargs + function.args.args + function.args.kwonlyargs}
+        returned = _returned_callable_names(function)
+        for child in factory.co_consts:
+            if isinstance(child, CodeType) and child.co_name in returned:
+                captured = parameters & set(factory.co_cellvars) & set(child.co_freevars)
+                features.update('closure:' + function.name + ':' + name for name in captured)
+    return features
 
 
 def _features(nodes):
@@ -12,6 +53,7 @@ def _features(nodes):
              for node in nodes if isinstance(node, ast.Call) and isinstance(node.func, (ast.Name, ast.Attribute))}
     features = {"call:" + name for name in calls}
     features |= {"node:" + type(node).__name__ for node in nodes}
+    features |= _function_features(nodes[0])
     if "list" in calls or "copy" in calls or any(isinstance(node, ast.Slice) for node in nodes):
         features.add("copy")
     loops = [node for node in nodes if isinstance(node, (ast.For, ast.While))]
@@ -19,6 +61,8 @@ def _features(nodes):
         features.add("loop")
     if any(loop.orelse for loop in loops):
         features.add("loop_else")
+    if any(isinstance(loop, ast.While) and loop.orelse for loop in loops):
+        features.add("while_else")
     if any(any(isinstance(child, ast.Return) for child in ast.walk(loop)) for loop in loops):
         features.add("return_loop")
     if any(any(isinstance(child, (ast.For, ast.While)) for child in ast.walk(loop) if child is not loop) for loop in loops):

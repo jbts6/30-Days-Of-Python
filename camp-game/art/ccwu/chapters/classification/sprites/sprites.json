@@ -1,0 +1,63 @@
+{
+  "sourceSha256": "b53b44aab23271e3bb314c4ddab45c8cb25a8f95e68d12bd3d3d13463ef66a3c",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "unique_tags": {
+      "image": "unique_tags.webp",
+      "rect": [
+        30,
+        123,
+        456,
+        308
+      ]
+    },
+    "arrival_log": {
+      "image": "arrival_log.webp",
+      "rect": [
+        534,
+        32,
+        516,
+        402
+      ]
+    },
+    "checkout_log": {
+      "image": "checkout_log.webp",
+      "rect": [
+        1101,
+        100,
+        406,
+        344
+      ]
+    },
+    "shared_needs": {
+      "image": "shared_needs.webp",
+      "rect": [
+        20,
+        591,
+        450,
+        301
+      ]
+    },
+    "gap_check": {
+      "image": "gap_check.webp",
+      "rect": [
+        568,
+        584,
+        389,
+        308
+      ]
+    },
+    "expedition_kit": {
+      "image": "expedition_kit.webp",
+      "rect": [
+        1084,
+        582,
+        437,
+        348
+      ]
+    }
+  }
+}

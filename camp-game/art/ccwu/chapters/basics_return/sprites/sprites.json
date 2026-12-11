@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "9ccf4d7407f0cd7c34a609b2da353a8863ba682f6f9b9a56fe4bd1a18795f003",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "type_desk": {
+      "image": "type_desk.webp",
+      "rect": [
+        100,
+        24,
+        580,
+        444
+      ]
+    },
+    "cast_labels": {
+      "image": "cast_labels.webp",
+      "rect": [
+        857,
+        51,
+        587,
+        403
+      ]
+    },
+    "truth_labels": {
+      "image": "truth_labels.webp",
+      "rect": [
+        101,
+        590,
+        580,
+        371
+      ]
+    },
+    "share_measure": {
+      "image": "share_measure.webp",
+      "rect": [
+        860,
+        604,
+        584,
+        364
+      ]
+    }
+  }
+}

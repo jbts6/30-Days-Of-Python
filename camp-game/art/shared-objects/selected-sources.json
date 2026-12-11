@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "method": "原生PNG无损分离；单件返工素材保留原生画布和像素，不缩放、不量化",
+  "sources": {
+    "open_paper_roll": {
+      "sheet": "sheet_01",
+      "provider": "ccwu",
+      "prompt": "prompts/01_first_batch.txt"
+    },
+    "open_case": {
+      "sheet": "sheet_01",
+      "provider": "ccwu",
+      "prompt": "prompts/01_first_batch.txt"
+    },
+    "wooden_tag": {
+      "sheet": "sheet_01",
+      "provider": "ccwu",
+      "prompt": "prompts/01_first_batch.txt"
+    },
+    "shallow_tray": {
+      "sheet": "sheet_01",
+      "provider": "ccwu",
+      "prompt": "prompts/01_first_batch.txt"
+    },
+    "envelope_bundle": {
+      "sheet": "sheet_02",
+      "provider": "ccwu",
+      "prompt": "prompts/02_first_batch.txt"
+    },
+    "hanging_paper_tag": {
+      "sheet": "sheet_02",
+      "provider": "ccwu",
+      "prompt": "prompts/02_first_batch.txt"
+    },
+    "loose_sheet": {
+      "sheet": "sheet_02",
+      "provider": "ccwu",
+      "prompt": "prompts/02_first_batch.txt"
+    },
+    "document_stand": {
+      "sheet": "sheet_03",
+      "provider": "ccwu",
+      "prompt": "prompts/03_first_batch.txt"
+    },
+    "wooden_frame": {
+      "sheet": "sheet_03",
+      "provider": "ccwu",
+      "prompt": "prompts/03_first_batch.txt"
+    },
+    "brass_pointer_dial": {
+      "sheet": "repair_dial",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_dial.txt"
+    },
+    "gauge_base": {
+      "sheet": "sheet_03",
+      "provider": "ccwu",
+      "prompt": "prompts/03_first_batch.txt"
+    },
+    "interchangeable_tool": {
+      "sheet": "sheet_04",
+      "provider": "ccwu",
+      "prompt": "prompts/04_first_batch.txt"
+    },
+    "tool_socket": {
+      "sheet": "sheet_04",
+      "provider": "ccwu",
+      "prompt": "prompts/04_first_batch.txt"
+    },
+    "partition_bin": {
+      "sheet": "sheet_04",
+      "provider": "ccwu",
+      "prompt": "prompts/04_first_batch.txt"
+    },
+    "limit_face": {
+      "sheet": "sheet_04",
+      "provider": "ccwu",
+      "prompt": "prompts/04_first_batch.txt"
+    },
+    "clock_face": {
+      "sheet": "sheet_05",
+      "provider": "ccwu",
+      "prompt": "prompts/05_first_batch.txt"
+    },
+    "sealed_scroll": {
+      "sheet": "sheet_05",
+      "provider": "ccwu",
+      "prompt": "prompts/05_first_batch.txt"
+    },
+    "brass_nameplate": {
+      "sheet": "sheet_05",
+      "provider": "ccwu",
+      "prompt": "prompts/05_first_batch.txt"
+    },
+    "broken_link": {
+      "sheet": "sheet_06",
+      "provider": "ccwu",
+      "prompt": "prompts/06_extended.txt"
+    },
+    "copper_sleeve": {
+      "sheet": "sheet_06",
+      "provider": "ccwu",
+      "prompt": "prompts/06_extended.txt"
+    },
+    "bound_manual": {
+      "sheet": "sheet_06",
+      "provider": "ccwu",
+      "prompt": "prompts/06_extended.txt"
+    },
+    "brass_weight": {
+      "sheet": "sheet_06",
+      "provider": "ccwu",
+      "prompt": "prompts/06_extended.txt"
+    },
+    "letter_type": {
+      "sheet": "sheet_07",
+      "provider": "ccwu",
+      "prompt": "prompts/07_extended.txt"
+    },
+    "cleaning_brush": {
+      "sheet": "sheet_07",
+      "provider": "ccwu",
+      "prompt": "prompts/07_extended.txt"
+    },
+    "wagon_body": {
+      "sheet": "sheet_07",
+      "provider": "ccwu",
+      "prompt": "prompts/07_extended.txt"
+    },
+    "cargo_box": {
+      "sheet": "sheet_07",
+      "provider": "ccwu",
+      "prompt": "prompts/07_extended.txt"
+    },
+    "binder_clip": {
+      "sheet": "sheet_08",
+      "provider": "ccwu",
+      "prompt": "prompts/08_extended.txt"
+    },
+    "partition_board": {
+      "sheet": "sheet_08",
+      "provider": "ccwu",
+      "prompt": "prompts/08_extended.txt"
+    },
+    "standing_sign": {
+      "sheet": "sheet_08",
+      "provider": "ccwu",
+      "prompt": "prompts/08_extended.txt"
+    },
+    "snap_hook": {
+      "sheet": "sheet_08",
+      "provider": "ccwu",
+      "prompt": "prompts/08_extended.txt"
+    },
+    "compass_record_card": {
+      "sheet": "sheet_09",
+      "provider": "ccwu",
+      "prompt": "prompts/09_extended.txt"
+    },
+    "wax_seal": {
+      "sheet": "sheet_09",
+      "provider": "ccwu",
+      "prompt": "prompts/09_extended.txt"
+    },
+    "terminal_flag": {
+      "sheet": "sheet_09",
+      "provider": "ccwu",
+      "prompt": "prompts/09_extended.txt"
+    },
+    "leather_pouch": {
+      "sheet": "sheet_10",
+      "provider": "ccwu",
+      "prompt": "prompts/10_extended.txt"
+    },
+    "copper_connector": {
+      "sheet": "sheet_10",
+      "provider": "ccwu",
+      "prompt": "prompts/10_extended.txt"
+    },
+    "flexible_hose": {
+      "sheet": "sheet_10",
+      "provider": "ccwu",
+      "prompt": "prompts/10_extended.txt"
+    },
+    "sieve_panel": {
+      "sheet": "sheet_10",
+      "provider": "ccwu",
+      "prompt": "prompts/10_extended.txt"
+    },
+    "twin_hole_mold": {
+      "sheet": "sheet_11",
+      "provider": "ccwu",
+      "prompt": "prompts/11_extended.txt"
+    },
+    "stair_block": {
+      "sheet": "sheet_11",
+      "provider": "ccwu",
+      "prompt": "prompts/11_extended.txt"
+    },
+    "pin_connector": {
+      "sheet": "sheet_11",
+      "provider": "ccwu",
+      "prompt": "prompts/11_extended.txt"
+    },
+    "memory_box": {
+      "sheet": "sheet_11",
+      "provider": "ccwu",
+      "prompt": "prompts/11_extended.txt"
+    },
+    "wooden_stylus": {
+      "sheet": "sheet_12",
+      "provider": "ccwu",
+      "prompt": "prompts/12_extended.txt"
+    },
+    "repair_bracket": {
+      "sheet": "sheet_12",
+      "provider": "ccwu",
+      "prompt": "prompts/12_extended.txt"
+    },
+    "wearable_label": {
+      "sheet": "sheet_12",
+      "provider": "ccwu",
+      "prompt": "prompts/12_extended.txt"
+    },
+    "workbook": {
+      "sheet": "sheet_13",
+      "provider": "ccwu",
+      "prompt": "prompts/13_extended.txt"
+    },
+    "tree_marker": {
+      "sheet": "sheet_13",
+      "provider": "ccwu",
+      "prompt": "prompts/13_extended.txt"
+    },
+    "door_handle": {
+      "sheet": "sheet_13",
+      "provider": "ccwu",
+      "prompt": "prompts/13_extended.txt"
+    },
+    "checker_tile": {
+      "sheet": "sheet_14",
+      "provider": "ccwu",
+      "prompt": "prompts/14_extended.txt"
+    },
+    "checker_stack": {
+      "sheet": "sheet_14",
+      "provider": "ccwu",
+      "prompt": "prompts/14_extended.txt"
+    },
+    "matrix_joint": {
+      "sheet": "sheet_14",
+      "provider": "ccwu",
+      "prompt": "prompts/14_extended.txt"
+    },
+    "clipboard": {
+      "sheet": "sheet_14",
+      "provider": "ccwu",
+      "prompt": "prompts/14_extended.txt"
+    },
+    "table_sheet": {
+      "sheet": "sheet_15",
+      "provider": "ccwu",
+      "prompt": "prompts/15_extended.txt"
+    },
+    "seed_core": {
+      "sheet": "sheet_15",
+      "provider": "ccwu",
+      "prompt": "prompts/15_extended.txt"
+    },
+    "key_lock": {
+      "sheet": "sheet_15",
+      "provider": "ccwu",
+      "prompt": "prompts/15_extended.txt"
+    },
+    "link_bracket": {
+      "sheet": "sheet_15",
+      "provider": "ccwu",
+      "prompt": "prompts/15_extended.txt"
+    },
+    "scale_base": {
+      "sheet": "sheet_16",
+      "provider": "ccwu",
+      "prompt": "prompts/16_extended.txt"
+    },
+    "balance_scale": {
+      "sheet": "sheet_16",
+      "provider": "ccwu",
+      "prompt": "prompts/16_extended.txt"
+    },
+    "wagon_chassis": {
+      "sheet": "sheet_16",
+      "provider": "ccwu",
+      "prompt": "prompts/16_extended.txt"
+    },
+    "cargo_rack": {
+      "sheet": "sheet_17",
+      "provider": "yeelo",
+      "prompt": "prompts/17_extended.txt"
+    },
+    "flag_socket": {
+      "sheet": "sheet_18",
+      "provider": "yeelo",
+      "prompt": "prompts/18_extended.txt"
+    },
+    "tool_cradle": {
+      "sheet": "sheet_18",
+      "provider": "yeelo",
+      "prompt": "prompts/18_extended.txt"
+    },
+    "connector_frame": {
+      "sheet": "sheet_18",
+      "provider": "yeelo",
+      "prompt": "prompts/18_extended.txt"
+    },
+    "manifold": {
+      "sheet": "sheet_19",
+      "provider": "yeelo",
+      "prompt": "prompts/19_extended.txt"
+    },
+    "mold_frame": {
+      "sheet": "sheet_19",
+      "provider": "yeelo",
+      "prompt": "prompts/19_extended.txt"
+    },
+    "stair_base": {
+      "sheet": "sheet_19",
+      "provider": "yeelo",
+      "prompt": "prompts/19_extended.txt"
+    },
+    "pin_socket": {
+      "sheet": "sheet_19",
+      "provider": "yeelo",
+      "prompt": "prompts/19_extended.txt"
+    },
+    "memory_slot": {
+      "sheet": "sheet_20",
+      "provider": "yeelo",
+      "prompt": "prompts/20_extended.txt"
+    },
+    "through_socket": {
+      "sheet": "sheet_20",
+      "provider": "yeelo",
+      "prompt": "prompts/20_extended.txt"
+    },
+    "roller_frame": {
+      "sheet": "sheet_20",
+      "provider": "yeelo",
+      "prompt": "prompts/20_extended.txt"
+    },
+    "persistence_dock": {
+      "sheet": "sheet_20",
+      "provider": "yeelo",
+      "prompt": "prompts/20_extended.txt"
+    },
+    "stack_tray": {
+      "sheet": "sheet_21",
+      "provider": "yeelo",
+      "prompt": "prompts/21_extended.txt"
+    },
+    "seed_socket": {
+      "sheet": "sheet_22",
+      "provider": "yeelo",
+      "prompt": "prompts/22_extended.txt"
+    },
+    "sample_face": {
+      "sheet": "sheet_22",
+      "provider": "yeelo",
+      "prompt": "prompts/22_extended.txt"
+    },
+    "lock_socket": {
+      "sheet": "sheet_22",
+      "provider": "yeelo",
+      "prompt": "prompts/22_extended.txt"
+    },
+    "sequence_rack": {
+      "sheet": "repair_set_01",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_01.txt"
+    },
+    "letter_slot_box": {
+      "sheet": "repair_set_01",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_01.txt"
+    },
+    "query_cabinet": {
+      "sheet": "repair_set_01",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_01.txt"
+    },
+    "tree_shelf": {
+      "sheet": "repair_set_01",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_01.txt"
+    },
+    "sealed_lid_box": {
+      "sheet": "repair_set_02",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_02.txt"
+    },
+    "guarded_lockbox": {
+      "sheet": "repair_set_02",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_02.txt"
+    },
+    "door_base": {
+      "sheet": "repair_set_02",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_02.txt"
+    },
+    "checker_grid": {
+      "sheet": "repair_set_02",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_02.txt"
+    },
+    "brass_key": {
+      "sheet": "repair_set_03",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_03.txt"
+    },
+    "persistence_chip": {
+      "sheet": "repair_set_03",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_03.txt"
+    },
+    "matrix_socket": {
+      "sheet": "repair_set_03",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_03.txt"
+    },
+    "double_clear_stand": {
+      "sheet": "repair_set_03",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_03.txt"
+    },
+    "through_coupler": {
+      "sheet": "repair_set_04",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_04.txt"
+    },
+    "clear_record_clip": {
+      "sheet": "repair_set_04",
+      "provider": "yeelo",
+      "prompt": "prompts/repair_set_04.txt"
+    }
+  }
+}

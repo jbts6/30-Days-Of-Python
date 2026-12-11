@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "b7b44d3e606358463dbffc22050c91b50e58c4324d2b91a00a3596952aeb84f0",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "route": {
+      "image": "route.webp",
+      "rect": [
+        233,
+        126,
+        314,
+        286
+      ]
+    },
+    "patrol": {
+      "image": "patrol.webp",
+      "rect": [
+        742,
+        108,
+        612,
+        278
+      ]
+    },
+    "gates": {
+      "image": "gates.webp",
+      "rect": [
+        152,
+        578,
+        468,
+        314
+      ]
+    },
+    "reservoir": {
+      "image": "reservoir.webp",
+      "rect": [
+        815,
+        551,
+        664,
+        382
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "a138799117fd5073796694d4bd0e7fcb2990f75abfd74cd1e4ab79deeb1f91ff",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "parcel_label": {
+      "image": "parcel_label.webp",
+      "rect": [
+        189,
+        17,
+        430,
+        437
+      ]
+    },
+    "stockroom": {
+      "image": "stockroom.webp",
+      "rect": [
+        812,
+        24,
+        598,
+        447
+      ]
+    },
+    "packing": {
+      "image": "packing.webp",
+      "rect": [
+        146,
+        548,
+        519,
+        387
+      ]
+    },
+    "handover": {
+      "image": "handover.webp",
+      "rect": [
+        892,
+        522,
+        470,
+        455
+      ]
+    }
+  }
+}

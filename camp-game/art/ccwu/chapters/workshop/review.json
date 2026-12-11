@@ -1,0 +1,43 @@
+{
+  "crops": {
+    "routine": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "calibration": [
+      768,
+      0,
+      1536,
+      474
+    ],
+    "parts_cost": [
+      768,
+      474,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "routine": {
+      "x": 270,
+      "y": 590
+    },
+    "calibration": {
+      "x": 500,
+      "y": 370
+    },
+    "parts_cost": {
+      "x": 730,
+      "y": 590
+    },
+    "measuring": {
+      "x": 970,
+      "y": 370
+    }
+  },
+  "supplementalSprites": {
+    "measuring": "measuring-source.json"
+  }
+}

@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from camp.catalog import LESSONS
 from camp.progress import apply_action, apply_run, initial_save
 from camp.progress import judge
+from camp.save_schema import reconcile
 
 
 def prepare(save, target):
@@ -63,6 +64,23 @@ class BranchTests(unittest.TestCase):
         self.assertTrue(judge("radio", code, "欢迎来到松果营地！\n")[0])
         self.assertFalse(judge("radio", LESSONS["radio"]["seed"], "欢迎来到未命名营地！")[0])
         self.assertFalse(judge("radio", 'print("欢迎来到松果营地！")', "欢迎来到松果营地！")[0])
+
+    def test_radio_records_the_last_passed_name_and_actual_welcome(self):
+        save = finish(initial_save(), "robot", 'print("小灯，一起出发吧")', "小灯，一起出发吧\n")
+        save = prepare(save, "radio")
+        code = 'camp_name = "松果"\nprint("进" + camp_name + "歇歇脚！")'
+        output = "进松果歇歇脚！"
+        sign = {"name": "松果", "welcome": output}
+        save["drafts"]["radio"] = {"code": code, "revision": 1}
+        save = apply_run(save, "radio", code, output + "\n", 0, save["generation"])
+        self.assertNotIn("radio", save["completed"])
+        self.assertEqual(save["chapters"]["camp"]["sign"], sign)
+        del save["chapters"]["camp"]["sign"]
+        save, _ = reconcile(save)
+        self.assertEqual(save["chapters"]["camp"]["sign"], sign)
+        failed = apply_run(save, "radio", code, "", 1, save["generation"])
+        self.assertNotIn("radio", failed["ready"])
+        self.assertEqual(failed["chapters"]["camp"]["sign"], sign)
 
     def test_lamp_requires_the_taught_addition_and_correct_output(self):
         code = "battery_a = 2\nbattery_b = 3\npower = battery_a + battery_b\nprint(power)"

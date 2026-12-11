@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "58f90ead6c10cac560d8cc8823a76bbcd82a36707fd0c850138e5e46175bd875",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "routine": {
+      "image": "routine.webp",
+      "rect": [
+        144,
+        78,
+        516,
+        374
+      ]
+    },
+    "calibration": {
+      "image": "calibration.webp",
+      "rect": [
+        889,
+        42,
+        460,
+        393
+      ]
+    },
+    "parts_cost": {
+      "image": "parts_cost.webp",
+      "rect": [
+        880,
+        500,
+        522,
+        461
+      ]
+    }
+  }
+}

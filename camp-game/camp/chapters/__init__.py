@@ -24,6 +24,7 @@ from .selection_sort_chapter import SelectionSortChapter
 from .insertion_sort_chapter import InsertionSortChapter
 from .binary_window_chapter import BinaryWindowChapter
 from .binary_search_chapter import BinarySearchChapter
+from .batch_work_chapter import BatchWorkChapter
 
 CHAPTERS = {chapter.id: chapter for chapter in (
     CampChapter(), GreenhouseChapter(), WaterwayChapter(), SupplyChapter(), WorkshopChapter(),
@@ -43,7 +44,19 @@ CHAPTERS = {chapter.id: chapter for chapter in (
     InsertionSortChapter(),
     BinaryWindowChapter(),
     BinarySearchChapter(),
+    BatchWorkChapter(),
 )}
+
+from ..curriculum import build_chapters
+
+_additional = build_chapters()
+if set(CHAPTERS).intersection(_additional):
+    raise ValueError("补课章节编号与原课程重复。")
+_original_targets = {target for chapter in CHAPTERS.values() for target in chapter.lessons}
+_new_targets = {target for chapter in _additional.values() for target in chapter.lessons}
+if _original_targets.intersection(_new_targets):
+    raise ValueError("补课任务编号与原课程重复。")
+CHAPTERS.update(_additional)
 
 
 def chapter_of(target):

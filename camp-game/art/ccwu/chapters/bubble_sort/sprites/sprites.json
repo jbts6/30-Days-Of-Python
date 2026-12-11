@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "11350c4d1de661c7962c71fd676082d93bc2ef061093c7e6dc7e727434f7daa9",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "bubble_rounds": {
+      "image": "bubble_rounds.webp",
+      "rect": [
+        49,
+        100,
+        703,
+        331
+      ]
+    },
+    "bubble_stop": {
+      "image": "bubble_stop.webp",
+      "rect": [
+        845,
+        70,
+        622,
+        381
+      ]
+    },
+    "bubble_count": {
+      "image": "bubble_count.webp",
+      "rect": [
+        98,
+        529,
+        605,
+        415
+      ]
+    }
+  }
+}

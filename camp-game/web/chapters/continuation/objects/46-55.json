@@ -1,0 +1,1213 @@
+[
+  {
+    "id": "standard_library_tools",
+    "number": 46,
+    "title": "工具箱里的五件新物",
+    "lessons": [
+      {
+        "lesson": "statistics_module",
+        "chapter": "standard_library_tools",
+        "number": 46,
+        "name": "统计工具头",
+        "receiver": "统计工具套",
+        "mode": "fit",
+        "purpose": "比较旧读数的中心与波动，把统计结果留给夜班。",
+        "slots": [
+          "统计工具套"
+        ],
+        "items": [
+          {
+            "label": "统计工具头",
+            "slot": 0,
+            "id": "scene_statistics_module_0"
+          }
+        ],
+        "instruction": "把统计工具头拖到统计工具套的承接位置。",
+        "success": "统计工具头已装入统计工具套。",
+        "sourceSprite": "interchangeable_tool",
+        "targetSprite": "tool_socket"
+      },
+      {
+        "lesson": "math_module_tools",
+        "chapter": "standard_library_tools",
+        "number": 46,
+        "name": "黄铜数学旋钮",
+        "receiver": "数学测量底座",
+        "mode": "dial",
+        "purpose": "用数学模块核对取整、距离和常数工具。",
+        "slots": [
+          "数学测量底座"
+        ],
+        "items": [
+          {
+            "label": "黄铜数学旋钮",
+            "slot": 0,
+            "id": "scene_math_module_tools_0"
+          }
+        ],
+        "dial": {
+          "label": "测量半径",
+          "goal": 3,
+          "unit": "格",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将测量半径调到 3 格，再按“确认刻度”。",
+        "success": "数学测量底座的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      },
+      {
+        "lesson": "string_character_pools",
+        "chapter": "standard_library_tools",
+        "number": 46,
+        "name": "字符工具签",
+        "receiver": "字符分类盒",
+        "mode": "sort",
+        "purpose": "从标准字符集合选字母、数字和符号，配齐路牌的模具。",
+        "slots": [
+          "字母池",
+          "数字池"
+        ],
+        "items": [
+          {
+            "label": "字母A",
+            "slot": 0,
+            "id": "scene_string_character_pools_0"
+          },
+          {
+            "label": "数字3",
+            "slot": 1,
+            "id": "scene_string_character_pools_1"
+          },
+          {
+            "label": "字母b",
+            "slot": 0,
+            "id": "scene_string_character_pools_2"
+          }
+        ],
+        "instruction": "把每件字符工具签拖入对应的收纳位，留意物件上的说明。",
+        "success": "字符工具签已按用途归位。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "partition_bin"
+      },
+      {
+        "lesson": "random_range_contract",
+        "chapter": "standard_library_tools",
+        "number": 46,
+        "name": "随机边界拨轮",
+        "receiver": "范围限位器",
+        "mode": "dial",
+        "purpose": "用随机接口模拟巡查抽签，检查上界能否被抽中。",
+        "slots": [
+          "范围限位器"
+        ],
+        "items": [
+          {
+            "label": "随机边界拨轮",
+            "slot": 0,
+            "id": "scene_random_range_contract_0"
+          }
+        ],
+        "dial": {
+          "label": "范围上界",
+          "goal": 6,
+          "unit": "格",
+          "min": 0,
+          "max": 12
+        },
+        "instruction": "将范围上界调到 6 格，再按“确认刻度”。",
+        "success": "范围限位器的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "limit_face"
+      },
+      {
+        "lesson": "shuffle_sample_contract",
+        "chapter": "standard_library_tools",
+        "number": 46,
+        "name": "抽样票签",
+        "receiver": "抽样收纳筒",
+        "mode": "sort",
+        "purpose": "分别洗牌和无放回抽样，核对清单顺序和抽中物件的唯一性。",
+        "slots": [
+          "尚未取过",
+          "已经取过"
+        ],
+        "items": [
+          {
+            "label": "新样本甲",
+            "slot": 0,
+            "id": "scene_shuffle_sample_contract_0"
+          },
+          {
+            "label": "甲的重复票",
+            "slot": 1,
+            "id": "scene_shuffle_sample_contract_1"
+          },
+          {
+            "label": "新样本乙",
+            "slot": 0,
+            "id": "scene_shuffle_sample_contract_2"
+          }
+        ],
+        "instruction": "把每件抽样票签拖入对应的收纳位，留意物件上的说明。",
+        "success": "抽样票签已按用途归位。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "shallow_tray"
+      }
+    ]
+  },
+  {
+    "id": "module_workspace_labs",
+    "number": 47,
+    "title": "隔壁桌也能接着做",
+    "lessons": [
+      {
+        "lesson": "local_module_imports",
+        "chapter": "module_workspace_labs",
+        "number": 47,
+        "name": "模块工具盒",
+        "receiver": "跨桌连接座",
+        "mode": "sequence",
+        "purpose": "从另一份程序导入本地模块并验证实际调用结果。",
+        "slots": [
+          "跨桌连接座"
+        ],
+        "items": [
+          {
+            "label": "放好工具模块",
+            "slot": 0,
+            "id": "scene_local_module_imports_0"
+          },
+          {
+            "label": "放好入口文件",
+            "slot": 0,
+            "id": "scene_local_module_imports_1"
+          },
+          {
+            "label": "接通导入",
+            "slot": 0,
+            "id": "scene_local_module_imports_2"
+          }
+        ],
+        "instruction": "依次放入：放好工具模块 → 放好入口文件 → 接通导入。",
+        "success": "跨桌连接座已按顺序准备好。",
+        "sourceSprite": "memory_box",
+        "targetSprite": "cargo_rack"
+      },
+      {
+        "lesson": "os_workspace_lab",
+        "chapter": "module_workspace_labs",
+        "number": 47,
+        "name": "目录钥匙",
+        "receiver": "工作目录柜",
+        "mode": "fit",
+        "purpose": "操作工作目录并检查真实路径、文件和目录列表。",
+        "slots": [
+          "工作目录柜"
+        ],
+        "items": [
+          {
+            "label": "目录钥匙",
+            "slot": 0,
+            "id": "scene_os_workspace_lab_0"
+          }
+        ],
+        "instruction": "把目录钥匙拖到工作目录柜的承接位置。",
+        "success": "目录钥匙已装入工作目录柜。",
+        "sourceSprite": "brass_key",
+        "targetSprite": "query_cabinet"
+      }
+    ]
+  },
+  {
+    "id": "runtime_generation_labs",
+    "number": 48,
+    "title": "出门前的行囊检查",
+    "lessons": [
+      {
+        "lesson": "sys_process_lab",
+        "chapter": "runtime_generation_labs",
+        "number": 48,
+        "name": "进程行囊牌",
+        "receiver": "行囊检查台",
+        "mode": "sequence",
+        "purpose": "把不同参数交给真实进程，检查两条路径的输出与退出状态。",
+        "slots": [
+          "行囊检查台"
+        ],
+        "items": [
+          {
+            "label": "核对解释器",
+            "slot": 0,
+            "id": "scene_sys_process_lab_0"
+          },
+          {
+            "label": "装入参数",
+            "slot": 0,
+            "id": "scene_sys_process_lab_1"
+          },
+          {
+            "label": "检查退出码",
+            "slot": 0,
+            "id": "scene_sys_process_lab_2"
+          }
+        ],
+        "instruction": "依次放入：核对解释器 → 装入参数 → 检查退出码。",
+        "success": "行囊检查台已按顺序准备好。",
+        "sourceSprite": "wearable_label",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "random_generation_lab",
+        "chapter": "runtime_generation_labs",
+        "number": 48,
+        "name": "随机种子铜芯",
+        "receiver": "生成器底座",
+        "mode": "fit",
+        "purpose": "生成符合约定的随机对象，核对数量、组成和迭代结果。",
+        "slots": [
+          "生成器底座"
+        ],
+        "items": [
+          {
+            "label": "随机种子铜芯",
+            "slot": 0,
+            "id": "scene_random_generation_lab_0"
+          }
+        ],
+        "instruction": "把随机种子铜芯拖到生成器底座的承接位置。",
+        "success": "随机种子铜芯已装入生成器底座。",
+        "sourceSprite": "seed_core",
+        "targetSprite": "seed_socket"
+      }
+    ]
+  },
+  {
+    "id": "comprehension_transformations",
+    "number": 49,
+    "title": "摊开一张折叠桌",
+    "lessons": [
+      {
+        "lesson": "combined_comprehension",
+        "chapter": "comprehension_transformations",
+        "number": 49,
+        "name": "筛选折页",
+        "receiver": "折叠桌筛选盘",
+        "mode": "sort",
+        "purpose": "用组合推导式生成并筛选有效配对。",
+        "slots": [
+          "符合条件",
+          "暂时移开"
+        ],
+        "items": [
+          {
+            "label": "合格记录",
+            "slot": 0,
+            "id": "scene_combined_comprehension_0"
+          },
+          {
+            "label": "无效记录",
+            "slot": 1,
+            "id": "scene_combined_comprehension_1"
+          },
+          {
+            "label": "合格补录",
+            "slot": 0,
+            "id": "scene_combined_comprehension_2"
+          }
+        ],
+        "instruction": "把每件筛选折页拖入对应的收纳位，留意物件上的说明。",
+        "success": "筛选折页已按用途归位。",
+        "sourceSprite": "sieve_panel",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "comprehension_record_shapes",
+        "chapter": "comprehension_transformations",
+        "number": 49,
+        "name": "记录型模",
+        "receiver": "记录成形架",
+        "mode": "fit",
+        "purpose": "将原始记录变成要求的容器和字段形状。",
+        "slots": [
+          "记录成形架"
+        ],
+        "items": [
+          {
+            "label": "记录型模",
+            "slot": 0,
+            "id": "scene_comprehension_record_shapes_0"
+          }
+        ],
+        "instruction": "把记录型模拖到记录成形架的承接位置。",
+        "success": "记录型模已装入记录成形架。",
+        "sourceSprite": "twin_hole_mold",
+        "targetSprite": "mold_frame"
+      },
+      {
+        "lesson": "nested_unpack_powers",
+        "chapter": "comprehension_transformations",
+        "number": 49,
+        "name": "阶梯木块",
+        "receiver": "幂次阶梯座",
+        "mode": "sequence",
+        "purpose": "解包嵌套项并计算幂，保留内外层的归属。",
+        "slots": [
+          "幂次阶梯座"
+        ],
+        "items": [
+          {
+            "label": "一次项",
+            "slot": 0,
+            "id": "scene_nested_unpack_powers_0"
+          },
+          {
+            "label": "二次项",
+            "slot": 0,
+            "id": "scene_nested_unpack_powers_1"
+          },
+          {
+            "label": "三次项",
+            "slot": 0,
+            "id": "scene_nested_unpack_powers_2"
+          }
+        ],
+        "instruction": "依次放入：一次项 → 二次项 → 三次项。",
+        "success": "幂次阶梯座已按顺序准备好。",
+        "sourceSprite": "stair_block",
+        "targetSprite": "stair_base"
+      },
+      {
+        "lesson": "lambda_multiple_arguments",
+        "chapter": "comprehension_transformations",
+        "number": 49,
+        "name": "双参数插头",
+        "receiver": "合并函数底座",
+        "mode": "fit",
+        "purpose": "调用接收多个参数的匿名函数，检查传参和结果。",
+        "slots": [
+          "合并函数底座"
+        ],
+        "items": [
+          {
+            "label": "双参数插头",
+            "slot": 0,
+            "id": "scene_lambda_multiple_arguments_0"
+          }
+        ],
+        "instruction": "把双参数插头拖到合并函数底座的承接位置。",
+        "success": "双参数插头已装入合并函数底座。",
+        "sourceSprite": "pin_connector",
+        "targetSprite": "pin_socket"
+      }
+    ]
+  },
+  {
+    "id": "higher_order_functions",
+    "number": 50,
+    "title": "包好再交给伙伴",
+    "lessons": [
+      {
+        "lesson": "function_objects",
+        "chapter": "higher_order_functions",
+        "number": 50,
+        "name": "可交换工具柄",
+        "receiver": "函数交接座",
+        "mode": "fit",
+        "purpose": "把函数作为值交给接手者，从另一处调用验证。",
+        "slots": [
+          "函数交接座"
+        ],
+        "items": [
+          {
+            "label": "可交换工具柄",
+            "slot": 0,
+            "id": "scene_function_objects_0"
+          }
+        ],
+        "instruction": "把可交换工具柄拖到函数交接座的承接位置。",
+        "success": "可交换工具柄已装入函数交接座。",
+        "sourceSprite": "through_coupler",
+        "targetSprite": "through_socket"
+      },
+      {
+        "lesson": "closure_factories",
+        "chapter": "higher_order_functions",
+        "number": 50,
+        "name": "带记忆铜匣",
+        "receiver": "闭包封装槽",
+        "mode": "fit",
+        "purpose": "用闭包保存预设，为不同借用者保留独立设置。",
+        "slots": [
+          "闭包封装槽"
+        ],
+        "items": [
+          {
+            "label": "带记忆铜匣",
+            "slot": 0,
+            "id": "scene_closure_factories_0"
+          }
+        ],
+        "instruction": "把带记忆铜匣拖到闭包封装槽的承接位置。",
+        "success": "带记忆铜匣已装入闭包封装槽。",
+        "sourceSprite": "memory_box",
+        "targetSprite": "memory_slot"
+      },
+      {
+        "lesson": "decorator_manual_syntax",
+        "chapter": "higher_order_functions",
+        "number": 50,
+        "name": "包装布带",
+        "receiver": "装饰包装架",
+        "mode": "sequence",
+        "purpose": "手动包装并对照装饰器写法，验证实际执行。",
+        "slots": [
+          "装饰包装架"
+        ],
+        "items": [
+          {
+            "label": "放入原工具",
+            "slot": 0,
+            "id": "scene_decorator_manual_syntax_0"
+          },
+          {
+            "label": "加上包装",
+            "slot": 0,
+            "id": "scene_decorator_manual_syntax_1"
+          },
+          {
+            "label": "交出新工具",
+            "slot": 0,
+            "id": "scene_decorator_manual_syntax_2"
+          }
+        ],
+        "instruction": "依次放入：放入原工具 → 加上包装 → 交出新工具。",
+        "success": "装饰包装架已按顺序准备好。",
+        "sourceSprite": "open_paper_roll",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "decorator_order",
+        "chapter": "higher_order_functions",
+        "number": 50,
+        "name": "层次包装签",
+        "receiver": "多层包装槽",
+        "mode": "sequence",
+        "purpose": "记录双层装饰器的装配与调用顺序。",
+        "slots": [
+          "多层包装槽"
+        ],
+        "items": [
+          {
+            "label": "先包内层",
+            "slot": 0,
+            "id": "scene_decorator_order_0"
+          },
+          {
+            "label": "再包外层",
+            "slot": 0,
+            "id": "scene_decorator_order_1"
+          },
+          {
+            "label": "核对调用",
+            "slot": 0,
+            "id": "scene_decorator_order_2"
+          }
+        ],
+        "instruction": "依次放入：先包内层 → 再包外层 → 核对调用。",
+        "success": "多层包装槽已按顺序准备好。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "decorator_forward_arguments",
+        "chapter": "higher_order_functions",
+        "number": 50,
+        "name": "透传软接头",
+        "receiver": "参数转接底座",
+        "mode": "fit",
+        "purpose": "完整转交位置和关键字参数，再核对原工具的返回。",
+        "slots": [
+          "参数转接底座"
+        ],
+        "items": [
+          {
+            "label": "透传软接头",
+            "slot": 0,
+            "id": "scene_decorator_forward_arguments_0"
+          }
+        ],
+        "instruction": "把透传软接头拖到参数转接底座的承接位置。",
+        "success": "透传软接头已装入参数转接底座。",
+        "sourceSprite": "through_coupler",
+        "targetSprite": "through_socket"
+      }
+    ]
+  },
+  {
+    "id": "functional_pipelines",
+    "number": 51,
+    "title": "一条做完的工作线",
+    "lessons": [
+      {
+        "lesson": "map_iterators",
+        "chapter": "functional_pipelines",
+        "number": 51,
+        "name": "加工木签",
+        "receiver": "映射加工轮",
+        "mode": "sequence",
+        "purpose": "检查映射迭代器生成的结果和消费行为。",
+        "slots": [
+          "映射加工轮"
+        ],
+        "items": [
+          {
+            "label": "放入原料",
+            "slot": 0,
+            "id": "scene_map_iterators_0"
+          },
+          {
+            "label": "逐件加工",
+            "slot": 0,
+            "id": "scene_map_iterators_1"
+          },
+          {
+            "label": "收取结果",
+            "slot": 0,
+            "id": "scene_map_iterators_2"
+          }
+        ],
+        "instruction": "依次放入：放入原料 → 逐件加工 → 收取结果。",
+        "success": "映射加工轮已按顺序准备好。",
+        "sourceSprite": "wooden_stylus",
+        "targetSprite": "roller_frame"
+      },
+      {
+        "lesson": "filter_predicates",
+        "chapter": "functional_pipelines",
+        "number": 51,
+        "name": "筛料签",
+        "receiver": "过滤双槽",
+        "mode": "sort",
+        "purpose": "为清单定义筛选条件并核对实际通过的项目。",
+        "slots": [
+          "通过筛选",
+          "留在原处"
+        ],
+        "items": [
+          {
+            "label": "符合条件",
+            "slot": 0,
+            "id": "scene_filter_predicates_0"
+          },
+          {
+            "label": "不符合条件",
+            "slot": 1,
+            "id": "scene_filter_predicates_1"
+          },
+          {
+            "label": "符合的补件",
+            "slot": 0,
+            "id": "scene_filter_predicates_2"
+          }
+        ],
+        "instruction": "把每件筛料签拖入对应的收纳位，留意物件上的说明。",
+        "success": "筛料签已按用途归位。",
+        "sourceSprite": "wooden_tag",
+        "targetSprite": "partition_bin"
+      },
+      {
+        "lesson": "reduce_accumulator",
+        "chapter": "functional_pipelines",
+        "number": 51,
+        "name": "累加转轮",
+        "receiver": "汇总工作秤",
+        "mode": "dial",
+        "purpose": "用累积函数合并记录，核对初值与执行顺序。",
+        "slots": [
+          "汇总工作秤"
+        ],
+        "items": [
+          {
+            "label": "累加转轮",
+            "slot": 0,
+            "id": "scene_reduce_accumulator_0"
+          }
+        ],
+        "dial": {
+          "label": "累加起点",
+          "goal": 0,
+          "unit": "刻度",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将累加起点调到 0 刻度，再按“确认刻度”。",
+        "success": "汇总工作秤的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "scale_base"
+      },
+      {
+        "lesson": "functional_pipeline",
+        "chapter": "functional_pipelines",
+        "number": 51,
+        "name": "流程工序签",
+        "receiver": "流水线接头",
+        "mode": "sequence",
+        "purpose": "将转换、筛选和累积串起来，从原数据重跑。",
+        "slots": [
+          "流水线接头"
+        ],
+        "items": [
+          {
+            "label": "先过滤",
+            "slot": 0,
+            "id": "scene_functional_pipeline_0"
+          },
+          {
+            "label": "再转换",
+            "slot": 0,
+            "id": "scene_functional_pipeline_1"
+          },
+          {
+            "label": "最后汇总",
+            "slot": 0,
+            "id": "scene_functional_pipeline_2"
+          }
+        ],
+        "instruction": "依次放入：先过滤 → 再转换 → 最后汇总。",
+        "success": "流水线接头已按顺序准备好。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "group_and_rank_records",
+        "chapter": "functional_pipelines",
+        "number": 51,
+        "name": "分组名牌",
+        "receiver": "排名交接架",
+        "mode": "sequence",
+        "purpose": "对实际记录分组和排名，留下可追查的排序依据。",
+        "slots": [
+          "排名交接架"
+        ],
+        "items": [
+          {
+            "label": "按组归拢",
+            "slot": 0,
+            "id": "scene_group_and_rank_records_0"
+          },
+          {
+            "label": "计算指标",
+            "slot": 0,
+            "id": "scene_group_and_rank_records_1"
+          },
+          {
+            "label": "按指标排序",
+            "slot": 0,
+            "id": "scene_group_and_rank_records_2"
+          }
+        ],
+        "instruction": "依次放入：按组归拢 → 计算指标 → 按指标排序。",
+        "success": "排名交接架已按顺序准备好。",
+        "sourceSprite": "brass_nameplate",
+        "targetSprite": "sequence_rack"
+      }
+    ]
+  },
+  {
+    "id": "error_diagnosis",
+    "number": 52,
+    "title": "坏掉的四张纸条",
+    "lessons": [
+      {
+        "lesson": "repair_syntax_names",
+        "chapter": "error_diagnosis",
+        "number": 52,
+        "name": "缺口修复扣",
+        "receiver": "语法修复架",
+        "mode": "fit",
+        "purpose": "复现和修复语法、名称错误，辨明停在解析还是执行。",
+        "slots": [
+          "语法修复架"
+        ],
+        "items": [
+          {
+            "label": "缺口修复扣",
+            "slot": 0,
+            "id": "scene_repair_syntax_names_0"
+          }
+        ],
+        "instruction": "把缺口修复扣拖到语法修复架的承接位置。",
+        "success": "缺口修复扣已装入语法修复架。",
+        "sourceSprite": "repair_bracket",
+        "targetSprite": "link_bracket"
+      },
+      {
+        "lesson": "repair_lookup_errors",
+        "chapter": "error_diagnosis",
+        "number": 52,
+        "name": "索引诊断签",
+        "receiver": "查找诊断盒",
+        "mode": "sort",
+        "purpose": "修复索引和键查询，再跑一次验证目标确实存在。",
+        "slots": [
+          "键查找",
+          "位置查找"
+        ],
+        "items": [
+          {
+            "label": "缺少键名",
+            "slot": 0,
+            "id": "scene_repair_lookup_errors_0"
+          },
+          {
+            "label": "索引越界",
+            "slot": 1,
+            "id": "scene_repair_lookup_errors_1"
+          },
+          {
+            "label": "不存在的键",
+            "slot": 0,
+            "id": "scene_repair_lookup_errors_2"
+          }
+        ],
+        "instruction": "把每件索引诊断签拖入对应的收纳位，留意物件上的说明。",
+        "success": "索引诊断签已按用途归位。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "open_case"
+      },
+      {
+        "lesson": "repair_value_errors",
+        "chapter": "error_diagnosis",
+        "number": 52,
+        "name": "值域诊断签",
+        "receiver": "转换诊断盘",
+        "mode": "sort",
+        "purpose": "找到转换不了或不合要求的值，验证修法和结果。",
+        "slots": [
+          "可转整数",
+          "需先清理"
+        ],
+        "items": [
+          {
+            "label": "字符串12",
+            "slot": 0,
+            "id": "scene_repair_value_errors_0"
+          },
+          {
+            "label": "字符串雨",
+            "slot": 1,
+            "id": "scene_repair_value_errors_1"
+          },
+          {
+            "label": "字符串7",
+            "slot": 0,
+            "id": "scene_repair_value_errors_2"
+          }
+        ],
+        "instruction": "把每件值域诊断签拖入对应的收纳位，留意物件上的说明。",
+        "success": "值域诊断签已按用途归位。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "repair_import_errors",
+        "chapter": "error_diagnosis",
+        "number": 52,
+        "name": "模块连接头",
+        "receiver": "导入修复座",
+        "mode": "fit",
+        "purpose": "核对可用模块和导入名称，运行以确定取到正确对象。",
+        "slots": [
+          "导入修复座"
+        ],
+        "items": [
+          {
+            "label": "模块连接头",
+            "slot": 0,
+            "id": "scene_repair_import_errors_0"
+          }
+        ],
+        "instruction": "把模块连接头拖到导入修复座的承接位置。",
+        "success": "模块连接头已装入导入修复座。",
+        "sourceSprite": "pin_connector",
+        "targetSprite": "pin_socket"
+      }
+    ]
+  },
+  {
+    "id": "time_workbench",
+    "number": 53,
+    "title": "末班车跨过午夜",
+    "lessons": [
+      {
+        "lesson": "clock_components",
+        "chapter": "time_workbench",
+        "number": 53,
+        "name": "时钟黄铜旋钮",
+        "receiver": "值班时钟盘",
+        "mode": "dial",
+        "purpose": "从钟点对象提取所需的小时、分钟等分量。",
+        "slots": [
+          "值班时钟盘"
+        ],
+        "items": [
+          {
+            "label": "时钟黄铜旋钮",
+            "slot": 0,
+            "id": "scene_clock_components_0"
+          }
+        ],
+        "dial": {
+          "label": "时针",
+          "goal": 23,
+          "unit": "时",
+          "min": 0,
+          "max": 29
+        },
+        "instruction": "将时针调到 23 时，再按“确认刻度”。",
+        "success": "值班时钟盘的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "clock_face"
+      },
+      {
+        "lesson": "parse_schedule",
+        "chapter": "time_workbench",
+        "number": 53,
+        "name": "时刻表纸卷",
+        "receiver": "班次阅读架",
+        "mode": "fit",
+        "purpose": "按原单明确的日期和时刻格式解析输入。",
+        "slots": [
+          "班次阅读架"
+        ],
+        "items": [
+          {
+            "label": "时刻表纸卷",
+            "slot": 0,
+            "id": "scene_parse_schedule_0"
+          }
+        ],
+        "instruction": "把时刻表纸卷拖到班次阅读架的承接位置。",
+        "success": "时刻表纸卷已装入班次阅读架。",
+        "sourceSprite": "sealed_scroll",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "date_time_parts",
+        "chapter": "time_workbench",
+        "number": 53,
+        "name": "日历插页",
+        "receiver": "日期时刻盒",
+        "mode": "sort",
+        "purpose": "分别提取同一时刻的日期和时间部分。",
+        "slots": [
+          "日期部分",
+          "时间部分"
+        ],
+        "items": [
+          {
+            "label": "年与月",
+            "slot": 0,
+            "id": "scene_date_time_parts_0"
+          },
+          {
+            "label": "小时分钟",
+            "slot": 1,
+            "id": "scene_date_time_parts_1"
+          },
+          {
+            "label": "日号",
+            "slot": 0,
+            "id": "scene_date_time_parts_2"
+          }
+        ],
+        "instruction": "把每件日历插页拖入对应的收纳位，留意物件上的说明。",
+        "success": "日历插页已按用途归位。",
+        "sourceSprite": "loose_sheet",
+        "targetSprite": "partition_bin"
+      },
+      {
+        "lesson": "duration_arithmetic",
+        "chapter": "time_workbench",
+        "number": 53,
+        "name": "跨日顺序签",
+        "receiver": "夜班时间轨",
+        "mode": "sequence",
+        "purpose": "计算跨日时长与抵达时刻，核对日期是否随结果翻页。",
+        "slots": [
+          "夜班时间轨"
+        ],
+        "items": [
+          {
+            "label": "当晚23点",
+            "slot": 0,
+            "id": "scene_duration_arithmetic_0"
+          },
+          {
+            "label": "次日0点",
+            "slot": 0,
+            "id": "scene_duration_arithmetic_1"
+          },
+          {
+            "label": "次日1点",
+            "slot": 0,
+            "id": "scene_duration_arithmetic_2"
+          }
+        ],
+        "instruction": "依次放入：当晚23点 → 次日0点 → 次日1点。",
+        "success": "夜班时间轨已按顺序准备好。",
+        "sourceSprite": "brass_nameplate",
+        "targetSprite": "sequence_rack"
+      }
+    ]
+  },
+  {
+    "id": "exception_and_unpacking",
+    "number": 54,
+    "title": "出了岔子也能交接",
+    "lessons": [
+      {
+        "lesson": "exception_type_dispatch",
+        "chapter": "exception_and_unpacking",
+        "number": 54,
+        "name": "异常诊断牌",
+        "receiver": "故障分类柜",
+        "mode": "sort",
+        "purpose": "按异常类型分派处理，验证每一条失败路径。",
+        "slots": [
+          "转换异常",
+          "查找异常"
+        ],
+        "items": [
+          {
+            "label": "无法转整数",
+            "slot": 0,
+            "id": "scene_exception_type_dispatch_0"
+          },
+          {
+            "label": "缺少键",
+            "slot": 1,
+            "id": "scene_exception_type_dispatch_1"
+          },
+          {
+            "label": "位置越界",
+            "slot": 1,
+            "id": "scene_exception_type_dispatch_2"
+          }
+        ],
+        "instruction": "把每件异常诊断牌拖入对应的收纳位，留意物件上的说明。",
+        "success": "异常诊断牌已按用途归位。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "query_cabinet"
+      },
+      {
+        "lesson": "exception_event_flow",
+        "chapter": "exception_and_unpacking",
+        "number": 54,
+        "name": "交接事件签",
+        "receiver": "异常交接架",
+        "mode": "sequence",
+        "purpose": "记录正常、异常和总会执行的收尾顺序。",
+        "slots": [
+          "异常交接架"
+        ],
+        "items": [
+          {
+            "label": "尝试处理",
+            "slot": 0,
+            "id": "scene_exception_event_flow_0"
+          },
+          {
+            "label": "捕获岔子",
+            "slot": 0,
+            "id": "scene_exception_event_flow_1"
+          },
+          {
+            "label": "最后清理",
+            "slot": 0,
+            "id": "scene_exception_event_flow_2"
+          }
+        ],
+        "instruction": "依次放入：尝试处理 → 捕获岔子 → 最后清理。",
+        "success": "异常交接架已按顺序准备好。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "starred_manifest",
+        "chapter": "exception_and_unpacking",
+        "number": 54,
+        "name": "伸缩清单夹",
+        "receiver": "拆分清单盒",
+        "mode": "fit",
+        "purpose": "用星号拆装散件，核对必需项与剩余项。",
+        "slots": [
+          "拆分清单盒"
+        ],
+        "items": [
+          {
+            "label": "伸缩清单夹",
+            "slot": 0,
+            "id": "scene_starred_manifest_0"
+          }
+        ],
+        "instruction": "把伸缩清单夹拖到拆分清单盒的承接位置。",
+        "success": "伸缩清单夹已装入拆分清单盒。",
+        "sourceSprite": "bound_manual",
+        "targetSprite": "open_case"
+      },
+      {
+        "lesson": "keyword_dispatch",
+        "chapter": "exception_and_unpacking",
+        "number": 54,
+        "name": "命名传递扣",
+        "receiver": "关键字交接座",
+        "mode": "fit",
+        "purpose": "按名字解包并转发参数，确认交给下一岗的字段齐全。",
+        "slots": [
+          "关键字交接座"
+        ],
+        "items": [
+          {
+            "label": "命名传递扣",
+            "slot": 0,
+            "id": "scene_keyword_dispatch_0"
+          }
+        ],
+        "instruction": "把命名传递扣拖到关键字交接座的承接位置。",
+        "success": "命名传递扣已装入关键字交接座。",
+        "sourceSprite": "wearable_label",
+        "targetSprite": "document_stand"
+      }
+    ]
+  },
+  {
+    "id": "regex_fieldwork",
+    "number": 55,
+    "title": "风吹乱的路边纸",
+    "lessons": [
+      {
+        "lesson": "regex_signal_locations",
+        "chapter": "regex_fieldwork",
+        "number": 55,
+        "name": "信号定位针",
+        "receiver": "纸面信号尺",
+        "mode": "dial",
+        "purpose": "用匹配位置把提取的信号标回原文本。",
+        "slots": [
+          "纸面信号尺"
+        ],
+        "items": [
+          {
+            "label": "信号定位针",
+            "slot": 0,
+            "id": "scene_regex_signal_locations_0"
+          }
+        ],
+        "dial": {
+          "label": "搜索起点",
+          "goal": 0,
+          "unit": "格",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将搜索起点调到 0 格，再按“确认刻度”。",
+        "success": "纸面信号尺的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      },
+      {
+        "lesson": "regex_pattern_boundaries",
+        "chapter": "regex_fieldwork",
+        "number": 55,
+        "name": "边界夹扣",
+        "receiver": "纸条边界架",
+        "mode": "fit",
+        "purpose": "验证模式边界，避免把相邻文字和不完整路标匹配进去。",
+        "slots": [
+          "纸条边界架"
+        ],
+        "items": [
+          {
+            "label": "边界夹扣",
+            "slot": 0,
+            "id": "scene_regex_pattern_boundaries_0"
+          }
+        ],
+        "instruction": "把边界夹扣拖到纸条边界架的承接位置。",
+        "success": "边界夹扣已装入纸条边界架。",
+        "sourceSprite": "binder_clip",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "regex_distance_report",
+        "chapter": "regex_fieldwork",
+        "number": 55,
+        "name": "距离标记卷",
+        "receiver": "距离汇总盘",
+        "mode": "sort",
+        "purpose": "提取距离报告，保留数值和原记录的对应关系。",
+        "slots": [
+          "有单位的距离",
+          "其他数字"
+        ],
+        "items": [
+          {
+            "label": "12米",
+            "slot": 0,
+            "id": "scene_regex_distance_report_0"
+          },
+          {
+            "label": "序号12",
+            "slot": 1,
+            "id": "scene_regex_distance_report_1"
+          },
+          {
+            "label": "8米",
+            "slot": 0,
+            "id": "scene_regex_distance_report_2"
+          }
+        ],
+        "instruction": "把每件距离标记卷拖入对应的收纳位，留意物件上的说明。",
+        "success": "距离标记卷已按用途归位。",
+        "sourceSprite": "open_paper_roll",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "regex_cleanup_frequency",
+        "chapter": "regex_fieldwork",
+        "number": 55,
+        "name": "清理频次签",
+        "receiver": "路边纸整理架",
+        "mode": "sequence",
+        "purpose": "按规则清理噪声并统计剩余词频，抽查结果。",
+        "slots": [
+          "路边纸整理架"
+        ],
+        "items": [
+          {
+            "label": "清掉噪声",
+            "slot": 0,
+            "id": "scene_regex_cleanup_frequency_0"
+          },
+          {
+            "label": "提取词语",
+            "slot": 0,
+            "id": "scene_regex_cleanup_frequency_1"
+          },
+          {
+            "label": "汇总频次",
+            "slot": 0,
+            "id": "scene_regex_cleanup_frequency_2"
+          }
+        ],
+        "instruction": "依次放入：清掉噪声 → 提取词语 → 汇总频次。",
+        "success": "路边纸整理架已按顺序准备好。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "sequence_rack"
+      }
+    ]
+  }
+]

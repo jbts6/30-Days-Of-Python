@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "88313cf2af37c2729217a50ee836c4d03637bed2e1cbd8bd80f47d6ce8540f20",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "index_route": {
+      "image": "index_route.webp",
+      "rect": [
+        68,
+        129,
+        664,
+        240
+      ]
+    },
+    "paired_route": {
+      "image": "paired_route.webp",
+      "rect": [
+        820,
+        98,
+        634,
+        273
+      ]
+    },
+    "skip_stops": {
+      "image": "skip_stops.webp",
+      "rect": [
+        230,
+        546,
+        347,
+        378
+      ]
+    },
+    "first_marker": {
+      "image": "first_marker.webp",
+      "rect": [
+        978,
+        528,
+        366,
+        398
+      ]
+    }
+  }
+}

@@ -1,0 +1,955 @@
+[
+  {
+    "id": "numpy_numeric_tools",
+    "number": 66,
+    "title": "灯架的受力记录",
+    "lessons": [
+      {
+        "lesson": "numpy_sequences_complex",
+        "chapter": "numpy_numeric_tools",
+        "number": 66,
+        "name": "序列步长旋钮",
+        "receiver": "受力序列仪",
+        "mode": "dial",
+        "purpose": "生成数值序列并验证复数分量和间距。",
+        "slots": [
+          "受力序列仪"
+        ],
+        "items": [
+          {
+            "label": "序列步长旋钮",
+            "slot": 0,
+            "id": "scene_numpy_sequences_complex_0"
+          }
+        ],
+        "dial": {
+          "label": "采样步长",
+          "goal": 2,
+          "unit": "格",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将采样步长调到 2 格，再按“确认刻度”。",
+        "success": "受力序列仪的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      },
+      {
+        "lesson": "numpy_linear_algebra",
+        "chapter": "numpy_numeric_tools",
+        "number": 66,
+        "name": "矩阵受力接头",
+        "receiver": "灯架受力座",
+        "mode": "fit",
+        "purpose": "使用矩阵运算核对受力记录的组合结果。",
+        "slots": [
+          "灯架受力座"
+        ],
+        "items": [
+          {
+            "label": "矩阵受力接头",
+            "slot": 0,
+            "id": "scene_numpy_linear_algebra_0"
+          }
+        ],
+        "instruction": "把矩阵受力接头拖到灯架受力座的承接位置。",
+        "success": "矩阵受力接头已装入灯架受力座。",
+        "sourceSprite": "matrix_joint",
+        "targetSprite": "matrix_socket"
+      },
+      {
+        "lesson": "numpy_axis_statistics",
+        "chapter": "numpy_numeric_tools",
+        "number": 66,
+        "name": "轴向选择钮",
+        "receiver": "方向汇总盘",
+        "mode": "dial",
+        "purpose": "分别按指定轴计算统计量并检查形状与分组。",
+        "slots": [
+          "方向汇总盘"
+        ],
+        "items": [
+          {
+            "label": "轴向选择钮",
+            "slot": 0,
+            "id": "scene_numpy_axis_statistics_0"
+          }
+        ],
+        "dial": {
+          "label": "汇总轴",
+          "goal": 1,
+          "unit": "轴",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将汇总轴调到 1 轴，再按“确认刻度”。",
+        "success": "方向汇总盘的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "gauge_base"
+      }
+    ]
+  },
+  {
+    "id": "numpy_samples_missing",
+    "number": 67,
+    "title": "空白读数也要留下",
+    "lessons": [
+      {
+        "lesson": "numpy_missing_values",
+        "chapter": "numpy_samples_missing",
+        "number": 67,
+        "name": "雾中读数签",
+        "receiver": "缺测保留盒",
+        "mode": "sort",
+        "purpose": "用适当的缺失值表示漏测，检查忽略缺测的统计。",
+        "slots": [
+          "有效观测",
+          "保留缺测"
+        ],
+        "items": [
+          {
+            "label": "读数8",
+            "slot": 0,
+            "id": "scene_numpy_missing_values_0"
+          },
+          {
+            "label": "缺测空白",
+            "slot": 1,
+            "id": "scene_numpy_missing_values_1"
+          },
+          {
+            "label": "读数0",
+            "slot": 0,
+            "id": "scene_numpy_missing_values_2"
+          }
+        ],
+        "instruction": "把每件雾中读数签拖入对应的收纳位，留意物件上的说明。",
+        "success": "雾中读数签已按用途归位。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "numpy_uniform_random",
+        "chapter": "numpy_samples_missing",
+        "number": 67,
+        "name": "均匀采样旋钮",
+        "receiver": "均匀取样盘",
+        "mode": "dial",
+        "purpose": "用指定分布和范围生成均匀样本，核对实际结果。",
+        "slots": [
+          "均匀取样盘"
+        ],
+        "items": [
+          {
+            "label": "均匀采样旋钮",
+            "slot": 0,
+            "id": "scene_numpy_uniform_random_0"
+          }
+        ],
+        "dial": {
+          "label": "样本数",
+          "goal": 6,
+          "unit": "份",
+          "min": 0,
+          "max": 12
+        },
+        "instruction": "将样本数调到 6 份，再按“确认刻度”。",
+        "success": "均匀取样盘的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "sample_face"
+      },
+      {
+        "lesson": "numpy_normal_samples",
+        "chapter": "numpy_samples_missing",
+        "number": 67,
+        "name": "波动校准钮",
+        "receiver": "正态采样仪",
+        "mode": "dial",
+        "purpose": "生成正态样本并检查大小、中心与波动。",
+        "slots": [
+          "正态采样仪"
+        ],
+        "items": [
+          {
+            "label": "波动校准钮",
+            "slot": 0,
+            "id": "scene_numpy_normal_samples_0"
+          }
+        ],
+        "dial": {
+          "label": "标准差",
+          "goal": 2,
+          "unit": "刻度",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将标准差调到 2 刻度，再按“确认刻度”。",
+        "success": "正态采样仪的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "sample_face"
+      }
+    ]
+  },
+  {
+    "id": "scientific_plot_workshop",
+    "number": 68,
+    "title": "把差异看给人看",
+    "lessons": [
+      {
+        "lesson": "matplotlib_histogram",
+        "chapter": "scientific_plot_workshop",
+        "number": 68,
+        "name": "直方分箱轮",
+        "receiver": "分布展示框",
+        "mode": "dial",
+        "purpose": "给直方图设置分箱边界。四条边界之间有三个统计区间。",
+        "slots": [
+          "分布展示框"
+        ],
+        "items": [
+          {
+            "label": "直方分箱轮",
+            "slot": 0,
+            "id": "scene_matplotlib_histogram_0"
+          }
+        ],
+        "dial": {
+          "label": "分箱边界数",
+          "goal": 4,
+          "unit": "条",
+          "min": 0,
+          "max": 10
+        },
+        "instruction": "将边界数调到 4 条，再确认刻度。四条边界划分三个区间。",
+        "success": "分布展示框的刻度已校准。",
+        "sourceSprite": "brass_pointer_dial",
+        "targetSprite": "sample_face"
+      },
+      {
+        "lesson": "matplotlib_relation_line",
+        "chapter": "scientific_plot_workshop",
+        "number": 68,
+        "name": "关系观测签",
+        "receiver": "关系展示轨",
+        "mode": "sequence",
+        "purpose": "从真实配对数据生成关系线，检查横纵坐标。",
+        "slots": [
+          "关系展示轨"
+        ],
+        "items": [
+          {
+            "label": "对齐横轴",
+            "slot": 0,
+            "id": "scene_matplotlib_relation_line_0"
+          },
+          {
+            "label": "对齐纵轴",
+            "slot": 0,
+            "id": "scene_matplotlib_relation_line_1"
+          },
+          {
+            "label": "连接观测",
+            "slot": 0,
+            "id": "scene_matplotlib_relation_line_2"
+          }
+        ],
+        "instruction": "依次放入：对齐横轴 → 对齐纵轴 → 连接观测。",
+        "success": "关系展示轨已按顺序准备好。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "seaborn_normal_distribution",
+        "chapter": "scientific_plot_workshop",
+        "number": 68,
+        "name": "分布绘图笔",
+        "receiver": "分布画架笔座",
+        "mode": "fit",
+        "purpose": "用 Seaborn 绘制正态样本分布并检查输入与成图。",
+        "slots": [
+          "分布画架笔座"
+        ],
+        "items": [
+          {
+            "label": "分布绘图笔",
+            "slot": 0,
+            "id": "scene_seaborn_normal_distribution_0"
+          }
+        ],
+        "instruction": "把分布绘图笔拖到分布画架笔座的承接位置。",
+        "success": "分布绘图笔已装入分布画架笔座。",
+        "sourceSprite": "wooden_stylus",
+        "targetSprite": "tool_cradle"
+      }
+    ]
+  },
+  {
+    "id": "pandas_table_basics",
+    "number": 69,
+    "title": "每行都找得到名字",
+    "lessons": [
+      {
+        "lesson": "pandas_series_sources",
+        "chapter": "pandas_table_basics",
+        "number": 69,
+        "name": "序列标签签",
+        "receiver": "索引对照盒",
+        "mode": "fit",
+        "purpose": "从多种来源建立有索引的 Pandas Series 并核对查值。",
+        "slots": [
+          "索引对照盒"
+        ],
+        "items": [
+          {
+            "label": "序列标签签",
+            "slot": 0,
+            "id": "scene_pandas_series_sources_0"
+          }
+        ],
+        "instruction": "把序列标签签拖到索引对照盒的承接位置。",
+        "success": "序列标签签已装入索引对照盒。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "open_case"
+      },
+      {
+        "lesson": "pandas_dataframe_sources",
+        "chapter": "pandas_table_basics",
+        "number": 69,
+        "name": "表格数据列",
+        "receiver": "数据表组装框",
+        "mode": "sequence",
+        "purpose": "以实际数据创建 DataFrame，检查列、索引和数值。",
+        "slots": [
+          "数据表组装框"
+        ],
+        "items": [
+          {
+            "label": "放好列名",
+            "slot": 0,
+            "id": "scene_pandas_dataframe_sources_0"
+          },
+          {
+            "label": "对齐各行",
+            "slot": 0,
+            "id": "scene_pandas_dataframe_sources_1"
+          },
+          {
+            "label": "核对索引",
+            "slot": 0,
+            "id": "scene_pandas_dataframe_sources_2"
+          }
+        ],
+        "instruction": "依次放入：放好列名 → 对齐各行 → 核对索引。",
+        "success": "数据表组装框已按顺序准备好。",
+        "sourceSprite": "table_sheet",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "pandas_csv_exploration",
+        "chapter": "pandas_table_basics",
+        "number": 69,
+        "name": "文件查验页",
+        "receiver": "数据预览架",
+        "mode": "fit",
+        "purpose": "读取真实 CSV，探索前后行、数据结构与缺失情况。",
+        "slots": [
+          "数据预览架"
+        ],
+        "items": [
+          {
+            "label": "文件查验页",
+            "slot": 0,
+            "id": "scene_pandas_csv_exploration_0"
+          }
+        ],
+        "instruction": "把文件查验页拖到数据预览架的承接位置。",
+        "success": "文件查验页已装入数据预览架。",
+        "sourceSprite": "table_sheet",
+        "targetSprite": "document_stand"
+      }
+    ]
+  },
+  {
+    "id": "pandas_transform_report",
+    "number": 70,
+    "title": "改过的格子留证据",
+    "lessons": [
+      {
+        "lesson": "pandas_aligned_columns",
+        "chapter": "pandas_transform_report",
+        "number": 70,
+        "name": "列对齐扣",
+        "receiver": "索引对齐框",
+        "mode": "fit",
+        "purpose": "按索引对齐列并计算新列，检查错位和缺失。",
+        "slots": [
+          "索引对齐框"
+        ],
+        "items": [
+          {
+            "label": "列对齐扣",
+            "slot": 0,
+            "id": "scene_pandas_aligned_columns_0"
+          }
+        ],
+        "instruction": "把列对齐扣拖到索引对齐框的承接位置。",
+        "success": "列对齐扣已装入索引对齐框。",
+        "sourceSprite": "binder_clip",
+        "targetSprite": "link_bracket"
+      },
+      {
+        "lesson": "pandas_outlier_replacement",
+        "chapter": "pandas_transform_report",
+        "number": 70,
+        "name": "异常读数签",
+        "receiver": "报告修订盘",
+        "mode": "sort",
+        "purpose": "替换实际异常读数并核对修改已写回目标数据。",
+        "slots": [
+          "保留读数",
+          "替换异常"
+        ],
+        "items": [
+          {
+            "label": "合理读数12",
+            "slot": 0,
+            "id": "scene_pandas_outlier_replacement_0"
+          },
+          {
+            "label": "异常读数999",
+            "slot": 1,
+            "id": "scene_pandas_outlier_replacement_1"
+          },
+          {
+            "label": "合理读数0",
+            "slot": 0,
+            "id": "scene_pandas_outlier_replacement_2"
+          }
+        ],
+        "instruction": "把每件异常读数签拖入对应的收纳位，留意物件上的说明。",
+        "success": "异常读数签已按用途归位。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "pandas_title_report",
+        "chapter": "pandas_transform_report",
+        "number": 70,
+        "name": "标题检索夹",
+        "receiver": "修订报告架",
+        "mode": "sequence",
+        "purpose": "按标题条件生成可复查的报告，保留筛选依据。",
+        "slots": [
+          "修订报告架"
+        ],
+        "items": [
+          {
+            "label": "筛选标题",
+            "slot": 0,
+            "id": "scene_pandas_title_report_0"
+          },
+          {
+            "label": "核对修改",
+            "slot": 0,
+            "id": "scene_pandas_title_report_1"
+          },
+          {
+            "label": "写回报告",
+            "slot": 0,
+            "id": "scene_pandas_title_report_2"
+          }
+        ],
+        "instruction": "依次放入：筛选标题 → 核对修改 → 写回报告。",
+        "success": "修订报告架已按顺序准备好。",
+        "sourceSprite": "bound_manual",
+        "targetSprite": "document_stand"
+      }
+    ]
+  },
+  {
+    "id": "complete_flask",
+    "number": 71,
+    "title": "让远客自己查询",
+    "lessons": [
+      {
+        "lesson": "flask_routes_templates",
+        "chapter": "complete_flask",
+        "number": 71,
+        "name": "路由门牌",
+        "receiver": "来访路线门座",
+        "mode": "fit",
+        "purpose": "从真实 Flask 路由返回模板并验证不同页面内容。",
+        "slots": [
+          "来访路线门座"
+        ],
+        "items": [
+          {
+            "label": "路由门牌",
+            "slot": 0,
+            "id": "scene_flask_routes_templates_0"
+          }
+        ],
+        "instruction": "把路由门牌拖到来访路线门座的承接位置。",
+        "success": "路由门牌已装入来访路线门座。",
+        "sourceSprite": "brass_nameplate",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "flask_forms_layout",
+        "chapter": "complete_flask",
+        "number": 71,
+        "name": "来访表单页",
+        "receiver": "表单收件架",
+        "mode": "sort",
+        "purpose": "用实际表单提交测试页面布局和校验反馈。",
+        "slots": [
+          "完整表单",
+          "需要补填"
+        ],
+        "items": [
+          {
+            "label": "有效姓名",
+            "slot": 0,
+            "id": "scene_flask_forms_layout_0"
+          },
+          {
+            "label": "空白姓名",
+            "slot": 1,
+            "id": "scene_flask_forms_layout_1"
+          },
+          {
+            "label": "有效留言",
+            "slot": 0,
+            "id": "scene_flask_forms_layout_2"
+          }
+        ],
+        "instruction": "把每件来访表单页拖入对应的收纳位，留意物件上的说明。",
+        "success": "来访表单页已按用途归位。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "flask_production_delivery",
+        "chapter": "complete_flask",
+        "number": 71,
+        "name": "服务启动钥匙",
+        "receiver": "值守启动盘",
+        "mode": "sequence",
+        "purpose": "启动生产交付入口并核对服务能接受实际请求。",
+        "slots": [
+          "值守启动盘"
+        ],
+        "items": [
+          {
+            "label": "检查配置",
+            "slot": 0,
+            "id": "scene_flask_production_delivery_0"
+          },
+          {
+            "label": "启动服务",
+            "slot": 0,
+            "id": "scene_flask_production_delivery_1"
+          },
+          {
+            "label": "核对真实响应",
+            "slot": 0,
+            "id": "scene_flask_production_delivery_2"
+          }
+        ],
+        "instruction": "依次放入：检查配置 → 启动服务 → 核对真实响应。",
+        "success": "值守启动盘已按顺序准备好。",
+        "sourceSprite": "brass_key",
+        "targetSprite": "lock_socket"
+      }
+    ]
+  },
+  {
+    "id": "complete_mongodb",
+    "number": 72,
+    "title": "记录住进能回访的柜子",
+    "lessons": [
+      {
+        "lesson": "mongo_connect_documents",
+        "chapter": "complete_mongodb",
+        "number": 72,
+        "name": "数据库接线头",
+        "receiver": "持久柜接线座",
+        "mode": "fit",
+        "purpose": "连接真实 MongoDB 并验证文档的写入与查询。",
+        "slots": [
+          "持久柜接线座"
+        ],
+        "items": [
+          {
+            "label": "数据库接线头",
+            "slot": 0,
+            "id": "scene_mongo_connect_documents_0"
+          }
+        ],
+        "instruction": "把数据库接线头拖到持久柜接线座的承接位置。",
+        "success": "数据库接线头已装入持久柜接线座。",
+        "sourceSprite": "pin_connector",
+        "targetSprite": "pin_socket"
+      },
+      {
+        "lesson": "mongo_filter_update",
+        "chapter": "complete_mongodb",
+        "number": 72,
+        "name": "更新范围签",
+        "receiver": "记录修改柜",
+        "mode": "sort",
+        "purpose": "用精确筛选更新目标文档，检查其他文档的状态。",
+        "slots": [
+          "符合过滤条件",
+          "保持原记录"
+        ],
+        "items": [
+          {
+            "label": "目标记录",
+            "slot": 0,
+            "id": "scene_mongo_filter_update_0"
+          },
+          {
+            "label": "其他记录",
+            "slot": 1,
+            "id": "scene_mongo_filter_update_1"
+          },
+          {
+            "label": "不匹配记录",
+            "slot": 1,
+            "id": "scene_mongo_filter_update_2"
+          }
+        ],
+        "instruction": "把每件更新范围签拖入对应的收纳位，留意物件上的说明。",
+        "success": "更新范围签已按用途归位。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "query_cabinet"
+      },
+      {
+        "lesson": "mongo_delete_scope",
+        "chapter": "complete_mongodb",
+        "number": 72,
+        "name": "删除范围锁",
+        "receiver": "记录保护锁盒",
+        "mode": "sort",
+        "purpose": "验证删除操作的范围，以真实查询复点相邻记录。",
+        "slots": [
+          "确认删除",
+          "必须保留"
+        ],
+        "items": [
+          {
+            "label": "已确认目标",
+            "slot": 0,
+            "id": "scene_mongo_delete_scope_0"
+          },
+          {
+            "label": "邻近记录",
+            "slot": 1,
+            "id": "scene_mongo_delete_scope_1"
+          },
+          {
+            "label": "其他用户记录",
+            "slot": 1,
+            "id": "scene_mongo_delete_scope_2"
+          }
+        ],
+        "instruction": "把每件删除范围锁拖入对应的收纳位，留意物件上的说明。",
+        "success": "删除范围锁已按用途归位。",
+        "sourceSprite": "key_lock",
+        "targetSprite": "guarded_lockbox"
+      }
+    ]
+  },
+  {
+    "id": "complete_http",
+    "number": 73,
+    "title": "约定怎样敲门",
+    "lessons": [
+      {
+        "lesson": "http_resource_contract",
+        "chapter": "complete_http",
+        "number": 73,
+        "name": "资源地址牌",
+        "receiver": "协议门牌座",
+        "mode": "fit",
+        "purpose": "按资源地址与响应状态验证真实 HTTP 交换。",
+        "slots": [
+          "协议门牌座"
+        ],
+        "items": [
+          {
+            "label": "资源地址牌",
+            "slot": 0,
+            "id": "scene_http_resource_contract_0"
+          }
+        ],
+        "instruction": "把资源地址牌拖到协议门牌座的承接位置。",
+        "success": "资源地址牌已装入协议门牌座。",
+        "sourceSprite": "brass_nameplate",
+        "targetSprite": "document_stand"
+      },
+      {
+        "lesson": "http_wire_headers",
+        "chapter": "complete_http",
+        "number": 73,
+        "name": "报文顺序签",
+        "receiver": "线路报文架",
+        "mode": "sequence",
+        "purpose": "读取实际线路上的请求头、响应头和内容。",
+        "slots": [
+          "线路报文架"
+        ],
+        "items": [
+          {
+            "label": "起始行",
+            "slot": 0,
+            "id": "scene_http_wire_headers_0"
+          },
+          {
+            "label": "头部字段",
+            "slot": 0,
+            "id": "scene_http_wire_headers_1"
+          },
+          {
+            "label": "消息体",
+            "slot": 0,
+            "id": "scene_http_wire_headers_2"
+          }
+        ],
+        "instruction": "依次放入：起始行 → 头部字段 → 消息体。",
+        "success": "线路报文架已按顺序准备好。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "sequence_rack"
+      },
+      {
+        "lesson": "http_methods_lifecycle",
+        "chapter": "complete_http",
+        "number": 73,
+        "name": "操作方法签",
+        "receiver": "请求分类盘",
+        "mode": "sort",
+        "purpose": "验证不同 HTTP 方法改变资源的实际生命周期。",
+        "slots": [
+          "读取资源",
+          "改变资源"
+        ],
+        "items": [
+          {
+            "label": "GET",
+            "slot": 0,
+            "id": "scene_http_methods_lifecycle_0"
+          },
+          {
+            "label": "POST",
+            "slot": 1,
+            "id": "scene_http_methods_lifecycle_1"
+          },
+          {
+            "label": "DELETE",
+            "slot": 1,
+            "id": "scene_http_methods_lifecycle_2"
+          }
+        ],
+        "instruction": "把每件操作方法签拖入对应的收纳位，留意物件上的说明。",
+        "success": "操作方法签已按用途归位。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "shallow_tray"
+      }
+    ]
+  },
+  {
+    "id": "complete_rest",
+    "number": 74,
+    "title": "重开门时记录还在",
+    "lessons": [
+      {
+        "lesson": "rest_mongo_reads",
+        "chapter": "complete_rest",
+        "number": 74,
+        "name": "持久查询钥匙",
+        "receiver": "服务重开锁座",
+        "mode": "fit",
+        "purpose": "通过 REST 读取持久数据库中的真实记录并检查返回。",
+        "slots": [
+          "服务重开锁座"
+        ],
+        "items": [
+          {
+            "label": "持久查询钥匙",
+            "slot": 0,
+            "id": "scene_rest_mongo_reads_0"
+          }
+        ],
+        "instruction": "把持久查询钥匙拖到服务重开锁座的承接位置。",
+        "success": "持久查询钥匙已装入服务重开锁座。",
+        "sourceSprite": "brass_key",
+        "targetSprite": "lock_socket"
+      },
+      {
+        "lesson": "rest_validated_writes",
+        "chapter": "complete_rest",
+        "number": 74,
+        "name": "校验凭条",
+        "receiver": "写入审核盘",
+        "mode": "sort",
+        "purpose": "用有效和无效请求验证写入校验以及数据库后果。",
+        "slots": [
+          "可以写入",
+          "应当拒绝"
+        ],
+        "items": [
+          {
+            "label": "合法记录",
+            "slot": 0,
+            "id": "scene_rest_validated_writes_0"
+          },
+          {
+            "label": "缺少必填项",
+            "slot": 1,
+            "id": "scene_rest_validated_writes_1"
+          },
+          {
+            "label": "类型不符",
+            "slot": 1,
+            "id": "scene_rest_validated_writes_2"
+          }
+        ],
+        "instruction": "把每件校验凭条拖入对应的收纳位，留意物件上的说明。",
+        "success": "校验凭条已按用途归位。",
+        "sourceSprite": "loose_sheet",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "rest_client_delivery",
+        "chapter": "complete_rest",
+        "number": 74,
+        "name": "客户端流程签",
+        "receiver": "交付巡检架",
+        "mode": "sequence",
+        "purpose": "让实际客户端走完服务交付和记录生命周期。",
+        "slots": [
+          "交付巡检架"
+        ],
+        "items": [
+          {
+            "label": "创建记录",
+            "slot": 0,
+            "id": "scene_rest_client_delivery_0"
+          },
+          {
+            "label": "读取核对",
+            "slot": 0,
+            "id": "scene_rest_client_delivery_1"
+          },
+          {
+            "label": "删除并复查",
+            "slot": 0,
+            "id": "scene_rest_client_delivery_2"
+          }
+        ],
+        "instruction": "依次放入：创建记录 → 读取核对 → 删除并复查。",
+        "success": "交付巡检架已按顺序准备好。",
+        "sourceSprite": "hanging_paper_tag",
+        "targetSprite": "sequence_rack"
+      }
+    ]
+  },
+  {
+    "id": "complete_capstone",
+    "number": 75,
+    "title": "把钥匙交到伙伴手里",
+    "lessons": [
+      {
+        "lesson": "capstone_manifest",
+        "chapter": "complete_capstone",
+        "number": 75,
+        "name": "交接清单签",
+        "receiver": "补给清单盘",
+        "mode": "sort",
+        "purpose": "从真实输入整理交接清单，核对清洗、计算和输出。",
+        "slots": [
+          "纳入交接",
+          "先修正"
+        ],
+        "items": [
+          {
+            "label": "合法库存",
+            "slot": 0,
+            "id": "scene_capstone_manifest_0"
+          },
+          {
+            "label": "负数库存",
+            "slot": 1,
+            "id": "scene_capstone_manifest_1"
+          },
+          {
+            "label": "缺失名称",
+            "slot": 1,
+            "id": "scene_capstone_manifest_2"
+          }
+        ],
+        "instruction": "把每件交接清单签拖入对应的收纳位，留意物件上的说明。",
+        "success": "交接清单签已按用途归位。",
+        "sourceSprite": "clipboard",
+        "targetSprite": "shallow_tray"
+      },
+      {
+        "lesson": "capstone_failure_repair",
+        "chapter": "complete_capstone",
+        "number": 75,
+        "name": "故障修复扣",
+        "receiver": "库存保护座",
+        "mode": "fit",
+        "purpose": "复现并恢复故障，核对库存保护和可追溯记录。",
+        "slots": [
+          "库存保护座"
+        ],
+        "items": [
+          {
+            "label": "故障修复扣",
+            "slot": 0,
+            "id": "scene_capstone_failure_repair_0"
+          }
+        ],
+        "instruction": "把故障修复扣拖到库存保护座的承接位置。",
+        "success": "故障修复扣已装入库存保护座。",
+        "sourceSprite": "repair_bracket",
+        "targetSprite": "link_bracket"
+      },
+      {
+        "lesson": "capstone_independent_delivery",
+        "chapter": "complete_capstone",
+        "number": 75,
+        "name": "值守交接钥匙",
+        "receiver": "独立值守锁架",
+        "mode": "sequence",
+        "purpose": "从独立入口重启并验收交付，验证状态能接续。",
+        "slots": [
+          "独立值守锁架"
+        ],
+        "items": [
+          {
+            "label": "关闭旧进程",
+            "slot": 0,
+            "id": "scene_capstone_independent_delivery_0"
+          },
+          {
+            "label": "独立启动",
+            "slot": 0,
+            "id": "scene_capstone_independent_delivery_1"
+          },
+          {
+            "label": "核对持久记录",
+            "slot": 0,
+            "id": "scene_capstone_independent_delivery_2"
+          }
+        ],
+        "instruction": "依次放入：关闭旧进程 → 独立启动 → 核对持久记录。",
+        "success": "独立值守锁架已按顺序准备好。",
+        "sourceSprite": "brass_key",
+        "targetSprite": "lock_socket"
+      }
+    ]
+  }
+]

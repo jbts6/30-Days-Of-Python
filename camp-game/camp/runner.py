@@ -32,6 +32,7 @@ class RunResult:
     exit_code: int | None = None
     message: str = ""
     cases: tuple = ()
+    project: dict | None = None
 
 
 def parse_cases(output, count):
@@ -140,6 +141,11 @@ class DockerRunner:
                 self._close_process(process)
             self._lock.release()
 
+    def run_project(self, workspace, cases, profile, cancel_event=None):
+        """执行固定配置的真实多文件项目，沿用同一存档执行锁。"""
+        from .project_runner import run_project
+        return run_project(self, workspace, cases, profile, cancel_event)
+
     def _observe(self, process, code, globals, cancel_event, cases=None):
         capture = OutputCapture()
         reader = threading.Thread(target=capture.read, args=(process.stdout,), daemon=True)
@@ -200,6 +206,8 @@ class DockerRunner:
             removed = self._docker("container", "rm", "--force", *names)
             if removed.returncode:
                 raise RuntimeError("未能清理本次学习的遗留容器，请重启 Docker 后重试。")
+        from .project_resources import cleanup_networks
+        cleanup_networks(self)
 
     def _remove(self, name):
         try:

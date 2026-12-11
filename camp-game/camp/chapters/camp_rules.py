@@ -67,12 +67,31 @@ def _lamp_judgment(tree, output):
     return False, "变量的值要和电池标签一致：一块 2 格，一块 3 格。"
 
 
-def _radio_judgment(tree, output):
+def _camp_name(tree):
     assignments = sorted((n for n in ast.walk(tree) if isinstance(n, ast.Assign)
                           and any(isinstance(t, ast.Name) and t.id == "camp_name" for t in n.targets)),
                          key=lambda n: (n.lineno, n.col_offset))
     value = assignments[-1].value if assignments else None
-    name = value.value if isinstance(value, ast.Constant) and isinstance(value.value, str) else ""
+    return value.value if isinstance(value, ast.Constant) and isinstance(value.value, str) else ""
+
+
+def radio_sign(code, output):
+    """用已验证的广播草稿和真实输出生成路牌内容。"""
+    return {"name": _camp_name(ast.parse(code)), "welcome": output}
+
+
+def valid_sign(sign):
+    """校验路牌的存档形状和文本长度。"""
+    return (
+        isinstance(sign, dict) and set(sign) == {"name", "welcome"}
+        and isinstance(sign["name"], str) and 1 <= len(sign["name"]) <= 24
+        and isinstance(sign["welcome"], str) and 2 <= len(sign["welcome"]) <= 80
+        and sign["name"] in sign["welcome"]
+    )
+
+
+def _radio_judgment(tree, output):
+    name = _camp_name(tree)
     if name in ("未命名", "未命名营地"):
         return False, "先把‘未命名营地’改成你取的名字。"
     if not 1 <= len(name) <= 24 or not name.strip() or any(ord(c) < 32 for c in name):
@@ -87,5 +106,4 @@ def _radio_judgment(tree, output):
     if not 2 <= len(output) <= 80:
         return False, "把欢迎词控制在 2–80 个字，让来访的人能清楚地听完。"
     return True, ""
-
 

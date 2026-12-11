@@ -1,14 +1,15 @@
 """协调版本化草稿、真实执行与持久化世界状态。"""
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from copy import deepcopy
 from datetime import datetime
 import logging
+import json
 import threading
 import uuid
 
 from .catalog import LESSONS, public_catalog
 from .errors import ConflictError
-from .limits import SOURCE_BYTES, validate_source
+from .project_workspace import validate_draft
 from .progress import apply_action, apply_run, ensure_open, judge, prepared, source_digest
 from .runner import RunResult
 from .save_schema import validate_save
@@ -44,9 +45,11 @@ class GameService:
         self.runs = {}
         self.worker = None
 
-    def bootstrap(self):
+    def bootstrap(self, *, compact=False):
         """提供世界状态、课程与实验室可用性。"""
-        return {"save": self.store.load(), "catalog": public_catalog(), "executor": self.runner.availability()}
+        save = self.store.load()
+        chapter = chapter_of(save["selected"]).id if compact else None
+        return {"save": save, "catalog": public_catalog(chapter, directory=compact), "executor": self.runner.availability()}
 
     def action(self, action):
         """提交一次经过规则验证的世界动作。"""
@@ -64,11 +67,7 @@ class GameService:
             raise ValueError("没有找到这份代码草稿。")
         if type(revision) is not int or revision < 0:
             raise ValueError("草稿版本不正确。")
-        try:
-            if len(code.encode("utf-8")) > SOURCE_BYTES or "\x00" in code:
-                raise ValueError("草稿超过 16 KiB 或含有空字符，请缩短后保存。")
-        except UnicodeEncodeError as error:
-            raise ValueError("草稿含有无法保存的字符。") from error
+        validate_draft(LESSONS[lesson], code)
         with self.lock:
             return self.store.mutate(lambda s: self._change_draft(s, lesson, code, revision))
 
@@ -85,7 +84,9 @@ class GameService:
 
     def start_run(self, lesson, code, revision):
         """单次执行与关卡、源码、版本和代次绑定。"""
-        validate_source(code)
+        if lesson not in LESSONS:
+            raise ValueError("没有找到这份代码草稿。")
+        validate_draft(LESSONS[lesson], code, allow_empty=False)
         with self.lock:
             if self._running():
                 raise ConflictError("已有代码在运行，请先等待或取消。")
@@ -123,7 +124,7 @@ class GameService:
                 self._apply_result(record, result)
             except Exception:
                 LOGGER.exception("Could not persist execution result for %s", record.lesson)
-                record.result = RunResult("failed", result.stdout, result.exit_code, "结果未能保存。请保留草稿并重新运行。")
+                record.result = replace(result, status="failed", message="结果未能保存。请保留草稿并重新运行。")
                 record.status = "failed"
 
     @staticmethod
@@ -142,7 +143,7 @@ class GameService:
         save = self.store.load()
         record.stale = self._run_is_stale(record, save)
         if record.cancel.is_set():
-            result = RunResult("cancelled", result.stdout, message="本次运行已取消，结果没有应用。")
+            result = replace(result, status="cancelled", message="本次运行已取消，结果没有应用。")
         if result.status in ("succeeded", "failed") and not record.stale:
             save = self.store.mutate(lambda s: apply_run(
                 s, record.lesson, record.code, result.stdout, result.exit_code, record.generation,
@@ -157,15 +158,30 @@ class GameService:
             else:
                 message = ("目标达标了，接下来按下设备开关。" if record.lesson in save["ready"]
                            else judge(record.lesson, record.code, result.stdout)[1])
-        record.result = RunResult(result.status, result.stdout, result.exit_code, message)
+        record.result = replace(result, message=message)
         record.status = record.result.status
+        self._trim_results()
 
-    def get_run(self, run_id):
+    def _trim_results(self):
+        """最近结果按内容预算淘汰，图片不进入持久化存档。"""
+        total = 0
+        keep = set()
+        for run_id, record in reversed(list(self.runs.items())):
+            size = len(json.dumps(asdict(record.result), ensure_ascii=False).encode()) if record.result else 0
+            if record.status == "running" or (len(keep) < 16 and total + size <= 8 * 1024 * 1024):
+                keep.add(run_id)
+                total += size
+        self.runs = {key: value for key, value in self.runs.items() if key in keep}
+
+    def get_run(self, run_id, *, compact=False):
         """只返回本会话已知运行及最新存档。"""
         with self.lock:
             record = self.runs.get(run_id)
             if record is None:
                 raise KeyError("没有找到这次运行。服务可能已重新启动，草稿仍然保留。")
+            if compact and record.status == "running":
+                return {"status": "running", "run_id": run_id, "lesson": record.lesson,
+                        "message": "正在运行项目并核对各组输入…" if LESSONS[record.lesson].get("project") else "正在运行 Python…"}
             save = self.store.load()
             if record.state_snapshot is not None:
                 record.stale = self._run_is_stale(record, save)

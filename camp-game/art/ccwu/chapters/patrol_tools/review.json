@@ -1,0 +1,37 @@
+{
+  "crops": {
+    "grid_patrol": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "swap_posts": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "rescue_return": [
+      0,
+      512,
+      768,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "grid_patrol": {
+      "x": 270,
+      "y": 430
+    },
+    "swap_posts": {
+      "x": 640,
+      "y": 590
+    },
+    "rescue_return": {
+      "x": 1010,
+      "y": 400
+    }
+  },
+  "terrainReview": "方格与双轨已清除；右侧返回哨建筑仍在，需去掉重复建筑或保留其作为静态背景。"
+}

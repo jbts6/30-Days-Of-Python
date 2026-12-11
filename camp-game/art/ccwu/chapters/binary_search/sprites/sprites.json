@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "33e6ddfe95b7ecd776aaa035a2a5ded2e4858ea3466b0fb6f51bdb41c78c6281",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "binary_trace": {
+      "image": "binary_trace.webp",
+      "rect": [
+        70,
+        67,
+        659,
+        405
+      ]
+    },
+    "binary_edges": {
+      "image": "binary_edges.webp",
+      "rect": [
+        841,
+        174,
+        651,
+        223
+      ]
+    },
+    "binary_cost": {
+      "image": "binary_cost.webp",
+      "rect": [
+        55,
+        623,
+        673,
+        236
+      ]
+    }
+  }
+}

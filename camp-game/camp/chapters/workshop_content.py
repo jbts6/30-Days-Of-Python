@@ -2,7 +2,7 @@
 LESSONS = {
     "routine": {
         "id": "routine", "name": "示范台", "label": "小灯维修工坊", "chapter": 5, "number": "15",
-        "title": "写好工具，还要调用它", "description": "小灯想把检查动作记成一个随时可用的工具。示范台已经写好函数，但两次检查一次也没有发生。",
+        "title": "写好工具，还要调用它", "description": "小灯要在工具上船前做两次检查。示范台上的函数已经写好，现在让它实际运行两次。",
         "clue": "def 后面的缩进代码先被保存下来。只有调用函数时，它们才会执行；定义本身不会打印。",
         "materials": [], "scaffold": "complete", "seed": 'def inspect_device():\n    print(device_name + "：检查完成")\n\n# 在函数外使用这个工具，完成两次检查',
         "goal": "保留 inspect_device 的定义，在函数外调用它两次。每次显示当前设备的检查完成信息；换设备后也应成立。",
@@ -47,7 +47,7 @@ LESSONS = {
         "goal": "使用 math 模块的向上取整功能，打印覆盖 length 米至少需要多少段电线，每段 segment 米。既不能少领，也不要在刚好整除时多领。",
         "syntax": [{"code": "import math", "text": "导入标准库模块后，用模块名访问它提供的函数。"}, {"code": "math.ceil(2.2)", "text": "结果是3；math.ceil(2.0)仍然是2。"}],
         "hints": ["除法给出了几段，但仓库只能发完整的一段。想想2.5段和2段应分别领取多少。", "把除法结果交给 math.ceil；这个函数会返回足够覆盖需求的最小整数。", '另一处台阶：\nimport math\nsteps = math.ceil(7 / 3)\nprint(steps)\n模块函数也能接收表达式作为参数。'],
-        "activate": "完成工坊工具架", "done": "工坊的工具都接通了。雨停之前，小灯带来一盒山顶站点的旧记录。", "concept": "你学会了：导入模块并调用标准库提供的函数",
+        "activate": "完成工坊工具架", "done": "备用电线数好了。船主请你去档案室查一查，旧船当年从哪儿靠岸。", "concept": "你学会了：导入模块并调用标准库提供的函数",
         "reference": "Chinese/12_modules.md", "reference_title": "第 12 天 · 模块",
         "roles": {"length": "需要覆盖的总长度，单位米", "segment": "每段电线长度，单位米"},
         "scenarios": [{"label": "10米，每段4米", "inputs": {"length": 10, "segment": 4}}, {"label": "12米，每段4米", "inputs": {"length": 12, "segment": 4}}, {"label": "1米，每段3米", "inputs": {"length": 1, "segment": 3}}]

@@ -1,0 +1,73 @@
+{
+  "tuple_operations": {
+    "source": ".test-artifacts/floor-redesign/tuple_operations/image_1796805354263438800_1.png",
+    "provider": "CCWu",
+    "model": "gpt-image-2.6",
+    "quality": "high"
+  },
+  "runtime_generation_labs": {
+    "folder": "recovery",
+    "provider": "55520"
+  },
+  "file_analysis_pipeline": {
+    "folder": "recovery",
+    "provider": "CCWu"
+  },
+  "local_package_workshop": {
+    "folder": "recovery",
+    "provider": "55520"
+  },
+  "objects_state_models": {
+    "folder": "recovery",
+    "provider": "55520"
+  },
+  "isolated_python_environment": {
+    "folder": "recovery",
+    "provider": "55520"
+  },
+  "numpy_shape_patterns": {
+    "folder": "recovery",
+    "provider": "55520"
+  },
+  "numpy_samples_missing": {
+    "folder": "recovery",
+    "provider": "55520"
+  },
+  "pandas_table_basics": {
+    "folder": "recovery",
+    "provider": "55520"
+  },
+  "file_io_workshop": {
+    "folder": "last",
+    "provider": "CCWu",
+    "quality": "medium"
+  },
+  "complete_flask": {
+    "folder": "last",
+    "provider": "55520",
+    "quality": "medium"
+  },
+  "complete_http": {
+    "folder": "last",
+    "provider": "55520",
+    "quality": "medium"
+  },
+  "set_method_operations": {
+    "source": ".test-artifacts/floor-redesign/set_method_operations/image_1796805357923667800_1.png",
+    "provider": "55520",
+    "model": "gpt-image-2.6-sunburst",
+    "quality": "high"
+  },
+  "dictionary_mutation": {
+    "source": ".test-artifacts/floor-redesign/dictionary_mutation/image_1796805351220273300_1.png",
+    "provider": "CCWu",
+    "model": "gpt-image-2.6",
+    "quality": "high"
+  },
+  "dictionary_views_copy": {
+    "source": ".test-artifacts/floor-redesign/dictionary_views_copy/image_1796805365744557000_1.png",
+    "provider": "55520",
+    "model": "gpt-image-2.6-sunburst",
+    "quality": "high"
+  }
+}

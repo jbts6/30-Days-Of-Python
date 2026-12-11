@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "cc89579e5deee3c14a8db936e95fd56a2f0c703a514d443eb8a814c1005fff79",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "signal_status": {
+      "image": "signal_status.webp",
+      "rect": [
+        182,
+        43,
+        488,
+        417
+      ]
+    },
+    "signal_data": {
+      "image": "signal_data.webp",
+      "rect": [
+        909,
+        64,
+        439,
+        412
+      ]
+    },
+    "signal_retry": {
+      "image": "signal_retry.webp",
+      "rect": [
+        179,
+        536,
+        448,
+        416
+      ]
+    },
+    "relay_messages": {
+      "image": "relay_messages.webp",
+      "rect": [
+        869,
+        536,
+        524,
+        411
+      ]
+    }
+  }
+}

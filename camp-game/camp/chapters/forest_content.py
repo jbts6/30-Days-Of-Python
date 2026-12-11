@@ -71,7 +71,7 @@ LESSONS = {
         "goal": "补全Guardian.strike：障碍值减去power且最低为0，护盾减去retaliation。保留每回合的print。按给定actions执行，障碍归零且护盾不为负时通路打开。",
         "syntax": [{"code": "remaining = max(0, remaining - cost)", "text": "max从两个数中选较大者，可以让剩余值最低为0。"}, {"code": "unit.move()", "text": "通过对象调用方法，方法内使用self更新状态。"}],
         "hints": ["先看完整的guard方法：它修改护盾并打印。strike也需要先更新两个属性，再报告状态。", "用self.barrier记录障碍的剩余值，用self.shield记录护盾。攻击减少power，反震消耗retaliation。", '另一辆运输车：\ndef unload(self, amount):\n    self.cargo = max(0, self.cargo - amount)\n    self.energy -= 1\n    print(self.cargo, self.energy)\n一个方法可以改变同一对象的多个属性。'],
-        "activate": "打开巡林通路", "done": "伙伴挡住了反震，通路打开。远处通讯站的天线已经能看见了。", "concept": "你学会了：用对象方法、条件和循环组合一个有状态的回合过程",
+        "activate": "打开巡林通路", "done": "伙伴挡住了反震，通路打开。到山谷通讯站，请通讯员联络塔博尔岛的东岸哨点。", "concept": "你学会了：用对象方法、条件和循环组合一个有状态的回合过程",
         "reference": "Chinese/21_classes_and_objects_cn.md", "reference_title": "第 21 天 · 类、对象与方法",
         "roles": {"barrier": "拦路装置初始障碍值，归零才通路", "power": "每次攻击减少的障碍值", "guard_gain": "一次防御增加的护盾", "retaliation": "每次攻击受到的反震消耗", "actions": "本次行动顺序；运行后可以逐回合观看"},
         "scenarios": [{"label": "轻型装置", "inputs": {"barrier": 4, "power": 2, "guard_gain": 3, "retaliation": 1, "actions": ["防御", "攻击", "攻击"]}}, {"label": "重型装置", "inputs": {"barrier": 6, "power": 3, "guard_gain": 4, "retaliation": 2, "actions": ["防御", "攻击", "攻击"]}}, {"label": "余量归零", "inputs": {"barrier": 3, "power": 2, "guard_gain": 3, "retaliation": 1, "actions": ["防御", "攻击", "攻击"]}}]

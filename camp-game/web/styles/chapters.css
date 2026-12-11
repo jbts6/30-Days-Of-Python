@@ -1,10 +1,61 @@
 /* 每张地图保留统一操作，场景构图和节奏由章节决定。 */
 .game .world [hidden] { display: none !important; }
-.chapter-travel { display: flex !important; gap: 8px; margin: 0 30px 18px; padding-bottom: 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #4e6d62 transparent; }
-.chapter-travel[hidden] { display: none !important; }
-.chapter-destination { flex-shrink: 0; color: var(--muted); background: #0f292a80; border: 1px solid var(--border); border-radius: 6px; padding: 9px 14px; min-height: 44px; font-size: 14px; }
-.chapter-destination[aria-current="true"] { color: var(--accent); border-color: var(--accent); background: #3c4932; }
-.chapter-destination:hover { color: var(--text); border-color: var(--muted); }
+/* 目录浮在地图上；翻页栏和地图外框不会随章节内容改变。 */
+.chapter-pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 0 24px 10px; color: var(--muted); font-size: 13px; }
+.chapter-pager button:first-child { justify-self: start; }
+.chapter-pager button:last-child { justify-self: end; }
+.chapter-nav-button { padding: 6px 12px; min-height: 44px; white-space: nowrap; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-deep); color: var(--text); font-size: 13px; }
+.chapter-nav-button:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+.chapter-nav-button:disabled { cursor: default; }
+.chapter-nav-button[aria-pressed="true"], .chapter-nav-button[data-testing="true"] { border-color: var(--accent); color: var(--accent); }
+.chapter-jump-button { padding-inline: 8px; color: var(--accent); }
+.chapter-jump-button::after { content: '▾'; margin-inline-start: 4px; }
+.chapter-jump-button:focus-visible, .chapter-jump :is(input, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chapter-index { width: min(690px, calc(100% - 24px)); max-height: min(750px, calc(100dvh - 32px)); padding: 0; border: 1px solid var(--border); border-radius: 16px; color: var(--text); background: var(--surface-deep); box-shadow: 0 24px 90px #081c1c90; }
+.chapter-index[open] { display: flex; flex-direction: column; }
+.chapter-index::backdrop { background: #071a1dba; }
+.chapter-index-header { flex: none; padding: 14px 24px 10px; border-bottom: 1px solid var(--border); }
+.chapter-index-header h2 { margin: 0; color: var(--accent); font: 29px/1.25 var(--display-font); }
+.chapter-index-controls { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 13px; }
+#chapter-index-status { margin-top: 8px; color: var(--accent); font-size: 13px; }
+.chapter-search, .chapter-resume { margin: 8px clamp(14px, 3vw, 24px) 0; font-size: 13px; }
+.chapter-search { display: flex; align-items: center; gap: 8px; flex: none; }
+.chapter-search input { min-width: 0; flex: 1; min-height: 40px; padding-inline: 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: var(--surface); }
+.chapter-jump { width: min(340px, calc(100% - 24px)); }
+.chapter-jump form { overflow: auto; }
+.chapter-jump .chapter-search { margin-top: 16px; }
+.chapter-jump input { min-height: 44px; font-size: 16px; }
+#chapter-jump-status { min-height: 1.5em; margin: 8px clamp(14px, 3vw, 24px); color: var(--accent); font-size: 13px; }
+.chapter-jump-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 0 clamp(14px, 3vw, 24px) 16px; }
+.chapter-jump-actions button[type="submit"] { color: var(--accent); border-color: var(--accent); }
+.chapter-resume { max-height: 25dvh; overflow-y: auto; padding: 0 0 6px; }
+.chapter-resume p, .chapter-volume-goal { margin: 6px 8px; color: var(--muted); font-size: 13px; }
+.chapter-resume .button { margin: 3px 6px 1px 0; }
+.chapter-search-empty { margin: 12px 24px; color: var(--muted); }
+.camp-portfolio summary { padding: 6px 0; cursor: pointer; color: var(--accent); }
+.portfolio-project { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }
+.chapter-index-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0 18px 16px; }
+.chapter-volume { margin: 8px 0 18px; }
+.chapter-volume h3 { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; margin: 0; padding: 8px 8px 6px; border-bottom: 1px solid var(--border); background: var(--surface-deep); color: var(--accent); font-size: 13px; font-weight: 500; }
+.chapter-volume h3 span { color: var(--muted); letter-spacing: .1em; }
+.chapter-entry { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; width: 100%; padding: 10px 8px; text-align: left; border: 1px solid transparent; border-bottom-color: var(--border); border-radius: 0; background: transparent; }
+.chapter-entry[aria-disabled="true"] { cursor: default; }
+.chapter-entry[aria-current="step"], .chapter-entry:not([aria-disabled="true"]):hover { border-color: var(--border); border-radius: 7px; background: var(--surface); }
+.chapter-entry:focus-visible { outline-offset: -2px; }
+.chapter-entry-number { color: var(--accent); font-size: 12px; padding-top: 2px; }
+.chapter-entry-info { display: grid; gap: 2px; overflow-wrap: anywhere; line-height: 1.5; }
+.chapter-entry-info strong { font-size: 16px; }
+.chapter-entry-place, .chapter-entry-state { color: var(--muted); font-size: 12px; }
+.chapter-entry-description { color: var(--text); font-size: 13px; }
+.chapter-entry[aria-current="step"] .chapter-entry-state { color: var(--accent); }
+@media (max-width: 520px) {
+  .chapter-pager { margin-inline: 12px; }
+  .chapter-pager .chapter-nav-button { min-width: 44px; padding-inline: 7px; }
+  .chapter-index-header { padding-inline: 14px; }
+  .chapter-index-list { padding-inline: 9px; }
+  .chapter-entry { grid-template-columns: 62px minmax(0, 1fr); gap: 6px; }
+  .topbar .save-status:not(.error) { display: none; }
+}
 .map-effects { position: absolute; inset: 0; width: 1200px; height: 900px; pointer-events: none; z-index: 1; }
 .map-effects .map-spray, .map-effects .map-sprout { opacity: 0; transition: opacity 240ms; }
 .map-effects .map-shade { transform-origin: 925px 188px; transform: scaleY(.18); transition: transform 300ms; }
@@ -20,7 +71,6 @@
 }
 
 .game.has-panel .map-stage { height: clamp(360px, calc(100dvh - 510px), 580px); }
-.game.has-panel .world-heading h1 { font-size: clamp(30px, 2.5vw, 42px); margin-block: 12px; }
 .chapter-controls[hidden], .waterway-number[hidden] { display: none; }
 .waterway-number { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0; color: var(--muted); font-size: 14px; }
 .waterway-number input { width: 82px; min-height: 44px; padding: 8px; color: var(--text); border: 1px solid var(--border); border-radius: 8px; background: #102a2b; font: inherit; }
@@ -32,14 +82,24 @@
 .waterway-check b.error { color: var(--error); }
 .waterway-replay { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 26px; padding: 10px 0; border-block: 1px solid var(--border); }
 .waterway-replay p { margin: 0; flex: 1; min-width: 220px; color: var(--accent); font-size: 14px; }
-.flowing-water { opacity: .12; }
-.waterway-restored .flowing-water { opacity: .7; animation: map-water 1800ms linear infinite; }
-.waterway-restored .wheel-rotor { animation: waterwheel 12s linear infinite; }
-.waterway-gate path { transition: transform 300ms; }
-.waterway-gate.opened path { transform: translateY(-35px); }
-.map-stage[data-chapter="waterway"] { background: radial-gradient(ellipse at 50% 30%, #567e7940, #122d3000 75%); }
+.flowing-water { opacity: .22; }
+.waterway-restored .flowing-water, .waterway-outflowing .waterway-outflow {
+  opacity: .78; animation: map-water 1800ms linear infinite;
+}
+.waterway-outflow { opacity: 0; }
+.wheel-rotor { opacity: .72; }
+.waterway-outflowing .wheel-rotor { opacity: 1; animation: waterwheel 9s linear infinite; }
 @keyframes waterwheel { to { transform: rotate(360deg); } }
+.waterway-gate .gate-pool { fill: #22424b; stroke: #527e80; }
+.waterway-gate .gate-panel { transition: transform 300ms; }
+.waterway-gate .gate-panel rect { fill: #4b5754; stroke: #828b78; }
+.waterway-gate .gate-panel path { fill: none; stroke: #a39772; stroke-width: 1.5; }
+.waterway-gate .gate-indicator { fill: #3a4b4d; stroke: #afd2c1; stroke-width: 1.5; }
+.waterway-gate.opened .gate-panel { transform: translateY(-62px); }
+.waterway-gate.opened .gate-pool { fill: #4f8d91; stroke: #b4dcd0; }
+.waterway-gate.opened .gate-indicator { fill: #3d7561; stroke: #d5e5a7; }
+.reservoir-readout { pointer-events: none; }
+.map-stage[data-chapter="waterway"] { background: radial-gradient(ellipse at 50% 30%, #567e7940, #122d3000 75%); }
 
-.game.has-panel:has(.waterway-replay:not([hidden])) .map-stage { height: clamp(330px, calc(100dvh - 590px), 580px); }
 .chapter-destination[aria-disabled="true"] { opacity: .6; border-style: dashed; }
 #chapter-lock-reason { margin: 6px 0; max-width: 65ch; }

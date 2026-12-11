@@ -1,0 +1,62 @@
+[
+  {
+    "id": "module_workspace_labs",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/module_workspace_labs.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "768x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "comprehension_transformations",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/comprehension_transformations.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "functional_pipelines",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/functional_pipelines.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1920x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "time_workbench",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/time_workbench.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "regex_fieldwork",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/regex_fieldwork.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  }
+]

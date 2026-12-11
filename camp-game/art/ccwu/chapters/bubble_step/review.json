@@ -1,0 +1,37 @@
+{
+  "crops": {
+    "adjacent_swap": [
+      0,
+      0,
+      768,
+      484
+    ],
+    "bubble_pass": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "bubble_peak": [
+      0,
+      484,
+      768,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "adjacent_swap": {
+      "x": 240,
+      "y": 465
+    },
+    "bubble_pass": {
+      "x": 620,
+      "y": 385
+    },
+    "bubble_peak": {
+      "x": 1000,
+      "y": 465
+    }
+  },
+  "terrainReview": "底图保留双轨和沿河推送带的基座，接入时核对重叠。"
+}

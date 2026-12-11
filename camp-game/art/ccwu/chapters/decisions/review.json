@@ -1,0 +1,47 @@
+{
+  "crops": {
+    "weather_branch": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "gate_logic": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "warning_logic": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "route_choice": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "weather_branch": {
+      "x": 240,
+      "y": 465
+    },
+    "gate_logic": {
+      "x": 493.33333333333337,
+      "y": 385
+    },
+    "warning_logic": {
+      "x": 746.6666666666667,
+      "y": 465
+    },
+    "route_choice": {
+      "x": 1000,
+      "y": 385
+    }
+  },
+  "terrainReview": "闸杆底座与雨棚路牌仍在底图，摆放前需核对是否重叠。"
+}

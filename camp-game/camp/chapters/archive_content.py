@@ -3,7 +3,7 @@ from ..course_environment import RUNTIME_ROOT
 LESSONS = {
     "logbook": {
         "id": "logbook", "name": "值班簿", "label": "雨夜档案室", "chapter": 6, "number": "19",
-        "title": "从文件里读出线索", "description": "小灯送来的纸箱里有几份值班记录。第一行写着路线，第二行是备注，先读出第一行。",
+        "title": "从文件里读出线索", "description": "值班员找出了旧船的记录。第一行写路线，第二行是备注，先读出路线。",
         "clue": "record_path是文件位置，不是内容。open打开文件，readline读取一行；with结束时会自动关好文件。",
         "materials": [], "scaffold": "modify", "seed": 'with open(record_path, encoding="utf-8") as record:\n    first_line = record.readline()\n\nprint(record_path)',
         "goal": "读取 record_path 指向的UTF-8记录，只打印第一行线索，去掉行末换行。不要打印路径或整份记录。",
@@ -48,7 +48,7 @@ LESSONS = {
         "goal": "完整记录打印station站名，损坏JSON打印“记录损坏”。只处理JSON解析错误，不把所有异常都静默跳过。",
         "syntax": [{"code": "try:\n    value = int(text)", "text": "把可能失败的转换放在try内。"}, {"code": 'except ValueError:\n    print("不是整数")', "text": "只捕获预期的错误并说明发生了什么。"}],
         "hints": ["程序已经把正常与损坏记录分开，损坏时的反馈却还不准确。", "JSONDecodeError对应JSON格式损坏；这个分支要给出任务要求的清晰反馈，正常分支继续读取站名。", '另一种输入：\ntry:\n    age = int(text)\n    print(age)\nexcept ValueError:\n    print("年龄格式不正确")\n处理预期错误，保留正常路径。'],
-        "activate": "恢复档案室", "done": "记录恢复了，山顶路线清楚了。穿过林间之前，先把旧巡检伙伴修好。", "concept": "你学会了：只捕获预期异常，并给出明确反馈",
+        "activate": "恢复档案室", "done": "东岸的旧路线找到了。风暴过后还得再核实，先去林里问巡林员怎么到通讯站。", "concept": "你学会了：只捕获预期异常，并给出明确反馈",
         "reference": "Chinese/17_exception_handling_cn.md", "reference_title": "第 17 天 · 异常处理",
         "roles": {"raw_record": "记录原文，可能是完整JSON或损坏文字"},
         "scenarios": [{"label": "完整山顶记录", "inputs": {"raw_record": "{\"station\":\"山顶站\"}"}}, {"label": "被雨水损坏", "inputs": {"raw_record": "{\"station\":"}}, {"label": "完整水渠记录", "inputs": {"raw_record": "{\"station\":\"水渠站\"}"}}]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "value_operations",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/value_operations.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "operator_semantics",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/operator_semantics.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1920x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "text_search",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/text_search.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "list_mutation_methods",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/list_mutation_methods.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1920x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  }
+]

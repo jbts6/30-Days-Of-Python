@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "dfad2c0e42caefc032be3f154aaaada2117393aa6c54755f49a87e2c91e12163",
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "sprites": {
+    "crate_divide": {
+      "image": "crate_divide.webp",
+      "rect": [
+        161,
+        23,
+        561,
+        460
+      ]
+    },
+    "power_check": {
+      "image": "power_check.webp",
+      "rect": [
+        869,
+        21,
+        550,
+        451
+      ]
+    },
+    "charge_update": {
+      "image": "charge_update.webp",
+      "rect": [
+        133,
+        525,
+        554,
+        433
+      ]
+    },
+    "daily_total": {
+      "image": "daily_total.webp",
+      "rect": [
+        884,
+        547,
+        519,
+        433
+      ]
+    }
+  }
+}

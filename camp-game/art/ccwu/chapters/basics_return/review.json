@@ -1,0 +1,47 @@
+{
+  "crops": {
+    "type_desk": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "cast_labels": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "truth_labels": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "share_measure": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "type_desk": {
+      "x": 220,
+      "y": 390
+    },
+    "cast_labels": {
+      "x": 500,
+      "y": 590
+    },
+    "truth_labels": {
+      "x": 790,
+      "y": 370
+    },
+    "share_measure": {
+      "x": 1060,
+      "y": 570
+    }
+  },
+  "terrainReview": "设备已从地板移除，门窗及墙体保持原位置。"
+}

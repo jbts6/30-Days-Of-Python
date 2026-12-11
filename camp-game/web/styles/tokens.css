@@ -3,6 +3,7 @@
   --background: #0e2427; --surface: #183538; --surface-deep: #102a2d;
   --border: #355356; --text: #edf1e9; --muted: #a7b9b4;
   --accent: #f4cd83; --success: #b5d6b0; --error: #ffb0a1;
+  --instruction-tint: #f4cd831c;
   --display-font: "STSong", "Songti SC", "SimSun", serif;
   --body-font: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
   --code-font: "Cascadia Code", Consolas, "SFMono-Regular", monospace;
@@ -22,6 +23,9 @@ button svg { width: 18px; height: 18px; flex: 0 0 auto; }
 h1, h2, h3, p { margin: 0; }
 .eyebrow { font-size: 12px; letter-spacing: .14em; color: var(--muted); }
 .caption { font-size: 13px; color: var(--muted); }
+.instruction-key { color: var(--accent); background: var(--instruction-tint); border-radius: 3px; font-weight: 700; padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.instruction-code { color: var(--accent); background: var(--instruction-tint); border-radius: 3px; padding: 0 .15em; font-family: var(--code-font); font-weight: 600; overflow-wrap: anywhere; }
+.instruction-key .instruction-code { background: transparent; padding: 0; }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 46px; padding: 10px 18px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #233331; font-size: 14px; font-weight: 600; transition: background 180ms, transform 180ms; }
 .button:hover { background: #ffe1a7; transform: translateY(-1px); }
 .button:active { transform: translateY(1px); }

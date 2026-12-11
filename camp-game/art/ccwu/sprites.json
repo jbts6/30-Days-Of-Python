@@ -1,0 +1,314 @@
+{
+  "facilities": {
+    "atlas": "atlases/facilities.webp",
+    "preview": "previews/facilities.webp",
+    "sprites": {
+      "canvas-tent": {
+        "title": "帆布帐篷",
+        "image": "sprites/facilities/canvas-tent.webp",
+        "width": 505,
+        "height": 380,
+        "rect": [
+          3,
+          116,
+          505,
+          380
+        ]
+      },
+      "path-lamp": {
+        "title": "营地路灯",
+        "image": "sprites/facilities/path-lamp.webp",
+        "width": 125,
+        "height": 460,
+        "rect": [
+          705,
+          36,
+          125,
+          460
+        ]
+      },
+      "radio-cabin": {
+        "title": "广播小屋",
+        "image": "sprites/facilities/radio-cabin.webp",
+        "width": 441,
+        "height": 431,
+        "rect": [
+          1059,
+          65,
+          441,
+          431
+        ]
+      },
+      "bulletin-board": {
+        "title": "旅人告示牌",
+        "image": "sprites/facilities/bulletin-board.webp",
+        "width": 402,
+        "height": 442,
+        "rect": [
+          55,
+          566,
+          402,
+          442
+        ]
+      },
+      "repair-workbench": {
+        "title": "修理工作台",
+        "image": "sprites/facilities/repair-workbench.webp",
+        "width": 417,
+        "height": 351,
+        "rect": [
+          559,
+          657,
+          417,
+          351
+        ]
+      },
+      "camp-pine": {
+        "title": "营地松树",
+        "image": "sprites/facilities/camp-pine.webp",
+        "width": 384,
+        "height": 479,
+        "rect": [
+          1088,
+          529,
+          384,
+          479
+        ]
+      }
+    }
+  },
+  "supplies": {
+    "atlas": "atlases/supplies.webp",
+    "preview": "previews/supplies.webp",
+    "sprites": {
+      "supply-shelf": {
+        "title": "补给货架",
+        "image": "sprites/supplies/supply-shelf.webp",
+        "width": 379,
+        "height": 476,
+        "rect": [
+          66,
+          20,
+          379,
+          476
+        ]
+      },
+      "packing-table": {
+        "title": "打包台",
+        "image": "sprites/supplies/packing-table.webp",
+        "width": 465,
+        "height": 395,
+        "rect": [
+          535,
+          101,
+          465,
+          395
+        ]
+      },
+      "handover-cabinet": {
+        "title": "交接柜",
+        "image": "sprites/supplies/handover-cabinet.webp",
+        "width": 414,
+        "height": 448,
+        "rect": [
+          1073,
+          48,
+          414,
+          448
+        ]
+      },
+      "water-tank": {
+        "title": "带水位表的水箱",
+        "image": "sprites/supplies/water-tank.webp",
+        "width": 348,
+        "height": 426,
+        "rect": [
+          82,
+          582,
+          348,
+          426
+        ]
+      },
+      "seedling-station": {
+        "title": "育苗台",
+        "image": "sprites/supplies/seedling-station.webp",
+        "width": 485,
+        "height": 418,
+        "rect": [
+          525,
+          590,
+          485,
+          418
+        ]
+      },
+      "weather-station": {
+        "title": "气象仪",
+        "image": "sprites/supplies/weather-station.webp",
+        "width": 284,
+        "height": 460,
+        "rect": [
+          1138,
+          548,
+          284,
+          460
+        ]
+      }
+    }
+  },
+  "wardrobe": {
+    "atlas": "atlases/wardrobe.webp",
+    "preview": "previews/wardrobe.webp",
+    "sprites": {
+      "rusted-shell": {
+        "title": "旧外壳",
+        "image": "sprites/wardrobe/rusted-shell.webp",
+        "width": 336,
+        "height": 293,
+        "rect": [
+          88,
+          203,
+          336,
+          293
+        ]
+      },
+      "repaired-shell": {
+        "title": "修好的外壳",
+        "image": "sprites/wardrobe/repaired-shell.webp",
+        "width": 337,
+        "height": 293,
+        "rect": [
+          599,
+          203,
+          337,
+          293
+        ]
+      },
+      "polished-shell": {
+        "title": "抛光外壳",
+        "image": "sprites/wardrobe/polished-shell.webp",
+        "width": 336,
+        "height": 293,
+        "rect": [
+          1112,
+          203,
+          336,
+          293
+        ]
+      },
+      "rain-cape": {
+        "title": "雨帽和短雨披",
+        "image": "sprites/wardrobe/rain-cape.webp",
+        "width": 424,
+        "height": 423,
+        "rect": [
+          44,
+          585,
+          424,
+          423
+        ]
+      },
+      "courier-satchel": {
+        "title": "邮差挎包",
+        "image": "sprites/wardrobe/courier-satchel.webp",
+        "width": 335,
+        "height": 417,
+        "rect": [
+          600,
+          591,
+          335,
+          417
+        ]
+      },
+      "wardrobe-chest": {
+        "title": "小灯的衣箱",
+        "image": "sprites/wardrobe/wardrobe-chest.webp",
+        "width": 435,
+        "height": 363,
+        "rect": [
+          1062,
+          645,
+          435,
+          363
+        ]
+      }
+    }
+  },
+  "forest-props": {
+    "atlas": "atlases/forest-props.webp",
+    "preview": "previews/forest-props.webp",
+    "sprites": {
+      "forest-pine": {
+        "title": "林边松树",
+        "image": "sprites/forest-props/forest-pine.webp",
+        "width": 364,
+        "height": 460,
+        "rect": [
+          74,
+          36,
+          364,
+          460
+        ]
+      },
+      "trail-sign": {
+        "title": "木路牌",
+        "image": "sprites/forest-props/trail-sign.webp",
+        "width": 295,
+        "height": 373,
+        "rect": [
+          620,
+          123,
+          295,
+          373
+        ]
+      },
+      "wooden-barrel": {
+        "title": "木桶",
+        "image": "sprites/forest-props/wooden-barrel.webp",
+        "width": 247,
+        "height": 349,
+        "rect": [
+          1156,
+          147,
+          247,
+          349
+        ]
+      },
+      "forest-workbench": {
+        "title": "林边工作台",
+        "image": "sprites/forest-props/forest-workbench.webp",
+        "width": 421,
+        "height": 332,
+        "rect": [
+          45,
+          676,
+          421,
+          332
+        ]
+      },
+      "wooden-chest": {
+        "title": "木箱",
+        "image": "sprites/forest-props/wooden-chest.webp",
+        "width": 349,
+        "height": 311,
+        "rect": [
+          593,
+          697,
+          349,
+          311
+        ]
+      },
+      "mossy-rock": {
+        "title": "青苔石",
+        "image": "sprites/forest-props/mossy-rock.webp",
+        "width": 355,
+        "height": 232,
+        "rect": [
+          1102,
+          776,
+          355,
+          232
+        ]
+      }
+    }
+  }
+}

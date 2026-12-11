@@ -1,6 +1,8 @@
 """固定的本机 JSON 接口及请求字段校验。"""
 from .errors import RequestError
-from .reference import read_reference
+from .catalog import public_catalog
+from .reference import read_guide, read_reference
+from .learning_play import learning_feedback
 
 
 def require_fields(data, fields):
@@ -9,11 +11,21 @@ def require_fields(data, fields):
         raise ValueError("请求字段不完整，或包含未支持的字段。")
 
 
-def dispatch(server, method, path, body):
+def dispatch(server, method, path, body, *, service, compact=False):
+    """统一附带本次存档已经揭晓的学习解析。"""
+    status, result = _dispatch(server, method, path, body, service=service, compact=compact)
+    if isinstance(result, dict) and isinstance(result.get("save"), dict):
+        save = result["save"]
+        result["learning_feedback"] = {target: learning_feedback(save, target)
+                                       for target in save.get("learning", {})}
+    return status, result
+
+
+def _dispatch(server, method, path, body, *, service, compact):
     """返回 HTTP 状态与响应数据，不动态导入或执行请求内容。"""
-    service = server.service
     if method == "GET" and path == "/api/bootstrap":
-        return 200, {**service.bootstrap(), "token": server.token}
+        data = service.bootstrap(compact=True) if compact else service.bootstrap()
+        return 200, {**data, "token": server.token}
     if getattr(service, "recovery_mode", False):
         if method == "GET" and path == "/api/save/export":
             return 200, service.export_raw()
@@ -29,6 +41,10 @@ def dispatch(server, method, path, body):
         require_fields(body, ["save"])
         return 200, service.import_save(body["save"])
     parts = path.strip("/").split("/")
+    if len(parts) == 3 and parts[:2] == ["api", "catalog"] and method == "GET":
+        return 200, public_catalog(parts[2])
+    if len(parts) == 3 and parts[:2] == ["api", "guide"] and method == "GET":
+        return 200, read_guide(parts[2])
     if len(parts) == 3 and parts[:2] == ["api", "reference"] and method == "GET":
         return 200, read_reference(parts[2])
     if len(parts) == 3 and parts[:2] == ["api", "drafts"] and method == "PUT":
@@ -41,7 +57,7 @@ def dispatch(server, method, path, body):
         return 202, service.start_run(body["lesson"], body["code"], body["revision"])
     if len(parts) == 3 and parts[:2] == ["api", "runs"]:
         if method == "GET":
-            return 200, service.get_run(parts[2])
+            return 200, service.get_run(parts[2], compact=True) if compact else service.get_run(parts[2])
         if method == "DELETE":
             return 200, service.cancel_run(parts[2])
     raise RequestError(404, "not_found", "没有找到这个接口。")

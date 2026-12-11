@@ -5,9 +5,12 @@ from copy import deepcopy
 from .catalog import LESSONS, material_map
 from .content import CONTENT_MIGRATIONS, CONTENT_VERSION, RETIRED_SEEDS
 from .chapters import CHAPTERS, chapter_of, initial_states, opened_targets, prerequisites
+from .chapters.camp_rules import radio_sign
 from .save_migrations import check_legacy_state, legacy_proof_fields, upgrade_structure, structure_fields
-from .limits import SOURCE_BYTES
+from .project_workspace import validate_draft
 from .progress import judge, source_digest
+from .scene_objects import validate_scene_inventory
+from .learning_play import validate_learning
 
 FIELDS = {
     "schema_version", "generation", "selected", "inspected", "inventory",
@@ -33,8 +36,9 @@ def check_structure(save):
     version = save.get("schema_version")
     _require(type(version) is int and version in _SCHEMA_VERSIONS, "暂不支持这个存档版本。")
     required = FIELDS | structure_fields(version)
-    allowed = required | {"content_version"}
+    allowed = required | {"content_version", "learning"}
     _require(required <= set(save) <= allowed)
+    validate_learning(save.get("learning", {}))
     if "content_version" in save:
         _require(type(save["content_version"]) is int and save["content_version"] >= 0)
     _require(isinstance(save["generation"], str) and bool(re.fullmatch(r"[a-f0-9]{32}", save["generation"])))
@@ -62,10 +66,7 @@ def _check_drafts(drafts):
         _require(isinstance(target, str))
         _require(isinstance(draft, dict) and set(draft) == {"code", "revision"})
         _require(isinstance(draft["code"], str))
-        try:
-            _require(len(draft["code"].encode("utf-8")) <= SOURCE_BYTES)
-        except UnicodeEncodeError as error:
-            raise ValueError("代码里含有无法保存的字符。") from error
+        validate_draft(LESSONS.get(target, {}), draft["code"])
         _require(type(draft["revision"]) is int and 0 <= draft["revision"] <= 2**53 - 1)
 
 
@@ -93,6 +94,7 @@ def _check_ready(ready, version):
 def upgrade(save):
     """把旧存档升级到当前持久化结构；不读取或写入文件。"""
     upgraded = upgrade_structure(save)
+    upgraded.setdefault("learning", {})
     upgraded.setdefault("content_version", CONTENT_VERSION)
     while upgraded["content_version"] < CONTENT_VERSION:
         migrate = CONTENT_MIGRATIONS.get(upgraded["content_version"])
@@ -137,6 +139,9 @@ def reconcile(save):
         result["selected"] = next(iter(lessons), "robot")
         notes.append("当前选中的设施已下线，已切换到营地入口。")
     _drop_invalid_ready(result, notes)
+    camp_state = result["chapters"]["camp"]
+    if "sign" not in camp_state and "radio" in result["ready"]:
+        camp_state["sign"] = radio_sign(result["drafts"]["radio"]["code"], result["ready"]["radio"]["output"])
     return result, notes
 
 
@@ -171,6 +176,7 @@ def check_relations(save):
     _unique_list(save["inspected"], lessons | {"toolbox"})
     _unique_list(save["inventory"], set(materials))
     _unique_list(save["installed"], slots)
+    validate_scene_inventory(save)
     _unique_list(save["completed"], lessons)
     opened = opened_targets(save, lessons)
     _require(save["selected"] in opened)

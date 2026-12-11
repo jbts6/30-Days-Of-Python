@@ -1,0 +1,26 @@
+[
+  {
+    "id": "batch_work",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/batch_work.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1536x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  },
+  {
+    "id": "numpy_numeric_tools",
+    "model": "gpt-image-2.6",
+    "prompt_file": "prompts/numpy_numeric_tools.txt",
+    "image_file": [
+      "../continuation/style-reference.webp"
+    ],
+    "size": "1152x768",
+    "quality": "high",
+    "background": "transparent",
+    "output_format": "png"
+  }
+]

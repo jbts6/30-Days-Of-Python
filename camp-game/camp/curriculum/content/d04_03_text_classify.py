@@ -1,0 +1,35 @@
+"""字符串谓词与分隔符处理。"""
+from .d01_support import group, lesson
+
+LESSONS = [
+    lesson("letter_predicates", "文字类别判断", "d04.alpha_alnum d04.case_predicates",
+        "输出 text 的 isalpha、isalnum、islower、isupper 四个布尔结果。",
+        "isalpha 要求非空且全为字母，isalnum 允许字母或数字，不允许空格与下划线。islower/isupper 要求至少一个有大小写的字符，且所有此类字符满足要求；数字和标点不参与大小写判定。因此纯数字和空串两种大小写谓词都为 False。",
+        "print('abc2'.isalpha(), 'abc2'.isalnum(), 'ABC2!'.isupper())  # False True True",
+        ["四个方法不接收额外参数。", "数字可满足 alnum，但不能单独满足 upper/lower。", "按 (isalpha,isalnum,islower,isupper) 的调用结果输出。"],
+        "print((text.isalpha(), text.isalnum(), text.islower(), text.isupper()))",
+        [("空串", {"text": ""}, (False, False, False, False)), ("纯数字", {"text": "123"}, (False, True, False, False)),
+         ("大写带标点", {"text": "ABC!"}, (False, False, False, True)), ("中文小写", {"text": "营地abc"}, (True, True, True, False))],
+        "call:isalpha call:isalnum call:islower call:isupper", {"text": "待分类文字"}),
+    lesson("numeric_unicode", "数字字符三层范围", "d04.numeric_predicates",
+        "输出 text 的 isdecimal、isdigit、isnumeric 三个结果。",
+        "isdecimal 识别十进制数字，isdigit 还接受上标数字，isnumeric 更广，接受分数等数值字符。范围逐层包含；三者都要求非空且每个字符符合。它们不等于‘可转换成 int/float’，例如 ² 是 digit 却不能直接 int，负号和小数点也不属于这些数字字符。",
+        "print('½'.isdecimal(), '½'.isdigit(), '½'.isnumeric())  # False False True",
+        ["不要尝试用 int(text) 代替字符分类。", "分别调用三个方法，保留 Unicode 差异。", "按 decimal、digit、numeric 的顺序输出元组。"],
+        "print((text.isdecimal(), text.isdigit(), text.isnumeric()))",
+        [("空串", {"text": ""}, (False, False, False)), ("十进制", {"text": "٢"}, (True, True, True)),
+         ("上标", {"text": "²"}, (False, True, True)), ("分数", {"text": "⅔"}, (False, False, True))],
+        "call:isdecimal call:isdigit call:isnumeric", {"text": "待分类数字字符"}),
+    lesson("join_strip_replace", "清洗与重新连接", "d04.join d04.strip d04.replace_split",
+        "先用 strip(chars) 去两端指定字符，再 replace(old,new)，再 split(',')，最后用分号 join；输出 (拆分列表, 连接文字)。",
+        "strip(chars) 把 chars 当字符集合，持续去掉两端属于集合的字符，不是去掉一个固定前后缀。replace 替换匹配子串；split(',') 按明确分隔符拆开，会保留连续逗号之间的空项。join 由分隔符调用，成员必须是字符串；这一步重新组织输出。",
+        "parts = 'xyA,Bxy'.strip('xy').replace('A', 'C').split(',')\nprint(';'.join(parts))  # C;B",
+        ["依次保存清理、替换、拆分三个中间结果。", "空文本 split(',') 得到 ['']，不是空列表。", "输出 (parts, ';'.join(parts))；不要把 strip 参数当整体词。"],
+        "clean = text.strip(chars)\nchanged = clean.replace(old, new)\nparts = changed.split(',')\nprint((parts, ';'.join(parts)))",
+        [("空", {"text": "", "chars": "xy", "old": "a", "new": "A"}, ([""], "")),
+         ("正常", {"text": "xycat,dogxy", "chars": "xy", "old": "cat", "new": "fox"}, (["fox", "dog"], "fox;dog")),
+         ("连续分隔", {"text": "a,,b", "chars": " ", "old": "b", "new": "B"}, (["a", "", "B"], "a;;B")),
+         ("集合剥离", {"text": "abbaCab", "chars": "ab", "old": "C", "new": "营地"}, (["营地"], "营地"))],
+        "call:strip call:replace call:split call:join", {"text": "原始文字", "chars": "去除字符集合", "old": "旧子串", "new": "新子串"}),
+]
+GROUPS = [group("text_classification", "字符分类与文本清洗", LESSONS, "tab_columns")]

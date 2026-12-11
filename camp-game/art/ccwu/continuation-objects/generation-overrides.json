@@ -1,0 +1,84 @@
+{
+  "text_search": {
+    "provider": "55520"
+  },
+  "dictionary_mutation": {
+    "provider": "ccwu"
+  },
+  "guarded_records": {
+    "provider": "ccwu",
+    "directory": "guarded_records_png"
+  },
+  "file_io_workshop": {
+    "provider": "ccwu"
+  },
+  "file_analysis_pipeline": {
+    "provider": "ccwu"
+  },
+  "local_package_workshop": {
+    "provider": "ccwu"
+  },
+  "html_scraping_workshop": {
+    "provider": "ccwu"
+  },
+  "numpy_array_basics": {
+    "provider": "ccwu"
+  },
+  "structured_file_formats": {
+    "provider": "55520"
+  },
+  "real_http_clients": {
+    "provider": "55520"
+  },
+  "objects_state_models": {
+    "provider": "55520"
+  },
+  "isolated_python_environment": {
+    "provider": "55520"
+  },
+  "numpy_shape_patterns": {
+    "provider": "55520"
+  },
+  "scientific_plot_workshop": {
+    "provider": "55520"
+  },
+  "pandas_transform_report": {
+    "provider": "55520"
+  },
+  "complete_mongodb": {
+    "provider": "55520"
+  },
+  "complete_rest": {
+    "provider": "55520"
+  },
+  "numpy_samples_missing": {
+    "provider": "55520"
+  },
+  "pandas_table_basics": {
+    "provider": "55520"
+  },
+  "complete_flask": {
+    "provider": "55520"
+  },
+  "complete_http": {
+    "provider": "55520"
+  },
+  "complete_capstone": {
+    "provider": "55520"
+  },
+  "standard_library_tools": {
+    "provider": "ccwu"
+  },
+  "runtime_generation_labs": {
+    "provider": "ccwu"
+  },
+  "higher_order_functions": {
+    "provider": "ccwu"
+  },
+  "error_diagnosis": {
+    "provider": "55520"
+  },
+  "exception_and_unpacking": {
+    "provider": "ccwu"
+  }
+}

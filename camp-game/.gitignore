@@ -3,3 +3,17 @@ __pycache__/
 *.sqlite3*
 data/
 .test-artifacts/
+node_modules/
+
+# TypeScript 编译产物；源码位于 frontend/
+/web/**/*.js
+/web/**/*.js.map
+
+# 本地验证汇总
+/VERIFICATION.md
+
+# 生图原稿和早期发布版本仅留本地
+/web/assets/shared/*.png
+/web/assets/supply-bandage.png
+/web/assets/supply-food.png
+/web/assets/supply-water.png

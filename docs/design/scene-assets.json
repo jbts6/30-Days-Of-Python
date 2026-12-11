@@ -15,7 +15,30 @@
       "original": "camp-game/.test-artifacts/yeemagine-directed/supply/image_1796663729028439800_1.png",
       "originalSha256": "4f937a27ec663c5c731f00537864665b072150f7d41b4b483ab0d9370d5e3e0b",
       "sourceLayout": "/assets/supply-map.svg",
-      "status": "采用，界面复核中"
+      "status": "采用；补给货架与告示牌三视口定向验收通过",
+      "derivatives": [
+        {
+          "asset": "camp-game/web/assets/supply-live-art.webp",
+          "bytes": 296032,
+          "sha256": "e8cc8d092c16a872ef80009c23e03d91aa73fe541fb025f48a784d0e808b6cfb"
+        },
+        {
+          "asset": "camp-game/web/assets/supply-water.png",
+          "bytes": 2603,
+          "sha256": "1e286ac3bc502ca954bbf72b0e3b27862ffe510960d931cf536dbd6a184ffdab"
+        },
+        {
+          "asset": "camp-game/web/assets/supply-food.png",
+          "bytes": 5550,
+          "sha256": "c332cd38011b0ac3c7ed615dee8c52cb303eb1ba4b70e5f9cfafc418b344cb08"
+        },
+        {
+          "asset": "camp-game/web/assets/supply-bandage.png",
+          "bytes": 2623,
+          "sha256": "d84e9ccae8a2aff49b8aea14151b93f533d43e54925bb5249d183a34c6266dd6"
+        }
+      ],
+      "derivation": "2026-12-08：从已采用原画提取透明物资，清理六格中的固定用品；网页逐件呈现库存与有效试配余量，原素材保留。"
     },
     {
       "chapter": "workshop",

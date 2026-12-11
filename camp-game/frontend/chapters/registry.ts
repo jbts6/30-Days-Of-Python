@@ -1,0 +1,91 @@
+import { lessonOpen } from '../shared/lesson-access.js';
+export { lessonOpen };
+/** 章节内容与共享界面的约定。 */
+import { progressionChapters } from './progression-registry.js';
+import type { Catalog, Chapter, SaveSnapshot } from '../shared/contracts.js';
+export const chapters: Record<string, Chapter> = {
+  // 注册顺序在文件末尾保持公开章号顺序。
+  camp: {
+    id: 'camp', number: '第一章', title: '营地的第一盏灯', ids: ['robot', 'lamp', 'radio'],
+    experiment: false, editorLabel: 'Python', help: '括号和引号也要保留。Ctrl / ⌘ + Enter 运行。',
+    outputLabel: '设备的真实输出',
+  },
+  greenhouse: {
+    controller: () => import('./greenhouse.js'),
+    id: 'greenhouse', number: '第二章', title: '温室醒来', ids: ['water', 'irrigation', 'shade'],
+    experiment: true, editorLabel: '控制温室', help: '读数由传感器提供，不用重复赋值。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。',
+    outputLabel: '当前读数下的真实输出',
+  },
+  waterway: {
+    controller: () => import('./waterway.js'),
+    id: 'waterway', number: '第三章', title: '水重新流动', ids: ['route', 'patrol', 'gates', 'reservoir'],
+    experiment: true, editorLabel: '巡检水渠', help: '上方输入由现场提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前条件下的真实输出',
+  },
+  supply: {
+    controller: () => import('./supply.js'),
+    id: 'supply', number: '第四章', title: '给救援队备补给', ids: ['parcel_label', 'stockroom', 'packing', 'handover'],
+    experiment: true, editorLabel: '核对补给', help: '变量已在上方提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前补给条件下的真实输出',
+  },
+  workshop: {
+    controller: () => import('./workshop.js'),
+    id: 'workshop', number: '第五章', title: '小灯的维修工坊', ids: ['routine', 'calibration', 'parts_cost', 'measuring'],
+    experiment: true, editorLabel: '制作维修工具', help: '定义和调用是两步。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '工具的真实输出',
+  },
+  archive: {
+    controller: () => import('./archive.js'),
+    id: 'archive', number: '第六章', title: '雨夜留下的记录', ids: ['logbook', 'station_record', 'date_trail', 'record_repair'],
+    experiment: true, editorLabel: '整理雨夜档案', help: '课例文件只读；你的草稿会自动保存。Ctrl / ⌘ + Enter 运行。', outputLabel: '从记录取得的真实结果',
+  },
+  forest: {
+    controller: () => import('./forest.js'),
+    id: 'forest', number: '第七章', title: '巡林伙伴', ids: ['blueprint', 'buddy_battery', 'field_charge', 'forest_battle'],
+    experiment: true, editorLabel: '编排巡林伙伴', help: '方法里的self代表当前伙伴。Ctrl / ⌘ + Enter 运行。', outputLabel: '伙伴与回合的真实输出',
+  },
+  signal: {
+    controller: () => import('./signal.js'),
+    id: 'signal', number: '第八章', title: '来自远方的回声', ids: ['signal_status', 'signal_data', 'signal_retry', 'relay_messages'],
+    experiment: true, editorLabel: '联络山谷节点', help: 'camp_requests是预装的离线课例适配器。Ctrl / ⌘ + Enter 运行。', outputLabel: '离线请求的真实运行结果',
+  },
+  weather: {
+    controller: () => import('./weather.js'),
+    id: 'weather', number: '第九章', title: '森林的天气手记', ids: ['temperature_mean', 'temperature_span', 'rain_table', 'water_plan'],
+    experiment: true, editorLabel: '整理天气与供水', help: '曲线来自当前输入；换组记录看看规则是否通用。Ctrl / ⌘ + Enter 运行。', outputLabel: '统计与供水的真实结果',
+  },
+  services: {
+    controller: () => import('./services.js'),
+    id: 'services', number: '第十章', title: '向下一位旅人招手', ids: ['guide_data', 'route_desk', 'wsgi_gate', 'camp_guide'],
+    experiment: true, editorLabel: '制作营地指南', help: '客户端在进程内调用服务，不开放网络端口。Ctrl / ⌘ + Enter 运行。', outputLabel: '服务实际返回的状态与内容',
+  },
+  valley: {
+    controller: () => import("./valley.js"),
+    id: "valley", number: "第十一章", title: "溪谷工具箱", ids: ["rack_count", "trail_cut", "date_tag", "stock_note", "pack_change", "light_pick"],
+    experiment: true, editorLabel: "整理序列工具", help: "变量来自上方现场。观察空列表和切片边界；Ctrl / ⌘ + Enter 运行。", outputLabel: "序列操作的真实输出",
+  },
+  route_records: {
+    controller: () => import("./route-records.js"),
+    id: "route_records", number: "第十二章", title: "固定的路线记录", ids: ["waypoint", "route_check", "route_join", "shift_swap", "draft_route"],
+    experiment: true, editorLabel: "保存路线记录", help: "元组不能替换条目，先建立可编辑草稿。Ctrl / ⌘ + Enter 运行。", outputLabel: "固定记录与草稿的真实输出",
+  },
+  classification: {
+    controller: () => import("./classification.js"),
+    id: "classification", number: "第十三章", title: "物资分类所", ids: ["unique_tags", "arrival_log", "checkout_log", "shared_needs", "gap_check", "expedition_kit"],
+    experiment: true, editorLabel: "核对物资种类", help: "集合没有固定顺序，空集合写 set()。Ctrl / ⌘ + Enter 运行。", outputLabel: "集合操作的真实输出 · 顺序可能变化",
+  },
+};
+
+/** 查询章节，不依赖任务名称的专属分支。 */
+Object.assign(chapters, progressionChapters);
+chapters.batch_work = {
+  controller: () => import('./batch-work.js'),
+  id: 'batch_work', number: '第二十六章', title: '工坊里的批量加工',
+  ids: ['convert_readings', 'filter_readings', 'flatten_batches', 'order_labels'],
+  experiment: true, editorLabel: '加工清单',
+  help: '写完后切换一组现场输入，观察同一条规则。Ctrl / ⌘ + Enter 运行。',
+  outputLabel: '当前清单的真实输出',
+};
+
+export function chapterFor(id: string) {
+  return Object.values(chapters).find(chapter => chapter.ids.includes(id)) || chapters[id];
+}
+export const chapterTarget = (chapter: Chapter, save: SaveSnapshot, catalog: Catalog) => chapter.ids.find(id => !save.completed.includes(id) && lessonOpen(save, catalog, id)) || chapter.ids.filter(id => lessonOpen(save, catalog, id)).at(-1);
+export const stateRevision = (save: SaveSnapshot, id: string) => save.chapters[chapterFor(id).id].revision;

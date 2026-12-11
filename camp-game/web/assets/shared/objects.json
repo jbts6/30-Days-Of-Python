@@ -1,0 +1,2381 @@
+{
+  "version": 1,
+  "sprites": {
+    "memory_slot": {
+      "id": "memory_slot",
+      "url": "/assets/shared/objects-holders-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "9155a55e175b6fb7c1605553d59b733e4417c2b9aa5808b92916e434e6b833a1",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "query_cabinet": {
+      "id": "query_cabinet",
+      "url": "/assets/shared/objects-holders-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        633,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "d2eb31194b894a73e0efab5ccfc30e39ca38147390df6267964498006a754f06",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "tool_cradle": {
+      "id": "tool_cradle",
+      "url": "/assets/shared/objects-holders-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        1264,
+        627,
+        618
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        20
+      ],
+      "sourceHash": "30d26bc4414de7d5eefbe7dbe9808fce4b76d467832c6a81c67b48a945a3a91c",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "door_base": {
+      "id": "door_base",
+      "url": "/assets/shared/objects-holders-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        2,
+        611,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        24,
+        16
+      ],
+      "sourceHash": "98538bd027148dc7c892c35b9583c4e5a342bc66715dddc976fcc65c25577c1c",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "tree_shelf": {
+      "id": "tree_shelf",
+      "url": "/assets/shared/objects-holders-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1248,
+        2,
+        610,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        24,
+        16
+      ],
+      "sourceHash": "f000661f91d493e52ba639d2fa9bf7b2aec70ee578064a5065db522fd29dd7bf",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "clear_record_clip": {
+      "id": "clear_record_clip",
+      "url": "/assets/shared/objects-holders-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        633,
+        627,
+        608
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        25
+      ],
+      "sourceHash": "5b7cdbf9ca80d4eae421c33e8b8437386dc70c6df5290cce179eaf789e67aa6e",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "double_clear_stand": {
+      "id": "double_clear_stand",
+      "url": "/assets/shared/objects-holders-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1264,
+        633,
+        608,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        25,
+        16
+      ],
+      "sourceHash": "d56605b099cfc37dd5adcfd8221641d5100ebd0949fcdc010832789836e93a7a",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "partition_bin": {
+      "id": "partition_bin",
+      "url": "/assets/shared/objects-holders-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        1245,
+        604,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        27,
+        16
+      ],
+      "sourceHash": "553072bcfd978ac48ff1f535b0f086726175a1c6f11ee368717b157ba7b71250",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "sequence_rack": {
+      "id": "sequence_rack",
+      "url": "/assets/shared/objects-holders-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1241,
+        1264,
+        627,
+        604
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        27
+      ],
+      "sourceHash": "9373b29144e9323c8688f62370ad9263fa3aea0a0d1536a2899d7447703423aa",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "memory_box": {
+      "id": "memory_box",
+      "url": "/assets/shared/objects-holders-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        622,
+        622
+      ],
+      "sourceSize": [
+        654,
+        654
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "c0d7f85801f764f19c568f77393523ae44345a1f4ff37249dc42c31c8a597c83",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "open_case": {
+      "id": "open_case",
+      "url": "/assets/shared/objects-holders-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        628,
+        594,
+        622
+      ],
+      "sourceSize": [
+        654,
+        654
+      ],
+      "offset": [
+        30,
+        16
+      ],
+      "sourceHash": "9f61ab19c715986ebbf94cec8627d19878390d3abc056ae37773992556333ec6",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "flag_socket": {
+      "id": "flag_socket",
+      "url": "/assets/shared/objects-holders-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        1254,
+        616,
+        618
+      ],
+      "sourceSize": [
+        650,
+        650
+      ],
+      "offset": [
+        17,
+        16
+      ],
+      "sourceHash": "4692ccde85b90b74437aff5f51e8e36744924c23af55631078b2bab727afd984",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "letter_slot_box": {
+      "id": "letter_slot_box",
+      "url": "/assets/shared/objects-holders-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        600,
+        628,
+        617,
+        604
+      ],
+      "sourceSize": [
+        649,
+        649
+      ],
+      "offset": [
+        16,
+        22
+      ],
+      "sourceHash": "c66f46f64abe21399b1d3737e3ecbe4ac95d12a0c02066afd3602d166cebbb2e",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "shallow_tray": {
+      "id": "shallow_tray",
+      "url": "/assets/shared/objects-holders-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        628,
+        2,
+        608,
+        588
+      ],
+      "sourceSize": [
+        640,
+        640
+      ],
+      "offset": [
+        16,
+        26
+      ],
+      "sourceHash": "fa50e7785da6574b84b6a18553a6bbc40f2346694423ff91b5f06a61fd8ac408",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "sealed_lid_box": {
+      "id": "sealed_lid_box",
+      "url": "/assets/shared/objects-holders-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1240,
+        2,
+        600,
+        586
+      ],
+      "sourceSize": [
+        632,
+        632
+      ],
+      "offset": [
+        16,
+        23
+      ],
+      "sourceHash": "e8a4c9135e75f0d0a4ee0c2b092337bc7999060a89a3d486ad1ed60d982f937f",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "document_stand": {
+      "id": "document_stand",
+      "url": "/assets/shared/objects-holders-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1240,
+        592,
+        588,
+        585
+      ],
+      "sourceSize": [
+        620,
+        620
+      ],
+      "offset": [
+        16,
+        17
+      ],
+      "sourceHash": "8c293addb24152bf219a49e2f7cc95d793588177f8c8cf54df66c3af580b2042",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "wooden_frame": {
+      "id": "wooden_frame",
+      "url": "/assets/shared/objects-holders-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        622,
+        1236,
+        550,
+        576
+      ],
+      "sourceSize": [
+        608,
+        608
+      ],
+      "offset": [
+        29,
+        16
+      ],
+      "sourceHash": "c2c714defbe8d1164e5f472ea218742c8b4b6e60e662058913a4f383b2b3b3ca",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "brass_pointer_dial": {
+      "id": "brass_pointer_dial",
+      "url": "/assets/shared/objects-instruments-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        1119,
+        1140
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "offset": [
+        67,
+        76
+      ],
+      "sourceHash": "7dc7a7323f3785abe2f481ee0760e8ef6f21a5c81c0b950831b1850805a5e7b4",
+      "anchor": [
+        0.5,
+        0.5008
+      ]
+    },
+    "balance_scale": {
+      "id": "balance_scale",
+      "url": "/assets/shared/objects-instruments-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        1146,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "40026b31c180fb75b427d0ef5564066a25752f94c0771b57f59c764952dfbb86",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "sample_face": {
+      "id": "sample_face",
+      "url": "/assets/shared/objects-instruments-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        1146,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "9da1c0e1abcdc45653ef704aa005a65f3c284c88b6f10728011887cba308c72a",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "checker_tile": {
+      "id": "checker_tile",
+      "url": "/assets/shared/objects-instruments-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1264,
+        2,
+        627,
+        623
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        18
+      ],
+      "sourceHash": "04186c00c11b90370ab2f9c6288160cf575561ba40e07a05de399cd5622bdbb5",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "clock_face": {
+      "id": "clock_face",
+      "url": "/assets/shared/objects-instruments-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1264,
+        629,
+        627,
+        610
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        24
+      ],
+      "sourceHash": "56d5669fcc426e7b5c2d965d9a4242fa954c40121ba468cf48f8917c02a1a489",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "stack_tray": {
+      "id": "stack_tray",
+      "url": "/assets/shared/objects-instruments-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1264,
+        1243,
+        610,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        24,
+        16
+      ],
+      "sourceHash": "2b98761213450df051c41ec5d9020d6416805e99acfe44f648fcb3cb150ddf9f",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "checker_grid": {
+      "id": "checker_grid",
+      "url": "/assets/shared/objects-instruments-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        606,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        26,
+        16
+      ],
+      "sourceHash": "fe947c33aa1810dc16730cac67675970bd245e46bbde533425464bf848b686a6",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "limit_face": {
+      "id": "limit_face",
+      "url": "/assets/shared/objects-instruments-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        633,
+        604,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        27,
+        16
+      ],
+      "sourceHash": "9579628754d5b4eadc78535ca257da773432a5057df96356a8bb836f46a015e6",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "seed_core": {
+      "id": "seed_core",
+      "url": "/assets/shared/objects-instruments-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        1264,
+        602,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        28,
+        16
+      ],
+      "sourceHash": "371dc52269cb1165bbe3f16ed90dd5a840d3ac96ffdd0657c3a03e610cb0f6a7",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "persistence_dock": {
+      "id": "persistence_dock",
+      "url": "/assets/shared/objects-instruments-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        608,
+        1264,
+        604,
+        626
+      ],
+      "sourceSize": [
+        658,
+        658
+      ],
+      "offset": [
+        27,
+        16
+      ],
+      "sourceHash": "5328acbd8c2be151e0909e2c1d489992932c03b3d3ad5498524ce8acc9261687",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "seed_socket": {
+      "id": "seed_socket",
+      "url": "/assets/shared/objects-instruments-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        610,
+        633,
+        626,
+        604
+      ],
+      "sourceSize": [
+        658,
+        658
+      ],
+      "offset": [
+        16,
+        27
+      ],
+      "sourceHash": "67afd169fa315ef209288206fb3616da0dd3086256a1c992a046007b3a3c0335",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "scale_base": {
+      "id": "scale_base",
+      "url": "/assets/shared/objects-instruments-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        612,
+        2,
+        573,
+        618
+      ],
+      "sourceSize": [
+        650,
+        650
+      ],
+      "offset": [
+        38,
+        16
+      ],
+      "sourceHash": "3a8b2acad02e6949d56a1e0c933cb72d4245f5bfb6207748fa7f082835635f21",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "persistence_chip": {
+      "id": "persistence_chip",
+      "url": "/assets/shared/objects-instruments-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1189,
+        2,
+        603,
+        607
+      ],
+      "sourceSize": [
+        639,
+        639
+      ],
+      "offset": [
+        18,
+        16
+      ],
+      "sourceHash": "62e71255966e3fc1844ba9eebe869b454be35a49dc9aceb2747efb2169f7c340",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "checker_stack": {
+      "id": "checker_stack",
+      "url": "/assets/shared/objects-instruments-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1240,
+        613,
+        605,
+        597
+      ],
+      "sourceSize": [
+        637,
+        637
+      ],
+      "offset": [
+        16,
+        20
+      ],
+      "sourceHash": "6a7b2950e44f27a081d67dda41321da1624eb7a4f61511ca350ccd45f5c8d333",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "gauge_base": {
+      "id": "gauge_base",
+      "url": "/assets/shared/objects-instruments-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1216,
+        1241,
+        586,
+        586
+      ],
+      "sourceSize": [
+        618,
+        618
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "6aa028e2b5a688b78b7f6a6669e92bdc6e5798fe919776b861203db1cf6aaceb",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "wagon_chassis": {
+      "id": "wagon_chassis",
+      "url": "/assets/shared/objects-materials-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        629,
+        627
+      ],
+      "sourceSize": [
+        661,
+        661
+      ],
+      "offset": [
+        16,
+        17
+      ],
+      "sourceHash": "594be5ea83206ab1e8802ebac3e063aaa72ae47e691a7815990ad800aa70d166",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "cargo_rack": {
+      "id": "cargo_rack",
+      "url": "/assets/shared/objects-materials-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        635,
+        2,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "e150420cd671956ff1cb55ad04623229cc3fb91075bfca627d99a94752116b93",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "stair_base": {
+      "id": "stair_base",
+      "url": "/assets/shared/objects-materials-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1266,
+        2,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "6f8d06b4b1e4b7585fe57e6d089530d7d6ec07ec9739b5482231877e65bc8383",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "wagon_body": {
+      "id": "wagon_body",
+      "url": "/assets/shared/objects-materials-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        633,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "f2eb1c92ffb91b6df84b5cdc35d168cc53d04769013196dfaa75cf59386ad462",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "mold_frame": {
+      "id": "mold_frame",
+      "url": "/assets/shared/objects-materials-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        1264,
+        626,
+        618
+      ],
+      "sourceSize": [
+        658,
+        658
+      ],
+      "offset": [
+        16,
+        20
+      ],
+      "sourceHash": "b8bf8d505133d3d876ce7351a34757227459bae00aada0eed3f06f6df6c036d8",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "sieve_panel": {
+      "id": "sieve_panel",
+      "url": "/assets/shared/objects-materials-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        632,
+        1264,
+        615,
+        626
+      ],
+      "sourceSize": [
+        658,
+        658
+      ],
+      "offset": [
+        21,
+        16
+      ],
+      "sourceHash": "7f8a25c13402da45e69fa04acb3f5c3c4af5a245d5529d5a9a104232553b258a",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "twin_hole_mold": {
+      "id": "twin_hole_mold",
+      "url": "/assets/shared/objects-materials-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        633,
+        625,
+        604
+      ],
+      "sourceSize": [
+        657,
+        657
+      ],
+      "offset": [
+        16,
+        26
+      ],
+      "sourceHash": "a191b50b36399c8c0d247e02939cfbe7a2e6247176454407ce1b7de16a850dbe",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "letter_type": {
+      "id": "letter_type",
+      "url": "/assets/shared/objects-materials-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1262,
+        633,
+        621,
+        596
+      ],
+      "sourceSize": [
+        653,
+        653
+      ],
+      "offset": [
+        16,
+        28
+      ],
+      "sourceHash": "2c496963e6057a7f5a0790417a4452343696b9625dac5f1da73d7c5009ee46ea",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "cargo_box": {
+      "id": "cargo_box",
+      "url": "/assets/shared/objects-materials-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1251,
+        1241,
+        596,
+        620
+      ],
+      "sourceSize": [
+        652,
+        652
+      ],
+      "offset": [
+        28,
+        16
+      ],
+      "sourceHash": "a26c0d79003050cb289c7afb47b3b929eb7b1157a25e5ea4faf62c0cc863fee1",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "brass_weight": {
+      "id": "brass_weight",
+      "url": "/assets/shared/objects-materials-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        614,
+        592
+      ],
+      "sourceSize": [
+        646,
+        646
+      ],
+      "offset": [
+        16,
+        27
+      ],
+      "sourceHash": "37f76c98ceb7070879559f0b73dea80f43e3e5088ea38abf807697f990ed070a",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "partition_board": {
+      "id": "partition_board",
+      "url": "/assets/shared/objects-materials-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        620,
+        2,
+        598,
+        613
+      ],
+      "sourceSize": [
+        645,
+        645
+      ],
+      "offset": [
+        23,
+        16
+      ],
+      "sourceHash": "3f95a37d3c8b71594214740f7dd846c85d1fab3db33f4b573f19e96c9ba675ec",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "stair_block": {
+      "id": "stair_block",
+      "url": "/assets/shared/objects-materials-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        598,
+        602,
+        590
+      ],
+      "sourceSize": [
+        634,
+        634
+      ],
+      "offset": [
+        16,
+        22
+      ],
+      "sourceHash": "6ebf7b5cae26daac896ccaa88a7556b498e17497eb374b0902b497b8c6a66165",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "tree_marker": {
+      "id": "tree_marker",
+      "url": "/assets/shared/objects-materials-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1222,
+        2,
+        407,
+        434
+      ],
+      "sourceSize": [
+        466,
+        466
+      ],
+      "offset": [
+        29,
+        16
+      ],
+      "sourceHash": "0d7ebc00b2aba20c9664fe52a5bfa56c04aa529523f4631677e5e5d6da988807",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "flexible_hose": {
+      "id": "flexible_hose",
+      "url": "/assets/shared/objects-mechanisms-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "dc60968cd66e32e9a2025a48bbb3cda8b78bb884b7d0d56d314a5789f0324ed2",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "key_lock": {
+      "id": "key_lock",
+      "url": "/assets/shared/objects-mechanisms-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        633,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "cdac4e1b15148ed1eed71a9c0bd3a3eb2486d3f7bd4ac65090d1de7231439c03",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "manifold": {
+      "id": "manifold",
+      "url": "/assets/shared/objects-mechanisms-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        1264,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "6af4ea137ddc96f2197d755b77c380ef487bd7435e0a9edca4ea28bf92dda175",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "matrix_joint": {
+      "id": "matrix_joint",
+      "url": "/assets/shared/objects-mechanisms-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        2,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "6418c593c5de0c48b574d8483f7b3e32cf98cd3905faff2cfa6232e13b64727c",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "pin_connector": {
+      "id": "pin_connector",
+      "url": "/assets/shared/objects-mechanisms-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1264,
+        2,
+        627,
+        626
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "2b45f656d155d7804da848d7c341d5eb7202ff7ab659ed815ebbfff8e8c9c5db",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "link_bracket": {
+      "id": "link_bracket",
+      "url": "/assets/shared/objects-mechanisms-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1264,
+        632,
+        615,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        22,
+        16
+      ],
+      "sourceHash": "db68d0b187e4b031942345bb142141f8a4bb2c05ae6c40d1014061a4cab675fb",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "lock_socket": {
+      "id": "lock_socket",
+      "url": "/assets/shared/objects-mechanisms-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        633,
+        613,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        23,
+        16
+      ],
+      "sourceHash": "4c6a7b60fc304af795247eacb92e1ea155c5c0ac4becb45699b91d5d25539df9",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "brass_key": {
+      "id": "brass_key",
+      "url": "/assets/shared/objects-mechanisms-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1250,
+        1263,
+        627,
+        610
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        24
+      ],
+      "sourceHash": "1299182de45e92f55f2a82ba7ec9e8beeb42a2ce8944cba09626b9b43c653811",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "through_coupler": {
+      "id": "through_coupler",
+      "url": "/assets/shared/objects-mechanisms-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        627,
+        610
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        24
+      ],
+      "sourceHash": "b25e33d36c7db50e23ca72a3e0f4a7f14ceac82874285e099b826a60d726bfc7",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "repair_bracket": {
+      "id": "repair_bracket",
+      "url": "/assets/shared/objects-mechanisms-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        1264,
+        604,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        27,
+        16
+      ],
+      "sourceHash": "fb7408b87484854ba6d8489e7078d1c521b28525c28b85a09bb08a5fe6a790ef",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "broken_link": {
+      "id": "broken_link",
+      "url": "/assets/shared/objects-mechanisms-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        2,
+        627,
+        603
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        28
+      ],
+      "sourceHash": "ef965c1d845e7d262eca51da090bf2895fa060963084ae3cb48275f2ad2116d0",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "binder_clip": {
+      "id": "binder_clip",
+      "url": "/assets/shared/objects-mechanisms-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1264,
+        2,
+        627,
+        599
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        30
+      ],
+      "sourceHash": "7d2a7c0e39ed7367ec0966f29cd6dee210a4dd2251f3ef8d1852fed5260e608c",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "roller_frame": {
+      "id": "roller_frame",
+      "url": "/assets/shared/objects-mechanisms-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1264,
+        605,
+        594,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        32,
+        16
+      ],
+      "sourceHash": "41b6a4580e04a946856cca76a9564760ce66b381f4a68d83feb22385ad621f4a",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "connector_frame": {
+      "id": "connector_frame",
+      "url": "/assets/shared/objects-mechanisms-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        609,
+        626,
+        624
+      ],
+      "sourceSize": [
+        658,
+        658
+      ],
+      "offset": [
+        16,
+        17
+      ],
+      "sourceHash": "07eb7c9546245003268b19f0170941630c56013903779764498c871875e91617",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "interchangeable_tool": {
+      "id": "interchangeable_tool",
+      "url": "/assets/shared/objects-mechanisms-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        616,
+        576,
+        626
+      ],
+      "sourceSize": [
+        658,
+        658
+      ],
+      "offset": [
+        41,
+        16
+      ],
+      "sourceHash": "1a2718389678efc01a1e85ce303a39f8447258adfb2b4ebacc3719f053007c6c",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "wax_seal": {
+      "id": "wax_seal",
+      "url": "/assets/shared/objects-mechanisms-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1263,
+        1236,
+        620,
+        580
+      ],
+      "sourceSize": [
+        652,
+        652
+      ],
+      "offset": [
+        16,
+        36
+      ],
+      "sourceHash": "6c7e8f41761b6e13810d5a23df0334f11c721ab08a793de9de7e89fb3d19401b",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "wooden_stylus": {
+      "id": "wooden_stylus",
+      "url": "/assets/shared/objects-mechanisms-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        582,
+        1237,
+        619,
+        615
+      ],
+      "sourceSize": [
+        651,
+        651
+      ],
+      "offset": [
+        16,
+        18
+      ],
+      "sourceHash": "5c711c13caca09a05984d94eb9c8a46df9639b18a4fd2320f78a84f7d7c34125",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "pin_socket": {
+      "id": "pin_socket",
+      "url": "/assets/shared/objects-mechanisms-03.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        608,
+        611
+      ],
+      "sourceSize": [
+        643,
+        643
+      ],
+      "offset": [
+        17,
+        16
+      ],
+      "sourceHash": "20711a2e85a7655da3fbe34fa5fb6dcdac5c2a5faa87c3b40b2ece7f558e11f8",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "leather_pouch": {
+      "id": "leather_pouch",
+      "url": "/assets/shared/objects-mechanisms-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        1246,
+        548,
+        611
+      ],
+      "sourceSize": [
+        643,
+        643
+      ],
+      "offset": [
+        47,
+        16
+      ],
+      "sourceHash": "e6312d6c708c91b3268e1db13408e2c0b2c278f6e07451fef2363f6f9351e70b",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "copper_connector": {
+      "id": "copper_connector",
+      "url": "/assets/shared/objects-mechanisms-03.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        617,
+        606,
+        606
+      ],
+      "sourceSize": [
+        638,
+        638
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "ebbd2ad336272e8ea7e98c74c6974205c7966dce6ae5285ca93c91a99ed82c13",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "cleaning_brush": {
+      "id": "cleaning_brush",
+      "url": "/assets/shared/objects-mechanisms-03.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        1227,
+        606,
+        594
+      ],
+      "sourceSize": [
+        638,
+        638
+      ],
+      "offset": [
+        16,
+        22
+      ],
+      "sourceHash": "c613ee68b3f67039f3ca1fdb0357499a836521472dbb06fea66fc5d681184cdc",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "matrix_socket": {
+      "id": "matrix_socket",
+      "url": "/assets/shared/objects-mechanisms-03.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        614,
+        2,
+        606,
+        583
+      ],
+      "sourceSize": [
+        638,
+        638
+      ],
+      "offset": [
+        16,
+        27
+      ],
+      "sourceHash": "9983fb704d27b48efcdb20dcb745955e3e30351ec6dd69788d585e211e845c2c",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "copper_sleeve": {
+      "id": "copper_sleeve",
+      "url": "/assets/shared/objects-mechanisms-03.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1224,
+        2,
+        601,
+        595
+      ],
+      "sourceSize": [
+        633,
+        633
+      ],
+      "offset": [
+        16,
+        19
+      ],
+      "sourceHash": "0f27e69d2e8ddf059a9ebe49679c0cc79ca1072b25e6efd6e553002e27dffc3d",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "snap_hook": {
+      "id": "snap_hook",
+      "url": "/assets/shared/objects-mechanisms-03.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        614,
+        589,
+        600,
+        598
+      ],
+      "sourceSize": [
+        632,
+        632
+      ],
+      "offset": [
+        16,
+        17
+      ],
+      "sourceHash": "51f76c1c8b144024763adc828de3422fb3ff1c5467c78073a5579e18a5385e8f",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "through_socket": {
+      "id": "through_socket",
+      "url": "/assets/shared/objects-mechanisms-03.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1218,
+        601,
+        600,
+        598
+      ],
+      "sourceSize": [
+        632,
+        632
+      ],
+      "offset": [
+        16,
+        17
+      ],
+      "sourceHash": "75bf397014c3145cc31adab1935d1a993fbeab1422e7b34e595fc375558d489b",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "guarded_lockbox": {
+      "id": "guarded_lockbox",
+      "url": "/assets/shared/objects-mechanisms-03.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        612,
+        1191,
+        594,
+        582
+      ],
+      "sourceSize": [
+        626,
+        626
+      ],
+      "offset": [
+        16,
+        22
+      ],
+      "sourceHash": "d55e0386091251c73a1454a0c6ff022444413a03d6fa94c06f3ae0ba2d2df061",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "tool_socket": {
+      "id": "tool_socket",
+      "url": "/assets/shared/objects-mechanisms-03.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1210,
+        1203,
+        592,
+        590
+      ],
+      "sourceSize": [
+        624,
+        624
+      ],
+      "offset": [
+        16,
+        17
+      ],
+      "sourceHash": "fb588bb81377fcd0b6d57677d4eeede20ba4fb32c93c808cab7e873818b36a97",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "door_handle": {
+      "id": "door_handle",
+      "url": "/assets/shared/objects-mechanisms-03.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        1825,
+        506,
+        204
+      ],
+      "sourceSize": [
+        538,
+        538
+      ],
+      "offset": [
+        16,
+        167
+      ],
+      "sourceHash": "22196bf8f5671ebbe8f9c3bf063e7f9549c35a4009e2de1be200e5429bb03372",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "hanging_paper_tag": {
+      "id": "hanging_paper_tag",
+      "url": "/assets/shared/objects-paper-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        654,
+        574
+      ],
+      "sourceSize": [
+        686,
+        686
+      ],
+      "offset": [
+        16,
+        56
+      ],
+      "sourceHash": "348d008190cf4356237a2d3b08d7e0e4715742257914c2860c6ae5e972660987",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "table_sheet": {
+      "id": "table_sheet",
+      "url": "/assets/shared/objects-paper-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        660,
+        2,
+        632,
+        623
+      ],
+      "sourceSize": [
+        664,
+        664
+      ],
+      "offset": [
+        16,
+        20
+      ],
+      "sourceHash": "877613591ecb91b0d1b64bb9396253ae474f6bc20ca449c32d021aeb86489e30",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "bound_manual": {
+      "id": "bound_manual",
+      "url": "/assets/shared/objects-paper-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        580,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "1838ca11af6dfc64a4cf8dda29404263779adba81d2f42d19036b80e7c903f87",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "brass_nameplate": {
+      "id": "brass_nameplate",
+      "url": "/assets/shared/objects-paper-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1296,
+        2,
+        627,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "c04e16be53f432fc85aeb15ed162ba090b611f853f184bc26d8eca4fa2835b50",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "wearable_label": {
+      "id": "wearable_label",
+      "url": "/assets/shared/objects-paper-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        629,
+        626,
+        627
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        16
+      ],
+      "sourceHash": "a0b11b347d56fef60853cecc5e7715e05ae12bb544ffe6482d753d91b74115bc",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "standing_sign": {
+      "id": "standing_sign",
+      "url": "/assets/shared/objects-paper-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        1211,
+        627,
+        608
+      ],
+      "sourceSize": [
+        659,
+        659
+      ],
+      "offset": [
+        16,
+        25
+      ],
+      "sourceHash": "3ad8bc4ecc574796cd6a4bff26845c472d0661c6599d709a46cc71de1bc31b68",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "terminal_flag": {
+      "id": "terminal_flag",
+      "url": "/assets/shared/objects-paper-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        633,
+        1260,
+        608,
+        626
+      ],
+      "sourceSize": [
+        658,
+        658
+      ],
+      "offset": [
+        25,
+        16
+      ],
+      "sourceHash": "10e03a2c559f80f4b877437e60d4665720b2a9359a239e1e2a34b1ba94737c4e",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "sealed_scroll": {
+      "id": "sealed_scroll",
+      "url": "/assets/shared/objects-paper-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1263,
+        633,
+        624,
+        608
+      ],
+      "sourceSize": [
+        656,
+        656
+      ],
+      "offset": [
+        16,
+        24
+      ],
+      "sourceHash": "012cbfe0818e585515fa50e3864bb90ba7ea2f7a97ca4363546bb163873d09cb",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "wooden_tag": {
+      "id": "wooden_tag",
+      "url": "/assets/shared/objects-paper-01.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1263,
+        1245,
+        623,
+        596
+      ],
+      "sourceSize": [
+        655,
+        655
+      ],
+      "offset": [
+        16,
+        29
+      ],
+      "sourceHash": "93fa09e8bb54cc72db4aaf85b3f16aef301ee8ce3c5ab15276c5d28a74206693",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "loose_sheet": {
+      "id": "loose_sheet",
+      "url": "/assets/shared/objects-paper-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        2,
+        617,
+        621
+      ],
+      "sourceSize": [
+        653,
+        653
+      ],
+      "offset": [
+        18,
+        16
+      ],
+      "sourceHash": "c1130b2b1737e068dc5af31f66678ac82424dd391aaa05f019f30d1df3435fc5",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "clipboard": {
+      "id": "clipboard",
+      "url": "/assets/shared/objects-paper-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        623,
+        2,
+        612,
+        606
+      ],
+      "sourceSize": [
+        644,
+        644
+      ],
+      "offset": [
+        16,
+        19
+      ],
+      "sourceHash": "37afd47929118099e5add2b854759c65096bfdda181058d89c805e97e9e73d44",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "open_paper_roll": {
+      "id": "open_paper_roll",
+      "url": "/assets/shared/objects-paper-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1239,
+        2,
+        611,
+        580
+      ],
+      "sourceSize": [
+        643,
+        643
+      ],
+      "offset": [
+        16,
+        31
+      ],
+      "sourceHash": "eddd4f26bfaeeaefa57b01f9f7702d1ecca1ea1dfb5fa5ef94d564ad7829276c",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "compass_record_card": {
+      "id": "compass_record_card",
+      "url": "/assets/shared/objects-paper-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        1239,
+        586,
+        603,
+        605
+      ],
+      "sourceSize": [
+        637,
+        637
+      ],
+      "offset": [
+        17,
+        16
+      ],
+      "sourceHash": "30662bdfbfbe1e6424b4cde81dd66dd9a10f76d38f93b490b9113327def61b6d",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "envelope_bundle": {
+      "id": "envelope_bundle",
+      "url": "/assets/shared/objects-paper-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        623,
+        612,
+        602,
+        576
+      ],
+      "sourceSize": [
+        634,
+        634
+      ],
+      "offset": [
+        16,
+        29
+      ],
+      "sourceHash": "fa3961c854c6210d7bbdc986abf46e15d95edd3c4b7aa1a1e2397cdfbcfdcaa8",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "workbook": {
+      "id": "workbook",
+      "url": "/assets/shared/objects-paper-02.webp",
+      "pageSize": [
+        2048,
+        2048
+      ],
+      "frame": [
+        2,
+        627,
+        456,
+        423
+      ],
+      "sourceSize": [
+        488,
+        488
+      ],
+      "offset": [
+        16,
+        32
+      ],
+      "sourceHash": "ba5af2d7d8816aa3649e70a9368b3fff056d0e329a9040aaeb2478b29c5b8c7d",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

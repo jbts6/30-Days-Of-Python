@@ -1,0 +1,9 @@
+# 中间图、候选图、预览与参考截图只保留本地；正式资源位于 web/assets/
+*.png
+*.webp
+*.jpg
+*.jpeg
+
+# 下载流水和运行验收结果
+downloaded-files.json
+verification.json

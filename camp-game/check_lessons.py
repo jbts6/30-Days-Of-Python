@@ -51,11 +51,17 @@ SOLUTIONS = {
     "route_desk": 'def route(path):\n    if path == "/":\n        return welcome\n    if path == "/water":\n        return "水渠通畅"\n    return "没有这个入口"\nprint(route(request_path))',
     "wsgi_gate": 'import camp_web\ndef app(environ, start_response):\n    start_response("200 OK", [("Content-Type", "text/plain; charset=utf-8")])\n    return [message.encode("utf-8")]\nresponse = camp_web.request(app, "/")\nprint(response.status_code)\nprint(response.text)',
     "camp_guide": GUIDE_SEED.replace('"theme": theme}', '"theme": theme, "message": guide_message}').replace('"ready": False', '"ready": True').replace('else:\n        status = "200 OK"', 'else:\n        status = "404 Not Found"'),
+    "convert_readings": "print([length * 100 for length in lengths])",
+    "filter_readings": "print([level for level in readings if level >= limit])",
+    "flatten_batches": "batches = [first_batch, second_batch, third_batch]\nprint([number for batch in batches for number in batch])",
+    "order_labels": "print(sorted(labels, key=lambda label: len(label.strip())))",
 }
 
 
 SOLUTIONS.update(CONTAINER_SOLUTIONS)
 SOLUTIONS.update(PROGRESSION_SOLUTIONS)
+from camp.curriculum import reference_solutions
+SOLUTIONS.update(reference_solutions())
 
 def check_program(runner, target, code, require_success=True):
     """返回真实执行后的目标判断和原因。"""

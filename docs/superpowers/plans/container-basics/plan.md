@@ -1,6 +1,6 @@
 # 序列与容器补课实施计划
 
-> 实施状态：2026-12-07 执行验收通过；17项新增任务已交付，真人学习效果待观察。复核与证据见 [review.md](review.md) 和 [execution-evidence.md](execution-evidence.md)。
+> 实施状态：2026-12-07 执行验收通过；17项新增任务已交付，真人学习效果待观察。复核与证据见 review.md（本地文件：`review.md`） 和 execution-evidence.md（本地文件：`execution-evidence.md`）。
 
 > 执行方式：使用 executing-plans 在当前会话顺序实施，不使用子代理。
 

@@ -1,0 +1,42 @@
+{
+  "crops": {
+    "water": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "irrigation": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "shade": [
+      0,
+      512,
+      768,
+      1024
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "water": {
+      "x": 290,
+      "y": 550
+    },
+    "irrigation": {
+      "x": 605,
+      "y": 655
+    },
+    "shade": {
+      "x": 925,
+      "y": 465
+    }
+  },
+  "terrainSource": {
+    "job": "greenhouse-terrain",
+    "provider": "52ccl",
+    "alignment": "needs-calibration"
+  },
+  "terrainReview": "中央入口仍可用；两边支路的原点落入种植床，右侧到站点靠近床边。 候选不接入试玩地图。"
+}

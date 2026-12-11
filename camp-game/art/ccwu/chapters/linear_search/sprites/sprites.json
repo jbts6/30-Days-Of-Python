@@ -1,0 +1,36 @@
+{
+  "sourceSha256": "0ad26c0bea469a913c5da97f4ac784f1e772562a8599b37effc49358b4d699d9",
+  "atlasSize": [
+    1254,
+    1254
+  ],
+  "sprites": {
+    "compare_first": {
+      "image": "compare_first.webp",
+      "rect": [
+        225,
+        19,
+        283,
+        594
+      ]
+    },
+    "linear_position": {
+      "image": "linear_position.webp",
+      "rect": [
+        814,
+        82,
+        259,
+        548
+      ]
+    },
+    "linear_cost": {
+      "image": "linear_cost.webp",
+      "rect": [
+        125,
+        711,
+        490,
+        494
+      ]
+    }
+  }
+}

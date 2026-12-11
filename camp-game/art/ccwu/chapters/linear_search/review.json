@@ -1,0 +1,43 @@
+{
+  "crops": {
+    "compare_first": [
+      0,
+      0,
+      627,
+      670
+    ],
+    "linear_position": [
+      627,
+      0,
+      1254,
+      670
+    ],
+    "linear_cost": [
+      0,
+      670,
+      627,
+      1254
+    ]
+  },
+  "originalMapArrivalPoints": {
+    "compare_first": {
+      "x": 240,
+      "y": 465
+    },
+    "linear_position": {
+      "x": 620,
+      "y": 385
+    },
+    "linear_cost": {
+      "x": 1000,
+      "y": 465
+    }
+  },
+  "propsSource": "linear_search-props",
+  "terrainSource": {
+    "job": "linear_search-terrain",
+    "provider": "52ccl",
+    "alignment": "needs-calibration"
+  },
+  "terrainReview": "前两点仍靠近步道或桥头，中间两站之间的原线切过草坡，右端到站点离开主路。 候选不接入试玩地图。"
+}

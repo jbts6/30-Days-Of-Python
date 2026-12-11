@@ -1,0 +1,35 @@
+"""名字、显式转换和内置聚合的缺口练习。"""
+from .d01_support import group, lesson
+
+LESSONS = [
+    lesson("identifier_gate", "变量命名检查", "d02.variable_names d04.identifier",
+        "输出 (结构是否合法, 是否关键字, 能否作为普通变量名)；再输出 station 与 Station 两个独立变量的值。",
+        "变量名由字母、下划线和数字组成，不能以数字开头，且大小写敏感；中文也是合法标识符。str.isidentifier() 只检查结构，class 的结构合法却是保留关键字。必须结合 keyword.iskeyword()，不能用‘只有英文’的规则误拒绝中文。",
+        "import keyword\nprint('class'.isidentifier(), keyword.iskeyword('class'))  # True True",
+        ["分别调用 name.isidentifier() 与 keyword.iskeyword(name)。", "可用需要结构合法且不是关键字。", "station=1、Station=2 是两个名字；输出五项元组。"],
+        "import keyword\nstation, Station = 1, 2\nshape = name.isidentifier()\nreserved = keyword.iskeyword(name)\nprint((shape, reserved, shape and not reserved, station, Station))",
+        [("空名", {"name": ""}, (False, False, False, 1, 2)), ("关键字", {"name": "for"}, (True, True, False, 1, 2)),
+         ("数字开头", {"name": "2camp"}, (False, False, False, 1, 2)), ("中文下划线", {"name": "营地_2"}, (True, False, True, 1, 2))],
+        "call:isidentifier call:iskeyword", {"name": "待检查的名称"}),
+    lesson("cast_workbench", "转换与截断", "d02.casts d02.iterable_casts",
+        "输出 (整数转float, 小数文字先转float再转int, 整数转文字, text转字符列表)。",
+        "float(整数) 得到浮点数；int(浮点数) 向零截断，不是四舍五入，所以 int(-2.9) 是 -2。int('2.9') 会报 ValueError，必须先 float。str 转为文字，list(文字) 按字符拆开，空文字得到空列表。",
+        "print(float(6), int(float('-4.8')), list('AB'))  # 6.0 -4 ['A', 'B']",
+        ["四个结果分别用 float、int、str、list。", "decimal 是小数文字，int(float(decimal)) 才能完成两步转换。", "把四个结果放进元组输出；不要对负数用 floor。"],
+        "print((float(number), int(float(decimal)), str(number), list(text)))",
+        [("零与空串", {"number": 0, "decimal": "0.0", "text": ""}, (0.0, 0, "0", [])),
+         ("正小数", {"number": 3, "decimal": "2.9", "text": "营地"}, (3.0, 2, "3", ["营", "地"])),
+         ("负小数", {"number": -4, "decimal": "-2.9", "text": "a b"}, (-4.0, -2, "-4", ["a", " ", "b"])),
+         ("小于一", {"number": 1, "decimal": "-0.8", "text": "Z"}, (1.0, 0, "1", ["Z"]))],
+        "call:float call:int call:str call:list", {"number": "整数", "decimal": "小数文字", "text": "待拆文字"}),
+    lesson("minimum_arguments", "独立实参的最小值", "d02.aggregates",
+        "用 min 的多个独立实参形式，输出 a、b、c 中最小值。",
+        "min 有两种常见调用：min(一个可迭代对象) 或 min(值1, 值2, ...)。本题练第二种，不能把三个值先装进列表。min([]) 没有候选值会报错；传至少两个独立可比较值就不需要容器。",
+        "print(min(8, -3, 6))  # -3",
+        ["直接把 a、b、c 依次写入括号。", "使用逗号分隔三个实参。", "print(min(a, b, c))。"],
+        "print(min(a, b, c))",
+        [("全零", {"a": 0, "b": 0, "c": 0}, 0), ("首项最小", {"a": -9, "b": 1, "c": 4}, -9),
+         ("中项最小", {"a": 8, "b": -2, "c": 3}, -2), ("末项并列", {"a": 7, "b": 2, "c": 2}, 2)],
+        "call:min", {"a": "第一候选值", "b": "第二候选值", "c": "第三候选值"}),
+]
+GROUPS = [group("value_operations", "名字与类型转换", LESSONS, "coordinate_distance")]

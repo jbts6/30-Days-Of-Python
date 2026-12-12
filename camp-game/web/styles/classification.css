@@ -34,7 +34,7 @@
   overflow: clip;
   box-shadow: 0 24px 70px #08191866;
 }
-.cf-station { background: #172e29; align-self: center; }
+.cf-station { position: relative; min-width: 0; background: #172e29; align-self: center; }
 .cf-photo {
   position: relative;
   isolation: isolate;
@@ -87,6 +87,7 @@
 /* 编程时左侧保留近景和本组输入，主区域只显示题目与编辑器。 */
 .classification-focus[data-phase=code] .cf-stage { grid-template-columns: 32% minmax(0, 1fr); }
 .classification-focus[data-phase=code] .cf-station { background: var(--paper); color: var(--ink); align-self: stretch; }
+.classification-focus[data-phase=code] .cf-desk { padding-block: min(var(--cf-space), 2.6dvh); }
 .cf-inputs { padding: calc(var(--cf-space) * .65); }
 .cf-inputs label { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; font-weight: 700; }
 .cf-inputs select {
@@ -94,7 +95,7 @@
   color: var(--ink); border: 1px solid #88977c; font: inherit; font-size: .9em;
 }
 .cf-inputs select:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
-.cf-inputs pre, .cf-checks pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 1em/1.8 var(--code-font); }
+.cf-inputs pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 1em/1.8 var(--code-font); }
 .cf-inputs p { color: var(--ink-soft); font-size: .9em; }
 #game .cf-code .editor-workspace { display: flex; flex-direction: column; gap: 10px; margin-top: 1em; }
 #game .cf-code .editor-heading { margin: 0; color: var(--muted); min-height: 1.6em; }
@@ -106,13 +107,79 @@
 .cf-code #run-message { margin: 10px 0; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--paper); overflow-wrap: anywhere; }
 .cf-code .hints { margin-block: .75em; }
 .cf-code .hint { white-space: pre-wrap; }
-.cf-code .lesson-syntax > summary, .cf-detail > summary { width: fit-content; display: list-item; cursor: pointer; color: var(--accent); padding: 10px 0; font-size: .95em; }
-.cf-detail > summary:focus-visible, .cf-code .lesson-syntax > summary:focus-visible { outline: 2px solid var(--accent); }
-.cf-detail .run-output { max-height: 14em; min-height: 0; margin: 0; white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; }
-.cf-checks section { padding: 1em 0; border-bottom: 1px solid var(--border); }
-.cf-checks pre { margin: .25em 0 0; }
-.cf-checks .success { color: var(--success); }
-.cf-checks .error { color: var(--error); }
+.cf-code .lesson-syntax > summary { width: fit-content; display: list-item; cursor: pointer; color: var(--accent); padding: 10px 0; font-size: .95em; }
+.cf-code .lesson-syntax > summary:focus-visible { outline: 2px solid var(--accent); }
+.cf-feedback { display: flex; align-items: center; gap: 1em; }
+.cf-feedback #run-message { flex: 1; min-width: 0; }
+.cf-detail { flex: none; font-size: .93em; }
+.cf-detail::before {
+  content: ''; display: inline-block; width: .45em; height: .45em; margin-right: .65em;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg) translateY(-.12em);
+}
+.cf-detail[aria-expanded=true]::before { transform: rotate(45deg) translateY(-.22em); }
+.cf-report .cf-detail { margin-top: .5em; }
+
+/* 保留原近景的固有尺寸，检查内容仅在左栏滚动。 */
+.cf-station:has(.cf-inspection:not([hidden])) > :is(.cf-photo, .cf-inputs) { visibility: hidden; }
+.cf-inspection {
+  --inset: clamp(16px, 1.5vw, 32px);
+  position: absolute; inset: 0; z-index: 1;
+  color: var(--ink); background: var(--paper);
+  overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+  padding: 0 var(--inset) .85em;
+  font-size: clamp(15px, .9vw, 20px);
+  container-type: inline-size;
+}
+.cf-inspection-heading {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: center; gap: .7em; flex-wrap: wrap;
+  padding-block: .72em; border-bottom: 2px solid var(--ink);
+}
+.cf-inspection-heading h3 { font: 700 1.35em/1.4 var(--display-font); }
+.cf-count { color: var(--ink-soft); font-size: .88em; }
+.cf-inspection .text-button { margin-left: auto; color: var(--copper); font-size: .9em; }
+.cf-inspection :is(button, summary, pre):focus-visible { outline: 2px solid var(--copper); outline-offset: -2px; }
+.cf-inspection summary {
+  display: flex; align-items: center; gap: .6em; padding: .85em .15em; cursor: pointer;
+  font-weight: 600; list-style: none; scroll-margin-top: 5em;
+}
+.cf-inspection summary::-webkit-details-marker { display: none; }
+.cf-inspection summary::before {
+  content: ''; display: block; width: .45em; height: .45em;
+  border-right: 2px solid; border-bottom: 2px solid;
+  transform: rotate(-45deg); margin-inline: .15em .3em;
+}
+.cf-inspection details[open] > summary::before { transform: translateY(-.15em) rotate(45deg); }
+.cf-inspection summary:hover { color: var(--copper); }
+.cf-checks details { border-bottom: 1px solid var(--paper-rule); }
+.cf-checks summary b { margin-left: auto; font-size: .88em; }
+.cf-checks .success { color: #266044; }
+.cf-checks .error { color: #9d3926; }
+.cf-checks pre, .cf-inspection .run-output {
+  margin: 0; font: .94em/1.65 var(--code-font); color: var(--ink);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.cf-checks .cf-check-inputs { padding: 0 .15em .9em; }
+.cf-compare {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: .85em 0; margin-bottom: 1em; background: #e7e4cf; border-radius: 8px;
+}
+.cf-compare > div { padding-inline: .85em; min-width: 0; }
+@container (min-width: 346px) {
+  .cf-compare > div { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
+}
+.cf-compare > div + div { border-left: 1px solid #b9bca6; }
+.cf-compare span { display: block; margin-bottom: .35em; font-size: .85em; font-weight: 600; color: #465f53; }
+.cf-inspection .cf-output summary { color: var(--copper); font-size: .9em; }
+.cf-inspection .run-output { max-height: none; min-height: 0; overflow: visible; background: #e7e4cf; border: 0; border-radius: 8px; }
+@container (max-width: 345px) {
+  .cf-inspection-heading { gap: .45em; padding-block: .45em; }
+  .cf-inspection summary { padding-block: .5em; }
+  .cf-checks .cf-check-inputs { padding-bottom: .55em; }
+  .cf-inspection-heading h3 { font-size: 1.12em; }
+  .cf-compare { display: flex; flex-direction: column; gap: .6em; margin-bottom: .65em; }
+  .cf-compare > div + div { border: 0; border-top: 1px solid #b9bca6; padding-top: .65em; }
+}
 .cf-results { margin-block: 1.5em; }
 .cf-results > div { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; padding-block: .7em; border-bottom: 1px solid var(--border); }
 .cf-results code { color: var(--success); font: 1.15em/1.6 var(--code-font); overflow-wrap: anywhere; }
@@ -127,17 +194,28 @@
 @media (max-height: 850px), (max-width: 1200px) {
   .classification-focus { --cf-space: 22px; --cf-width: min(95vw, 166dvh); }
   .cf-bar { min-height: 52px; }
+  .classification-focus[data-phase=code] { padding-bottom: 1.5dvh; }
+  .classification-focus[data-phase=code] .cf-desk { padding-block: 1.8dvh; }
+  .cf-code #run-message { padding-block: 8px; margin-block: 6px; line-height: 1.5; }
+  .cf-code .hints { margin-block: .45em; }
   #game .cf-code .code-editor { height: clamp(176px, 30dvh, 250px); font-size: 1em; }
   #game .cf-code .editor-workspace { gap: 6px; margin-top: 10px; }
   .cf-goal { font-size: 1em; margin-top: .5em; line-height: 1.6; }
   .cf-inputs pre { margin-block: 8px; line-height: 1.5; }
 }
 @media (min-width: 801px) and (max-height: 680px) {
-  .classification-focus { padding-bottom: 8px; }
+  .classification-focus[data-phase=code] { padding-bottom: 8px; }
+  .cf-bar { min-height: 44px; }
   .cf-inputs { padding: 8px 14px; }
   .cf-inputs p { font-size: .8em; }
   .cf-inputs pre { margin-block: 4px; }
   .cf-desk { padding: 14px 20px; }
+  .cf-feedback { gap: .5em; }
+  .cf-code #run-message { font-size: .875em; padding: 6px 10px; }
+  #game .cf-code .editor-workspace { gap: 4px; margin-top: 6px; }
+  .cf-code .lesson-syntax { margin-top: 0; }
+  #game .cf-code .code-editor { height: 26dvh; min-height: 144px; }
+  .cf-code .lesson-syntax > summary { padding-block: 6px; }
 }
 @media (max-width: 800px), (max-height: 530px) {
   .classification-focus { --cf-width: 94vw; }
@@ -145,6 +223,9 @@
   .cf-station { width: min(100%, 490px); justify-self: center; }
   .classification-focus[data-phase=code] .cf-station { width: 100%; display: grid; grid-template-columns: min(30%, 180px) minmax(0, 1fr); align-items: center; }
   .cf-inputs p { font-size: .8em; }
+  .cf-station:has(.cf-inspection:not([hidden])) { min-height: clamp(260px, 45dvh, 420px); }
+  .cf-feedback { flex-direction: column; align-items: flex-start; gap: 0; }
+  .cf-inspection { overscroll-behavior: auto; }
   .cf-desk { padding: 18px; }
   .cf-status { margin-top: 1em; }
   .cf-target { font-size: .85em; padding-inline: .5em; }

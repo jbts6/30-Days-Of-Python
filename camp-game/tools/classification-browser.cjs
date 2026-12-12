@@ -45,13 +45,48 @@ async function prepare(page, id) {
   assert.equal(await page.locator('.cf-detail').isVisible(), false);
 }
 
+async function verifyInspection(page) {
+  const trigger = page.getByRole('button', { name: '查看输出和逐组检查' });
+  const stage = page.locator('.cf-stage');
+  const editor = page.locator('#code-input');
+  const before = await stage.boundingBox();
+  const codeBefore = await editor.boundingBox();
+  await trigger.click();
+  assert.deepEqual(await stage.boundingBox(), before, '展开不应撑高工位');
+  assert.deepEqual(await editor.boundingBox(), codeBefore, '展开不应挤走代码');
+  const results = page.locator('.cf-inspection');
+  assert.equal(await results.isVisible(), true);
+  assert.equal(await results.locator('.cf-checks details').count(), 3);
+  const current = results.locator('.cf-checks details[open]');
+  assert.match(await current.innerText(), /重复到货/);
+  assert.match(await current.innerText(), /预期输出/);
+  assert.match(await current.innerText(), /实际输出/);
+  await capture(page, 'inspection');
+  await results.getByText('空标签筐', { exact: true }).click();
+  assert.match(await current.innerText(), /set\(\)/);
+  const output = results.locator('#run-output');
+  assert.equal(await output.isVisible(), true);
+  assert.match(await output.innerText(), /绳子/);
+  await results.getByText('本次运行的原始输出').click();
+  assert.equal(await output.isVisible(), false);
+  assert.deepEqual(await stage.boundingBox(), before, '切组和折叠原始输出不应改变工位尺寸');
+  assert.equal(await page.locator('.cf-inputs select').inputValue(), '0');
+  await page.keyboard.press('Escape');
+  assert.equal(await results.isVisible(), false);
+  assert.equal(await trigger.evaluate(el => document.activeElement === el), true);
+  assert.equal(await page.locator('.cf-inputs').isVisible(), true);
+}
+
 async function verifyTags(page) {
   await capture(page, 'code');
+  await page.locator('#hint-button').click();
+  await page.locator('#hints').waitFor();
   await page.locator('#run-code').click();
   await page.locator('#run-code:enabled').waitFor();
   await waitFor(page, 'code');
   await page.locator('#run-message').waitFor();
   assert.equal(await page.locator('.cf-tag').count(), 3);
+  await verifyInspection(page);
   await page.locator('.cf-inputs select').selectOption('2');
   await page.locator('.cf-empty').waitFor();
   await page.locator('#code-input').fill(solutions.unique_tags);

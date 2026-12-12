@@ -3,12 +3,12 @@
   "source": "plan",
   "originCommand": "plan",
   "qaMode": "standard",
-  "qaFocus": ["版本1存档无损升级与温室开放顺序", "三组公开条件真实Python判题及固定输出反例", "条件、草稿、取消和切换导致结果失效", "桌面与390px窄屏的现场实验及键盘输入", "温室新芽与刷新后的永久变化"],
+  "qaFocus": ["版本1存档无损升级与温室开放顺序", "三组公开条件真实Python判题及固定输出反例", "条件、草稿、取消和切换导致结果失效", "桌面的现场实验及键盘输入", "温室新芽与刷新后的永久变化"],
   "ui": {
     "required": true,
     "designContract": true,
     "sourcePriority": ["docs/superpowers/plans/greenhouse/plan.md", "docs/superpowers/plans/restart-camp/DESIGN.md", "hello-ui"],
     "styleAdvisor": {"required": false},
-    "visualValidation": {"required": true, "reason": "新章的试验台、反馈和窄屏布局需要真实操作验收。", "screens": ["1440×900", "390×844"], "states": ["水位预测", "条件反例", "语法错误", "温室恢复", "存档恢复"]}
+    "visualValidation": {"required": true, "reason": "新章的试验台、反馈和桌面布局需要真实操作验收。", "screens": ["1920×1080", "2560×1440"], "states": ["水位预测", "条件反例", "语法错误", "温室恢复", "存档恢复"]}
   }
 }

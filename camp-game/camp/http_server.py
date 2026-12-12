@@ -110,6 +110,9 @@ STATIC_TYPES = {
     "assets/valley-art.webp": "image/webp",
     "assets/route-records-art.webp": "image/webp",
     "assets/classification-art.webp": "image/webp",
+    **{f"assets/classification/{name}.png": "image/png" for name in (
+        "tags", "arrival", "checkout", "shared", "gap", "expedition", "tag", "rope", "lamp", "blanket",
+    )},
     "assets/basics-return-art.webp": "image/webp",
     "assets/measurements-art.webp": "image/webp",
     "assets/decisions-art.webp": "image/webp",

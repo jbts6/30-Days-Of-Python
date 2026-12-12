@@ -45,6 +45,18 @@ class HTTPTests(unittest.TestCase):
         connection.close()
         return response.status, body
 
+    def test_classification_closeups_and_objects_are_png(self):
+        for name in ('tags', 'arrival', 'checkout', 'shared', 'gap', 'expedition',
+                     'tag', 'rope', 'lamp', 'blanket'):
+            with self.subTest(name=name):
+                connection = http.client.HTTPConnection('127.0.0.1', self.server.server_port, timeout=3)
+                self.addCleanup(connection.close)
+                connection.request('GET', f'/assets/classification/{name}.png')
+                response = connection.getresponse()
+                self.assertEqual(response.status, 200)
+                self.assertEqual(response.getheader('Content-Type'), 'image/png')
+                self.assertTrue(response.read().startswith(b'\x89PNG\r\n\x1a\n'))
+
     def test_chapter_preview_can_play_without_changing_the_regular_save(self):
         before = self.service.store.load()
         headers = {"X-Camp-Test-Chapter": "binary_search", "X-Camp-Token": self.server.token,

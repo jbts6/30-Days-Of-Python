@@ -1,7 +1,7 @@
 /** 补给站输入说明与运行前公开的检查条件。 */
 import type { SupplyState } from '../shared/contracts.js';
 
-export const rescueNote = '塔博尔岛北岸的石屋里还有一个人。他受了伤，走不了。船从东边靠岸，北边有礁石。';
+export const rescueNote = '拾到此信的人，请派一条小船来。塔博尔岛北岸，石屋里有个伤员，不能走路。北面礁多。请从东岸上。';
 export const GOODS = ['饮水', '干粮', '绷带'];
 export const IDS = ['parcel_label', 'stockroom', 'packing', 'handover'];
 export const VISITORS = ['  阿岚  ', ' 小夏', '岩 叔 '];

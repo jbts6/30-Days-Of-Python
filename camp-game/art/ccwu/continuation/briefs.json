@@ -81,7 +81,7 @@
     "number": 31,
     "id": "text_layout",
     "title": "折起来才看得见",
-    "place": "折页室",
+    "place": "岸站资料室",
     "setting": "窄窗下铺开长纸带，折页桌与细夹成排",
     "event": "小禾想把过长的告示装进随身册，多种宽度的纸带正在试折",
     "props": [
@@ -97,7 +97,7 @@
     "number": 32,
     "id": "text_search",
     "title": "一站两个名字",
-    "place": "站名核对室",
+    "place": "岸站资料室",
     "setting": "站名牌架围住一张回形检索桌，门外是支路",
     "event": "档案员发现同一站名有多种写法，核对过的牌片逐渐归到空架",
     "props": [
@@ -113,7 +113,7 @@
     "number": 33,
     "id": "text_classification",
     "title": "晾衣绳上的地址",
-    "place": "纸页清理棚",
+    "place": "岸站资料室",
     "setting": "半室外水盆棚里晾着受潮纸页，细雨落在檐外",
     "event": "小禾辨别纸页中的文字与数字，再清理污边和多余分隔",
     "props": [
@@ -353,7 +353,7 @@
     "number": 49,
     "id": "comprehension_transformations",
     "title": "折叠桌上少一件",
-    "place": "折叠器具间",
+    "place": "岸站工具库",
     "setting": "层叠托盘围住中央空地，折叠层次朝中心展开",
     "event": "师傅把复杂记录摊成不同形状，折好后仍需看清来源",
     "props": [
@@ -369,7 +369,7 @@
     "number": 50,
     "id": "higher_order_functions",
     "title": "过桥的包裹",
-    "place": "工具包装室",
+    "place": "岸站工具库",
     "setting": "布套和挂绳悬在上方，五张窄桌沿弧线排开",
     "event": "小灯学着把工具连同设置交出去，包装顺序和转交参数不能丢",
     "props": [
@@ -385,7 +385,7 @@
   {
     "number": 51,
     "id": "functional_pipelines",
-    "title": "一条做完的工作线",
+    "title": "那夜谁守着岸",
     "place": "溪边流水间",
     "setting": "水车旁的托盘轨从左后弯到前景，五台留有通道",
     "event": "阿岚需要可追溯的清单处理线，每步筛选和排名都能回查",
@@ -402,7 +402,7 @@
   {
     "number": 52,
     "id": "error_diagnosis",
-    "title": "坏掉的四张纸条",
+    "title": "四张报修单",
     "place": "故障诊断屋",
     "setting": "四个观察窗前有不同破损零件与纸条",
     "event": "师傅把失败纸条分开诊断，小灯不再把所有问题都叫作坏了",
@@ -418,7 +418,7 @@
   {
     "number": 53,
     "id": "time_workbench",
-    "title": "末班车跨过午夜",
+    "title": "午夜有两张日历",
     "place": "山口时刻房",
     "setting": "窗外暮色山口前，高低机械时钟与卷轴并列",
     "event": "末班运送跨过午夜，气象员要分别核对日期、钟点和时长",
@@ -434,7 +434,7 @@
   {
     "number": 54,
     "id": "exception_and_unpacking",
-    "title": "出了岔子也能交接",
+    "title": "伞都朝一边歪",
     "place": "应急分流岗",
     "setting": "风雨廊四条短支路通向不同收件筐，主路畅通",
     "event": "巡查员准备输入出错时的交接，失败路径与收尾动作也留记录",
@@ -450,8 +450,8 @@
   {
     "number": 55,
     "id": "regex_fieldwork",
-    "title": "风吹乱的路边纸",
-    "place": "路边拾页亭",
+    "title": "水线尽头的字",
+    "place": "溪边拾页亭",
     "setting": "矮篱斜穿亭外，落叶和纸角卡在边缘",
     "event": "小禾从杂乱文本找路标和距离，并解释哪些纸屑被清掉",
     "props": [
@@ -466,8 +466,8 @@
   {
     "number": 56,
     "id": "file_io_workshop",
-    "title": "关灯后还在的记录",
-    "place": "雨夜文件屋",
+    "title": "熄灯以后",
+    "place": "东岸值班室",
     "setting": "厚窗与防潮柜围着干燥地毯，门边有回收匣",
     "event": "档案员担心关门后记录消失，读写方式与持久保存分开验证",
     "props": [
@@ -481,8 +481,8 @@
   {
     "number": 57,
     "id": "structured_file_formats",
-    "title": "三种外形的一份单",
-    "place": "格式接收站",
+    "title": "同一封信的三副模样",
+    "place": "东岸值班室",
     "setting": "三台分别容纳长条册、格页册和枝形夹架",
     "event": "外站清单长相不同，档案员从引号、格子和层级取出真实记录",
     "props": [
@@ -496,8 +496,8 @@
   {
     "number": 58,
     "id": "file_analysis_pipeline",
-    "title": "把两份来信放一起",
-    "place": "来信比对室",
+    "title": "有一句话一模一样",
+    "place": "东岸值班室",
     "setting": "两侧收件墙夹出深度，三台位于前中后",
     "event": "小禾统计来信、比较资料，并解释两段文字为什么相似",
     "props": [
@@ -511,7 +511,7 @@
   {
     "number": 59,
     "id": "real_http_clients",
-    "title": "窗口那边真的有回话",
+    "title": "海上那双眼睛",
     "place": "联网小站",
     "setting": "连线从天窗进入，三座实体接收箱朝向不同方向",
     "event": "旅人确认远端回应来自真实请求，再决定打开指定网页",
@@ -526,8 +526,8 @@
   {
     "number": 60,
     "id": "local_package_workshop",
-    "title": "整只工具箱借出去",
-    "place": "小包封装棚",
+    "title": "一整箱家当",
+    "place": "营地工坊",
     "setting": "可拆双层木箱摊在前景工作台，后墙留通路",
     "event": "师傅把两个模块连同入口装成自己的包，让借用者找到",
     "props": [
@@ -539,8 +539,8 @@
   {
     "number": 61,
     "id": "objects_state_models",
-    "title": "各有各的账本",
-    "place": "伙伴账房",
+    "title": "各人的账各人记",
+    "place": "营地工坊",
     "setting": "四张个人桌互不相连，公共账架位于远处",
     "event": "阿岚发现伙伴清单彼此串改，独立状态、职责和账目口径待分清",
     "props": [
@@ -555,7 +555,7 @@
   {
     "number": 62,
     "id": "html_scraping_workshop",
-    "title": "墙上旧表的再利用",
+    "title": "墙上那张泊位表",
     "place": "旧站信息亭",
     "setting": "玻璃后贴旧表，单一采集桌偏左，右侧有通路",
     "event": "旅人重新整理旧网页表格，只采集看得见的真实格子",
@@ -568,7 +568,7 @@
   {
     "number": 63,
     "id": "isolated_python_environment",
-    "title": "换间屋也能开工",
+    "title": "借间空屋",
     "place": "独立环境屋",
     "setting": "成套工具柜组成内室，封好的材料包放在装配台旁",
     "event": "师傅在干净环境重建工具，缺少依赖时不能假装齐全",
@@ -581,7 +581,7 @@
   {
     "number": 64,
     "id": "numpy_array_basics",
-    "title": "把读数排成阵列",
+    "title": "一卷比桌子长的纸",
     "place": "气象网格棚",
     "setting": "三面不同方向的规则绳网支架之间留宽路",
     "event": "气象员处理多行读数，明确形状、单位运算和可修改区域",
@@ -596,7 +596,7 @@
   {
     "number": 65,
     "id": "numpy_shape_patterns",
-    "title": "阵列换个摆法",
+    "title": "窗台上的小岛",
     "place": "栽培试验庭",
     "setting": "苗盘呈长条和叠层摆放，斜向石径穿过庭院",
     "event": "小禾换苗盘布局而不误改原盘，再核对重复组合和棋盘格",
@@ -611,7 +611,7 @@
   {
     "number": 66,
     "id": "numpy_numeric_tools",
-    "title": "灯架的受力记录",
+    "title": "把灯再抬高一格",
     "place": "灯架测量庭",
     "setting": "高灯架在后景，三台沿开阔试验地弧线展开",
     "event": "巡查员核算灯架记录，序列、矩阵与方向汇总须各有依据",
@@ -626,7 +626,7 @@
   {
     "number": 67,
     "id": "numpy_samples_missing",
-    "title": "空白读数也要留下",
+    "title": "一格空白",
     "place": "雾中采样棚",
     "setting": "三组采样装置高低错开，半透明雾只在外围",
     "event": "气象员保留缺测空格，再比较两类随机样本的波动",
@@ -641,8 +641,8 @@
   {
     "number": 68,
     "id": "scientific_plot_workshop",
-    "title": "把差异看给人看",
-    "place": "观测展示廊",
+    "title": "等在廊下的人",
+    "place": "东岸观测站",
     "setting": "木廊面向平静水面，三块无字展示板错位排开",
     "event": "阿岚让来访者看懂分布和关系，展示依据必须来自实际数据",
     "props": [
@@ -656,8 +656,8 @@
   {
     "number": 69,
     "id": "pandas_table_basics",
-    "title": "每行都找得到名字",
-    "place": "读数索引室",
+    "title": "给每盏灯一个名字",
+    "place": "东岸观测站",
     "setting": "长窗下三层柜与挂签架分开，三台成折线",
     "event": "档案员把多种来源的读数合成表，再检查实际文件",
     "props": [
@@ -671,8 +671,8 @@
   {
     "number": 70,
     "id": "pandas_transform_report",
-    "title": "改过的格子留证据",
-    "place": "报告修订屋",
+    "title": "改过的一行字",
+    "place": "东岸观测站",
     "setting": "旧稿新稿分放，三设施围成开口三角",
     "event": "巡查员发现异常读数未写回，单位对齐和标题筛选都需可查",
     "props": [
@@ -686,7 +686,7 @@
   {
     "number": 71,
     "id": "complete_flask",
-    "title": "让远客自己查询",
+    "title": "来问路的船员",
     "place": "来访服务亭",
     "setting": "广场亭后有窗口，前有共用桌，交付柜独立一侧",
     "event": "小禾不想每次重讲路线，准备可查询可填写且能运行的站点",
@@ -701,7 +701,7 @@
   {
     "number": 72,
     "id": "complete_mongodb",
-    "title": "记录住进能回访的柜子",
+    "title": "绳子已经还了",
     "place": "持久记录所",
     "setting": "深柜与抽卡匣嵌入石墙，清理区在边缘独立",
     "event": "档案员写入真实数据库，再核对更新和删除的边界",
@@ -716,8 +716,8 @@
   {
     "number": 73,
     "id": "complete_http",
-    "title": "约定怎样敲门",
-    "place": "交换协议门廊",
+    "title": "敲几下才算数",
+    "place": "东岸服务站",
     "setting": "远端门架与前景两台形成三角，外侧是空邮件筒",
     "event": "巡查员统一资源地址和交换规则，回应内容与操作后果保持一致",
     "props": [
@@ -731,8 +731,8 @@
   {
     "number": 74,
     "id": "complete_rest",
-    "title": "重开门时记录还在",
-    "place": "长期服务所",
+    "title": "明早凭票来取",
+    "place": "东岸服务站",
     "setting": "三台前后递进，窗外是雨后明亮庭院",
     "event": "小禾测试服务重启后是否记得记录，并亲自走完创建到删除",
     "props": [
@@ -746,7 +746,7 @@
   {
     "number": 75,
     "id": "complete_capstone",
-    "title": "把钥匙交到伙伴手里",
+    "title": "天亮以前",
     "place": "补给交接广场",
     "setting": "三设施环绕中央空地，远路通向钟房但不展示人物",
     "event": "伙伴独立值守补给，清单清洗、库存保护和真实重启交接逐项完成",

@@ -76,6 +76,9 @@ export class StoryEncounters {
         marker.replaceChildren(figure, element('span', 'story-person-name', actor.name));
         marker.dataset.actor = actor.name;
         marker.setAttribute('aria-label', '与' + actor.name + '交谈 · ' + story.title);
+      } else {
+        marker.dataset.title = story.title;
+        marker.setAttribute('aria-label', story.title);
       }
       marker.dataset.story = story.anchor;
       if (story.finale) marker.dataset.finale = 'true';

@@ -90,8 +90,8 @@ export class CampMap {
       : map.art.startsWith('/assets/continuation/') ? 'trail' : 'path';
     $('map-stage').classList.remove('over-ground');
     $('walk-help').textContent = map.floor
-      ? '亮色轮廓内可自由走动 · 点设施操作 · 点故事牌看对白 · 拖动查看边缘 · 方向键移动，Esc 停下'
-      : '点小路走动 · 点设施操作 · 点故事牌看对白 · 拖动地图 · 方向键移动，Esc 停下';
+      ? '亮色轮廓内可自由走动 · 点设施操作 · 点场景微光看对白 · 拖动查看边缘 · 方向键移动，Esc 停下'
+      : '点小路走动 · 点设施操作 · 点场景微光看对白 · 拖动地图 · 方向键移动，Esc 停下';
     $('map-stage').setAttribute('aria-label', map.place + ' · 可探索地图');
     $('map-effects').setAttribute('aria-hidden', String(chapter.id !== 'supply'));
     $('map-effects').innerHTML = map.overlay + walkOverlay(map);

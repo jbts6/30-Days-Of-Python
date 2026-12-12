@@ -1,0 +1,124 @@
+/** 从地图进入分类所，使用独立试玩存档和项目的真实 Python 执行器。 */
+const assert = require('node:assert/strict');
+const { execFileSync, spawn } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require(process.env.PLAYWRIGHT_CORE_PATH || '../.test-artifacts/tools/node_modules/playwright-core');
+const root = path.resolve(__dirname, '..');
+const output = path.join(root, '.test-artifacts/classification');
+const stations = ['unique_tags', 'arrival_log', 'checkout_log', 'shared_needs', 'gap_check', 'expedition_kit'];
+const solutions = JSON.parse(execFileSync('python', ['-X', 'utf8', '-c',
+  'import json; from container_solutions import SOLUTIONS; print(json.dumps(SOLUTIONS))',
+], { cwd: root, encoding: 'utf8', windowsHide: true }));
+
+function origin(server) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(Error('营地服务启动超时')), 20000);
+    server.once('error', reject);
+    server.once('exit', code => { clearTimeout(timer); reject(Error('营地服务已退出，退出码 ' + code)); });
+    server.stdout.on('data', chunk => {
+      const match = chunk.toString().match(/http:\/\/127\.0\.0\.1:\d+/);
+      if (match) { clearTimeout(timer); resolve(match[0]); }
+    });
+  });
+}
+
+const waitFor = (page, phase) => page.locator('.classification-focus[data-phase=' + phase + ']').waitFor();
+const capture = (page, name) => page.screenshot({ path: path.join(output, name + '.png') });
+
+async function prepare(page, id) {
+  await waitFor(page, 'prepare');
+  const supply = page.locator('.cf-supply');
+  const targets = page.locator('.cf-target');
+  await supply.dragTo(targets.last());
+  await page.locator('.cf-status.cf-error').waitFor();
+  assert.equal(await page.locator('#code-input').isVisible(), false);
+  if (id === 'arrival_log') {
+    await supply.press('Enter');
+    await page.keyboard.press('Enter');
+  } else if (id === 'checkout_log') {
+    await supply.click();
+    await targets.first().click();
+  } else await supply.dragTo(targets.first());
+  await waitFor(page, 'code');
+  assert.equal(await page.locator('#code-input').evaluate(node => document.activeElement === node), true);
+  assert.equal(await page.locator('.cf-detail').isVisible(), false);
+}
+
+async function verifyTags(page) {
+  await capture(page, 'code');
+  await page.locator('#run-code').click();
+  await page.locator('#run-code:enabled').waitFor();
+  await waitFor(page, 'code');
+  await page.locator('#run-message').waitFor();
+  assert.equal(await page.locator('.cf-tag').count(), 3);
+  await page.locator('.cf-inputs select').selectOption('2');
+  await page.locator('.cf-empty').waitFor();
+  await page.locator('#code-input').fill(solutions.unique_tags);
+  await page.locator('#run-code').click();
+  await waitFor(page, 'review');
+  assert.match(await page.locator('.cf-results').innerText(), /set\(\)/);
+  await page.getByRole('button', { name: '回到代码' }).click();
+  await page.locator('.cf-inputs select').selectOption('0');
+  await page.locator('.cf-tag').nth(2).waitFor();
+  assert.equal(await page.locator('#code-input').inputValue(), solutions.unique_tags);
+  assert.equal(await page.locator('#activation button').isVisible(), false);
+}
+
+async function play(page) {
+  const tags = page.locator('[data-facility=unique_tags]');
+  await tags.click();
+  for (const id of stations) {
+    await page.locator('.classification-focus[data-lesson=' + id + ']').waitFor();
+    await prepare(page, id);
+    if (id === 'unique_tags') await verifyTags(page);
+    else await page.locator('#code-input').fill(solutions[id]);
+    await page.locator('#run-code').click();
+    await waitFor(page, 'review');
+    assert.equal(await page.locator('.cf-checks .success').count(), 3);
+    if (id === 'unique_tags') {
+      assert.equal(await page.locator('.cf-tag').count(), 2);
+      await page.reload();
+      await tags.click();
+      await waitFor(page, 'review');
+    }
+    await page.locator('.cf-background').evaluate(image => image.decode());
+    await capture(page, id);
+    await page.locator('#activation button').click();
+    await waitFor(page, 'complete');
+    await page.locator('.cf-controls > .button').click();
+  }
+  await page.locator('#game.panel-closed').waitFor();
+  assert.equal(await page.locator('[data-container-light].lit').count(), stations.length);
+  await tags.click();
+  await waitFor(page, 'complete');
+  await page.locator('#previous-chapter').click();
+  await page.locator('#map-stage[data-chapter=route_records]').waitFor();
+  assert.equal(await page.locator('.classification-focus').count(), 0);
+  assert.equal(await page.locator('#programming #code-input').count(), 1);
+}
+
+async function main() {
+  fs.mkdirSync(output, { recursive: true });
+  const temp = fs.mkdtempSync(path.join(output, 'save-'));
+  const server = spawn('python', ['-X', 'utf8', '-u', 'start.py', '--no-browser', '--port', '0', '--data-dir', temp],
+    { cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'inherit'] });
+  let browser;
+  try {
+    const address = await origin(server);
+    browser = await chromium.launch({ channel: 'chrome', headless: true });
+    const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => { if (response.status() >= 400) errors.push(response.url()); });
+    await page.goto(address + '/?test=classification');
+    await play(page);
+    assert.deepEqual(errors, []);
+    console.log('第13章六工位准备、执行、试用、恢复和切章均已通过。');
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });

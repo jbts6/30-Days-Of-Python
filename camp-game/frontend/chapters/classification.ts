@@ -1,4 +1,106 @@
-/** 集合按已核对内容稳定陈列；真实输出保持原始顺序。 */
-import { scenarioController } from './scenario-controller.js';
-import { ContainerScene } from './container-scene.js';
-export default scenarioController('classification', () => new ContainerScene('classification', {"unique_tags":["不重复的种类","种类数量","所需标签在吗"],"arrival_log":["本批到货后"],"checkout_log":["出库后余下"],"shared_needs":["两队全部需求 · 并集","两队共同需求 · 交集"],"gap_check":["需求缺口 · 差集","双方独有 · 对称差"],"expedition_kit":["需求是库存的子集","库存是需求的超集","与禁带物品没有交集","仍需补齐的缺口"]}, '集合没有固定顺序，内容相同、顺序不同也算符合。符合时此处按固定排列展示；右侧保留真实顺序，不要求你排序。'));
+import type { ActionHandler, Catalog, RunResult, SaveSnapshot, SelectHandler } from '../shared/contracts.js';
+import { $, element } from '../dom.js';
+import { currentExperiment, scenarioLesson } from '../shared/experiment.js';
+import { verifiedCheck, workstations } from './classification-view-data.js';
+import { ClassificationView } from './classification-view.js';
+import type { Phase } from './classification-view.js';
+
+interface Context {
+  save: SaveSnapshot;
+  catalog: Catalog;
+  id: string;
+  result?: RunResult | null;
+  dirty: boolean;
+}
+
+/** 分类所的准备进度沿用 inspect，只有正式运行证明可以进入现场试用。 */
+export default class Classification {
+  private readonly view: ClassificationView;
+  private current?: Context;
+  private key = '';
+  private editing = false;
+  private hadProof = false;
+  private pending: Promise<unknown> = Promise.resolve();
+
+  constructor(private readonly action: ActionHandler, select: SelectHandler) {
+    const style = element('link');
+    style.rel = 'stylesheet';
+    style.href = '/styles/classification.css';
+    document.head.append(style);
+    this.view = new ClassificationView({
+      inspect: () => this.current ? action({ type: 'inspect', target: this.current.id }) : Promise.resolve(false),
+      change: index => this.change(index),
+      edit: editing => { this.editing = editing; this.paint(); },
+      next: select,
+    });
+    $('game').addEventListener('camp:task-open', () => this.paint());
+    $('game').addEventListener('camp:task-close', () => this.close());
+  }
+
+  private change(scenario: number) {
+    if (!this.current) return;
+    const target = this.current.id;
+    this.pending = this.pending.then(async () => {
+      if (!await this.action({ type: 'scenario', target, scenario })) {
+        this.key = '';
+        this.paint();
+      }
+    });
+  }
+
+  /** 待现场条件写入后再启动运行或切换章节。 */
+  flush() { return this.pending; }
+
+  private close() {
+    if (!this.view.root.isConnected) return;
+    this.view.close();
+    this.key = '';
+    this.editing = false;
+  }
+
+  /** 跨章离开时将原工作区交还给下一章。 */
+  deactivate() {
+    if (this.view.root.isConnected) $('close-panel').click();
+    this.current = undefined;
+  }
+
+  /** 从正式存档、运行结果与草稿状态更新当前工位。 */
+  render(save: SaveSnapshot, catalog: Catalog, id: string, result?: RunResult | null, dirty = false) {
+    if (!this.current && $('game').classList.contains('has-panel')) $('close-panel').click();
+    if (this.current?.id !== id || this.current.save.generation !== save.generation) {
+      this.key = '';
+      this.editing = this.hadProof = false;
+    }
+    this.current = { save, catalog, id, result, dirty };
+    for (const lamp of document.querySelectorAll<HTMLElement>('[data-container-light]')) {
+      lamp.classList.toggle('lit', save.completed.includes(lamp.dataset.containerLight ?? ''));
+    }
+    this.paint();
+  }
+
+  private paint() {
+    if (!this.current || !$('game').classList.contains('has-panel')) return;
+    const { save, catalog, id, result, dirty } = this.current;
+    const lesson = scenarioLesson(catalog, id);
+    const spec = workstations[id];
+    if (!lesson || !spec) return;
+    this.view.open();
+    const state = save.chapters.classification;
+    const { proof, checks } = currentExperiment(save, id, 'classification', result, dirty);
+    const check = verifiedCheck(proof, state.revision);
+    if (check && !this.hadProof) this.editing = false;
+    this.hadProof = !!check;
+    const done = save.completed.includes(id);
+    const phase: Phase = !save.inspected.includes(id) && !done ? 'prepare'
+      : this.editing ? 'code' : done ? 'complete' : check ? 'review' : 'code';
+    const key = [id, phase, state.revision].join('/');
+    if (key !== this.key) {
+      this.key = key;
+      const nextId = Object.keys(workstations).find(key => catalog[key]?.prerequisites.includes(id) && !save.completed.includes(key));
+      const next = nextId ? scenarioLesson(catalog, nextId) : null;
+      this.view.show(phase, lesson, spec, state.scenario ?? 0, check, next ?? undefined);
+    }
+    const hasRun = !dirty && result && result.status !== 'running' && !result.stale;
+    this.view.feedback(checks, phase !== 'prepare' && !!(hasRun || check), phase === 'code' && !!check && !done);
+  }
+}

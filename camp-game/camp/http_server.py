@@ -59,7 +59,8 @@ STATIC_TYPES = {
         "chapters/services", "chapters/services-map",
         "chapters/valley", "chapters/valley-map", "chapters/container-scene",
         "chapters/route-records", "chapters/route-records-map",
-        "chapters/classification", "chapters/classification-map",
+        "chapters/classification", "chapters/classification-map", "chapters/classification-view-data",
+        "chapters/classification-view", "chapters/classification-scene",
         "chapters/algorithm-scene", "chapters/progression-registry", "chapters/progression-maps",
         "chapters/basics-return", "chapters/basics-return-map",
         "chapters/measurements", "chapters/measurements-map",
@@ -76,7 +77,7 @@ STATIC_TYPES = {
         "chapters/batch-work", "chapters/batch-work-map",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
-        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "algorithms", "project", "scene-objects", "shared-furniture", "story-scenery", "learning-play",
+        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "classification", "algorithms", "project", "scene-objects", "shared-furniture", "story-scenery", "learning-play",
         "workspace", "journal",
     ]},
     **{f"chapters/continuation/{name}.js": "text/javascript; charset=utf-8" for name in ("art", "shared-scenes")},

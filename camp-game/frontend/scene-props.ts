@@ -1,5 +1,6 @@
 /** 可触摸的场景物件。 */
 import { $, button, element, requiredNode } from './dom.js';
+import { sceneryFiles, sceneryView } from './scenes/story-scenery.js';
 import { silhouettes } from './scene-silhouettes.js';
 import { objects, type PropAction } from './scenes/props-catalog.js';
 import type { SelectHandler } from './shared/contracts.js';
@@ -34,7 +35,7 @@ function terrain(chapter: string, fallback: string) {
 
 /** 在换图前解码地形和精灵，避免显示一帧空地图。 */
 export function prepareScene(chapter: string, fallback: string, furniture: FurniturePlacement[] = [], landmarks: MapLandmark[] = []) {
-  const files = [terrain(chapter, fallback)];
+  const files = [terrain(chapter, fallback), ...sceneryFiles(chapter)];
   if (objects[chapter]?.length) files.push("/assets/" + chapter + "-props.webp");
   files.push(...furniturePages(furniture, landmarks));
   return Promise.all([...new Set(files)].map(src => {
@@ -54,7 +55,7 @@ export function mountScene(chapter: string, fallbackArt: string, visit: SelectHa
   stage.classList.toggle('has-scene-props', props.length > 0);
   stage.style.setProperty('--map-terrain', 'url("' + art + '")');
   requiredNode<HTMLImageElement>(stage, '.camp-art').src = art;
-  $('scene-props').replaceChildren(...props.map(([key, label, action]) =>
+  $('scene-props').replaceChildren(sceneryView(chapter), ...props.map(([key, label, action]) =>
     sprite(key, silhouettes[chapter][key], chapter, label, action, () => {
       if (action.notice) return;
       if (action.wardrobe) return wardrobe();

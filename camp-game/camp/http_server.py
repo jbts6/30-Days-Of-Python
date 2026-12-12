@@ -38,7 +38,7 @@ STATIC_TYPES = {
         "chapter-index", "editor/robot-step", "editor/robot-guide-view", "editor/result-view", "editor/workspace-layout",
         "editor/run-feedback",
         "shared/lesson-access", "shared/svg", "shared/experiment", "shared/save-order", "shared/errors",
-        "scenes/story-encounters", "scenes/story-actors", "scenes/props-catalog", "scenes/marker-layout",
+        "scenes/story-encounters", "scenes/story-scenery", "scenes/story-actors", "scenes/props-catalog", "scenes/marker-layout",
         "chapters/greenhouse-feedback", "chapters/scenario-controller",
         *(f"chapters/scenes/{name}-scene" for name in
           ("archive", "forest", "greenhouse", "services", "signal", "weather", "workshop")),
@@ -76,7 +76,7 @@ STATIC_TYPES = {
         "chapters/batch-work", "chapters/batch-work-map",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
-        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "algorithms", "project", "scene-objects", "shared-furniture", "learning-play",
+        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "algorithms", "project", "scene-objects", "shared-furniture", "story-scenery", "learning-play",
         "workspace", "journal",
     ]},
     **{f"chapters/continuation/{name}.js": "text/javascript; charset=utf-8" for name in ("art", "shared-scenes")},
@@ -86,6 +86,12 @@ STATIC_TYPES = {
     **{url.lstrip('/'): IMAGE_TYPES[Path(url).suffix] for url in (
         *(art_url(spec[field]) for spec in SCENE_OBJECTS.values() for field in ("sourceArt", "targetArt")),
         *(sprite['url'] for sprite in SPRITES.values()), *scene_urls(),
+    )},
+    **{f"assets/story/{name}.webp": "image/webp" for name in (
+        "harbour", "shelf", "windows", "bag", "bell-rope", "clock", "crossing", "drift-box", "ferry-bench",
+        "flood", "handcart", "hats", "hooks", "keyring", "kit",
+        "ledger", "letters", "mail", "names", "notices", "seedlings",
+        "stores", "watch-lamp", "wet-pages",
     )},
     "assets/shared/room-workshop.webp": "image/webp",
     "assets/characters/shore-crew.webp": "image/webp",

@@ -48,12 +48,15 @@ export class StoryEncounters {
     this.key = key;
     this.chapter = chapter.id;
     this.generation = generation;
+    const delivery = scenes.find(scene => scene.handover);
+    const received = delivery && this.hasReceipt(this.receiptKey(delivery));
+    $('map-stage').classList.toggle('story-delivered', Boolean(received));
     const actors = actorsForScenes(scenes);
     const occupied = new Map<string, number>();
     this.markers.replaceChildren(...scenes.map(story => {
       const at = map.anchors[story.anchor];
       const actor = actors.get(story);
-      const receiptKey = 'camp-story:' + JSON.stringify([generation, chapter.id, story.anchor]);
+      const receiptKey = this.receiptKey(story);
       const point = map.points[story.anchor];
       const index = occupied.get(story.anchor) || 0;
       occupied.set(story.anchor, index + 1);
@@ -119,6 +122,7 @@ export class StoryEncounters {
           this.dialogActions(handover.action);
           this.handover = () => {
             this.receipts.add(receiptKey);
+            $('map-stage').classList.add('story-delivered');
             try { localStorage.setItem(receiptKey, '1'); } catch { /* 当前会话内仍可回看。 */ }
             this.handover = undefined;
             this.dialogActions();
@@ -133,6 +137,10 @@ export class StoryEncounters {
     };
     if (this.walker.awake) this.walker.goTo(destination, actor ? actor + '身边' : map.names[story.anchor], read);
     else read();
+  }
+
+  private receiptKey(story: StoryScene) {
+    return 'camp-story:' + JSON.stringify([this.generation, this.chapter, story.anchor]);
   }
 
   private hasReceipt(key: string) {

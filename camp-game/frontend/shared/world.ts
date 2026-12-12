@@ -24,7 +24,11 @@ export interface ChapterMap extends MapLayout {
   place: string; title: string; description: string;
   doneTitle: string; doneDescription: string;
 }
-export interface Homeward { open: string; after: string; motives: Record<string, string> }
+export interface Homeward {
+  open: string; after: string;
+  motives: Record<string, string>;
+  outcomes: Record<string, string>;
+}
 export interface StoryHandover { action: string; receipt: string }
 export interface StoryScene {
   anchor: string; title: string; requires: string[];

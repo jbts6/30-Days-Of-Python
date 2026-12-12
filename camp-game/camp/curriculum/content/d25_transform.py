@@ -25,7 +25,7 @@ else:
      ("非法身高",dict(records=[{'name':'D','height_cm':'高','weight':'60','birth':2000}],year=2025,tags=['丁'],bonus={'D':0}),['非法数字',['D']]),
      ("非法体重",dict(records=[{'name':'E','height_cm':'180','weight':'未知','birth':1995}],year=2025,tags=['戊'],bonus={'E':0}),['非法数字',['E']])], "call:DataFrame call:to_numeric call:astype call:Series call:round"))
 
-OUTLIER = project(lesson("pandas_outlier_replacement", "筛选之后真实写回", "d25.boolean_filter_outlier",
+OUTLIER = project(lesson("pandas_outlier_replacement", "改正异常的读数", "d25.boolean_filter_outlier",
     "values建立value列。value>limit视为异常，其余正常；只用正常值均值替换异常。输出[异常行索引,正常行索引,替换均值或None,修复后value列表]；全异常写None，空表均值None。结果round6。",
     "布尔掩码是一列与行对齐的真假值，df.loc[mask,'value']既能读取也能赋值。仅算出替换值不会改变表，必须显式写回。为了避免异常值抬高自己的替换基准，只对正常样本mean；若没有正常样本，就没有可靠均值，本题用缺失值表示。阈值是明示业务规则，不宣称统计上所有极端值都是错误。",
     "import pandas as pd\ndf=pd.DataFrame({'value':[2,4,100]})\nbad=df['value']>10\ndf.loc[bad,'value']=df.loc[~bad,'value'].mean()\nprint(df['value'].tolist())  # [2,4,3]",

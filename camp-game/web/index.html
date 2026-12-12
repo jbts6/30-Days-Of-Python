@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e2427">
-  <title>重启营地 · 营地的第一盏灯</title>
+  <title>重启营地 · 雨停以后</title>
   <link rel="icon" href="/assets/camp.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/layout.css">
@@ -36,7 +36,7 @@
     <nav class="chapter-pager" aria-label="章节翻页">
       <button id="previous-chapter" class="chapter-nav-button" type="button" aria-label="上一章" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
       <button id="chapter-jump-button" class="chapter-nav-button chapter-jump-button" type="button" aria-haspopup="dialog" aria-controls="chapter-jump" title="输入章号跳转" disabled>
-        <span class="chapter"><span id="chapter-page-number" class="chapter-label" aria-live="polite">第一章</span><span>营地的第一盏灯</span></span>
+        <span class="chapter"><span id="chapter-page-number" class="chapter-label" aria-live="polite">第一章</span><span>雨停以后</span></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
       </button>
       <button id="next-chapter" class="chapter-nav-button" type="button" aria-label="下一章" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
@@ -71,8 +71,8 @@
         <div class="journal-content">
           <div class="world-heading">
             <div class="journal-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg><span class="eyebrow">林间营地 · 傍晚</span></div>
-            <h1 id="world-title" tabindex="-1">风暴后的林肯岛</h1>
-            <p id="world-description">正在打开你的营地……</p>
+            <h1 id="world-title" tabindex="-1">雨停以后</h1>
+            <p id="world-description">正在翻开手记……</p>
           </div>
           <section class="journal-tasks" aria-labelledby="journal-title">
             <div class="journal-heading">
@@ -243,11 +243,11 @@
         </section>
         <div id="executor-warning" class="notice warning" hidden></div>
         <p id="run-scene" class="run-scene" role="status" hidden></p>
-        <section id="experiment-results" class="experiment-results" aria-label="公开条件检查" hidden><h3 id="experiment-check-title">规则将接受哪些检查？</h3><ul id="experiment-checks"></ul></section>
+        <section id="experiment-results" class="experiment-results" aria-label="检查结果" hidden><h3 id="experiment-check-title">规则将接受哪些检查？</h3><ul id="experiment-checks"></ul></section>
         <section id="project-results" class="project-results" aria-label="本次运行生成的图片" hidden><h3>生成的图片</h3><div id="project-artifacts"></div><p id="project-artifact-message" class="project-message" role="status"></p></section>
         <div id="completion"></div>
       </div>
-      <section class="output-workspace" aria-label="真实运行结果">
+      <section class="output-workspace" aria-label="运行结果">
         <div class="output-heading"><h2 id="output-title">设备屏幕</h2><span id="run-status" class="caption">等待运行</span></div>
         <pre id="run-output" class="run-output" tabindex="0">运行之后，设备会把结果显示在这里。</pre>
         <div id="activation" class="workspace-actions"></div>

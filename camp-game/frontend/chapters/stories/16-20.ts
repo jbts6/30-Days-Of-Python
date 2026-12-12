@@ -15,6 +15,12 @@ export const stories16: ChapterStory[] = [
       warning_logic: "哪怕只碰上一种险情，也得叫人停一停。",
       route_choice: "把几条路的条件放在一起看，挑条合适的。",
     },
+    outcomes: {
+      weather_branch: "哨兵照着气温换好了告示。",
+      gate_logic: "两项条件都看过了，闸口有了准话。",
+      warning_logic: "只响一处警报，值班台也收得到。",
+      route_choice: "木箭头转了个向，来人朝高地去了。",
+    },
     scenes: [
       {
         anchor: "weather_branch", title: "哨兵的靴子", requires: [],
@@ -44,9 +50,15 @@ export const stories16: ChapterStory[] = [
     doneDescription: "往山脚走。巡检员在那里等各路的消息。",
     motives: {
       index_route: "挨个儿标清先后，免得两个人都以为自己第一个走。",
-      paired_route: "给每个巡查员配上负责的站点。",
+      paired_route: "对照人名和各人要跑的站数，照顺序念一遍。",
       skip_stops: "暂时封着的站先绕过，其余各站照走。",
       first_marker: "找到头一块合适的路标就停，别让来碰头的人追着跑。",
+    },
+    outcomes: {
+      index_route: "沿线的每一站都编好了号。",
+      paired_route: "派工单上的名字和数目一一对上了。",
+      skip_stops: "不能停的那几站，巡查员顺利绕过去了。",
+      first_marker: "头一块路标找到了，后面的人不用再往远处赶。",
     },
     scenes: [
       {
@@ -69,7 +81,7 @@ export const stories16: ChapterStory[] = [
   },
   {
     id: "patrol_tools", number: 18,
-    title: "少了一顶草帽", place: "工具架 · 山脚",
+    title: "少了一顶草帽", place: "山脚巡检棚",
     open: "巡检员把回来的草帽一顶顶挂上墙。有颗钉子空着。最靠山的那一排线桩，地图上还没人画勾。",
     description: "按行按列找一趟，约好什么情况该往回走。",
     after: "最后那顶草帽底下，压着一块泥糊糊的铁牌。巡检员拿袖子蹭了两下。号码还在。",
@@ -78,7 +90,12 @@ export const stories16: ChapterStory[] = [
     motives: {
       grid_patrol: "照着方格逐排巡过去，最边上那盏也别漏。",
       swap_posts: "两人换了岗，图上的位置也得对调。",
-      rescue_return: "找人时留心回头的条件，免得出去的人也叫人惦记。",
+      rescue_return: "从头找第一个达到要求的读数。走到头还找不到，就报 -1。",
+    },
+    outcomes: {
+      grid_patrol: "走到最后一排，边角上的灯也查过了。",
+      swap_posts: "两处岗哨换了人，原来的值班表还在。",
+      rescue_return: "该停下的地方，小灯停住了。身后有人赶了上来。",
     },
     scenes: [
       {
@@ -112,6 +129,11 @@ export const stories16: ChapterStory[] = [
       linear_position: "沿路挨个找，头一回碰上这个号就记下位置。",
       linear_cost: "从起点走到这里，一共对了几盏灯？",
     },
+    outcomes: {
+      compare_first: "第一盏对过了。没有灯的那一段也做了记号。",
+      linear_position: "从近往远，头一处对得上号的位置记下了。",
+      linear_cost: "巡灯人低头，给拐杖添了一道新刻痕。",
+    },
     scenes: [
       {
         anchor: "compare_first", title: "巡灯人的拐杖", requires: [],
@@ -133,7 +155,7 @@ export const stories16: ChapterStory[] = [
   },
   {
     id: "bubble_step", number: 20,
-    title: "河堤只够两人并肩", place: "换位河堤 · 日落",
+    title: "河堤只够两人并肩", place: "运货河堤 · 日落",
     open: "河堤一边是水，一边是堆到肩头的箱子。搬箱人想抄近道，才走两步，就得侧着身子退回来。",
     description: "一次只能挪动相邻的两箱。让最大的号先走到队尾。",
     after: "最大的号码到了堤尾。搬箱人坐上那只箱子，拧开水壶：“这只归我坐，谁也别动了啊。”",
@@ -143,6 +165,11 @@ export const stories16: ChapterStory[] = [
       adjacent_swap: "相邻两箱的号要是颠倒了，就让它们换个位。",
       bubble_pass: "从头比到尾，看看这一趟箱子挪成了什么样。",
       bubble_peak: "找找最大的号，看看它停在了哪里。",
+    },
+    outcomes: {
+      adjacent_swap: "最前面的两只箱子各找到了地方。",
+      bubble_pass: "你从堤头走到堤尾，箱子也跟着挪了一趟。",
+      bubble_peak: "最大的号到了末尾。搬箱人一屁股坐了上去。",
     },
     scenes: [
       {

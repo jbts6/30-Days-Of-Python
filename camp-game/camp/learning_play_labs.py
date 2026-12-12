@@ -142,7 +142,7 @@ def _slice_route(value):
     _fields(value, {"variant"})
     _integer(value["variant"], 0, 1)
     stop = 2 + value["variant"]
-    stops = ["溪口", "石桥", "钟房", "补给站"]
+    stops = ["溪口", "石桥", "渡口", "补给站"]
     return ({"label": "取到的站点", "items": stops[1:stop]},
             f"stops = {stops!r}\nprint(stops[1:{stop}])", f"下标 {stop} 是停止位置，没有被取到。")
 

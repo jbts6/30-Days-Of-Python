@@ -9,48 +9,48 @@ export const chapters: Record<string, Chapter> = {
   camp: {
     id: 'camp', number: '第一章', title: storyById.camp.title, ids: ['robot', 'lamp', 'radio'],
     experiment: false, editorLabel: 'Python', help: '括号和引号也要保留。Ctrl / ⌘ + Enter 运行。',
-    outputLabel: '设备的真实输出',
+    outputLabel: '设备的输出',
   },
   greenhouse: {
     controller: () => import('./greenhouse.js'),
     id: 'greenhouse', number: '第二章', title: storyById.greenhouse.title, ids: ['water', 'irrigation', 'shade'],
     experiment: true, editorLabel: '控制温室', help: '读数由传感器提供，不用重复赋值。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。',
-    outputLabel: '当前读数下的真实输出',
+    outputLabel: '当前读数下的输出',
   },
   waterway: {
     controller: () => import('./waterway.js'),
     id: 'waterway', number: '第三章', title: storyById.waterway.title, ids: ['route', 'patrol', 'gates', 'reservoir'],
-    experiment: true, editorLabel: '巡检水渠', help: '上方输入由现场提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前条件下的真实输出',
+    experiment: true, editorLabel: '巡检水渠', help: '直接用上方给出的变量。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前条件下的输出',
   },
   supply: {
     controller: () => import('./supply.js'),
     id: 'supply', number: '第四章', title: storyById.supply.title, ids: ['parcel_label', 'stockroom', 'packing', 'handover'],
-    experiment: true, editorLabel: '核对补给', help: '变量已在上方提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前补给条件下的真实输出',
+    experiment: true, editorLabel: '核对补给', help: '变量已在上方提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前补给条件下的输出',
   },
   workshop: {
     controller: () => import('./workshop.js'),
     id: 'workshop', number: '第五章', title: storyById.workshop.title, ids: ['routine', 'calibration', 'parts_cost', 'measuring'],
-    experiment: true, editorLabel: '制作维修工具', help: '定义和调用是两步。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '工具的真实输出',
+    experiment: true, editorLabel: '制作维修工具', help: '定义和调用是两步。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '工具的输出',
   },
   archive: {
     controller: () => import('./archive.js'),
     id: 'archive', number: '第六章', title: storyById.archive.title, ids: ['logbook', 'station_record', 'date_trail', 'record_repair'],
-    experiment: true, editorLabel: '整理雨夜档案', help: '课例文件只读；你的草稿会自动保存。Ctrl / ⌘ + Enter 运行。', outputLabel: '从记录取得的真实结果',
+    experiment: true, editorLabel: '整理雨夜档案', help: '课例文件只读；你的草稿会自动保存。Ctrl / ⌘ + Enter 运行。', outputLabel: '从记录取得的结果',
   },
   forest: {
     controller: () => import('./forest.js'),
     id: 'forest', number: '第七章', title: storyById.forest.title, ids: ['blueprint', 'buddy_battery', 'field_charge', 'forest_battle'],
-    experiment: true, editorLabel: '编排巡林伙伴', help: '方法里的self代表当前伙伴。Ctrl / ⌘ + Enter 运行。', outputLabel: '伙伴与回合的真实输出',
+    experiment: true, editorLabel: '编排巡林伙伴', help: '方法里的 self 指的是这位伙伴。Ctrl / ⌘ + Enter 运行。', outputLabel: '伙伴与回合的输出',
   },
   signal: {
     controller: () => import('./signal.js'),
     id: 'signal', number: '第八章', title: storyById.signal.title, ids: ['signal_status', 'signal_data', 'signal_retry', 'relay_messages'],
-    experiment: true, editorLabel: '联络山谷节点', help: 'camp_requests是预装的离线课例适配器。Ctrl / ⌘ + Enter 运行。', outputLabel: '离线请求的真实运行结果',
+    experiment: true, editorLabel: '联络山谷节点', help: '用 camp_requests 练习请求，不需要联网。Ctrl / ⌘ + Enter 运行。', outputLabel: '离线请求结果',
   },
   weather: {
     controller: () => import('./weather.js'),
     id: 'weather', number: '第九章', title: storyById.weather.title, ids: ['temperature_mean', 'temperature_span', 'rain_table', 'water_plan'],
-    experiment: true, editorLabel: '整理天气与供水', help: '曲线来自当前输入；换组记录看看规则是否通用。Ctrl / ⌘ + Enter 运行。', outputLabel: '统计与供水的真实结果',
+    experiment: true, editorLabel: '整理天气与供水', help: '曲线来自当前输入；换组记录看看规则是否通用。Ctrl / ⌘ + Enter 运行。', outputLabel: '统计与供水的结果',
   },
   services: {
     controller: () => import('./services.js'),
@@ -60,17 +60,17 @@ export const chapters: Record<string, Chapter> = {
   valley: {
     controller: () => import("./valley.js"),
     id: "valley", number: "第十一章", title: storyById.valley.title, ids: ["rack_count", "trail_cut", "date_tag", "stock_note", "pack_change", "light_pick"],
-    experiment: true, editorLabel: "整理序列工具", help: "变量来自上方现场。观察空列表和切片边界；Ctrl / ⌘ + Enter 运行。", outputLabel: "序列操作的真实输出",
+    experiment: true, editorLabel: "整理序列工具", help: "变量列在上方。观察空列表和切片边界；Ctrl / ⌘ + Enter 运行。", outputLabel: "序列操作的输出",
   },
   route_records: {
     controller: () => import("./route-records.js"),
     id: "route_records", number: "第十二章", title: storyById.route_records.title, ids: ["waypoint", "route_check", "route_join", "shift_swap", "draft_route"],
-    experiment: true, editorLabel: "保存路线记录", help: "元组不能替换条目，先建立可编辑草稿。Ctrl / ⌘ + Enter 运行。", outputLabel: "固定记录与草稿的真实输出",
+    experiment: true, editorLabel: "保存路线记录", help: "元组不能替换条目，先建立可编辑草稿。Ctrl / ⌘ + Enter 运行。", outputLabel: "固定记录与草稿的输出",
   },
   classification: {
     controller: () => import("./classification.js"),
     id: "classification", number: "第十三章", title: storyById.classification.title, ids: ["unique_tags", "arrival_log", "checkout_log", "shared_needs", "gap_check", "expedition_kit"],
-    experiment: true, editorLabel: "核对物资种类", help: "集合没有固定顺序，空集合写 set()。Ctrl / ⌘ + Enter 运行。", outputLabel: "集合操作的真实输出 · 顺序可能变化",
+    experiment: true, editorLabel: "核对物资种类", help: "集合没有固定顺序，空集合写 set()。Ctrl / ⌘ + Enter 运行。", outputLabel: "集合操作的输出 · 顺序可能变化",
   },
 };
 
@@ -82,7 +82,7 @@ chapters.batch_work = {
   ids: ['convert_readings', 'filter_readings', 'flatten_batches', 'order_labels'],
   experiment: true, editorLabel: '加工清单',
   help: '写完后切换一组现场输入，观察同一条规则。Ctrl / ⌘ + Enter 运行。',
-  outputLabel: '当前清单的真实输出',
+  outputLabel: '当前清单的输出',
 };
 
 export function chapterFor(id: string) {

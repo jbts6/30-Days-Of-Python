@@ -162,10 +162,10 @@ export class SceneObjects {
         place: (index, slot) => this.place(index, slot), feedback: text => this.feedback(text),
       }, signal);
     this.dock?.querySelector('[data-object-body]')?.replaceChildren(body);
-    const setting = spec.dial ? spec.dial.label + ' ' + spec.dial.goal + ' ' + spec.dial.unit + '已保存，可在编程时查看。' : '物件准备已保存。接下来运行自己的程序。';
+    const setting = spec.dial ? spec.dial.label + ' ' + spec.dial.goal + ' ' + spec.dial.unit + '已保存，可在编程时查看。' : '准备好了。点「开始编程」试一试。';
     this.feedback(this.failedSave ? '物件尚未保存，请重新放置或确认刻度。' : placed.every(Boolean) ? setting
       : spec.mode === 'dial' ? '拖动旋钮，或用刻度条和方向键调节。'
-        : '拖动物件到场景中的承接位置；也可先选物件，再点目标。', this.failedSave);
+        : '可以直接拖动，也可以先点物件，再点要放的位置。', this.failedSave);
     if (this.restoreFocus) {
       const next = body.querySelector<HTMLButtonElement>('.scene-piece:not(:disabled), .scene-knob:not(:disabled)')
         || this.dock?.querySelector<HTMLButtonElement>('.scene-start-program');

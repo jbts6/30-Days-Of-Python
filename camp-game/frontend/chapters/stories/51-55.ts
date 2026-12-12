@@ -16,6 +16,13 @@ export const stories51: ChapterStory[] = [
       functional_pipeline: "把换算、筛选和合计接起来，让一批读数能从头走到尾。",
       group_and_rank_records: "按码头分组排好名次，记住最前面那条出自哪一桶。",
     },
+    outcomes: {
+      map_iterators: "几桶读数都换了单位，走完一遍就见了底。",
+      filter_predicates: "要复查的那批读数单独装进了浅盘。",
+      reduce_accumulator: "阿岚把一路加下来的总数写在桶盖上。",
+      functional_pipeline: "一摞来单送进去，尾端滑出来一张合计单。",
+      group_and_rank_records: "各段码头的读数分开了，那张记录找得到来处了。",
+    },
     scenes: [
       {
         anchor: "map_iterators", title: "一只还是两只", requires: [],
@@ -53,6 +60,12 @@ export const stories51: ChapterStory[] = [
       repair_lookup_errors: "看清找不到的是哪一个键，还是哪一个位置。",
       repair_value_errors: "同样的写法换个值就出错，查查传进来的东西。",
       repair_import_errors: "顺着导入的名字找，缺的是模块，还是里头的一件工具？",
+    },
+    outcomes: {
+      repair_syntax_names: "第一张单子上写错的名字改过来了。",
+      repair_lookup_errors: "要找的那条记录回到了该在的格子里。",
+      repair_value_errors: "那笔读数换个写法，灯就肯亮了。",
+      repair_import_errors: "四张报修单摊在桌上，师傅认出了最后一枚手印。",
     },
     scenes: [
       {
@@ -92,6 +105,12 @@ export const stories51: ChapterStory[] = [
       date_time_parts: "年、月、日都要核准，尤其留意换日的那一刻。",
       duration_arithmetic: "跨过午夜，两趟车之间到底隔了多久？",
     },
+    outcomes: {
+      clock_components: "钟面上三根针各自报了数。",
+      parse_schedule: "车次单上挤在一块儿的日期和时辰分开了。",
+      date_time_parts: "两张日历一前一后，夜车终于开进了第二天。",
+      duration_arithmetic: "灯灭到电报发出，中间隔了十一分钟。",
+    },
     scenes: [
       {
         anchor: "clock_components", title: "倒着开的车", requires: [],
@@ -130,6 +149,12 @@ export const stories51: ChapterStory[] = [
       starred_manifest: "清单有长有短，认准头尾，把中间的东西也接住。",
       keyword_dispatch: "看清每一栏的名字，把消息送到对应的人手里。",
     },
+    outcomes: {
+      exception_type_dispatch: "几种险情都有了专人接应。",
+      exception_event_flow: "就算半道遇上岔子，也有人记得回来收伞。",
+      starred_manifest: "首尾两件行李各有人提，中间那一包也有人接了。",
+      keyword_dispatch: "问路和报险的消息送到了各自的岗亭。",
+    },
     scenes: [
       {
         anchor: "exception_type_dispatch", title: "伞骨上有道疤", requires: [],
@@ -161,14 +186,20 @@ export const stories51: ChapterStory[] = [
     title: "水线尽头的字", place: "溪边拾页亭",
     open: "小禾用细针挑开粘在一块儿的纸。几行字从泥里露出来。你认得那种歪斜的笔画，风暴前，你在吊篮里写过。",
     description: "找出纸上的地名和里程，分清几段反复出现的字。",
-    after: "小禾把拼好的纸递给你。是你匆忙写下的名字。你在海上把它塞进了衣袋，没想到它比你先到了岸上。",
-    doneTitle: "名字先上了岸",
+    after: "小禾把拼好的纸递给你。是你匆忙写下的名字。气球落海前，你把纸塞进了衣袋。后来，它走了另一条水路。",
+    doneTitle: "纸上的名字",
     doneDescription: "去值班室翻翻夜班留下的记录。有人把这几个字抄了下来。",
     motives: {
       regex_signal_locations: "找出每处路标在纸上的起止位置，方便拼回去。",
       regex_pattern_boundaries: "看清字的边界，别把长地名里夹着的几个字错认成另一站。",
       regex_distance_report: "把距离和单位一起取出来，写成能读的路单。",
       regex_cleanup_frequency: "清掉泥点似的杂符号，数一数哪几个词出现得最多。",
+    },
+    outcomes: {
+      regex_signal_locations: "纸上每一处标记，都找着了头和尾。",
+      regex_pattern_boundaries: "短地名旁边那几个字没再被误认成一站。",
+      regex_distance_report: "距离和单位挨在一起，路有多远总算读得明白。",
+      regex_cleanup_frequency: "泥点底下的字露了出来。小禾认出你的笔迹了。",
     },
     scenes: [
       {

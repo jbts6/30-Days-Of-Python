@@ -103,7 +103,7 @@ actual += [retained.status_code, fields(retained.json()), deleted.status_code, l
            error_ok(missing,404), error_ok(again,404), people.count_documents({})]
 dbclient.close()
 '''
-CLIENT = project('rest_client_delivery', '真实客户端联调与删除',
+CLIENT = project('rest_client_delivery', '从访客那头试着取件',
     'd29.api_delete d29.api_client_integration d29.api_validation_persistence',
     '完善DELETE与独立client.py。客户端读取person/update，通过requests依次POST、GET、PUT、DELETE、GET，写client-report.json含statuses、read_name、updated_name。删除204无正文，再次GET/DELETE404；保留其他成员。另有真实重启验收。',
     '客户端与服务端是独立进程，通过HTTP联调才能发现路径、方法、头和JSON契约的分歧。客户端检查创建响应后使用Location访问资源，设置timeout避免无限等待。DELETE后数据库必须实际失去该_id，其他记录保持不变。课程的可信观察器记录真实requests调用，不接受自造步骤日志；数据库直读与服务重启同时检查资源生命周期和持久化。',

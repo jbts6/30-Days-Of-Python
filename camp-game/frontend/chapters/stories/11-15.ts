@@ -17,6 +17,14 @@ export const stories11: ChapterStory[] = [
       pack_change: "路上用不着的那件放回去，换一件合适的。",
       light_pick: "给扶栏的手留个空，挑出够用的轻便家什。",
     },
+    outcomes: {
+      rack_count: "工具数过了，要带的那件也查过了。",
+      trail_cut: "这么长一张路单，今天只用带这一截。",
+      date_tag: "零件签上，月和日各占两格。",
+      stock_note: "架边的纸条写清了东西叫什么、还剩几件。",
+      pack_change: "新东西进包，用掉的那件也从单子上划了。",
+      light_pick: "最轻的几件挑好了。过桥时还能空出手来扶栏。",
+    },
     scenes: [
       {
         anchor: "rack_count", title: "箱子过不了桥", requires: [],
@@ -50,6 +58,13 @@ export const stories11: ChapterStory[] = [
       route_join: "把早班和晚班的路接起来，照走路的顺序排。",
       shift_swap: "交班前对一下，谁从哪站出发，谁在哪站接手。",
       draft_route: "在草稿上改路，旧图还得原样还给人家。",
+    },
+    outcomes: {
+      waypoint: "两枚坐标钉在一张卡上，拆不散了。",
+      route_check: "一路查到头，连空白的路线卡也翻过了。",
+      route_join: "支线接进了新图，老图还跟从前一样。",
+      shift_swap: "两个人换好了班，谁也没落下自己的站。",
+      draft_route: "草稿和定稿分开收好了，旧路随时翻得出来。",
     },
     scenes: [
       {
@@ -85,6 +100,14 @@ export const stories11: ChapterStory[] = [
       gap_check: "按单子查一遍，包里还差哪几样？",
       expedition_kit: "合起两处现成的物资，凑一套能上山的行装。",
     },
+    outcomes: {
+      unique_tags: "一袋绳子挂几张签，现在都只数一回。",
+      arrival_log: "今天新到的东西上了架。",
+      checkout_log: "借走的东西不再占着架上的位置。",
+      shared_needs: "两队合用的那几样，已经单独圈出来了。",
+      gap_check: "少什么、多什么，摊开就能看见。",
+      expedition_kit: "两边的行李凑齐了，绳子留在最上头。",
+    },
     scenes: [
       {
         anchor: "unique_tags", title: "抬着走的绳子", requires: [],
@@ -105,7 +128,7 @@ export const stories11: ChapterStory[] = [
   },
   {
     id: "basics_return", number: 14,
-    title: "四和四号", place: "基础工位 · 晨光",
+    title: "四和四号", place: "溪口领物处 · 清晨",
     open: "桌上两张纸，一张写着“四”，一张也写着“四”。小灯犹豫了一下，把两张都推到你面前。",
     description: "分清站号和份数。要分的东西得能算，地址可不能拿来除。",
     after: "你在一个“四”旁添了个“号”。小灯盯着它看了半天，说认得路的人写字也太省了。",
@@ -115,7 +138,13 @@ export const stories11: ChapterStory[] = [
       type_desk: "看看每条记录的类型。长得像数字的，也可能是一段字。",
       cast_labels: "把写成文字的份数换成能算的数。",
       truth_labels: "盒子空着和盒里有张写着零的纸，读出来一样吗？",
-      share_measure: "按人数分好，分不尽的那点儿也算清楚。",
+      share_measure: "把东西按人数平分，算算每人能领多少。",
+    },
+    outcomes: {
+      type_desk: "数和字各有了名字，小灯没再把站号拿来加。",
+      cast_labels: "纸上写的份数，现在能拿来算账了。",
+      truth_labels: "盒里有没有东西，这回分得清了。",
+      share_measure: "每人该分多少，领条上有了准数。",
     },
     scenes: [
       {
@@ -138,7 +167,7 @@ export const stories11: ChapterStory[] = [
   },
   {
     id: "measurements", number: 15,
-    title: "夜巡的行李", place: "量具台 · 箱场",
+    title: "夜巡的行李", place: "箱场 · 傍晚",
     open: "箱场门口，值夜的人在等最后一车货。有人把手提灯搁在脚边，灯光一寸一寸暗了下去。",
     description: "分箱，给灯补电，再算清今天一共收了多少货。",
     after: "车轮声停了。地上排着一溜充足了电的灯，一直亮到山路拐弯处。有人掂着散件，问谁还背得动。",
@@ -146,9 +175,15 @@ export const stories11: ChapterStory[] = [
     doneDescription: "山口昨晚下过雨。到岔路先问问哨兵。",
     motives: {
       crate_divide: "算算能装满几箱，散件另外留在值班台。",
-      power_check: "看一眼灯还剩多少电，够不够走夜路？",
+      power_check: "灯旁的表有两行：上面算倍率，下面量指针离零有多远。",
       charge_update: "插过电的灯，别再拿充电前的数算了。",
       daily_total: "今天车来了好几趟，把每趟送来的份数加起来。",
+    },
+    outcomes: {
+      crate_divide: "满箱靠墙放，散件留在值班台。",
+      power_check: "倍率和偏差都记上了，灯旁的表针稳了下来。",
+      charge_update: "充过电的那盏灯，账上也补了这一笔。",
+      daily_total: "今天总共送来多少，最多和最少的两车差多少，账本上都记好了。",
     },
     scenes: [
       {

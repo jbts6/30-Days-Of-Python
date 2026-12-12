@@ -15,6 +15,12 @@ export const stories31: ChapterStory[] = [
       string_unpack: "拆开这行字，一人认领一段。",
       string_steps: "按指定的间隔取字，看看折在一起时能读出什么。",
     },
+    outcomes: {
+      string_literals: "便条上的引号一个没少，换行也在原处。",
+      format_styles: "日期和地点印在了留好的空格里。",
+      string_unpack: "纸带拆开了，每个人手里都有一段。",
+      string_steps: "沿着折痕合起来，末行也读得清。",
+    },
     scenes: [
       {
         anchor: "string_literals", title: "桌子晃了一下", requires: [],
@@ -53,6 +59,12 @@ export const stories31: ChapterStory[] = [
       find_and_index: "找出站名的位置，也试试查一个册上没有的名字。",
       tab_columns: "按制表位对齐各栏，别把站名读到了隔壁去。",
     },
+    outcomes: {
+      text_case_methods: "几种大小写放到一起，原来是同一站。",
+      count_and_edges: "抬头、落款和正文里的站名都点过了。",
+      find_and_index: "查不到的名字也有了明确的答复。",
+      tab_columns: "纸边一抖，三列站名齐刷刷排在了一起。",
+    },
     scenes: [
       {
         anchor: "text_case_methods", title: "西边儿", requires: [],
@@ -89,6 +101,11 @@ export const stories31: ChapterStory[] = [
       letter_predicates: "哪些是字母，哪些夹了别的符号？把模糊的字逐个认清。",
       numeric_unicode: "有些数字换了种写法。试试几种判断方法各认得哪些。",
       join_strip_replace: "去掉两头的污点，换掉错字，再把地址接起来。",
+    },
+    outcomes: {
+      letter_predicates: "晾干的第一批纸上，字母和杂点分开了。",
+      numeric_unicode: "门牌上的数字换了种写法，小禾也认出来了。",
+      join_strip_replace: "碎纸拼回了完整的地址，夹子可以取下来了。",
     },
     scenes: [
       {
@@ -129,6 +146,13 @@ export const stories31: ChapterStory[] = [
       list_delete_clear: "有的车要撤走，有的一整排都要腾空。",
       list_copy_alias: "给调度员抄份车单，别让他一改就改了你的原件。",
     },
+    outcomes: {
+      list_construction: "空车架也编进了车队，没落在场外。",
+      list_star_and_step: "队头、队尾和中间那几辆都点到了。",
+      insert_and_pop: "晚车插进了空位，头一辆车可以走了。",
+      list_delete_clear: "该走的都走了，车场空出好大一块地。",
+      list_copy_alias: "调度员改了手里的副本，你的车单纹丝没动。",
+    },
     scenes: [
       {
         anchor: "list_construction", title: "空位不坐人", requires: [],
@@ -167,6 +191,12 @@ export const stories31: ChapterStory[] = [
       list_count_index: "这个名字一共出现几次？第一次在哪儿？",
       list_inplace_order: "就在原来的单子上排好，再倒过来读一遍。",
       median_partition: "从正中分开。碰到单出来的一张，先找准它的位置。",
+    },
+    outcomes: {
+      list_join_methods: "四只篮子空了，纸页全在桌上。",
+      list_count_index: "重名那两张找出来了，头一张在上面。",
+      list_inplace_order: "纸页翻过来，回程的人名排在了前面。",
+      median_partition: "装订线落在中间，单出来的那张露出一截白边。",
     },
     scenes: [
       {

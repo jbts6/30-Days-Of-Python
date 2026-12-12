@@ -24,15 +24,16 @@ function installMap(group: CourseGroup, lessons: Lesson[]) {
   const points = workstations(base, lessons);
   maps[group.id] = {
     ...base, place: group.title, title: group.title, description: group.description,
-    doneTitle: '这一组工具已完成公开检查。',
+    doneTitle: '这一章完成了',
     doneDescription: '可以回看自己的程序，或前往下一组课程。',
     points, anchors: Object.fromEntries(Object.entries(points).map(([id, point]) =>
       [id, { x: point.x, y: point.y - 42 }])),
     names: Object.fromEntries(lessons.map(lesson => [lesson.id, lesson.name])), overlay: '',
   };
   homeward[group.id] = {
-    open: group.description, after: '把通过检查的工具留给下一班旅人。',
+    open: group.description, after: '你写的程序已经存好，随时可以回来试。',
     motives: Object.fromEntries(lessons.map(lesson => [lesson.id, lesson.goal])),
+    outcomes: Object.fromEntries(lessons.map(lesson => [lesson.id, lesson.done])),
   };
   chapterScenes[group.id] = [];
 }
@@ -63,9 +64,9 @@ export function installCurriculum(catalog: Catalog = {}) {
       id: group.id, title: group.title, number: '第' + group.number + '章',
       ids: lessons.map(lesson => lesson.id), experiment: true,
       editorLabel: project ? '项目文件' : 'Python',
-      help: project ? '切换文件、编辑命令后运行整个项目。Ctrl / ⌘ + Enter 运行。'
-        : '现场输入已提供。对照四组条件编写通用规则。Ctrl / ⌘ + Enter 运行。',
-      outputLabel: project ? '终端的真实输出' : '当前输入的真实输出',
+      help: project ? '选中文件就能编辑。运行时会执行整个项目。Ctrl / ⌘ + Enter 运行。'
+        : '用同一段代码试四组输入。Ctrl / ⌘ + Enter 运行。',
+      outputLabel: project ? '终端输出' : '本次输出',
       controller: async () => {
         const { CurriculumLab } = await import('./curriculum-lab.js');
         return { default: class extends CurriculumLab {

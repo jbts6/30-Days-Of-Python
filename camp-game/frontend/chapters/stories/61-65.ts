@@ -15,6 +15,12 @@ export const stories61: ChapterStory[] = [
       statistics_class_report: "把几天的读数收进一本，按需要取出统计结果。",
       person_account_ledger: "分开记每个人的收入和开支，看看各自还剩多少。",
     },
+    outcomes: {
+      instance_defaults_isolation: "两本新账各记各的，谁也没多欠一笔。",
+      inheritance_dispatch: "同样的问话，值班的两位各有各的答法。",
+      statistics_class_report: "这几天的数进了同一本，想查哪一项都翻得到。",
+      person_account_ledger: "毯子和提灯各有去处，艾尔通在账末签了名。",
+    },
     scenes: [
       {
         anchor: "instance_defaults_isolation", title: "两本都签了名", requires: [],
@@ -50,6 +56,9 @@ export const stories61: ChapterStory[] = [
     motives: {
       html_table_to_json: "从网页表格逐行取出单元格，照原来的行列关系存成 JSON。",
     },
+    outcomes: {
+      html_table_to_json: "墙上的表抄完了。挪走长凳才看见的那一行也在。",
+    },
     scenes: [
       {
         anchor: "html_table_to_json", title: "凳子挪开了", requires: [],
@@ -69,7 +78,7 @@ export const stories61: ChapterStory[] = [
   },
   {
     id: "isolated_python_environment", number: 63,
-    title: "借间空屋", place: "独立环境屋",
+    title: "借间空屋", place: "隔壁作坊",
     open: "隔壁刚搬空，墙上留着一圈浅印子。师傅把门一关，隔墙喊道：“这回，不许从我桌上拿东西！”",
     description: "照清单在空屋里装好查表工具，试着单独用一次。",
     after: "隔壁报出了准确的船期。师傅拉开门，脚边多出一张小纸条：“借把扫帚。清单上没写。”",
@@ -77,6 +86,9 @@ export const stories61: ChapterStory[] = [
     doneDescription: "气象员送来一长卷读数。去帮他腾张够大的桌子。",
     motives: {
       venv_dependency_lifecycle: "建好独立环境，照清单装依赖，再试试卸下和装回时各有什么变化。",
+    },
+    outcomes: {
+      venv_dependency_lifecycle: "隔壁报出了船期。师傅终于肯把门打开了。",
     },
     scenes: [
       {
@@ -107,6 +119,11 @@ export const stories61: ChapterStory[] = [
       numpy_array_types: "把纸上的读数装进数组，先核对形状和数据类型。",
       numpy_vector_operations: "整排读数要做同一种换算，试着一次算完。",
       numpy_index_grids: "按行和列取出那几个站的数，再看看它们附近。",
+    },
+    outcomes: {
+      numpy_array_types: "长纸卷收起来了，读数排成了方方正正的几行。",
+      numpy_vector_operations: "一整排测点换好了单位。",
+      numpy_index_grids: "三枚图钉钉在了最先起雾的地方。",
     },
     scenes: [
       {
@@ -144,6 +161,11 @@ export const stories61: ChapterStory[] = [
       numpy_reshape_copy: "把长排改成方盘，动一格看看原来那排会不会跟着变。",
       numpy_stack_repeat: "把几只浅盘拼起来，缺的那排照原样补齐。",
       numpy_checkerboard: "深浅两色交错着摆，先看清第一格从哪种颜色起。",
+    },
+    outcomes: {
+      numpy_reshape_copy: "长盘换成了方盘，哪几格连着原来的读数也查清了。",
+      numpy_stack_repeat: "拼上最后一排，西渡口有了落脚的地方。",
+      numpy_checkerboard: "深浅相间的格子一直排到了窗沿。",
     },
     scenes: [
       {

@@ -13,7 +13,7 @@ function failedCondition(check: Check) {
   if (assertion) return condition + assertion.id + '。预期 ' + shortOutput(JSON.stringify(assertion.expected))
     + '，实际 ' + shortOutput(JSON.stringify(assertion.actual)) + '。';
   if (typeof check.expected !== 'string' || typeof check.actual !== 'string') {
-    return condition + '这组项目没有通过。查看文件检查和下方终端输出。';
+    return condition + '这组没通过。对照文件和终端输出，看看哪里不同。';
   }
   return condition + '预期 ' + shortOutput(check.expected) + '，实际 ' + shortOutput(check.actual) + '。';
 }
@@ -33,6 +33,6 @@ export function runFeedback(result: RunResult | undefined, proof: Proof | false 
   const failed = result.experiment?.checks.find(check => !check.passed);
   const rule = result.experiment?.rule_message;
   if (failed || rule) return outcome('运行成功', '需要调整', failed ? failedCondition(failed) : rule, true);
-  if (proof) return outcome('运行成功', '已通过', completed ? '' : '可以用本次结果现场启用设施。');
+  if (proof) return outcome('运行成功', '已通过', completed ? '' : '检查通过了。点下方的按钮试一试。');
   return outcome('运行成功', '需要调整', result.message || '照着任务目标调整代码，再检查一次。', true);
 }

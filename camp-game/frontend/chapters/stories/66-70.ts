@@ -14,6 +14,11 @@ export const stories66: ChapterStory[] = [
       numpy_linear_algebra: "把几股力放到一起算，找出让灯架站稳的方向。",
       numpy_axis_statistics: "沿不同方向分别统计，看看哪排架脚吃力最多。",
     },
+    outcomes: {
+      numpy_sequences_complex: "两根指针都读过了。风偏向哪边，图纸上也看得出来。",
+      numpy_linear_algebra: "撑杆找好了角度，小灯悄悄松开一只手。",
+      numpy_axis_statistics: "四只架脚站稳了。小灯赶紧倒出脚边那道沟。",
+    },
     scenes: [
       {
         anchor: "numpy_sequences_complex", title: "抱紧了", requires: [],
@@ -50,6 +55,11 @@ export const stories66: ChapterStory[] = [
       numpy_missing_values: "把漏测的位置标出来。算平均数时，别让空白变成一个零。",
       numpy_uniform_random: "在给定范围里取一批均匀样本，看看各段落了多少。",
       numpy_normal_samples: "照给出的均值和波动抽样，和实测的那页分开放。",
+    },
+    outcomes: {
+      numpy_missing_values: "雾最浓的那格空着。算平均数时，谁也没拿它当零。",
+      numpy_uniform_random: "试取的读数落在约好的范围里。",
+      numpy_normal_samples: "试算和实测各有一页，没看清的那格还空着。",
     },
     scenes: [
       {
@@ -88,6 +98,11 @@ export const stories66: ChapterStory[] = [
       matplotlib_relation_line: "让两组读数落在同一张图上，顺时间看它们怎样变化。",
       seaborn_normal_distribution: "画出样本的分布，看看离中间很远的点多不多。",
     },
+    outcomes: {
+      matplotlib_histogram: "雾最浓的时段，在图上挤成了一座小山。",
+      matplotlib_relation_line: "风转向时，图上那条线也跟着拐了弯。",
+      seaborn_normal_distribution: "阿岚看了眼图，招呼小禾到廊边来。",
+    },
     scenes: [
       {
         anchor: "matplotlib_histogram", title: "她的两只袖口", requires: [],
@@ -125,6 +140,11 @@ export const stories66: ChapterStory[] = [
       pandas_dataframe_sources: "按行、按列分别建表，核对灯号和时辰有没有错位。",
       pandas_csv_exploration: "读进整份 CSV，看看头尾几行，查清哪些格子还空着。",
     },
+    outcomes: {
+      pandas_series_sources: "从袋里倒出来的读数，每一笔都有了名字。",
+      pandas_dataframe_sources: "行和列对上了。两盏灯亮在了同一刻。",
+      pandas_csv_exploration: "整本记录翻过了，漏记的那几格也标出来了。",
+    },
     scenes: [
       {
         anchor: "pandas_series_sources", title: "别动脚", requires: [],
@@ -161,6 +181,11 @@ export const stories66: ChapterStory[] = [
       pandas_aligned_columns: "两张表的顺序不同，照各自的行名对齐再添列。",
       pandas_outlier_replacement: "找出偏得离谱的读数，改它的时候别碰旁边的数。",
       pandas_title_report: "把复核过的记录列给大家看，标题要叫人认得出是哪一份。",
+    },
+    outcomes: {
+      pandas_aligned_columns: "站号认准了，倒着送来的那列也能对上。",
+      pandas_outlier_replacement: "改的是那笔离群的数，旁边的字迹还在。",
+      pandas_title_report: "复核的人签了字，把白牌递给了小禾。",
     },
     scenes: [
       {

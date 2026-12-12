@@ -1,3 +1,4 @@
+import { homeward } from '../chapters/stories/index.js';
 import type { SceneObjectSpec, SaveSnapshot } from '../shared/contracts.js';
 import type { Point } from '../shared/world.js';
 import { button, element } from '../dom.js';
@@ -38,11 +39,15 @@ export function workbench(spec: SceneObjectSpec, placed: boolean[], callbacks: {
   title.id = 'scene-object-title';
   top.append(title, button('收起', 'scene-object-close', callbacks.close));
   const done = placed.every(Boolean);
-  dock.append(top, element('p', 'scene-object-instruction', done ? spec.success : spec.instruction));
+  const motive = homeward[spec.chapter]?.motives[spec.lesson] ?? spec.purpose;
+  const instruction = spec.mode === 'sort' ? '看清物件上的标记，把它们分到对应的位置。'
+    : spec.mode === 'fit' ? '把' + spec.name + '装进' + spec.receiver + '。' : spec.instruction;
+  dock.append(top, element('p', 'scene-object-instruction', motive),
+    element('p', 'scene-object-instruction', done ? spec.success : instruction));
   const body = element('div', 'scene-object-body');
   body.dataset.objectBody = '';
   dock.append(body);
-  const status = element('p', 'scene-object-feedback', done ? '物件准备已保存。接下来运行自己的程序。' : '正在取出物件图…');
+  const status = element('p', 'scene-object-feedback', done ? '准备好了。点「开始编程」试一试。' : '正在准备物件…');
   status.id = 'scene-object-feedback';
   status.setAttribute('role', 'status');
   dock.append(status);

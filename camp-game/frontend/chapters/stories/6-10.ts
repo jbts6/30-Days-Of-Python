@@ -15,6 +15,12 @@ export const stories6: ChapterStory[] = [
       date_trail: "两次巡查隔了几天？船主要看这份记录有多旧。",
       record_repair: "遇到泡烂的卡就做个记号，接着往下读。",
     },
+    outcomes: {
+      logbook: "头一行找到了，字小得像一溜蚂蚁。",
+      station_record: "站名和航线对上了。小灯把它们抄在一张纸上。",
+      date_trail: "两次巡查隔了几天，总算有了准数。",
+      record_repair: "坏页做了记号。剩下的记录里，东湾清清楚楚。",
+    },
     scenes: [
       {
         anchor: "logbook", title: "书脊里的沙", requires: [],
@@ -48,6 +54,12 @@ export const stories6: ChapterStory[] = [
       field_charge: "电量见底的那台到不了路口，先给它充电。",
       forest_battle: "旧机器会反弹。让伙伴先撑起护盾，再把路障清掉。",
     },
+    outcomes: {
+      blueprint: "点了名，两台伙伴各应了一声。",
+      buddy_battery: "一台的电量变了，另一台的读数好好地待在原处。",
+      field_charge: "充完电，落在后头的伙伴追了上来。",
+      forest_battle: "咣的一声过后，旧机器让开了路。",
+    },
     scenes: [
       {
         anchor: "blueprint", title: "咣！", requires: [],
@@ -68,7 +80,7 @@ export const stories6: ChapterStory[] = [
   },
   {
     id: "signal", number: 8,
-    title: "东岸请回答", place: "山谷通讯站 · 蓝调时刻",
+    title: "东岸请回答", place: "山谷通讯站 · 入夜",
     open: "耳机里传来半句话：“石屋里……”接着是一阵像撕布似的响声。通讯员伸出一根指头，屋里谁也没再说话。",
     description: "找出还能接通的站点，再试一次东岸。",
     after: "通讯员把耳机摘下来，揉了揉耳朵。纸上那个人终于有了名字。阿岚念了一遍：“艾尔通。”",
@@ -79,6 +91,12 @@ export const stories6: ChapterStory[] = [
       signal_data: "接通的站送来了气温。把报文里的数字抄给气象员。",
       signal_retry: "过了等候时间还没回音，就再呼叫一次。",
       relay_messages: "把各站的回报和站名对好，交给阿岚。",
+    },
+    outcomes: {
+      signal_status: "通讯员在接通的站名边上画了个圈。",
+      signal_data: "断断续续的报文里，气温读得很清楚。",
+      signal_retry: "第二声呼叫刚落，耳机里就有人答话了。",
+      relay_messages: "东岸报来了伤员的位置。阿岚拿着抄件往码头跑了。",
     },
     scenes: [
       {
@@ -114,6 +132,12 @@ export const stories6: ChapterStory[] = [
       rain_table: "逐日读出雨量。回来的时候，岸上哪天积过水得有个底。",
       water_plan: "算好每天还要浇多少水，留张单子给看温室的人。",
     },
+    outcomes: {
+      temperature_mean: "气象员在温度表下添了一道横线。",
+      temperature_span: "最冷和最暖差多少，船主心里有数了。",
+      rain_table: "每天的雨量都抄好了，连没下雨的那天也在。",
+      water_plan: "浇水的单子挂在了棚门口，谁来照看都成。",
+    },
     scenes: [
       {
         anchor: "temperature_mean", title: "船头那只碗", requires: [],
@@ -145,6 +169,12 @@ export const stories6: ChapterStory[] = [
       route_desk: "有人问路，有人找水。答不上来的问题也别叫人空等。",
       wsgi_gate: "从柜台试问一次，看看来人能读到什么。",
       camp_guide: "让夜班的人自己翻翻指南，试着找到码头。",
+    },
+    outcomes: {
+      guide_data: "营地的名字和你的问候写在了指南首页。",
+      route_desk: "问路的和找水的，各得了一句答复。",
+      wsgi_gate: "从柜台这头问，另一头已经能收到回话。",
+      camp_guide: "夜班的人拿走了指南，码头那头也亮起了灯。",
     },
     scenes: [
       {

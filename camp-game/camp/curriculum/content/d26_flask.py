@@ -62,7 +62,7 @@ actual = [home.status_code, page.h1.get_text(), [li.get_text() for li in page.se
           other.status_code, requests.get(root + '/missing', timeout=2).status_code,
           page.find('script') is None, input_data['title'] in BeautifulSoup(other.text, 'html.parser').get_text()]
 ''' + RENDER_ROUTES
-ROUTES = project('flask_routes_templates', '真实路由与模板',
+ROUTES = project('flask_routes_templates', '给问路的人开扇窗',
     'd26.flask_project_routes d26.jinja_templates_context',
     '创建Flask app，GET /渲染title和items；about_path指定的介绍页面可访问；未知路径404。空清单显示“暂无物资”，输入中的HTML必须显示为文字。',
     'Flask实例是WSGI应用；@app.get把路径绑定到处理函数，函数返回正文和可选状态码。render_template读取templates目录，关键字参数进入Jinja上下文。{{ value }}默认转义HTML；for遍历清单，for的else处理空列表。终端用真实Waitress运行app，先补app.py和模板文件。',
@@ -121,7 +121,7 @@ actual = [before.status_code, 'waitress' in before.headers.get('Server','').lowe
           after.status_code, before.text == after.text, form.status_code,
           requests.get(root + '/static/site.css', timeout=2).status_code]
 '''
-DEPLOY = project('flask_production_delivery', '依赖与生产进程交付', 'd26.deployment_artifact',
+DEPLOY = project('flask_production_delivery', '让服务亭独立开门', 'd26.deployment_artifact',
     '交付requirements.txt、serve.py、模板和静态文件。创建.venv并离线按清单安装；serve.py读取PORT，写service.pid，用Waitress监听8000。进程重启后网站和表单仍工作。',
     '依赖清单锁定可重建版本；本练习使用镜像里的真实wheel包。虚拟环境隔离解释器入口。Waitress接收app对象提供生产WSGI服务；端口来自环境。课程真实终止并重启进程，检查模板、CSS和表单。此处完成本地生产部署与可移植文件，不代表已发布到外部云账户。独立导出项目另含README与Docker文件。',
     "# requirements.txt\nFlask==3.1.3\nwaitress==3.0.2\n# serve.py\nserve(app, host='0.0.0.0', port=int(os.environ.get('PORT', '9000')))",

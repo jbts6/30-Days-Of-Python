@@ -13,6 +13,10 @@ export const stories36: ChapterStory[] = [
       tuple_methods: "在定稿上数数这个记号出现几次，第一次落在哪儿。",
       tuple_unpack_delete: "把路上的站点分开抄。草稿用完可以删，原件得留下。",
     },
+    outcomes: {
+      tuple_methods: "图上的方框都数过了，第一处就在桥边。",
+      tuple_unpack_delete: "新笔迹全在草稿上。石柜里那卷图一点没改。",
+    },
     scenes: [
       {
         anchor: "tuple_methods", title: "刮过的纸", requires: [],
@@ -50,6 +54,12 @@ export const stories36: ChapterStory[] = [
       set_union_intersection: "两队合在一起要哪些东西？两边都要的又有哪些？",
       set_relations_differences: "对照行李和清单，找出还缺的那几种。",
       unique_word_kinds: "沿路告示写得长，数一数用了多少种不同的词。",
+    },
+    outcomes: {
+      set_lifecycle: "重复装进包里的东西只占了一格。",
+      set_union_intersection: "两张行李单并排放好，合用的几件摆到了中间。",
+      set_relations_differences: "缺的那几样，巡查员拿笔打了个圈。",
+      unique_word_kinds: "路牌上有多少种词，小灯一口气数完了。",
     },
     scenes: [
       {
@@ -90,6 +100,12 @@ export const stories36: ChapterStory[] = [
       dictionary_pop_del: "办完归还，取出该撤的那条记录，别误删旁边的。",
       dictionary_popitem_clear: "试验簿可以撤最后一笔，也可以整本清空。看清是哪本再动手。",
     },
+    outcomes: {
+      dictionary_record: "物件和借用人写进了同一张卡。",
+      dictionary_get_membership: "有的栏空着，有的根本没填过，这下看得出来了。",
+      dictionary_pop_del: "归还的那件销了账，另一件还记在簿上。",
+      dictionary_popitem_clear: "试验簿腾空了。旧借条一张没碰。",
+    },
     scenes: [
       {
         anchor: "dictionary_record", title: "一只空盒", requires: [],
@@ -126,6 +142,10 @@ export const stories36: ChapterStory[] = [
       dictionary_views: "留意原簿改过之后，先前取出的那几栏会不会跟着变。",
       dictionary_shallow_copy: "给旧簿留份副本，再查一查里头夹的小单子是否还连着原件。",
     },
+    outcomes: {
+      dictionary_views: "今天改过的那行，隔页也能看见了。",
+      dictionary_shallow_copy: "副本另装了一袋，共用的夹页也找着了。",
+    },
     scenes: [
       {
         anchor: "dictionary_views", title: "按住前天", requires: [],
@@ -160,6 +180,9 @@ export const stories36: ChapterStory[] = [
     doneDescription: "跟他去溪桥。走到桥头还不算到，要下到岸灯底下。",
     motives: {
       guarded_collection_update: "看清卡片的格式和要改的那一格。条件不对，就让原件保持原样。",
+    },
+    outcomes: {
+      guarded_collection_update: "登记卡补好了。没破的那几张还在原位。",
     },
     scenes: [
       {

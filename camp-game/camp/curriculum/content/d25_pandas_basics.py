@@ -27,7 +27,7 @@ c=pd.DataFrame([dict(zip(['name','value'],row)) for row in rows],columns=['name'
 result=[[frame.to_dict('records') for frame in [a,b,c]],list(a.shape),a.columns.tolist(),a.equals(b) and b.equals(c)]""",
     [(label,{'rows':rows},[[[{'name':row[0],'value':row[1]} for row in rows]]*3,[len(rows),2],['name','value'],True]) for label,rows in [('双行',[['甲',2],['乙',5]]),('空表',[]),('零值',[['零',0]]),('重复名称',[['同名',1],['同名',-1]])]], "call:DataFrame call:to_dict call:equals"))
 
-CSV = project(lesson("pandas_csv_exploration", "真实CSV探索", "d25.csv_exploration",
+CSV = project(lesson("pandas_csv_exploration", "从 CSV 查找灯号", "d25.csv_exploration",
     "把csv_text写readings.csv并pd.read_csv，value列转pd.to_numeric。输出[head(2)的name列表,tail(2)的name列表,shape,columns,value列类型名,describe中count/mean/min/max（round6，空值None）]。",
     "read_csv从真实文件推断列与类型，head和tail默认5行，本关指定2行便于查看边界；不足2行时全部返回。df['value']是Series，df[['value']]仍是DataFrame。describe给数值列的计数、中心与分布摘要，本关抽取count、mean、min、max，空数据用None表示无统计量而非伪造0。",
     "import pandas as pd\ndf=pd.DataFrame({'value':[1,3,5]})\nprint(df['value'].describe()['mean'])  # 3.0\nprint(df.shape)  # (3,1)",

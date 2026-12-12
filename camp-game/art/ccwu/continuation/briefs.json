@@ -569,7 +569,7 @@
     "number": 63,
     "id": "isolated_python_environment",
     "title": "借间空屋",
-    "place": "独立环境屋",
+    "place": "隔壁作坊",
     "setting": "成套工具柜组成内室，封好的材料包放在装配台旁",
     "event": "师傅在干净环境重建工具，缺少依赖时不能假装齐全",
     "props": [
@@ -702,7 +702,7 @@
     "number": 72,
     "id": "complete_mongodb",
     "title": "绳子已经还了",
-    "place": "持久记录所",
+    "place": "东岸寄存处",
     "setting": "深柜与抽卡匣嵌入石墙，清理区在边缘独立",
     "event": "档案员写入真实数据库，再核对更新和删除的边界",
     "props": [

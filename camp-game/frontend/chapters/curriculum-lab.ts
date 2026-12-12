@@ -29,7 +29,7 @@ export class CurriculumLab extends ScenarioLab {
       + (scenario.stdin !== undefined ? String.fromCharCode(10) + '标准输入：' + JSON.stringify(scenario.stdin) : '');
     const { checks } = currentExperiment(save, id, this.id, result, dirty);
     const check = checks[save.chapters[this.id].scenario ?? 0];
-    const feedback = this.projectScene(id, check) || (checks.length ? setting : setting + '运行后核对真实文件、服务响应或图表产物。');
+    const feedback = this.projectScene(id, check) || (checks.length ? setting : setting + '运行后，在这里查看文件、服务回复或图表。');
     $('run-scene').replaceChildren(feedback);
     $('run-scene').hidden = !feedback;
   }
@@ -56,7 +56,7 @@ export class CurriculumLab extends ScenarioLab {
 
   renderChecks(lesson: ScenarioLesson, checks: Check[]) {
     if (!this.project || !checks.length) return super.renderChecks(lesson, checks);
-    $('experiment-check-title').textContent = '四组真实项目检查';
+    $('experiment-check-title').textContent = '项目检查 · 四组输入';
     const list = $('experiment-checks');
     list.replaceChildren();
     for (const check of checks) {

@@ -70,7 +70,7 @@ with open('os_report.json', 'w', encoding='utf-8') as handle:
     json.dump({'root':root, 'inside':inside, 'restored':os.getcwd()}, handle)
 print(json.dumps([data['note'], True, True], ensure_ascii=False))
 """
-OS = lesson("os_workspace_lab", "真实工作目录", "d12.os",
+OS = lesson("os_workspace_lab", "换个目录找工具", "d12.os",
     "用os.mkdir建survey，chdir进入并写note.txt，再回原目录；另建空目录empty_room后rmdir删除。写os_report.json保存root/inside/restored三个getcwd结果，最后输出JSON：[note,已回原目录,empty_room已不存在]。",
     "getcwd给出当前工作目录，chdir改变相对路径的基准；必须先保存原目录再进入子目录。mkdir创建一个目录，已存在会FileExistsError；rmdir只删除空目录，不删除文件或非空目录。本实验每组独立工作区，保留survey/note.txt作为真实产物供检查。",
     "import os\noriginal = os.getcwd()\nos.mkdir('scratch')\nos.chdir('scratch')\nos.chdir(original)\nos.rmdir('scratch')",

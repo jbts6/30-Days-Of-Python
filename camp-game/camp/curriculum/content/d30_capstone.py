@@ -53,9 +53,9 @@ for row in records:
     row['quantity'] = int(row['quantity'])
 actual = [report, records]
 '''
-INGEST_LESSON = project('capstone_manifest', '结营扩展：独立清单管道', 'd30.independent_capstone',
+INGEST_LESSON = project('capstone_manifest', '整理最后一批补给', 'd30.independent_capstone',
     '独立创建ingest.py。读取input.json中的CSV：station/item去两端空白，quantity必须为正整数，错误行计入rejected；按站点和物资合并数量并排序。写clean.csv与report.json（records/rejected/total）。',
-    '原教材第30天是学习结语、继续练习与反馈邀请，没有新增技术题。以下是课程另加的综合验收。新需求是补给调度：先写输入、输出和错误口径，再选择csv、字典和文件工具。CSV可能带引号与逗号，不能用split(",")代替解析；同物资重复到货要累加。这里仅给需求，不提供完成业务的脚手架，参考前面课程自主设计函数和模块。',
+    '交班前得把几份到货单合在一起。先想好读入什么、交出什么、错行往哪儿记，再自己安排函数和文件。物资名里也可能有逗号，别用 split(",") 硬拆，交给 csv 处理。同一站收到好几批同样的东西，数量记得相加。',
     "# 独立项目的接口草图，数据与任务不同\n# 输入：station,item,quantity\n#       hill,map,6\n# 输出记录：{'station':'hill','item':'map','quantity':6}\n# 先验证，再合并，最后导出。",
     ['先用csv.DictReader读取，不要把带引号的站点拆坏。', '为(站点,物资)建立组合键；每条无效行只增加一次rejected。', 'report.json和clean.csv须由程序生成；先验证两者数量一致再检查四组新数据。'],
     CASES, {'ingest.py': INGEST}, INGEST_VALIDATOR,
@@ -86,9 +86,9 @@ if result.returncode:
 note = (workspace / 'debug.md').read_text(encoding='utf-8')
 actual = [json.loads(result.stdout), all(word in note for word in ['原因','修复','回归']), len(note) >= 80]
 '''
-DEBUG = project('capstone_failure_repair', '结营扩展：定位状态破坏', 'd30.independent_capstone',
+DEBUG = project('capstone_failure_repair', '查明库存为什么少了', 'd30.independent_capstone',
     '修复reservations.py的reserve(stock,name,quantity)：正整数且存在并足量时扣减并返回True，其余返回False且不改变stock，拒绝bool。写debug.md说明原错误原因、修复规则和回归案例。',
-    '综合交付不仅要求正常路径，还要能解释失败。当前函数先修改再判断，可能抛KeyError、产生负库存，甚至让负数“预约”增加库存。先用最小输入复现，确定不变量：失败请求不得改变库存。把输入校验放在变更之前，测试不存在、零、负数、bool和超量，最后验证正常请求仍正确。debug.md记录本次真实故障，避免空泛写“已修复”。',
+    '有个空订单，竟然把库存改了。现在的函数先扣货再检查，可能抛KeyError、产生负库存，甚至让负数“预约”增加库存。先用最小输入复现，记住一条：没订成，就不能改库存。把输入校验放在变更之前，测试不存在、零、负数、bool和超量，最后验证正常请求仍正确。debug.md记录本次真实故障，避免空泛写“已修复”。',
     "# 一个相邻问题：转账前检查余额\nif amount <= 0 or balance < amount:\n    return False\nbalance -= amount\nreturn True",
     ['先观察种子在不存在物资时的KeyError和超量后的负库存。', '把所有失败条件放在扣减前；type(quantity) is int区分bool。', 'debug.md包含“原因”“修复”“回归”，并列出至少一次失败前后库存对照。'],
     CASES, {'reservations.py':FIXED, 'debug.md':'# 原因\n原函数无条件扣减，缺少键会抛KeyError，超量出现负库存，负数反而增加库存。\n# 修复\n检查整数类型、正数、物资存在和余量充足后才修改，失败返回False。\n# 回归\n库存3预约1后为2；预约999失败仍为2；缺失、0、负数、True都失败且状态保持。\n'},
@@ -130,9 +130,9 @@ def delivery_expected(data):
     summary = {'total':sum(row['quantity'] for row in report['records']), 'kinds':len(report['records']), 'rejected':report['rejected']}
     return [before,201 if success else 409,400,409,report['records'],summary,report['records'],int(success),True]
 
-DELIVERY = project('capstone_independent_delivery', '结营扩展：补给服务独立交付', 'd30.independent_capstone',
-    '自主交付app.py/serve.py及清洗模块、README：首次把CSV合并记录导入dispatch.stock，重启不重复导入。GET /api/v1/stock返回排序库存，GET /api/v1/summary返回total/kinds/rejected。POST /api/v1/reservations按station/item/quantity预约，201成功、400非法、409不足，成功扣库存并写dispatch.reservations；真实重启后保持。',
-    '这是新增综合项目，不冒称原书结语的练习。把文件清洗、接口契约、数据库与生产运行整合为可复查交付。先列验收条件，自己分模块，再启动真实进程联调。库存检查与扣减应放进同一个数据库条件更新，避免先查再减的竞争；本课独立Mongo用于单机学习，跨集合回执一致性在README说明限制。导出目录guides/capstone提供完整独立运行方式，你的交付仍须经过新数据验收。',
+DELIVERY = project('capstone_independent_delivery', '让早班接着用这本账', 'd30.independent_capstone',
+    '写好 app.py、serve.py、清洗模块和 README。首次把CSV合并记录导入dispatch.stock，重启不重复导入。GET /api/v1/stock返回排序库存，GET /api/v1/summary返回total/kinds/rejected。POST /api/v1/reservations按station/item/quantity预约，201成功、400非法、409不足，成功扣库存并写dispatch.reservations；真实重启后保持。',
+    '早班来开门时，要能接着昨天的账往下记。把清洗文件、查库存和收订单的代码接起来，启动服务，试着交一张单。库存检查与扣减应放进同一个数据库条件更新，避免先查再减的竞争；本课独立Mongo用于单机学习，跨集合回执一致性在README说明限制。导出目录guides/capstone提供完整独立运行方式，你的交付仍须经过新数据验收。',
     "# 不同业务的原子更新示意\nbookings.find_one_and_update(\n    {'room':'A','free':{'$gte':1}},\n    {'$inc':{'free':-1}})\n# README写明依赖、环境变量、启动、验收及限制。",
     ['先完成清洗模块与首次导入标记，再接GET和POST；不要在每次启动重置库存。', '用find_one_and_update组合quantity >= 请求量与$inc负数；None意味着不足。', 'README覆盖MONGO_URI、PORT、依赖、启动与错误码；serve.py写service.pid，最后检查重启后同库数据。'],
     CASES, FILES, SERVICE_VALIDATOR, delivery_expected,

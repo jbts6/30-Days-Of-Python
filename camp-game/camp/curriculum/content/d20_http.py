@@ -50,7 +50,7 @@ checks.append({'id':'real-http-requests','expected':[True]*len(required_routes),
 """
     return entry
 
-TEXT = project(lesson("requests_real_text", "真实HTTP响应", "d20.requests_text_headers",
+TEXT = project(lesson("requests_real_text", "读懂 HTTP 回信", "d20.requests_text_headers",
     "用requests.get读取本地/text和/missing，timeout=2；输出[成功状态码,Content-Type,text,404状态码,两响应是否已关闭]到result.json。",
     "本关终端启动真正的本地HTTP服务，/text内容随input.json变化；它不需要公网，也不是模拟requests接口。status_code表示HTTP状态，headers包含内容类型和字符集，text按响应编码解码。404也是HTTP响应，不等于连接失败。with requests.get(...)确保连接资源关闭；timeout限制等待，避免无限卡住。",
     "import requests\nwith requests.get('http://127.0.0.1:8000/text',timeout=2) as response:\n    print(response.status_code,response.headers['Content-Type'])",
@@ -64,7 +64,7 @@ result = [status,kind,text,absent,response.raw.closed and missing.raw.closed]"""
     [("中文",{'text':'营地晴'},[200,'text/plain; charset=utf-8','营地晴',404,True]),("空响应",{'text':''},[200,'text/plain; charset=utf-8','',404,True]),
      ("换行",{'text':'a\nb'},[200,'text/plain; charset=utf-8','a\nb',404,True]),("标点",{'text':'<hello>&'},[200,'text/plain; charset=utf-8','<hello>&',404,True])], "call:get"), files=HTTP_FILES, commands=HTTP_COMMANDS)
 
-API = project(lesson("requests_json_analysis", "真实API聚合", "d20.requests_json_aggregation",
+API = project(lesson("requests_json_analysis", "汇总各站的回信", "d20.requests_json_aggregation",
     "GET /api并response.json。每条记录含name、range='低 - 高'、languages、text；提取所有端点（非负整数），输出[端点min/max/mean/median/pstdev(6位),语言频次,文字词频,记录name列表]；空端点统计为None，频表按键排序。",
     "response.json解析响应体，并不保证响应状态成功，所以先raise_for_status。真实API常把范围写成字符串，必须先解释单位和端点再统计。本课统一非负整数端点，将所有记录的两个端点合并，标准差使用总体口径pstdev。语言与文字频表来自同一份响应，但文字先lower再提取ASCII词；空列表有明确输出。",
     "import statistics,re\nvalues=[int(x) for x in re.findall(r'\\d+','3 - 7')]\nprint(statistics.mean(values))  # 5",

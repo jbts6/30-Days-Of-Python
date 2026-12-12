@@ -4,7 +4,7 @@ export const stories71: ChapterStory[] = [
   {
     id: "complete_flask", number: 71,
     title: "来问路的船员", place: "来访服务亭",
-    open: "船还没系稳，就有人隔着栏杆打听温室。小禾嘴里叼着一端缆绳，腾出手比画了半天。那人点点头，往反方向走了。",
+    open: "船还没系稳，就有人隔着栏杆打听温室。小禾一手攥着缆绳，一手在空中比画了半天。那人点点头，往反方向走了。",
     description: "让来客在亭子里自己查路，也能留张领苗的单子。",
     after: "船员回来时，臂弯里护着三盆苗。他特地绕到窗前，把一张画着绿箭头的纸贴在玻璃外面。",
     doneTitle: "从外面看才对",
@@ -13,6 +13,11 @@ export const stories71: ChapterStory[] = [
       flask_routes_templates: "给不同的去处各开一页，顺着 Flask 路由看看来人能读到什么。",
       flask_forms_layout: "试着填一张领用单，再故意空一格，看看哪里会提醒你。",
       flask_production_delivery: "像值夜的人那样单独启动服务，从外面敲一敲这扇窗。",
+    },
+    outcomes: {
+      flask_routes_templates: "从哪扇窗问路，就能翻到哪一页。",
+      flask_forms_layout: "领苗单递进去了，忘填的地方有人提醒。",
+      flask_production_delivery: "有人从亭子外头查到了温室。小禾终于腾出手来系缆绳。",
     },
     scenes: [
       {
@@ -41,7 +46,7 @@ export const stories71: ChapterStory[] = [
   },
   {
     id: "complete_mongodb", number: 72,
-    title: "绳子已经还了", place: "持久记录所",
+    title: "绳子已经还了", place: "东岸寄存处",
     open: "船员说昨天还过一卷绳。档案员说昨天收了十七卷。两人谈得挺投机，就是谁也记不得那张回执搁在哪儿了。",
     description: "按编号收好回执。取走一张时，旁边的还得查得着。",
     after: "绳子找到了，回执也找到了。纸背面写着艾尔通借灯时留的话：“我若过了点还没回来，劳驾摇一摇铃。”",
@@ -51,6 +56,11 @@ export const stories71: ChapterStory[] = [
       mongo_connect_documents: "把回执写进 MongoDB，再按编号查回来。",
       mongo_filter_update: "只改指定的那张回执，顺便看看旁边的原件还好不好。",
       mongo_delete_scope: "撤掉试填的那张，再把前后两张调出来核对。",
+    },
+    outcomes: {
+      mongo_connect_documents: "头一张回执存进去，又凭编号取了回来。",
+      mongo_filter_update: "该改的那笔改了，前后两张都还在。",
+      mongo_delete_scope: "试填的单子撤了，船员的回执还查得着。",
     },
     scenes: [
       {
@@ -71,7 +81,7 @@ export const stories71: ChapterStory[] = [
       {
         anchor: "mongo_delete_scope", title: "纸背的铅笔字", requires: ["章末"],
         lines: [
-          ["档案员", "这笔是艾尔通写的。他借走的恰好是那卷不圆的绳。"],
+          ["档案员", "这笔是艾尔通写的。借灯时找不到纸，借了这张回执的背面。"],
           ["小灯", "绳子还了。有人告诉借他灯的那位，他也回来了吗？"],
         ],
       },
@@ -89,6 +99,11 @@ export const stories71: ChapterStory[] = [
       http_resource_contract: "认准 HTTP 请求送到的地址，看看回来的状态码是什么意思。",
       http_wire_headers: "分开读请求头、响应头和正文，找找那个“六”到底写在哪儿。",
       http_methods_lifecycle: "用不同的方法查单、交单、改单和撤单，每次都看看结果。",
+    },
+    outcomes: {
+      http_resource_contract: "船上问的是哪一单、办到了哪一步，这回都写明白了。",
+      http_wire_headers: "数字旁边的几行小字也读到了。",
+      http_methods_lifecycle: "来单和回话接上了。那一箱淡水终于出了库。",
     },
     scenes: [
       {
@@ -128,11 +143,16 @@ export const stories71: ChapterStory[] = [
       rest_validated_writes: "拿不合要求的单子试一试，别让错单改掉原来的记录。",
       rest_client_delivery: "站在访客那一边，从同一处地址把寄存到取回的手续走一遍。",
     },
+    outcomes: {
+      rest_mongo_reads: "窗子关过一夜，昨天寄存的东西还查得到。",
+      rest_validated_writes: "填错的单子退回去了，原来的记录一笔没动。",
+      rest_client_delivery: "客人凭票领回布袋，手里还剩一张船票。",
+    },
     scenes: [
       {
         anchor: "rest_mongo_reads", title: "一根旧鞋带", requires: [],
         lines: [
-          ["小禾", "我认得这绳结。那人住石屋的时候，拿它把鞋绑在床脚。"],
+          ["小禾", "我认得这绳结。艾尔通说，在石屋养伤的时候，他拿它把鞋绑在床脚。"],
           ["小灯", "怕丢吗？"],
           ["小禾", "他说一睁眼就看得见鞋，才肯试着下地。"],
         ],
@@ -159,13 +179,18 @@ export const stories71: ChapterStory[] = [
     title: "天亮以前", place: "补给交接广场",
     open: "广场的长凳上放着一串钥匙。海上起了第一声汽笛，艾尔通坐在凳子另一头，把一根旧鞋带慢慢搓直。",
     description: "点清补给和回执，试一次换班。钥匙要亲手交给艾尔通。",
-    after: "交接簿上写着：“交接已完成。”底下另有一行，笔尖把纸都划破了：“小禾，明早那张饼，我要葱。”",
+    after: "“交接已完成。”艾尔通签完字，想了想，又在底下补了一行：“小禾，明早那张饼，我要葱。”",
     doneTitle: "艾尔通留下了",
     doneDescription: "船已驶过东岸。艾尔通和小禾轮着守夜，桥下那盏灯还亮着。",
     motives: {
       capstone_manifest: "把来单里的错漏标出来，算清每样补给，给早班留一份能照着念的清单。",
       capstone_failure_repair: "试一次交班时出了岔子怎么办。账上的存量不能丢，出了什么事也得查得到。",
       capstone_independent_delivery: "关门，再由接班的人独自启动。昨天的账能接着记，钥匙就能交了。",
+    },
+    outcomes: {
+      capstone_manifest: "清单念完了。没人再把退回去的货也算进存量。",
+      capstone_failure_repair: "坏单没动到账上的补给，值夜的人也查得到缘由。",
+      capstone_independent_delivery: "换了一个人开门，账还接得上。长凳上那串钥匙可以交出去了。",
     },
     scenes: [
       {

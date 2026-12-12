@@ -15,6 +15,12 @@ export const stories26: ChapterStory[] = [
       flatten_batches: "按送到的次序摊开各批回信。撞了号的两张都留着。",
       order_labels: "按去掉两端空白后的长度排短签。原字照抄，同长的别换位。",
     },
+    outcomes: {
+      convert_readings: "绳长都记成了厘米。师傅把卷尺往腰间一挂。",
+      filter_readings: "不够长的料挑出来了，刚好够的那根还在。",
+      flatten_batches: "几摞纸接成一长列，同号的签子一张没丢。",
+      order_labels: "短签放进衣袋，最长的那张露出半个角。",
+    },
     scenes: [
       {
         anchor: "convert_readings", title: "纸篓里的渡船", requires: [],
@@ -53,6 +59,12 @@ export const stories26: ChapterStory[] = [
       container_shapes: "盘里有几种装法，认清每种容器的类型。",
       coordinate_distance: "用两根桩的坐标算距离，给船主一个准数。",
     },
+    outcomes: {
+      repair_syntax: "纸上的错处补好了，测量架总算肯报数。",
+      complex_meter: "两根针各指一边，读数不再挤在一起。",
+      container_shapes: "零件盘分清了，认准形状就能找到它们。",
+      coordinate_distance: "尺子绷直了。两根桩之间的距离落在纸上。",
+    },
     scenes: [
       {
         anchor: "repair_syntax", title: "桌底下的问话", requires: [],
@@ -90,6 +102,11 @@ export const stories26: ChapterStory[] = [
       cast_workbench: "旧签上的尺寸写成了字，换成数字才好比大小。",
       minimum_arguments: "把几枚扣子的尺寸放在一起比，找出最小的。",
     },
+    outcomes: {
+      identifier_gate: "三只盒子各有了名字，师傅再也不用全掀开找。",
+      cast_workbench: "小数、整件和标签上的字，都换成了用得上的样子。",
+      minimum_arguments: "最小的那颗铜扣躺在绒垫正中。",
+    },
     scenes: [
       {
         anchor: "identifier_gate", title: "三个一样的盒盖", requires: [],
@@ -123,8 +140,12 @@ export const stories26: ChapterStory[] = [
     doneTitle: "多出来的一只镯子",
     doneDescription: "配重房还有一架从渡口搬来的秤。",
     motives: {
-      stdin_geometry: "等量尺的人报数，再用实际输入算出尺寸。",
+      stdin_geometry: "量尺的人报长和宽，咱们算木料的面积和周长。",
       builtin_help_lab: "翻翻内置帮助，给后来的人找出准确的用法。",
+    },
+    outcomes: {
+      stdin_geometry: "尺上的长和宽一报，木套的尺寸就算出来了。",
+      builtin_help_lab: "手册摊在尺子边。谁来问，都能翻到那几行。",
     },
     scenes: [
       {
@@ -163,7 +184,14 @@ export const stories26: ChapterStory[] = [
       augmented_bits: "对照开关的位标记，看看改动后哪盏指示灯亮。",
       comparison_board: "比较两边读数，留心刚好相等的那格。",
       identity_and_membership: "看着相同的两件东西，是同一件吗？再查它在不在箱里。",
-      formula_models: "把称量的步骤写成算式，换只箱子再算一遍。",
+      formula_models: "检查单最后一页有三格：奇偶、直线和抛物线。用同一个数填。",
+    },
+    outcomes: {
+      augmented_arithmetic: "秤上每加一件东西，账上就跟着变一回。",
+      augmented_bits: "开关拨过，指示灯各自亮在该亮的地方。",
+      comparison_board: "两边刚好一样重的那次也记上了。",
+      identity_and_membership: "同一件和同一种，师傅这回分开记了。",
+      formula_models: "检查单填满了。师傅把它折好，垫在秤脚下。",
     },
     scenes: [
       {

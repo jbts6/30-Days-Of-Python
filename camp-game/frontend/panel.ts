@@ -97,8 +97,8 @@ export class TaskPanel {
     const section = element("section", "observation");
     if (lesson.materials.length) {
       const [instruction, terms] = this.id === "robot"
-        ? ["把备用电池拖进电池仓。也可以点一下电池装好。", ["拖进"]]
-        : ["把零件拖到对应位置。也可以点一下零件装好。", ["拖到对应位置"]];
+        ? ["把电池拖进仓里，或直接点一下电池。", ["拖进"]]
+        : ["把零件拖到对应位置，或直接点一下零件。", ["拖到对应位置"]];
       section.append(element("p", "task-story", this.story.motives[this.id]),
         element("p", "clue-note", lesson.clue || lesson.description),
         setInstruction(element("p", "fit-instruction"), instruction, terms),
@@ -170,8 +170,8 @@ export class TaskPanel {
     const trigger = $("hint-button");
     trigger.setAttribute("aria-expanded", String(count > 0));
     trigger.disabled = count >= lesson.hints.length;
-    trigger.textContent = trigger.disabled ? "提示都在这里了，按自己的节奏试试" :
-      ["给我一点提示", "再给一点：看看怎么写", "再给一点：看看其他例子"][count];
+    trigger.textContent = trigger.disabled ? "已展开全部提示" :
+      ["给我一点提示", "看看怎么写", "再看一个例子"][count];
   }
 
   renderActivate(lesson: Lesson) {
@@ -182,7 +182,7 @@ export class TaskPanel {
     const section = element("section", "activation");
     const label = element("div", "done-label", "");
     label.append(icon("check"), element("span", "", lesson.concept));
-    section.append(label, element("h3", "", "又修好了一点点"), element("p", "", lesson.done));
+    section.append(label, element("h3", "", lesson.name), element("p", "", this.story.outcomes[this.id]));
     const next = element("div", "next-facilities");
     const completed = this.save.completed;
     const chapter = chapterFor(this.id);

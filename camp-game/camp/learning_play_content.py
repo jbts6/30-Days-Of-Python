@@ -116,7 +116,7 @@ PILOTS = {
     },
     "trail_cut": {
         "title": "路段的右边界", "kind": "trace",
-        "intro": "同一条路线只改停止位置，观察钟房会不会跟着进入清单。",
+        "intro": "只把终点往后挪一格。猜猜看，这趟会经过渡口吗？",
         "variants": ["取 stops[1:2]", "取 stops[1:3]"],
         "hint": "切片包含起点，停止位置本身不会被取到。",
         "prediction": question("路线有四站，哪次只会取到下标 1？", "stops[1:2]",

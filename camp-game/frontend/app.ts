@@ -11,6 +11,7 @@ import { CampMap, ChapterIndex } from "./map.js";
 import { TaskPanel } from "./panel.js";
 import { CodeEditor } from "./editor.js";
 import { SaveSettings } from "./settings.js";
+import { homeward } from './chapters/maps.js';
 import { chapterFor, chapterTarget } from './chapters/registry.js';
 import { ChapterControllers } from './chapters/controllers.js';
 import { installCurriculum } from './chapters/curriculum-registry.js';
@@ -178,9 +179,9 @@ async function act(action: Action): Promise<boolean | undefined> {
     }
     acceptSave(result.save);
     saveStatus("已自动保存");
-    if (action.type === "fit") toast($("programming").hidden ? "这个零件装好了。" : "装好了。接下来，让设备听见你写的代码。");
+    if (action.type === "fit") toast($("programming").hidden ? "这个零件装好了。" : "装好了。试着运行第一段代码吧。");
     if (action.type === "activate") {
-      toast(catalog[action.target].done);
+      toast(homeward[chapterFor(action.target).id].outcomes[action.target]);
       if (!chapterFor(action.target).experiment) campMap.close();
       else $("activation").querySelector("button")?.focus({ preventScroll: true });
     }

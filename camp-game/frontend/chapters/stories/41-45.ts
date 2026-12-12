@@ -6,7 +6,7 @@ export const stories41: ChapterStory[] = [
     title: "桥头还差七步", place: "路册试走场",
     open: "路册写着“到桥头为止”。阿岚在桥头站了片刻，忽然提起裤脚，沿着一溜被水磨亮的石头走了下去。",
     description: "沿岸灯走一遍。中途折返和走完全程要分开记。",
-    after: "七步。第七步正踩在矮屋的门槛上。钥匙一拧，屋里那盏旧船灯晃了晃，墙上摇出十来只人影。",
+    after: "七步。第七步正踩在矮屋的门槛上。钥匙一拧，屋里那盏旧船灯晃了晃，墙上晃着十来个人影。",
     doneTitle: "七步以外",
     doneDescription: "屋里有一排挂过河条的钩子，最矮那只松动了。",
     motives: {
@@ -14,6 +14,12 @@ export const stories41: ChapterStory[] = [
       for_iterable_shapes: "手里是路牌、站名或整张路单，都试着逐项走一遍。",
       range_directions: "把上坡、下坡各数一次，别把最后一级落下。",
       loop_filter_reverse: "略过不能落脚的地方，再倒着看看回程的路。",
+    },
+    outcomes: {
+      while_control_else: "哪趟半道折回，哪趟走到头，脚印看得明明白白。",
+      for_iterable_shapes: "换了一张路单，小灯照样能念完。",
+      range_directions: "上下两趟的台阶数对上了。",
+      loop_filter_reverse: "回头一看，滑石旁边恰好留了个空。",
     },
     scenes: [
       {
@@ -53,6 +59,12 @@ export const stories41: ChapterStory[] = [
       function_varargs: "来几件零件就接几件，别把数量写死。",
       function_kwargs: "要改的地方各有名字。谁提了要求，就按哪一项调。",
     },
+    outcomes: {
+      function_return_types: "工具交回来的东西有了明确的用处。",
+      function_argument_binding: "从哪边上手，零件都能各就各位。",
+      function_varargs: "多来一把螺丝，托盘也接住了。",
+      function_kwargs: "小禾点名要改的地方，师傅都照办了。",
+    },
     scenes: [
       {
         anchor: "function_return_types", title: "谁用这把工具", requires: [],
@@ -88,6 +100,10 @@ export const stories41: ChapterStory[] = [
     motives: {
       collection_function_contract: "先看交来的清单合不合要求，再按约定交回结果。",
       collection_edit_function: "改动借来的那一份。合上本子时，原件还得和先前一样。",
+    },
+    outcomes: {
+      collection_function_contract: "不合要求的单子挑出来了。",
+      collection_edit_function: "借出去的副本改好了，原件还在门槛里头。",
     },
     scenes: [
       {
@@ -126,6 +142,11 @@ export const stories41: ChapterStory[] = [
       quadratic_function: "沿坡画条曲线，算出它和地面能碰上几回。",
       statistics_functions: "几组测量值放到一起，看看中间落在哪儿，彼此差多远。",
     },
+    outcomes: {
+      factorial_prime_functions: "两道整数题各有了答案，气象员收起了算草纸。",
+      quadratic_function: "曲线落到纸上，和地面相交的地方找到了。",
+      statistics_functions: "几组测量值放在一块儿，坡上哪段最陡一眼就能看出。",
+    },
     scenes: [
       {
         anchor: "factorial_prime_functions", title: "两盏小灯", requires: [],
@@ -160,6 +181,9 @@ export const stories41: ChapterStory[] = [
     doneDescription: "工具库里有条那晚用过的旧绳。旅人想再看一眼。",
     motives: {
       dataset_topn_functions: "按来人的条件挑出排在前面的几条记录。换个数目、换份资料也得查得着。",
+    },
+    outcomes: {
+      dataset_topn_functions: "旅人挑走了合适的几条路，末页还留着一片空白。",
     },
     scenes: [
       {

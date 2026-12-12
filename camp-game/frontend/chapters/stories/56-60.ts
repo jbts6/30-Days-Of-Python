@@ -6,13 +6,18 @@ export const stories56: ChapterStory[] = [
     title: "熄灯以后", place: "东岸值班室",
     open: "值班室的窗闩坏了。风一钻进来，桌上的纸就沿地板往外跑。档案员干脆坐在门口，拦一张，念一张。",
     description: "把夜班的记录存好。明天换个人来，也能接着往下读。",
-    after: "最后一张写着：“人已到营地。会说话，爱逞强。左脚没鞋。”小灯坚持说，后面两句绝对不是它发的。",
+    after: "档案员念到最后一张：“人已到营地。会说话，爱逞强。左脚没鞋。”小灯坚持说，后面两句绝对不是它发的。",
     doneTitle: "谁报的平安",
     doneDescription: "收件台还留着几份副本，去对对落款。",
     motives: {
       file_read_methods: "把整页读完，再按行细看。留心读到了哪里。",
       file_modes_and_delete: "分清续写和重写。试完只清理那份临时文件。",
       json_persistence_lab: "把今夜的记录存成 JSON，关上再打开，看还能读回什么。",
+    },
+    outcomes: {
+      file_read_methods: "整页念过，逐行也念过。门缝底下又滑出一张纸。",
+      file_modes_and_delete: "旧字没叫新字盖住。试写的那张也收拾干净了。",
+      json_persistence_lab: "合上再翻开，夜班写的最后一句还在。",
     },
     scenes: [
       {
@@ -34,7 +39,7 @@ export const stories56: ChapterStory[] = [
       {
         anchor: "json_persistence_lab", title: "还差个落款", requires: ["章末"],
         lines: [
-          ["小灯", "我没发过这一封。我那会儿刚醒，连路灯都没来得及开。"],
+          ["小灯", "我没发过这一封。我只在广播里说了两句话。那会儿我连电报键都够不着。"],
           ["档案员", "别急。这一联没有落款，另外几联兴许有。"],
         ],
       },
@@ -52,6 +57,11 @@ export const stories56: ChapterStory[] = [
       csv_schema_reader: "按 CSV 的栏名读纸带，别把引号里的逗号当作分栏。",
       excel_real_workbook: "打开工作簿，找到那张表，从格子里读数。",
       xml_tree_reader: "沿 XML 的层次往里找，别漏掉同名的下一条。",
+    },
+    outcomes: {
+      csv_schema_reader: "引号里的逗号留在了人名中间。",
+      excel_real_workbook: "工作簿翻到了该看的那一页，格子里的数字一个没串行。",
+      xml_tree_reader: "从最里层小框里，读出了同一个落款。",
     },
     scenes: [
       {
@@ -82,13 +92,18 @@ export const stories56: ChapterStory[] = [
     title: "有一句话一模一样", place: "东岸值班室",
     open: "桌子这头是桥头的来信，那头是营地的抄件。小禾在两封信的同一个错别字底下，轻轻画了个圈。",
     description: "数数来信里的字句，找找两份记录相似的地方。",
-    after: "两头的抄件连错字都一样。那封电报先从海上传来，绕过桥头，才落到营地。发报的船还没走远。",
+    after: "两头的抄件连错字都一样。风暴那夜，有人在海上借用西渡的台号，替空着的渡口值了末班。发报的船还没走远。",
     doneTitle: "海上还有一封原件",
     doneDescription: "去联网小站问问。船上也许还听得见。",
     motives: {
       text_file_statistics: "读完文件，按要求分别数清行数和词数。",
       country_json_ranking: "从各地的资料里挑出排在前面的记录，别漏了同一名次。",
       text_similarity_pipeline: "先把文字整理成可比较的样子，再量量两封信有多像。",
+    },
+    outcomes: {
+      text_file_statistics: "一封信有几行、几个词，都数清了。",
+      country_json_ranking: "排在前头的几条记录从长名单里挑出来了。",
+      text_similarity_pipeline: "两份信里连写错的那个字都对上了。",
     },
     scenes: [
       {
@@ -119,13 +134,18 @@ export const stories56: ChapterStory[] = [
     title: "海上那双眼睛", place: "联网小站",
     open: "小站外排着等回音的人。旅人把自己的位置让给你，又凑到你耳边：“替我问问，他们看见那盏白灯没有？”",
     description: "从小站送出请求，读读远处送回来的原话。",
-    after: "船上回话了。那晚海面一片漆黑，只有你手里那截湿缆绳，勾住了浮标。是尼摩看见了你。",
+    after: "船上回话了。那晚，你攥着的缆绳勾住了浮标。岸灯一熄，海上的人就看清了水里那只手。尼摩先看见了你，又在广播里听见了你。",
     doneTitle: "他一直看着岸上",
     doneDescription: "艾尔通在门边等你。他也有件事，想托人带给尼摩。",
     motives: {
       requests_real_text: "向远处取一段文字，读清对方回的状态和正文。",
       requests_json_analysis: "把回信里的 JSON 逐项拆开，找出要用的数字。",
       webbrowser_open_request: "请浏览器打开回信指向的地址，确认送去的是哪一页。",
+    },
+    outcomes: {
+      requests_real_text: "远处传回了头一段原文。",
+      requests_json_analysis: "回信里的数字单独抄在了纸条上。",
+      webbrowser_open_request: "原件打开了。发信人留的小字也看得清了。",
     },
     scenes: [
       {
@@ -169,6 +189,9 @@ export const stories56: ChapterStory[] = [
     doneDescription: "阿岚在工坊里给要走和要留的人分账。去搭把手吧。",
     motives: {
       local_package_modules: "把几件工具分装成模块。借用的人只拿到整个包，也能各取所需。",
+    },
+    outcomes: {
+      local_package_modules: "隔壁拿走一整箱工具，头一回没回头借东西。",
     },
     scenes: [
       {

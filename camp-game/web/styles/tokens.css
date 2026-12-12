@@ -1,8 +1,13 @@
 :root {
   color-scheme: dark;
-  --background: #0e2427; --surface: #183538; --surface-deep: #102a2d;
-  --border: #355356; --text: #edf1e9; --muted: #a7b9b4;
-  --accent: #f4cd83; --success: #b5d6b0; --error: #ffb0a1;
+  --background: #0e2424; --surface: #1b3836; --surface-deep: #122c2b;
+  --border: #3c5954; --text: #f4f1de; --muted: #b8c9c0;
+  --accent: #ffc574; --success: #b7dfac; --error: #ffafa1;
+  --paper: #f4eedb; --ink: #203f39; --ink-soft: #52675b; --paper-rule: #c9c8af;
+  --pine: #20534a; --copper: #984a22;
+  --ui-scale: clamp(1rem, .89vw, 1.28rem);
+  --bar-height: clamp(72px, 4.2vw, 100px);
+  --gutter: clamp(20px, 1.5vw, 40px);
   --instruction-tint: #f4cd831c;
   --display-font: "STSong", "Songti SC", "SimSun", serif;
   --body-font: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;

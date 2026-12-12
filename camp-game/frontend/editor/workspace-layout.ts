@@ -1,7 +1,6 @@
 import { $, button, element, requiredNode } from '../dom.js';
 
 const preferencesKey = 'restart-camp.workspace';
-const narrowWorkspace = '(max-width: 980px)';
 const minimumWidth = 22;
 const maximumWidth = 42;
 const defaultWidth = 28;
@@ -33,14 +32,12 @@ export class WorkspaceLayout {
   private readonly programming = $('programming');
   private readonly guide = requiredNode(this.programming, '.learning-guide');
   private readonly results = $('results-panel');
-  private readonly narrow = matchMedia(narrowWorkspace);
   private readonly preferences = loadPreferences();
   private readonly mapDivider = new MapDivider(this.game, this.world, this.preferences, () => this.savePreferences());
   private readonly guideDivider: GuideDivider;
   private readonly guideButton = button('任务与提示', 'text-button', () => this.toggleGuide());
   private readonly mapButton = button('专注代码', 'text-button', () => this.toggleMap());
   private readonly outputButton = button('运行结果', 'text-button', () => this.toggleOutput());
-  private readonly returnButton = button('返回工作区', 'button secondary', () => this.toggleMap());
   private readonly closeButton = button('收起结果', 'text-button', () => this.closeOutput());
   private readonly pinButton = button('固定到右侧', 'text-button', () => this.pinOutput());
   private readonly split = element('input');
@@ -51,17 +48,12 @@ export class WorkspaceLayout {
   private outputOpen = false;
   private guideOpen = false;
   private editorFocused = false;
-  private narrowMapShown = false;
 
   constructor() {
     this.buildToolbar();
     this.guideDivider = new GuideDivider(this.programming, this.guide, this.preferences, () => this.savePreferences());
     this.buildResultsToolbar();
-    this.narrow.addEventListener('change', () => this.update());
-    this.game.addEventListener('camp:task-open', () => {
-      this.narrowMapShown = false;
-      this.update();
-    });
+    this.game.addEventListener('camp:task-open', () => this.update());
     this.game.addEventListener('camp:task-close', () => this.update());
     this.game.addEventListener('keydown', event => this.escape(event));
   }
@@ -79,13 +71,6 @@ export class WorkspaceLayout {
     this.outputButton.setAttribute('aria-controls', this.results.id);
     toolbar.append(this.guideButton, this.mapButton, this.outputButton);
     this.programming.prepend(toolbar);
-    this.returnButton.id = 'workspace-return-editor';
-    this.returnButton.hidden = true;
-    const mapControls = element('div', 'workspace-map-controls');
-    const pager = requiredNode(this.world, '.chapter-pager');
-    pager.before(mapControls);
-    mapControls.append(pager, requiredNode(this.world, '.map-toolbar'));
-    this.world.prepend(this.returnButton);
   }
 
   private buildResultsToolbar() {
@@ -114,8 +99,7 @@ export class WorkspaceLayout {
     this.project = project;
     if (lesson !== this.lesson || available !== this.available) {
       this.guideOpen = openGuide;
-      this.outputOpen = this.preferences.pinned && !this.narrow.matches;
-      this.narrowMapShown = false;
+      this.outputOpen = this.preferences.pinned;
     }
     this.lesson = lesson;
     this.available = available;
@@ -129,14 +113,8 @@ export class WorkspaceLayout {
   }
 
   private toggleMap() {
-    if (this.narrow.matches) {
-      this.narrowMapShown = !this.narrowMapShown;
-      this.update();
-      (this.narrowMapShown ? this.returnButton : this.mapButton).focus();
-    } else {
-      this.editorFocused = !this.editorFocused;
-      this.update();
-    }
+    this.editorFocused = !this.editorFocused;
+    this.update();
   }
 
   private toggleOutput() {
@@ -154,7 +132,7 @@ export class WorkspaceLayout {
     if (!this.available || this.outputOpen) return;
     this.outputOpen = true;
     this.update();
-    if (moveFocus || this.narrow.matches) this.closeButton.focus();
+    if (moveFocus) this.closeButton.focus();
   }
 
   private closeOutput() {
@@ -174,7 +152,7 @@ export class WorkspaceLayout {
     if (!this.available || event.key !== 'Escape' || event.defaultPrevented ||
         !(event.target instanceof Node) ||
         !(this.programming.contains(event.target) || this.results.contains(event.target))) return;
-    if (this.outputOpen && (!this.preferences.pinned || this.narrow.matches || this.results.contains(event.target))) {
+    if (this.outputOpen && (!this.preferences.pinned || this.results.contains(event.target))) {
       this.closeOutput();
     } else if (this.guideOpen) {
       this.guideOpen = false;
@@ -186,27 +164,21 @@ export class WorkspaceLayout {
   }
 
   private update() {
-    const narrow = this.narrow.matches;
-    const mapShown = this.available && narrow && this.narrowMapShown;
-    const outputShown = this.available && this.outputOpen && !mapShown;
-    const pinned = this.preferences.pinned && !narrow;
-    const editorFocused = this.available && this.editorFocused && !narrow;
+    const outputShown = this.available && this.outputOpen;
+    const pinned = this.preferences.pinned;
+    const editorFocused = this.available && this.editorFocused;
     this.game.toggleAttribute('data-coding', this.available);
     this.game.toggleAttribute('data-editor-focus', editorFocused);
-    this.game.toggleAttribute('data-workspace-map', mapShown);
-    this.game.toggleAttribute('data-workspace-pinned', outputShown && (pinned || (this.project && !narrow)));
+    this.game.toggleAttribute('data-workspace-pinned', outputShown && (pinned || this.project));
     this.game.toggleAttribute('data-project-workspace', this.available && this.project);
-    const mapBesidePanel = !narrow && !editorFocused && this.game.classList.contains('has-panel');
+    const mapBesidePanel = !editorFocused && this.game.classList.contains('has-panel');
     this.mapDivider.show(mapBesidePanel);
     this.guide.hidden = !this.available || !this.guideOpen;
-    this.guideDivider.show(!this.guide.hidden && !mapShown);
+    this.guideDivider.show(!this.guide.hidden);
     this.results.hidden = !outputShown;
-    $('task-panel').inert = narrow && outputShown;
-    this.returnButton.hidden = !mapShown;
-    this.pinButton.hidden = narrow;
     this.splitControl.hidden = !pinned;
-    this.mapButton.textContent = narrow ? '查看地图' : this.editorFocused ? '显示地图' : '专注代码';
-    this.mapButton.setAttribute('aria-expanded', String(narrow ? mapShown : !this.editorFocused));
+    this.mapButton.textContent = this.editorFocused ? '显示地图' : '专注代码';
+    this.mapButton.setAttribute('aria-expanded', String(!this.editorFocused));
     this.guideButton.textContent = this.guideOpen ? '收起任务与提示' : '任务与提示';
     this.guideButton.setAttribute('aria-expanded', String(this.guideOpen));
     this.outputButton.setAttribute('aria-expanded', String(outputShown));

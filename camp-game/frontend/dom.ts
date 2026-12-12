@@ -18,6 +18,7 @@ interface PageElements {
   "recovery-status": HTMLElement;
   "world": HTMLElement;
   "world-title": HTMLElement;
+  "journal-list": HTMLOListElement;
   "world-description": HTMLElement;
   "previous-chapter": HTMLButtonElement;
   "chapter-page-number": HTMLElement;
@@ -50,7 +51,6 @@ interface PageElements {
   "walk-status": HTMLElement;
   "walk-help": HTMLElement;
   "camp-progress": HTMLElement;
-  "greenhouse-progress-dot": HTMLElement;
   "companion": HTMLElement;
   "companion-message": HTMLElement;
   "task-panel": HTMLElement;

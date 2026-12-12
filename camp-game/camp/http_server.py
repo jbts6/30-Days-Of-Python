@@ -77,7 +77,7 @@ STATIC_TYPES = {
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
         "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "algorithms", "project", "scene-objects", "shared-furniture", "learning-play",
-        "workspace",
+        "workspace", "journal",
     ]},
     **{f"chapters/continuation/{name}.js": "text/javascript; charset=utf-8" for name in (
         "index", "art", "shared-scenes",

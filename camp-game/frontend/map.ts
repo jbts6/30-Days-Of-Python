@@ -108,6 +108,20 @@ export class CampMap {
       hotspot.append(pin, label);
       return hotspot;
     }));
+    requiredNode(document, '.journal-content').scrollTop = 0;
+    $('journal-list').replaceChildren(...chapter.ids.map(id => {
+      const item = element('li');
+      const entry = button('', 'journal-entry', () => {
+        this.lastHotspot = entry;
+        this.visit(id);
+      });
+      entry.dataset.lesson = id;
+      const label = element('span', 'journal-label');
+      label.append(element('strong'), element('small'));
+      entry.append(element('span', 'journal-mark'), label, element('span', 'journal-arrow', '→'));
+      item.append(entry);
+      return item;
+    }));
     this.camera.changeScene();
   }
   renderSign(map: ChapterMap, sign: SaveSnapshot['chapters']['camp']['sign']) {
@@ -158,16 +172,29 @@ export class CampMap {
       || (done && chapter.id === 'binary_search' ? '钟房回了两声。' : done ? map.doneTitle : map.title);
     $('world-description').textContent = finale?.lines[0][1] || (done ? story.after : story.open);
     requiredNode(document, '.world-heading .eyebrow').textContent = map.place;
-    requiredNode(document, '.map-place').textContent = map.place;
-    requiredNode(document, '.chapter-label').textContent = chapter.number;
+    this.updateJournal(chapter, map, current, complete);
     requiredNode(document, '.chapter > :last-child').textContent = chapter.title;
     document.title = '重启营地 · ' + chapter.title;
     $('companion').classList.toggle('awake', complete.has('robot'));
     $('companion-message').textContent = finale?.lines.at(-1)?.[1] || (done ? map.doneDescription : map.description);
-    requiredNode($('camp-progress'), ':scope > :last-child').textContent = count + ' / ' + chapter.ids.length + ' 处设施已恢复';
-    requiredNode(document, '.progress-dots').replaceChildren(...chapter.ids.map(id => {
-      const dot = element('i'); dot.classList.toggle('done', complete.has(id)); return dot;
-    }));
+    $('camp-progress').textContent = count + ' / ' + chapter.ids.length + ' 处设施已恢复';
+  }
+  private updateJournal(chapter: Chapter, map: ChapterMap, current: string, complete: Set<string>) {
+    const target = complete.has(current) ? chapterTarget(chapter, this.save, this.catalog) : current;
+    for (const entry of $('journal-list').querySelectorAll<HTMLButtonElement>('.journal-entry')) {
+      const id = entry.dataset.lesson!;
+      const done = complete.has(id);
+      const allowed = lessonOpen(this.save, this.catalog, id);
+      entry.disabled = !allowed;
+      entry.classList.toggle('done', done);
+      entry.setAttribute('aria-current', String(id === target));
+      entry.title = allowed ? map.names[id] : this.lockedLabel(id);
+      const title = this.catalog[id]?.title || map.names[id];
+      requiredNode(entry, 'strong').textContent = title;
+      const status = done ? '已恢复' : allowed ? '前往' : '未解锁';
+      requiredNode(entry, 'small').textContent = title === map.names[id]
+        ? (allowed && !done ? '前往工位' : status) : status + ' · ' + map.names[id];
+    }
   }
   private lockedLabel(id: string) {
     const missing = this.catalog[id]?.prerequisites.filter(key => !this.save.completed.includes(key));

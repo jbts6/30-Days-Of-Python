@@ -81,12 +81,13 @@
 
 .story-marker {
   position: absolute; z-index: 7; transform: translate(-50%, -50%) scale(var(--label-scale, 1));
-  width: 44px; height: 44px; min-width: 44px; min-height: 44px;
-  display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+  display: block; padding: 0; border: 0; border-radius: 50%;
   background: transparent; color: transparent; font-size: 0; line-height: 0; box-shadow: none;
 }
 .story-marker::before {
-  content: ""; width: 16px; height: 16px; border-radius: 50%; opacity: .72;
+  content: ""; position: absolute; inset: 0; margin: auto;
+  width: 16px; height: 16px; border-radius: 50%; opacity: .72;
   background: radial-gradient(circle, #ffe8b8 0 2px, #f4cd8388 3px 5px, #f4cd8300 9px);
   transition: opacity 120ms ease, transform 120ms ease;
 }

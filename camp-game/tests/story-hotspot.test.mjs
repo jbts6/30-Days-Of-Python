@@ -14,8 +14,8 @@ function rule(selector) {
 
 test("剧情入口以环境微光呈现，同时保留可发现性与可达性", () => {
   const marker = rule(".story-marker");
-  assert.match(marker, /min-width:\s*44px/);
-  assert.match(marker, /min-height:\s*44px/);
+  assert.match(marker, /min-width:\s*48px/);
+  assert.match(marker, /min-height:\s*48px/);
   assert.match(marker, /background:\s*transparent/);
   assert.match(marker, /box-shadow:\s*none/);
   assert.match(rule(".story-marker::before"), /radial-gradient/);
@@ -24,4 +24,11 @@ test("剧情入口以环境微光呈现，同时保留可发现性与可达性",
   assert.match(css, /\.story-marker:focus-visible\s*\{\s*outline:\s*2px/);
   assert.match(encounter, /marker\.dataset\.title = story\.title;/);
   assert.match(encounter, /marker\.setAttribute\('aria-label', story\.title\);/);
+});
+
+test("剧情微光与点击区域保持同心，不受隐藏标题占位影响", () => {
+  const light = rule(".story-marker::before");
+  assert.match(light, /position:\s*absolute/);
+  assert.match(light, /inset:\s*0;/);
+  assert.match(light, /margin:\s*auto/);
 });

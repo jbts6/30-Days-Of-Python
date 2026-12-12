@@ -61,19 +61,16 @@
 .camp-focus .cf-feedback .cf-detail { margin-left: auto; }
 @media (min-width: 801px) and (min-height: 531px) {
   .camp-focus[data-phase=code] .cf-stage { min-height: min(75dvh, 910px); }
-  .camp-focus[data-phase=code] .cf-station { display: flex; flex-direction: column; }
+  .camp-focus[data-phase=code] .cf-station { display: flex; flex-direction: column; contain: size; }
   .camp-focus[data-phase=code] .station-photo { flex: none; aspect-ratio: 1.72; }
-  .camp-focus[data-phase=code] .station-landscape { transform: translateY(-9.8%); }
-  .camp-focus[data-phase=code] .cf-inputs { flex: 1; overflow: auto; max-height: 53dvh; }
+  .camp-focus[data-phase=code] .cf-inputs { flex: 1; min-height: 0; overflow: auto; }
   .camp-focus[data-phase=code] .station-preview { max-height: 23dvh; overflow: auto; }
   .camp-focus[data-phase=code] .station-field:has(.learning-play:not([hidden]), .project-controls:not([hidden])) .task-story { display: none; }
   .camp-focus[data-phase=code][data-materials] .station-photo { aspect-ratio: 1.4; }
-  .camp-focus[data-phase=code][data-materials] .station-landscape { transform: translateY(-6.6%); }
 }
 @media (max-width: 800px), (max-height: 530px) {
   .camp-focus[data-phase=code] .cf-station { display: block; }
   .camp-focus[data-phase=code] .station-photo { aspect-ratio: 3; }
-  .camp-focus[data-phase=code] .station-landscape { transform: translateY(-16%); }
   .camp-focus .cf-inputs { max-height: 37dvh; overflow: auto; }
   .camp-focus .station-preview { max-height: 28dvh; overflow: auto; }
   .camp-focus[data-phase=code] #installed-parts { display: none; }
@@ -94,4 +91,18 @@
 .camp-focus[data-phase=complete] .station-photo:has(~ .station-preview:not([hidden]) > :not([hidden])),
 .camp-focus[data-phase=review] .station-photo:has(~ .station-preview:not([hidden]) > :not([hidden])) { aspect-ratio: 1.36; }
 .camp-focus:not([data-phase=code]) .station-preview { max-height: 24dvh; overflow: auto; }
-.camp-focus:not([data-phase=code]) .station-photo:has(~ .station-preview:not([hidden]) > :not([hidden])) .station-landscape { transform: translateY(-6%); }
+.station-landscape .map-effects { width: 100%; height: 100%; z-index: auto; }
+.station-landscape .walk-trail, .station-landscape .walk-floor { display: none; }
+.station-photo .fit-complete .fit-slot:only-child { width: 46cqw; }
+.camp-focus .cf-report .learning-play { margin: 1em 0; }
+.camp-focus .cf-report .learning-heading h3 { font-size: 1.12em; }
+.camp-focus .cf-report .learning-intro { margin-bottom: .5em; }
+.camp-focus .cf-inputs:focus-within { scrollbar-color: #90a181 var(--paper); }
+#game .station-field .project-file-form { --text: var(--paper); --muted: #d9e4d0; }
+#game .station-field .project-file-form .text-button { color: var(--accent); }
+@media (min-width: 801px) and (min-height: 531px) {
+  .camp-focus[data-phase=code] .station-photo { max-height: 38dvh; }
+  .camp-focus[data-phase=code] .cf-station:has(.station-preview:not([hidden])) .station-photo { max-height: 30dvh; }
+  .camp-focus[data-phase=code] .station-preview { flex: 0 1 auto; max-height: 20dvh; }
+  .camp-focus[data-phase=code] .station-photo:has(.pack-interaction) { max-height: 48dvh; }
+}

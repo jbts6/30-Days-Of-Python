@@ -117,6 +117,7 @@ async function navigateTest(nextChapter: string | null, closeDirectory = false) 
     if (data.save) {
       const chapter = chapterFor(data.save.selected);
       await Promise.all([campMap.prepare(chapter), chapterUI.preload(chapter)]);
+      campMap.close();
       chapterUI.activate(chapter);
     }
     const url = new URL(location.href);
@@ -159,6 +160,7 @@ async function select(target: string, isCurrent = () => true): Promise<void> {
     if (!isCurrent()) return;
     const result = await request("/api/actions", "POST", { type: "select", target: id });
     if (!isCurrent()) return;
+    if (crossing) campMap.close();
     chapterUI.activate(destination);
     current = id;
     acceptSave(result.save);
@@ -188,7 +190,6 @@ async function act(action: Action): Promise<boolean | undefined> {
     }
     acceptSave(result.save);
     saveStatus("已自动保存");
-    if (action.type === "fit") toast($("programming").hidden ? "这个零件装好了。" : "装好了。试着运行第一段代码吧。");
     if (action.type === "activate") {
       if (!$('game').hasAttribute('data-station')) toast(homeward[chapterFor(action.target).id].outcomes[action.target]);
       $("activation").querySelector("button")?.focus({ preventScroll: true });
@@ -267,7 +268,7 @@ $("reconnect-service").addEventListener("click", async () => {
   if (save) editor.flush().catch(error => toast(errorMessage(error), true));
 });
 addEventListener("keydown", event => {
-  if (document.querySelector('dialog[open]')) return;
+  if (event.defaultPrevented || document.querySelector('dialog[open]')) return;
   if (event.key === "Escape" && document.activeElement !== $("code-input")) campMap.close();
 });
 await connect();

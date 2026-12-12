@@ -20,12 +20,12 @@ export const chapters: Record<string, Chapter> = {
   waterway: {
     controller: () => import('./waterway.js'),
     id: 'waterway', number: '第3章', title: storyById.waterway.title, ids: ['route', 'patrol', 'gates', 'reservoir'],
-    experiment: true, editorLabel: '巡检水渠', help: '直接用上方给出的变量。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前条件下的输出',
+    experiment: true, editorLabel: '巡检水渠', help: '直接使用现场变量。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前条件下的输出',
   },
   supply: {
     controller: () => import('./supply.js'),
     id: 'supply', number: '第4章', title: storyById.supply.title, ids: ['parcel_label', 'stockroom', 'packing', 'handover'],
-    experiment: true, editorLabel: '核对补给', help: '变量已在上方提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前补给条件下的输出',
+    experiment: true, editorLabel: '核对补给', help: '现场变量已经提供。Tab 输入四个空格；Ctrl / ⌘ + Enter 运行。', outputLabel: '当前补给条件下的输出',
   },
   workshop: {
     controller: () => import('./workshop.js'),
@@ -60,7 +60,7 @@ export const chapters: Record<string, Chapter> = {
   valley: {
     controller: () => import("./valley.js"),
     id: "valley", number: "第11章", title: storyById.valley.title, ids: ["rack_count", "trail_cut", "date_tag", "stock_note", "pack_change", "light_pick"],
-    experiment: true, editorLabel: "整理序列工具", help: "变量列在上方。观察空列表和切片边界；Ctrl / ⌘ + Enter 运行。", outputLabel: "序列操作的输出",
+    experiment: true, editorLabel: "整理序列工具", help: "变量见现场输入。观察空列表和切片边界；Ctrl / ⌘ + Enter 运行。", outputLabel: "序列操作的输出",
   },
   route_records: {
     controller: () => import("./route-records.js"),

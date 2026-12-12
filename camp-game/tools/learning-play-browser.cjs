@@ -1,4 +1,4 @@
-/** 使用独立临时存档与真实 Docker，覆盖六课完整学习链路。 */
+/** 使用独立临时存档与真实 Docker，覆盖九课完整学习链路。 */
 const fs = require('node:fs');
 const path = require('node:path');
 const cp = require('node:child_process');
@@ -109,7 +109,14 @@ async function experiment(page, id) {
     assert.match(await page.locator('.learning-scene').textContent(), /KeyError/);
     await select('lab-lookup', '灯'); await control(page, 'lab-submit');
     assert.match(await page.locator('.learning-scene').textContent(), /取值结果4/);
+  } else if (['trail_cut', 'first_marker', 'halve_window'].includes(id)) {
+    const trace = page.locator('.learning-scene[data-kind="trace"]');
+    await control(page, 'lab-variant-0');
+    const initial = await trace.innerText();
+    await control(page, 'lab-variant-1');
+    assert.notEqual(await trace.innerText(), initial, id + ' 两次实验必须得到不同记录');
   } else {
+    assert.equal(id, 'file_modes_and_delete');
     for (const [mode, expected] of [['a', /旧记录\n新记录/], ['w', /新记录/], ['x', /FileExistsError/]]) {
       await select('lab-mode', mode); await control(page, 'lab-submit');
       assert.match(await page.locator('.learning-scene').textContent(), expected);
@@ -201,6 +208,9 @@ async function main() {
       assert.equal(overflow, false, `${width} 横向溢出`);
       await page.screenshot({ path: path.join(output, `viewport-${width}.png`) });
       report.viewports.push({ width, height, overflow });
+    }
+    if (!await page.locator('[data-learning-control="lab-mode"]').count()) {
+      await openTask(page, 'file_modes_and_delete');
     }
     await recoveryAndKeyboard(page);
     report.recoveryAndKeyboard = 'PASS';

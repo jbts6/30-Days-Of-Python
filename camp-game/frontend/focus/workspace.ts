@@ -30,6 +30,7 @@ export class FocusWorkspace extends FocusView {
     this.report.prepend(this.readout);
     this.controls.append(button('回到代码', 'text-button', () => { this.editing = true; this.paint(); }));
     this.receipt.setAttribute('role', 'status');
+    $('learning-play').addEventListener('camp:edit', () => { this.editing = true; this.paint(); });
     $('game').addEventListener('camp:task-open', () => this.paint());
     $('game').addEventListener('camp:task-close', () => this.close());
   }
@@ -61,7 +62,11 @@ export class FocusWorkspace extends FocusView {
     this.root.dataset.lesson = lesson.id;
     const map = maps[lesson.chapter];
     this.location.textContent = map.place + '　/　' + lesson.name;
-    this.photo.append(closeup(map, lesson.id), this.receipt);
+    const landscape = closeup(map, lesson.id);
+    this.photo.append(landscape, this.receipt);
+    if (lesson.chapter === 'greenhouse' || lesson.chapter === 'waterway') {
+      this.borrow($('map-effects'), landscape);
+    }
     this.borrow($('installed-parts'), this.photo);
     this.borrow($('preparation'), this.desk);
     this.borrow($('code-goal'), this.code);
@@ -106,7 +111,12 @@ export class FocusWorkspace extends FocusView {
     this.returnToReview.textContent = done ? '查看完成记录' : '回到试用';
     this.detail.hidden = $('experiment-results').hidden || !!checks.length;
     this.inspection.update(checks, phase !== 'prepare' && (ran || ready));
-    this.preview.hidden = phase === 'prepare' || !(ran || ready || done);
+    this.preview.hidden = phase === 'prepare' || !(ran || ready);
+    if (this.photo.contains($('map-effects'))) {
+      for (const effect of ['is-watering', 'is-shaded', 'has-sprout', 'waterway-restored']) {
+        this.photo.classList.toggle(effect, $('map-stage').classList.contains(effect));
+      }
+    }
     this.readout.hidden = !(ready || ran);
     if (!this.readout.hidden) this.readout.textContent = $('run-output').textContent;
     if (phase === 'prepare') {
@@ -125,6 +135,10 @@ export class FocusWorkspace extends FocusView {
     this.report.hidden = coding || phase === 'prepare';
     this.status.hidden = true;
     this.goal.hidden = coding || phase === 'prepare' || complete;
+    if (lesson.learning_play) {
+      if (coding) this.field.prepend($('learning-play'));
+      else this.controls.before($('learning-play'));
+    }
     this.goal.textContent = '核对这次运行的结果，确认后再试用' + lesson.name + '。';
     this.title.textContent = complete ? lesson.name + '已启用' : phase === 'review' ? '检查通过了' : lesson.title;
     this.photo.querySelector('.fit-board:not(.fit-complete)')?.remove();
@@ -133,6 +147,7 @@ export class FocusWorkspace extends FocusView {
     this.receipt.replaceChildren(icon('check'), complete ? lesson.name + '已启用' : '已装好');
     (coding ? this.feedbackRow : this.report).append(this.inspection.trigger);
     this.root.scrollTop = this.station.scrollTop = this.desk.scrollTop = 0;
+    this.inputs.scrollTop = this.preview.scrollTop = 0;
     (coding ? $('code-input') : this.title).focus({ preventScroll: true });
   }
 }

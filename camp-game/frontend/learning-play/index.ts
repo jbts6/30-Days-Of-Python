@@ -109,6 +109,7 @@ export class LearningPlay {
 
   private closeWorkbench(toCode = false): void {
     this.dialog.close();
+    if (toCode) this.host.dispatchEvent(new Event('camp:edit'));
     const target = toCode ? $('code-input') : this.host.querySelector<HTMLButtonElement>('button');
     target?.focus({ preventScroll: !toCode });
   }

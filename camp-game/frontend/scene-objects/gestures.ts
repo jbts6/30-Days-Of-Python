@@ -64,6 +64,7 @@ export function bindSceneDrag(source: HTMLButtonElement, picture: SpritePicture,
   let suppress = false;
   const clear = () => {
     document.removeEventListener('keydown', escape, true);
+    document.removeEventListener('camp:task-close', clear, true);
     preview.clear();
     press = null;
   };
@@ -73,6 +74,7 @@ export function bindSceneDrag(source: HTMLButtonElement, picture: SpritePicture,
     suppress = false;
     press = { id: event.pointerId, x: event.clientX, y: event.clientY };
     document.addEventListener('keydown', escape, { capture: true, signal });
+    document.addEventListener('camp:task-close', clear, { capture: true, signal });
     source.setPointerCapture(event.pointerId);
   }, { signal });
   source.addEventListener('pointermove', event => {

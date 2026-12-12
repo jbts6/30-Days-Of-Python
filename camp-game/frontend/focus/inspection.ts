@@ -9,6 +9,7 @@ export function showInputs(inputs: Scenario['inputs']) {
 
 function scenarioName(scenarios: Scenario[], check: Check, index: number) {
   if (check.case_id) return check.case_id;
+  if (check.water_level != null && check.temperature != null) return `水位 ${check.water_level}% · 温度 ${check.temperature}°C`;
   if (check.water_level != null) return `水位 ${check.water_level}%`;
   if (check.temperature != null) return `温度 ${check.temperature}°C`;
   const match = scenarios.find(scene => Object.keys(scene.inputs).every(key =>

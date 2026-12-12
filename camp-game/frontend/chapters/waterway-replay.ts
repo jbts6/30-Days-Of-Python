@@ -69,7 +69,7 @@ export class WaterwayReplay {
       surface.style.display = preview.level ? '' : 'none';
       surface.setAttribute('transform', 'translate(0 ' + y + ')');
       requiredNode(document, '#waterway-reading').textContent = preview.level + ' / ' + state.target_water;
-      $('map-stage').classList.toggle('waterway-outflowing', preview.outflow);
+      $('map-effects').classList.toggle('waterway-outflowing', preview.outflow);
     }
     document.querySelectorAll<SVGElement>('.waterway-gate[data-gate]').forEach(gate => {
       const number = Number(gate.dataset.gate);

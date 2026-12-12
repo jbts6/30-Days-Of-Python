@@ -156,12 +156,13 @@ export class CampMap {
     this.encounters.sync(chapter, map, complete, save.generation, visibleTop);
     this.objects.sync(save, current, catalog, chapter, map);
     const count = chapter.ids.filter(id => complete.has(id)).length;
+    const target = complete.has(current) ? chapterTarget(chapter, save, catalog) : current;
     for (const hotspot of $('map-hotspots').querySelectorAll<HTMLButtonElement>('[data-facility]')) {
       const id = hotspot.dataset.facility ?? '', done = complete.has(id);
       const open = lessonOpen(save, catalog, id);
       hotspot.setAttribute('aria-disabled', String(!open));
       hotspot.classList.toggle('done', done);
-      hotspot.classList.toggle('active', current === id);
+      hotspot.classList.toggle('active', target === id);
       requiredNode(hotspot, 'small').textContent = done ? '已恢复 · 可继续实验' : open ? '走过去探索' : this.lockedLabel(id);
       $('map-stage').classList.toggle('repaired-' + id, done);
     }
@@ -172,15 +173,14 @@ export class CampMap {
       || (done && chapter.id === 'binary_search' ? '钟房回了两声。' : done ? map.doneTitle : map.title);
     $('world-description').textContent = finale?.lines[0][1] || (done ? story.after : story.open);
     requiredNode(document, '.world-heading .eyebrow').textContent = map.place;
-    this.updateJournal(chapter, map, current, complete);
+    this.updateJournal(map, target, complete);
     requiredNode(document, '.chapter > :last-child').textContent = chapter.title;
     document.title = '重启营地 · ' + chapter.title;
     $('companion').classList.toggle('awake', complete.has('robot'));
     $('companion-message').textContent = finale?.lines.at(-1)?.[1] || (done ? map.doneDescription : map.description);
     $('camp-progress').textContent = count + ' / ' + chapter.ids.length + ' 处设施已恢复';
   }
-  private updateJournal(chapter: Chapter, map: ChapterMap, current: string, complete: Set<string>) {
-    const target = complete.has(current) ? chapterTarget(chapter, this.save, this.catalog) : current;
+  private updateJournal(map: ChapterMap, target: string | undefined, complete: Set<string>) {
     for (const entry of $('journal-list').querySelectorAll<HTMLButtonElement>('.journal-entry')) {
       const id = entry.dataset.lesson!;
       const done = complete.has(id);

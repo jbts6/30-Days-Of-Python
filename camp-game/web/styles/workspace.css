@@ -158,7 +158,8 @@ body:has(#game.has-panel) > .topbar { flex: none; }
   height: 100%;
   min-height: 0;
   max-height: none;
-  padding: 10px clamp(10px, 1.2vw, 22px);
+  font-size: var(--ui-scale);
+  padding: 16px var(--gutter);
   border-width: 0 0 0 1px;
   border-radius: 0;
   box-shadow: none;
@@ -168,18 +169,18 @@ body:has(#game.has-panel) > .topbar { flex: none; }
 #game[data-coding] :is(.panel-topline > .eyebrow, .task-heading .caption, .lesson-number) { display: none; }
 #game[data-coding] .panel-topline {
   position: absolute;
-  top: 6px;
-  right: clamp(10px, 1.2vw, 22px);
+  top: 16px;
+  right: var(--gutter);
 }
 #game[data-coding] .task-heading {
   min-height: 44px;
   margin: 0;
-  padding-inline-end: 84px;
+  padding-inline-end: 6.5em;
 }
-#game[data-coding] .task-heading h2 { font-size: clamp(17px, 1.45vw, 24px); }
+#game[data-coding] .task-heading h2 { font-size: 1.48em; }
 #game[data-coding] .step-indicator {
-  gap: 12px;
-  padding: 4px 0 6px;
+  gap: 1.7em;
+  padding: 8px 0 14px;
   margin: 0 0 4px;
 }
 #game[data-coding] .step-indicator li { flex: 0 1 auto; }
@@ -200,16 +201,25 @@ body:has(#game.has-panel) > .topbar { flex: none; }
   gap: 3px 12px;
 }
 
+.workspace-toolbar { padding-block: 6px 10px; }
 .workspace-toolbar #workspace-output-toggle { margin-left: auto; }
 .workspace-toolbar button,
 .workspace-result-tools button {
   min-height: 44px;
-  padding: 4px 6px;
+  padding: 6px 14px;
+  font-size: .9em;
   line-height: 1.35;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
 }
-
-.workspace-toolbar button[aria-expanded="true"],
+:is(.workspace-toolbar, .workspace-result-tools) button:hover { background: #ffffff0c; }
+.workspace-toolbar #workspace-map-toggle[aria-expanded="false"],
+.workspace-toolbar :is(#workspace-guide-toggle, #workspace-output-toggle)[aria-expanded="true"],
 .workspace-result-tools button[aria-pressed="true"] {
+  border-color: #ffcd8059;
+  background: #ffc57414;
   color: var(--accent);
 }
 
@@ -265,12 +275,12 @@ body:has(#game.has-panel) > .topbar { flex: none; }
   min-height: 0;
   padding-bottom: 2px;
 }
-#game[data-coding] .editor-heading { min-height: 40px; }
+#game[data-coding] .editor-heading { min-height: 3em; }
 #game[data-coding] .workspace-actions { padding-block: 4px; }
 #game[data-coding] .robot-run-guide {
   height: auto;
-  margin: 4px 0 0;
-  padding: 4px 8px;
+  margin: 10px 0 4px;
+  padding: 10px 14px;
 }
 
 #game.has-panel > .results-panel {
@@ -286,20 +296,24 @@ body:has(#game.has-panel) > .topbar { flex: none; }
   box-shadow: -16px 0 38px #081a1c85;
 }
 
-.workspace-result-tools { justify-content: flex-end; }
+.workspace-result-tools { justify-content: flex-end; padding-bottom: 12px; }
 .workspace-split {
   display: flex;
   align-items: center;
-  flex: 1 1 112px;
+  flex: 1 1 120px;
   gap: 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: .8em;
   white-space: nowrap;
 }
 .workspace-split input { width: 100%; min-width: 44px; accent-color: var(--accent); }
 .workspace-split input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #game .results-panel > :is(.eyebrow, .results-summary-heading) { display: none; }
-#game .results-panel .output-heading { min-height: 34px; }
+#game .results-panel .output-heading { min-height: 2.8em; }
+#game .results-panel #activation:not(:empty) { margin-top: 1em; }
+#game .results-panel .output-workspace { padding-bottom: 8px; }
+#game .results-panel .run-output { min-height: 5.2em; border-radius: 0 8px 8px 0; }
+#game .results-panel .workspace-actions button { font-size: .95em; }
 #game .results-panel .output-feedback { max-height: 7em; }
 #game .results-panel .results-body {
   padding: 0 4px 0 0;

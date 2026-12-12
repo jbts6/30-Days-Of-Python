@@ -57,6 +57,7 @@
   color-scheme: light;
 }
 .journal-content {
+  min-height: 0;
   padding: clamp(24px, 4.3dvh, 68px) var(--inset) 0;
   flex: 1;
   overflow-y: auto;

@@ -61,14 +61,22 @@ body { background: radial-gradient(ellipse at 20% 35%, #203c3d, transparent 65%)
 .recovery-mode #recovery-panel { display: grid; }
 .recovery-mode { grid-template-columns: minmax(0, 1fr); }
 .world { min-width: 0; position: relative; padding-top: 8px; }
-.toast { position: fixed; z-index: 50; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 12px 20px; background: #263f3f; color: var(--text); border: 1px solid #678176; box-shadow: 0 6px 30px #071a1b80; border-radius: 10px; font-size: 14px; pointer-events: none; }
-.toast.error { border-color: var(--error); }
-@media (min-width: 1920px) {
-  .game.has-panel ~ .toast {
-    left: 24px;
-    max-width: min(32vw, 420px);
-    transform: none;
-    pointer-events: none;
-  }
+.toast {
+  position: fixed;
+  z-index: 50;
+  top: calc(var(--bar-height) + 16px);
+  left: 24px;
+  max-width: min(490px, 31vw);
+  padding: 12px 20px;
+  border: 1px solid #678176;
+  border-radius: 10px;
+  color: var(--text);
+  background: #163531f7;
+  box-shadow: 0 6px 30px #071a1b80;
+  font-size: calc(var(--ui-scale) * .9);
+  line-height: 1.6;
+  pointer-events: none;
 }
+.panel-closed ~ .toast { top: auto; bottom: 28px; max-width: calc(25vw - 48px); }
+.toast.error { border-color: var(--error); }
 .panel-closed .task-panel, .panel-closed .results-panel { display: none; }

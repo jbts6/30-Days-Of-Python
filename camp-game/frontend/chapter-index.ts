@@ -16,6 +16,17 @@ const volumeSections: [string, number, number, string][] = [
   ["七 · 天亮以前", 75, 75, "船只停一夜。谁接过钥匙，谁就来开明早的第一道门。"],
 ];
 
+// 只有整段输入都是章号时才走精确匹配，UTF-8 等仍按课程内容搜索。
+function parseChapterNumber(input: string): number | null {
+  const value = input.trim().normalize('NFKC').replace(/^第\s*/, '').replace(/\s*章$/, '');
+  if (/^\d+$/.test(value)) return Number(value);
+  const digits = '零一二三四五六七八九';
+  if (value.length === 1 && digits.includes(value)) return digits.indexOf(value);
+  const parts = /^([一二三四五六七八九]?)十([一二三四五六七八九]?)$/.exec(value);
+  if (!parts) return null;
+  return digits.indexOf(parts[1] || '一') * 10 + digits.indexOf(parts[2] || '零');
+}
+
 /** 按章节顺序展示地图地点、简介和开放状态。 */
 export class ChapterIndex {
   visit;
@@ -48,7 +59,7 @@ export class ChapterIndex {
     this.toggle = $("test-mode");
     const filter = element('label', 'chapter-search', '找课程');
     this.search.type = 'search';
-    this.search.placeholder = '输入章名、任务或知识点';
+    this.search.placeholder = '输入章号、章名、任务或知识点';
     filter.append(this.search);
     this.searchStatus.setAttribute('role', 'status');
     this.searchStatus.hidden = true;
@@ -78,11 +89,10 @@ export class ChapterIndex {
     else this.jumpNumber.removeAttribute('aria-invalid');
   }
   private submitJump() {
-    const text = this.jumpNumber.value.trim().normalize('NFKC');
-    const number = /^[0-9]+$/.test(text) ? Number(text) : 0;
+    const number = parseChapterNumber(this.jumpNumber.value) ?? 0;
     const destination = this.jumpOrder[number - 1];
     if (!destination) return this.showJumpError(`请输入 1 到 ${this.jumpOrder.length} 的章号。`);
-    if (!destination.available) return this.showJumpError(`第 ${number} 章尚未解锁。可在章节目录开启测试模式。`);
+    if (!destination.available) return this.showJumpError(`${destination.chapter.number}尚未解锁。可在章节目录开启测试模式。`);
     this.jumpDialog.close();
     if (number !== this.activeNumber) this.visit(destination.chapter.id);
   }
@@ -158,12 +168,7 @@ export class ChapterIndex {
           : canEnter(chapter) ? (testMode ? "可试玩" : "可进入") : "未开放";
         const label = state === "未开放" && missing.length
           ? state + " · 先完成" + missing.map(id => catalog[id].name).join("、") : state;
-        const row = this.entry(chapter, canEnter(chapter), isCurrent, label);
-        row.dataset.search = [chapter.number, chapter.title, ...chapter.ids.flatMap(id => {
-          const lesson = catalog[id];
-          return [lesson.name, lesson.concept, ...(lesson.objectives || []), ...lesson.syntax.map(note => note.code)];
-        })].join(' ').toLowerCase();
-        return row;
+        return this.entry(chapter, catalog, canEnter(chapter), isCurrent, label);
       }));
       return group;
     }));
@@ -171,11 +176,13 @@ export class ChapterIndex {
   }
   filter() {
     const query = this.search.value.trim().toLowerCase();
+    const number = parseChapterNumber(query);
+    const label = number === null ? null : '第' + number + '章';
     let visible = 0;
     for (const group of this.list.querySelectorAll<HTMLElement>('.chapter-volume')) {
       let count = 0;
       for (const row of group.querySelectorAll<HTMLElement>('.chapter-entry')) {
-        row.hidden = !row.dataset.search?.includes(query);
+        row.hidden = label === null ? !row.dataset.search?.includes(query) : row.dataset.chapterNumber !== label;
         if (!row.hidden) count++;
       }
       group.hidden = count === 0;
@@ -236,7 +243,7 @@ export class ChapterIndex {
     });
   }
 
-  entry(chapter: Chapter, open: boolean, current: boolean, state: string) {
+  entry(chapter: Chapter, catalog: Catalog, open: boolean, current: boolean, state: string) {
     const map = maps[chapter.id];
     const row = button("", "chapter-entry", () => {
       if (!open) return;
@@ -244,6 +251,11 @@ export class ChapterIndex {
       else this.visit(chapter.id);
     });
     row.dataset.chapter = chapter.id;
+    row.dataset.chapterNumber = chapter.number;
+    row.dataset.search = [chapter.number, chapter.title, ...chapter.ids.flatMap(id => {
+      const lesson = catalog[id];
+      return [lesson.name, lesson.concept, ...(lesson.objectives || []), ...lesson.syntax.map(note => note.code)];
+    })].join(' ').toLowerCase();
     row.setAttribute("aria-disabled", String(!open));
     if (current) row.setAttribute("aria-current", "step");
     const info = element("span", "chapter-entry-info");

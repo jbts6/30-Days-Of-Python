@@ -4,20 +4,35 @@
 
 ## 接手入口
 
+本次推广已完成。新会话优先查看下方执行记录和复验命令。这个文件沿用最初的拖放清单路径，范围已包含完整工位布局。
+
 - [√] 按公开目录核对 75 章、255 个任务。第 1—12、14—25 章合计 90 项，第 26—75 章合计 159 项。
-- [√] 范围已确认，直接实施。下列四类按实际入口去重，覆盖 138 项拖放、24 项旋钮、9 项学习活动及 78 项其他任务。
+- [√] 范围已确认。下列四类按实际入口去重，覆盖 138 项拖放、24 项旋钮、9 项学习活动及 78 项其他任务。
 - [√] 全部 249 项共用第 13 章的全屏工位、简洁顶栏、场景近景和任务说明。只展示当前操作，保留返回地图和进度恢复。
 - [√] 编程时左侧显示现场和输入，右侧保留目标、编辑器、运行反馈、提示及语法。展开检查时在左侧对齐预期和实际，关闭后还原，避免挤走编辑器。
-- [ ] 通过后呈现实际结果、现场变化、确认和继续入口。保留实验控件、多文件、标准输入、图表和特殊判题结果。
-- [ ] 非拖放入口也使用新布局。验证观察、学习活动、旋钮、实验和多文件项目。仅在原本有拖放的入口加强吸附反馈，详见下方分批清单。
-- [ ] 验证跨章切换、重进、失败和通过，记录覆盖数、抽查范围、剩余问题及提交号。新会话从首个未完成项继续。
+- [√] 通过后呈现实际结果、现场变化、确认和继续入口。保留实验控件、多文件、标准输入、图表和特殊判题结果。
+- [√] 非拖放入口也使用新布局。验证观察、学习活动、旋钮、实验和多文件项目。仅在原本有拖放的入口加强吸附反馈，详见下方分批清单。
+- [√] 验证跨章切换、重进、失败和通过，记录覆盖数、抽查范围、剩余问题及提交号。复验入口见下方。
 
-样板提交为 `f193337`（工位流程）、`06749b5`（逐组检查）、`46e8254`（共用手势）和 `24019c3`（六工位交互）。从游戏测试入口 `?test=classification` 进入「标签筐」和「到货车」。对照 `camp-game/frontend/chapters/classification-scene.ts`、`classification-view.ts` 和 `camp-game/web/styles/classification.css`。在 `camp-game/` 运行 `node tools/classification-browser.cjs` 可重现样板，截图在 `.test-artifacts/classification/`，重点看 `arrival_log-drop.png`、`arrival_log-wrong.png` 和 `arrival_log-placed.png`。
+样板提交为 `f193337`（工位流程）、`06749b5`（逐组检查）、`46e8254`（共用手势）和 `24019c3`（六工位交互）。从游戏测试入口 `?test=classification` 进入「标签筐」和「到货车」。对照 `camp-game/frontend/chapters/classification-scene.ts`、`camp-game/frontend/focus/` 和 `camp-game/web/styles/classification.css`。在 `camp-game/` 运行 `node tools/classification-browser.cjs` 可重现样板，截图在 `.test-artifacts/classification/`，重点看 `arrival_log-drop.png`、`arrival_log-wrong.png` 和 `arrival_log-placed.png`。
 
 ## 执行记录
 
 - `9939276` 提取第 13 章的工位和检查组件，接入其他章节。第 1、14 章用真实 Python 跑通试用和完成。
 - `b8c5e42` 续篇 5 批从地图进入 159 个任务，132 项拖放、24 项旋钮及 3 项学习入口通过。独立存档下另验取消、键盘、保存失败、图片重试和刷新恢复。测试结果位于 `camp-game/.test-artifacts/continuation-objects/browser-*.json`。
+- `a539f52` 第 1、2、4 章共 6 个维修、装箱工位改用整框判定。保留点击装配和箱内加减。
+- `9d4d6e8` 修正跨章残留、学习活动回到代码、近景裁切和现场预览，补充浏览器复验。工位共用 `frontend/focus/view.ts` 和 `inspection.ts`。其他章节的接入、原有控件和近景分别由 `workspace.ts`、`closeup.ts` 管理。样板保留专用近景，其他章按原场景的设施位置取景。
+- `49172c5` 第 68 章绘图结果在宽屏上并排展示，摘要列出本次生成的文件，逐组检查中保留原始输出。
+
+### 如何复验
+
+在 `camp-game/` 执行，先用 `node node_modules/typescript/bin/tsc -p tsconfig.json` 生成前端模块。浏览器检查使用 Chrome 和 playwright-core，可用 `PLAYWRIGHT_CORE_PATH` 指向已安装的模块。需要实际运行课程代码时启动项目原有的 Python 执行环境。所有浏览器检查使用独立临时存档。
+
+- [√] `node tools/focus-browser.cjs all` 以预置进度从目录逐章打开 249 个任务。1920×1080 下逐项核对近景覆盖、双栏、输入区、唯一编辑器、首屏运行按钮及课程专用控件，包含 57 个项目任务和 9 个学习活动。这两项数量有重叠。数据和截图在 `.test-artifacts/focus/`。此项只验证界面，不代表逐题运行了 Python。
+- [√] `node tools/focus-browser.cjs flow` 验证早期 6 个拖放任务和另外 3 个工位。覆盖下沿落点、错槽、Esc、触摸取消、装箱回执和 1024×720 的交接柜。第 1、14、47、68 章从示例失败到真实运行通过、试用、完成并回到代码。第 14 章从工位直接切章，第 47 章切换两个文件，第 68 章核对生成的折线图和文件名。
+- [√] `node tools/learning-play-browser.cjs` 逐项验证 9 个学习活动的实验、真实代码、迁移和刷新恢复。
+- [√] `node tools/classification-browser.cjs` 复验第 13 章 6 个工位的准备、运行、试用、恢复和切章。
+- [√] `python -X utf8 tools/verify_frontend.py` 核对 155 个模块。`node --test tests/classification-focus.test.mjs tests/learning-play.test.mjs tests/project-ui.test.mjs tests/scene-objects.test.mjs tests/supply-display.test.mjs tests/waterway-preview.test.mjs` 通过 28 项。
 
 ## 拖放子任务的交互
 
@@ -49,7 +64,7 @@
 ### 3. 第 26—75 章 · 地图工位，132 个任务、290 件物件
 
 - [√] 先用第 26 章 `convert_readings`、`filter_readings`、`flatten_batches` 分别验证装配、分拣、按序放入。它们计入第一批，不重复计数。
-- [√] 复用 `frontend/scene-objects/gestures.ts` 的 `bindSceneDrag` 和 `hover`，在 `view.ts`、`index.ts`、`web/styles/scene-objects.css` 接入。预览和正式放置均遵守 `frontend/scene-objects/rules.ts` 的 `placementProblem`，按服务返回的安装记录确认结果。
+- [√] 复用 `frontend/scene-objects/gestures.ts` 的 `bindSceneDrag` 和 `hover`，在 `view.ts`、`index.ts`、`drop-preview.ts` 和 `web/styles/station-objects.css` 接入。预览和正式放置均遵守 `frontend/scene-objects/rules.ts` 的 `placementProblem`，按服务返回的安装记录确认结果。
 - [√] 工位命中框独立于地图缩放，核对位置，错槽、跳步、重复放入、重置、保存失败、切章均不遗留错误状态。
 
 - [√] 第 26—35 章，共 29 项（装配 11、分拣 10、按序 8）。
@@ -60,9 +75,9 @@
 
 ### 4. 验收和交接
 
-- [ ] 使用独立测试存档，从游戏入口完成每种操作。先检查原先会失败的下半部落点，再验证移出、错误目标、Esc、触摸取消与成功确认。检查 1920×1080、2560×1440 和小窗口下提示是否被遮挡。
-- [ ] 每批只运行相关验证。第 1、2、4 章补齐实际拖放路径的浏览器检查。后续章节可用 `node tools/scene-object-browser/check-browser.cjs 26 filter_readings` 单独检查课程。批量入口的起始章为 `26`、`36`、`46`、`56`、`66`，结果只统计本清单中的任务。
-- [ ] 阶段完成时核对 `python -X utf8 tools/verify_frontend.py` 和受影响的定向测试。第 13 章样板回归后，按批次记录证据和本地提交号。
+- [√] 使用独立测试存档，从游戏入口完成每种操作。先检查原先会失败的下半部落点，再验证移出、错误目标、Esc、触摸取消与成功确认。检查 1920×1080、2560×1440 和小窗口下提示是否被遮挡。
+- [√] 每批只运行相关验证。第 1、2、4 章补齐实际拖放路径的浏览器检查。后续章节可用 `node tools/scene-object-browser/check-browser.cjs 26 filter_readings` 单独检查课程。批量入口的起始章为 `26`、`36`、`46`、`56`、`66`，逐章结果区分拖放、旋钮与学习活动。
+- [√] 阶段完成时核对 `python -X utf8 tools/verify_frontend.py` 和受影响的定向测试。第 13 章样板回归后，按批次记录证据和本地提交号。
 
 ## 范围边界与计数
 

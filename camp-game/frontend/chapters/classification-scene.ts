@@ -36,6 +36,31 @@ function showBatch(root: HTMLElement, spec: Workstation, result: Check) {
   }
 }
 
+function supplyButton(supply: ReturnType<typeof supplyFor>, scene: Scenario) {
+  const source = element('button', 'cf-supply');
+  source.type = 'button';
+  source.setAttribute('aria-pressed', 'false');
+  source.setAttribute('aria-label', '拿起' + supply.name);
+  const picture = objectPicture(image(supply.sprite), 'scene-piece-picture');
+  const caption = element('span', 'cf-piece-name', supply.name);
+  source.append(picture, caption);
+  if (supply.sprite === 'tag') {
+    const labels = scene.inputs.labels;
+    const text = Array.isArray(labels) ? labels.length + ' 张' : supply.name;
+    source.append(element('span', 'cf-inscription', text));
+  }
+  return { source, caption, picture };
+}
+
+function receiver(name: string, correct: boolean, sprite: string, place: () => void) {
+  const target = button('', 'cf-target', place);
+  target.setAttribute('aria-label', name);
+  target.dataset.accepts = String(correct);
+  const prompt = element('span', 'cf-drop-prompt', correct ? '松手放入' : '位置不对');
+  target.append(element('span', 'cf-target-name', name), objectPicture(image(sprite), 'cf-preview'), prompt);
+  return target;
+}
+
 /** 物件与落点独立于底图，切换工位或离开时释放指针监听。 */
 export class ClassificationScene {
   readonly root = element('div', 'cf-photo');
@@ -44,6 +69,7 @@ export class ClassificationScene {
   /** 释放未完成的拖动，避免拖影留在下一工位。 */
   clear() {
     this.drag?.abort();
+    delete this.root.dataset.drop;
     this.root.replaceChildren();
   }
 
@@ -86,46 +112,49 @@ export class ClassificationScene {
     this.background(spec);
     this.drag = new AbortController();
     const supply = supplyFor(id, scene.inputs);
-    const source = element('button', 'cf-supply');
-    source.type = 'button';
-    source.setAttribute('aria-label', '拿起' + supply.name);
-    const picture = objectPicture(image(supply.sprite), 'scene-piece-picture');
-    source.append(picture, element('span', 'cf-piece-name', supply.name));
-    if (supply.sprite === 'tag') {
-      const labels = scene.inputs.labels;
-      const text = Array.isArray(labels) ? labels.length + ' 张' : supply.name;
-      source.append(element('span', 'cf-inscription', text));
-    }
-    let selected = false;
+    const { source, caption, picture } = supplyButton(supply, scene);
+    const names = [spec.bench, spec.other];
+    const targets = names.map((name, i) => pin(receiver(name, canPlaceSupply(spec, name), supply.sprite,
+      () => place(i)), spec.positions[i]));
     const cancel = (message: string) => {
-      selected = false;
       source.setAttribute('aria-pressed', 'false');
+      caption.textContent = '请放到' + spec.bench;
+      this.root.dataset.drop = 'retry';
       status.textContent = message;
       status.classList.add('cf-error');
     };
-    const place = async (name: string) => {
+    const place = async (index: number) => {
       if (source.disabled) return;
-      if (!selected) return cancel('先拿起' + supply.name + '，再选放置位置。');
-      if (!canPlaceSupply(spec, name)) return cancel(name + '不收这件物资。请放到' + spec.bench + '。');
+      if (source.getAttribute('aria-pressed') !== 'true') return cancel('先拿起' + supply.name + '，再选放置位置。');
+      if (!canPlaceSupply(spec, names[index])) return cancel(names[index] + '不收这件物资。请放到' + spec.bench + '。');
       source.disabled = true;
+      this.root.dataset.drop = 'saving';
+      status.classList.remove('cf-error');
       status.textContent = '正在放入' + spec.bench + '…';
-      if (!await inspect()) {
+      if (!await inspect() && this.root.contains(source)) {
         source.disabled = false;
         cancel('这次没有保存成功，物件还在手边。请重新放置。');
       }
     };
-    const names = [spec.bench, spec.other];
-    const targets = names.map((name, i) => pin(button(name, 'cf-target', () => place(name)), spec.positions[i]));
+    const guide = '已拿起' + supply.name + '，放到' + spec.bench + '。';
     this.root.append(source, ...targets);
     bindSceneDrag(source, picture, targets, {
       select: keyboard => {
-        selected = true;
+        this.root.dataset.drop = 'held';
         source.setAttribute('aria-pressed', 'true');
+        caption.textContent = supply.name;
         status.classList.remove('cf-error');
-        status.textContent = '已拿起' + supply.name + '，放到' + spec.bench + '。';
+        status.textContent = guide;
         if (keyboard) targets[0].focus();
       },
-      drop: index => place(names[index]), cancel,
+      hover: (index, ghost) => {
+        ghost.classList.add('cf-drag-ghost');
+        ghost.classList.toggle('cf-snapped', index >= 0);
+        status.classList.toggle('cf-error', index > 0);
+        status.textContent = index < 0 ? guide : index === 0 ? '松手，把' + supply.name + '放入' + spec.bench + '。'
+          : '这里是' + spec.other + '，请移到' + spec.bench + '。';
+      },
+      drop: place, cancel,
     }, this.drag.signal);
   }
 }

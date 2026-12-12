@@ -1,5 +1,5 @@
 import type { Check, Scenario, ScenarioLesson } from '../shared/contracts.js';
-import { $, button, element, requiredNode } from '../dom.js';
+import { $, button, element, icon, requiredNode } from '../dom.js';
 import { pythonValue } from './scenario-lab.js';
 import { supplyFor } from './classification-view-data.js';
 import type { Workstation } from './classification-view-data.js';
@@ -103,6 +103,7 @@ export class ClassificationView {
   /** 仅在工位、阶段或输入组改变时重建近景，打字时保持焦点。 */
   show(phase: Phase, lesson: ScenarioLesson, spec: Workstation, index: number, check: Check | undefined, next?: ScenarioLesson) {
     const scene = lesson.scenarios[index];
+    const placed = phase === 'code' && this.root.dataset.phase === 'prepare' && this.root.dataset.lesson === lesson.id;
     this.root.dataset.phase = phase;
     this.root.dataset.lesson = lesson.id;
     this.location.textContent = lesson.name + '　/　' + scene.label;
@@ -118,10 +119,16 @@ export class ClassificationView {
       this.title.textContent = '把' + item.name + '放到' + spec.bench;
       this.goal.textContent = lesson.description;
       this.status.classList.remove('cf-error');
-      this.status.textContent = '拖动物件，或先点物件再点放置位置。';
+      this.status.textContent = '拖到框内，看到「松手放入」就松手。也可以先点物件，再点目标。';
       this.scene.prepare(spec, lesson.id, scene, this.status, this.actions.inspect);
     } else {
       this.scene.show(spec, lesson.id, scene, phase === 'code' ? undefined : check, phase === 'complete');
+      if (placed) {
+        const confirmation = element('span', 'cf-confirm', '已放入' + spec.bench);
+        confirmation.setAttribute('role', 'status');
+        confirmation.prepend(icon('check'));
+        this.scene.root.append(confirmation);
+      }
       if (phase === 'code') this.program(lesson, spec, index);
       else this.finish(phase, lesson, spec, check, next);
     }

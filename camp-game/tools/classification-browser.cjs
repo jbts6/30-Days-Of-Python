@@ -26,21 +26,56 @@ function origin(server) {
 const waitFor = (page, phase) => page.locator('.classification-focus[data-phase=' + phase + ']').waitFor();
 const capture = (page, name) => page.screenshot({ path: path.join(output, name + '.png') });
 
+async function aim(page, target, offset = 0) {
+  const source = await page.locator('.cf-supply img').boundingBox();
+  const photo = await page.locator('.cf-photo').boundingBox();
+  const box = await target.boundingBox();
+  await page.mouse.move(source.x + source.width / 2, source.y + source.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + offset * photo.height, { steps: 8 });
+}
+
+async function verifyDrop(page, id, targets) {
+  const correct = targets.first();
+  await aim(page, correct, .079);
+  assert.equal(await correct.evaluate(node => node.classList.contains('scene-over')), true, '拖到物件下半部应命中');
+  assert.equal(await correct.getByText('松手放入').isVisible(), true);
+  assert.equal(await page.locator('.scene-object-ghost').isVisible(), false, '吸附后拖影不应遮住目标名称');
+  assert.equal(await correct.locator('.cf-preview').isVisible(), true);
+  if (id === 'unique_tags' || id === 'arrival_log') await capture(page, id + '-drop');
+  await page.mouse.move(4, 4);
+  assert.equal(await correct.getByText('松手放入').isVisible(), false);
+  await page.mouse.up();
+  assert.equal(await page.locator('.cf-supply').getAttribute('aria-pressed'), 'false');
+  await aim(page, targets.last());
+  assert.equal(await targets.last().getByText('位置不对').isVisible(), true);
+  if (id === 'arrival_log') await capture(page, 'arrival_log-wrong');
+  assert.equal(await correct.getByText('松手放入').isVisible(), false);
+  await page.mouse.up();
+  await page.locator('.cf-status.cf-error').waitFor();
+  assert.equal(await page.locator('#code-input').isVisible(), false);
+  assert.equal(await page.locator('.scene-object-ghost').count(), 0);
+}
+
 async function prepare(page, id) {
   await waitFor(page, 'prepare');
   const supply = page.locator('.cf-supply');
   const targets = page.locator('.cf-target');
-  await supply.dragTo(targets.last());
-  await page.locator('.cf-status.cf-error').waitFor();
-  assert.equal(await page.locator('#code-input').isVisible(), false);
-  if (id === 'arrival_log') {
+  const name = await targets.first().getAttribute('aria-label');
+  await verifyDrop(page, id, targets);
+  if (id === 'shared_needs') {
     await supply.press('Enter');
     await page.keyboard.press('Enter');
   } else if (id === 'checkout_log') {
     await supply.click();
     await targets.first().click();
-  } else await supply.dragTo(targets.first());
+  } else {
+    await aim(page, targets.first(), .079);
+    await page.mouse.up();
+  }
   await waitFor(page, 'code');
+  assert.equal(await page.locator('.cf-confirm').innerText(), '已放入' + name);
+  if (id === 'arrival_log') await capture(page, 'arrival_log-placed');
   assert.equal(await page.locator('#code-input').evaluate(node => document.activeElement === node), true);
   assert.equal(await page.locator('.cf-detail').isVisible(), false);
 }

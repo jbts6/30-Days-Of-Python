@@ -33,13 +33,7 @@ export class SceneObjects {
     this.program = program;
     this.focus = focus;
     this.layer = element('div', 'scene-object-layer');
-    this.layer.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return;
-      event.preventDefault();
-      event.stopPropagation();
-      this.close();
-    });
-    $('map-world').append(this.layer);
+
     this.readyImages = new Set<string>();
     this.active = null;
     this.session = '';
@@ -76,9 +70,9 @@ export class SceneObjects {
     this.selected = null;
     this.failedSave = false;
     this.key = null;
-    this.draw();
     this.focus(this.map.anchors[id]);
-    $('map-stage').scrollIntoView({ block: 'center', behavior: 'instant' });
+    this.draw();
+    this.dock?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
     return true;
   }
 
@@ -86,6 +80,7 @@ export class SceneObjects {
     this.abort?.abort();
     this.dock?.remove();
     this.dock = null;
+    $('game').removeAttribute('data-object-focus');
     const previous = this.active;
     this.active = null;
     this.selected = null;
@@ -100,11 +95,10 @@ export class SceneObjects {
       node.classList.toggle('is-active', node.dataset.lesson === this.active);
     });
     this.layer.replaceChildren(...this.specs.filter(spec => spec.lesson === this.active).map(spec => {
-      const node = station(spec, this.map.anchors[spec.lesson], this.save, this.active === spec.lesson,
-        id => this.open(id), slot => this.place(this.selected, slot));
+      const node = station(spec, this.save, slot => this.place(this.selected, slot));
       const locked = !lessonOpen(this.save, this.catalog, spec.lesson);
       node.classList.toggle('scene-station-locked', locked);
-      node.querySelectorAll('button').forEach(control => { control.disabled = locked || this.busy; });
+      node.querySelectorAll('button').forEach(control => { control.disabled = locked || this.busy || node.classList.contains('scene-prepared') || spec.mode === 'dial'; });
       return node;
     }));
   }
@@ -120,7 +114,7 @@ export class SceneObjects {
     if (!spec) return;
     const placed = objectProgress(spec, this.save);
     const active = this.active;
-    this.dock = workbench(spec, placed, {
+    this.dock = workbench(spec, placed, this.map, this.layer, {
       close: () => this.close(), program: () => { this.close(false); this.program(active); },
       reset: () => this.submit({ type: 'scene_reset', target: active }),
     });
@@ -130,7 +124,8 @@ export class SceneObjects {
         if (event instanceof KeyboardEvent && event.key === 'Escape' && !event.defaultPrevented) this.close();
       }, { signal: this.abort.signal });
     }
-    $('map-stage').append(this.dock);
+    $('game').setAttribute('data-object-focus', '');
+    $('game').append(this.dock);
     this.load(spec, placed, this.abort.signal);
   }
 
@@ -159,7 +154,13 @@ export class SceneObjects {
       ? calibration(spec, placed.every(Boolean), { confirm: value => this.place(0, 0, value) }, signal)
       : pieces(spec, placed, targets, {
         select: (index, keyboard) => this.select(index, keyboard, targets),
-        place: (index, slot) => this.place(index, slot), feedback: text => this.feedback(text),
+        place: (index, slot) => this.place(index, slot),
+        feedback: (text, error) => this.feedback(text, error),
+        cancel: message => {
+          this.selected = null;
+          this.dock?.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed', 'false');
+          this.feedback(message, true);
+        },
       }, signal);
     this.dock?.querySelector('[data-object-body]')?.replaceChildren(body);
     const setting = spec.dial ? spec.dial.label + ' ' + spec.dial.goal + ' ' + spec.dial.unit + '已保存，可在编程时查看。' : '准备好了。点「开始编程」试一试。';

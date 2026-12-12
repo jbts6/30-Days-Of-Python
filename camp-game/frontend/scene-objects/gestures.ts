@@ -4,6 +4,8 @@ import type { SpritePicture } from './sprite-view.js';
 
 interface DragHandlers {
   select(keyboard: boolean): void;
+  start?(): void;
+  clear?(): void;
   drop(slot: number): void;
   cancel(message: string): void;
   hover?(slot: number, ghost: SpritePicture): void;
@@ -25,7 +27,8 @@ function dragPreview(source: HTMLButtonElement, picture: SpritePicture, targets:
   let hovered: number | undefined;
   function move(event: PointerEvent) {
     if (!ghost) {
-      handlers.select(false);
+      if (handlers.start) handlers.start();
+      else handlers.select(false);
       ghost = dragImage(picture);
       source.classList.add('scene-held');
     }
@@ -38,6 +41,7 @@ function dragPreview(source: HTMLButtonElement, picture: SpritePicture, targets:
     targets.forEach((target, i) => target.classList.toggle('scene-over', index === i));
   }
   function clear() {
+    if (ghost) handlers.clear?.();
     ghost?.remove();
     ghost = null;
     hovered = undefined;
@@ -59,6 +63,7 @@ export function bindSceneDrag(source: HTMLButtonElement, picture: SpritePicture,
   const preview = dragPreview(source, picture, targets, handlers);
   let suppress = false;
   const clear = () => {
+    document.removeEventListener('keydown', escape, true);
     preview.clear();
     press = null;
   };
@@ -67,6 +72,7 @@ export function bindSceneDrag(source: HTMLButtonElement, picture: SpritePicture,
     event.stopPropagation();
     suppress = false;
     press = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    document.addEventListener('keydown', escape, { capture: true, signal });
     source.setPointerCapture(event.pointerId);
   }, { signal });
   source.addEventListener('pointermove', event => {
@@ -92,13 +98,13 @@ export function bindSceneDrag(source: HTMLButtonElement, picture: SpritePicture,
     if (preview.active) handlers.cancel('拖动已中断，物件仍在手边。');
     clear();
   }, { signal });
-  document.addEventListener('keydown', event => {
+  function escape(event: KeyboardEvent) {
     if (event.key !== 'Escape' || !press) return;
     event.preventDefault();
     suppress = true;
     clear();
     handlers.cancel('已取消拖动，物件仍在手边。');
-  }, { signal, capture: true });
+  }
   signal.addEventListener('abort', clear, { once: true });
 }
 

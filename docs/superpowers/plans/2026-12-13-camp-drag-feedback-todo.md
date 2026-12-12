@@ -14,6 +14,11 @@
 
 样板提交为 `f193337`（工位流程）、`06749b5`（逐组检查）、`46e8254`（共用手势）和 `24019c3`（六工位交互）。从游戏测试入口 `?test=classification` 进入「标签筐」和「到货车」。对照 `camp-game/frontend/chapters/classification-scene.ts`、`classification-view.ts` 和 `camp-game/web/styles/classification.css`。在 `camp-game/` 运行 `node tools/classification-browser.cjs` 可重现样板，截图在 `.test-artifacts/classification/`，重点看 `arrival_log-drop.png`、`arrival_log-wrong.png` 和 `arrival_log-placed.png`。
 
+## 执行记录
+
+- `9939276` 提取第 13 章的工位和检查组件，接入其他章节。第 1、14 章用真实 Python 跑通试用和完成。
+- 续篇 5 批从地图进入 159 个任务，132 项拖放、24 项旋钮及 3 项学习入口通过。独立存档下另验取消、键盘、保存失败、图片重试和刷新恢复。测试结果位于 `camp-game/.test-artifacts/continuation-objects/browser-*.json`。
+
 ## 拖放子任务的交互
 
 - [ ] 拿起物件后跟随指针，可放位置有清晰轮廓。整个可见框都能接收物件，不能只命中一小条名称。相邻目标不重叠。
@@ -43,15 +48,15 @@
 
 ### 3. 第 26—75 章 · 地图工位，132 个任务、290 件物件
 
-- [ ] 先用第 26 章 `convert_readings`、`filter_readings`、`flatten_batches` 分别验证装配、分拣、按序放入。它们计入第一批，不重复计数。
-- [ ] 复用 `frontend/scene-objects/gestures.ts` 的 `bindSceneDrag` 和 `hover`，在 `view.ts`、`index.ts`、`web/styles/scene-objects.css` 接入。预览和正式放置均遵守 `frontend/scene-objects/rules.ts` 的 `placementProblem`，按服务返回的安装记录确认结果。
-- [ ] 验证地图缩放后命中框与画面一致，错槽、跳步、重复放入、重置、保存失败、切章均不遗留错误状态。
+- [√] 先用第 26 章 `convert_readings`、`filter_readings`、`flatten_batches` 分别验证装配、分拣、按序放入。它们计入第一批，不重复计数。
+- [√] 复用 `frontend/scene-objects/gestures.ts` 的 `bindSceneDrag` 和 `hover`，在 `view.ts`、`index.ts`、`web/styles/scene-objects.css` 接入。预览和正式放置均遵守 `frontend/scene-objects/rules.ts` 的 `placementProblem`，按服务返回的安装记录确认结果。
+- [√] 工位命中框独立于地图缩放，核对位置，错槽、跳步、重复放入、重置、保存失败、切章均不遗留错误状态。
 
-- [ ] 第 26—35 章，共 29 项（装配 11、分拣 10、按序 8）。
-- [ ] 第 36—45 章，共 24 项（装配 9、分拣 9、按序 6）。
-- [ ] 第 46—55 章，共 33 项（装配 14、分拣 8、按序 11）。
-- [ ] 第 56—65 章，共 21 项（装配 9、分拣 5、按序 7）。
-- [ ] 第 66—75 章，共 25 项（装配 10、分拣 8、按序 7）。
+- [√] 第 26—35 章，共 29 项（装配 11、分拣 10、按序 8）。
+- [√] 第 36—45 章，共 24 项（装配 9、分拣 9、按序 6）。
+- [√] 第 46—55 章，共 33 项（装配 14、分拣 8、按序 11）。
+- [√] 第 56—65 章，共 21 项（装配 9、分拣 5、按序 7）。
+- [√] 第 66—75 章，共 25 项（装配 10、分拣 8、按序 7）。
 
 ### 4. 验收和交接
 

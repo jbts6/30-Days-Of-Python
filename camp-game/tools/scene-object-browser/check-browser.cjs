@@ -46,25 +46,29 @@ async function drag(page, from, to, wrong = false) {
   await page.mouse.move(source.x + source.width / 2 + 12, source.y + 25, { steps: 3 });
   assert.equal(await page.locator('.scene-object-ghost').count(), 1);
   await page.mouse.move(wrong ? 15 : target.x + target.width / 2, wrong ? 15 : target.y + target.height / 2, { steps: 8 });
+  if (!wrong) {
+    assert.equal(await to.getAttribute('data-drop'), 'accept');
+    assert.equal(await to.locator('.drop-prompt').innerText(), '松手放入');
+  }
   await page.mouse.up();
   assert.equal(await page.locator('.scene-object-ghost').count(), 0);
 }
 
 async function openTask(page, chapter, spec) {
+  const close = page.locator('.camp-focus .cf-bar button');
+  if (await close.isVisible()) await close.click();
+  if (await page.locator('.scene-object-close').count()) await page.locator('.scene-object-close').click();
   if (await page.locator('#map-stage').getAttribute('data-chapter') !== chapter.id) {
     await page.locator('#chapter-index-button').click();
     await page.locator(`[data-chapter="${chapter.id}"].chapter-entry`).click();
     await page.locator(`#map-stage[data-chapter="${chapter.id}"]`).waitFor();
   }
-  const close = page.locator('#close-panel');
-  if (await close.isVisible()) await close.click();
-  if (await page.locator('.scene-object-close').count()) await page.locator('.scene-object-close').click();
   await page.locator('#map-overview').click();
   const hotspot = page.locator(`[data-facility="${spec.lesson}"]`);
   await hotspot.focus();
   await page.keyboard.press('Enter');
   if (publicCatalog[spec.lesson]?.learning_play) {
-    await page.waitForFunction(title => document.querySelector('#task-title')?.textContent?.trim() === title, publicCatalog[spec.lesson].name);
+    await page.locator('.camp-focus[data-lesson="' + spec.lesson + '"]').waitFor();
     return 'learning-play';
   }
   try {
@@ -135,6 +139,7 @@ async function placePieces(page, spec, station) {
 
 async function operate(page, spec) {
   const station = page.locator(`[data-object-station="${spec.lesson}"]`);
+  assert.equal(await page.locator('.scene-focus .cf-station').count(), 1);
   const boxes = await station.locator('button').evaluateAll(nodes => nodes.map(n => {
     const r = n.getBoundingClientRect();
     return { x: r.x, y: r.y, w: r.width, h: r.height, hit: n.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) };
@@ -155,9 +160,9 @@ async function operate(page, spec) {
     if (response.status() >= 400 && /\.js$|\.css$/.test(response.url())) errors.push(response.status() + ' ' + response.url());
   });
   try {
-    const bootstrapResponse = page.waitForResponse(response => new URL(response.url()).pathname === '/api/bootstrap');
     await page.goto(origin);
-    publicCatalog = (await (await bootstrapResponse).json()).data.catalog;
+    // 目录精简响应省略未打开章节的活动信息，独立读取完整公开目录。
+    publicCatalog = (await (await page.request.get(origin + '/api/bootstrap')).json()).data.catalog;
     await page.locator('#game[aria-busy="false"]').waitFor();
     for (const chapter of chapterSpecs) {
       if (only && chapter.id !== only && !chapter.lessons.some(spec => spec.lesson === only)) continue;

@@ -9,7 +9,8 @@ async function checkViewports({ page, chapter, spec, openTask, reset, target, ou
     const box = await page.locator('.scene-object-dock').boundingBox();
     assert.ok(box.y >= 0 && box.y + box.height <= height, `操作台不完整 ${width}×${height}`);
     const position = await target.boundingBox();
-    assert.ok(position.y >= 0 && position.y + position.height <= box.y, '承接器与操作台遮挡');
+    const instructions = await page.locator('.scene-focus .cf-desk').boundingBox();
+    assert.ok(position.y >= 0 && position.x + position.width <= instructions.x, '承接器应位于说明左侧');
     await page.screenshot({ path: path.join(output, `viewport-${width}-${height}.png`) });
   }
 }
@@ -68,7 +69,9 @@ async function checkKeyboardAndPreview({ page, origin, chapter, spec, openTask, 
   assert.equal(await page.locator('.scene-start-program').isEnabled(), true);
   assert.deepEqual((await state()).installed, saved.installed);
   await page.locator('.scene-start-program').click();
-  await page.locator('#programming').waitFor({ state: 'visible' });
+  await page.locator('.camp-focus').waitFor();
+  if (await page.locator('[data-phase=complete]').count()) await page.locator('.cf-controls .text-button').click();
+  await page.locator('#code-input').waitFor();
   const regularBeforePreview = await state();
 
   await page.route('**' + spec.sourceArt, route => route.abort());

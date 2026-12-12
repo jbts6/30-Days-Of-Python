@@ -1,68 +1,81 @@
 import { homeward } from '../chapters/stories/index.js';
 import type { SceneObjectSpec, SaveSnapshot } from '../shared/contracts.js';
-import type { Point } from '../shared/world.js';
-import { button, element } from '../dom.js';
+import type { ChapterMap } from '../shared/world.js';
+import { closeup } from '../focus/closeup.js';
+import { dropPreview } from './drop-preview.js';
+import { button, element, icon } from '../dom.js';
 import { spritePicture as objectPicture } from './sprite-view.js';
-import { objectProgress } from './rules.js';
+import { objectProgress, placementProblem } from './rules.js';
 import { bindSceneDial, bindSceneDrag } from './gestures.js';
 
-/** 根据服务状态在原设施锚点画出独立承接器。 */
-export function station(spec: SceneObjectSpec, anchor: Point, save: SaveSnapshot, active: boolean, open: (id: string) => unknown, place: (slot: number) => unknown) {
+/** 每个承接框的名称、物件和提示都属于同一个可命中区域。 */
+export function station(spec: SceneObjectSpec, save: SaveSnapshot, place: (slot: number) => unknown) {
   const placed = objectProgress(spec, save), done = placed.every(Boolean);
-  const group = element('div', 'scene-station');
+  const group = element('div', 'scene-station scene-station-active');
   group.dataset.objectStation = spec.lesson;
   group.classList.toggle('scene-prepared', done);
-  group.classList.toggle('scene-station-active', active);
-  const names = active && !done ? spec.slots : [spec.receiver];
-  const halfWidth = (names.length * 166 + (names.length - 1) * 8) / 2;
-  const x = Math.max(halfWidth + 24, Math.min(1176 - halfWidth, anchor.x));
-  Object.assign(group.style, { left: x + 'px', top: Math.max(100, anchor.y - 110) + 'px' });
-  names.forEach((name, index) => {
-    const target = button('', 'scene-receiver', () => active && !done ? place(index) : open(spec.lesson));
+  spec.slots.forEach((name, index) => {
+    const target = button('', 'scene-receiver', () => { if (!done) place(index); });
     target.dataset.sceneSlot = String(index);
-    target.setAttribute('aria-label', name + (done ? ' · 物件已准备' : ' · 承接位置'));
-    const image = objectPicture(spec.targetArt, 'scene-receiver-picture');
-    target.append(image);
-    if (done) target.append(objectPicture(spec.sourceArt, 'scene-seated-piece'));
-    if (active) target.append(element('span', 'scene-slot-label', name));
+    const received = spec.items.filter((item, i) => placed[i] && item.slot === index);
+    const detail = received.length ? ' · 已放入 ' + received.length + ' 件' : ' · 承接位置';
+    target.setAttribute('aria-label', name + detail);
+    target.append(objectPicture(spec.targetArt, 'scene-receiver-picture'));
+    if (received.length) {
+      target.append(objectPicture(spec.sourceArt, 'scene-seated-piece'));
+      const badge = element('span', 'scene-receipt', spec.mode === 'dial' ? '已校准' : '已放入 ' + received.length + ' 件');
+      badge.prepend(icon('check'));
+      target.append(badge);
+    }
+    target.append(element('span', 'scene-slot-label', name));
     group.append(target);
   });
   return group;
 }
 
-/** 创建地图内操作台，不干扰原编程与输出布局。 */
-export function workbench(spec: SceneObjectSpec, placed: boolean[], callbacks: { close(): void; program(): void; reset(): void }) {
-  const dock = element('section', 'scene-object-dock');
-  dock.setAttribute('aria-label', spec.receiver + ' · 物件操作');
-  const top = element('div', 'scene-object-heading');
-  const title = element('h3', '', spec.receiver);
-  title.id = 'scene-object-title';
-  top.append(title, button('收起', 'scene-object-close', callbacks.close));
+/** 和编程工位使用相同的场景取景，物件与目标放在一起，说明保留在右侧。 */
+export function workbench(spec: SceneObjectSpec, placed: boolean[], map: ChapterMap, layer: HTMLElement,
+  callbacks: { close(): void; program(): void; reset(): void }) {
+  const dock = element('section', 'classification-focus scene-focus scene-object-dock');
+  dock.dataset.lesson = spec.lesson;
+  dock.dataset.phase = 'prepare';
+  dock.dataset.mode = spec.mode;
+  dock.setAttribute('aria-labelledby', 'scene-object-title');
+  const bar = element('header', 'cf-bar');
+  bar.append(element('strong', '', map.place + '　/　' + map.names[spec.lesson]),
+    button('返回地图', 'text-button scene-object-close', callbacks.close));
+  const stage = element('div', 'cf-stage');
+  const photo = element('div', 'cf-station cf-photo station-photo');
+  photo.append(closeup(map, spec.lesson), layer);
+  const desk = element('div', 'cf-desk');
   const done = placed.every(Boolean);
+  const title = element('h2', '', spec.receiver);
+  title.id = 'scene-object-title';
+  title.tabIndex = -1;
   const motive = homeward[spec.chapter]?.motives[spec.lesson] ?? spec.purpose;
   const instruction = spec.mode === 'sort' ? '看清物件上的标记，把它们分到对应的位置。'
     : spec.mode === 'fit' ? '把' + spec.name + '装进' + spec.receiver + '。' : spec.instruction;
-  dock.append(top, element('p', 'scene-object-instruction', motive),
-    element('p', 'scene-object-instruction', done ? spec.success : instruction));
+  desk.append(title, element('p', 'cf-goal', motive), element('p', 'cf-goal', done ? spec.success : instruction));
   const body = element('div', 'scene-object-body');
   body.dataset.objectBody = '';
-  dock.append(body);
-  const status = element('p', 'scene-object-feedback', done ? '准备好了。点「开始编程」试一试。' : '正在准备物件…');
+  (spec.mode === 'dial' ? desk : photo).append(body);
+  const status = element('p', 'cf-status scene-object-feedback', '正在准备物件…');
   status.id = 'scene-object-feedback';
   status.setAttribute('role', 'status');
-  dock.append(status);
-  const footer = element('div', 'scene-object-footer');
-  const program = button('开始编程', 'primary scene-start-program', callbacks.program);
+  const footer = element('div', 'cf-controls scene-object-footer');
+  const program = button('开始编程', 'button scene-start-program', callbacks.program);
   program.disabled = !done;
-  const reset = button('重新操作', 'secondary scene-replay', callbacks.reset);
+  const reset = button('重新操作', 'text-button scene-replay', callbacks.reset);
   reset.disabled = !placed.some(Boolean);
-  footer.append(reset, program);
-  dock.append(footer);
+  footer.append(program, reset);
+  desk.append(status, footer);
+  stage.append(photo, desk);
+  dock.append(bar, stage);
   return dock;
 }
 
 /** 手边物件支持指针拖放，也支持选择后点击目标。 */
-export function pieces(spec: SceneObjectSpec, placed: boolean[], targets: HTMLElement[], callbacks: { select(index: number, keyboard: boolean): void; place(index: number, slot: number): void; feedback(message: string): void }, signal: AbortSignal) {
+export function pieces(spec: SceneObjectSpec, placed: boolean[], targets: HTMLElement[], callbacks: { select(index: number, keyboard: boolean): void; place(index: number, slot: number): void; feedback(message: string, error?: boolean): void; cancel(message: string): void }, signal: AbortSignal) {
   const tray = element('div', 'scene-piece-tray');
   spec.items.forEach((item, index) => {
     const source = button('', 'scene-piece', () => {});
@@ -74,8 +87,9 @@ export function pieces(spec: SceneObjectSpec, placed: boolean[], targets: HTMLEl
     const image = objectPicture(spec.sourceArt, 'scene-piece-picture');
     source.append(image, element('span', '', item.label), element('small', '', placed[index] ? '已放好' : '拖动或选择'));
     bindSceneDrag(source, image, targets, {
+      ...dropPreview(targets, image, slot => placementProblem(spec, placed, index, slot), callbacks.feedback),
       select: keyboard => callbacks.select(index, keyboard),
-      drop: slot => callbacks.place(index, slot), cancel: callbacks.feedback,
+      drop: slot => callbacks.place(index, slot), cancel: callbacks.cancel,
     }, signal);
     tray.append(source);
   });

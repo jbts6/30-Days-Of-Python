@@ -1,0 +1,65 @@
+/* 与编程页共享工位宽度和列比例，地图相机不再改变落点的命中面积。 */
+#game[data-object-focus] { position: relative; isolation: isolate; }
+#game[data-object-focus] > :not(.scene-focus) { display: none !important; }
+.scene-focus.scene-object-dock {
+  position: absolute; inset: 0; width: auto; margin: 0; padding: 0 0 3dvh;
+  background: radial-gradient(ellipse at 22% 46%, #2c5046, transparent 62%), var(--background);
+  border: none; border-radius: 0; box-shadow: none;
+}
+.scene-focus .station-photo { width: 100%; }
+.scene-focus .station-landscape { filter: brightness(.8); }
+.scene-focus .shared-furniture-object { display: none; }
+.scene-focus .scene-station { left: 5%; width: 90%; top: 13%; height: 40%; transform: none; gap: 5cqw; }
+.scene-focus[data-mode=dial] .scene-station { top: 30%; }
+.scene-focus .scene-receiver {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 42cqw; height: 100%; gap: 1cqw; padding: 2cqw; background: #112e2ab0;
+  border: 2px dashed #f9e6b9d9; border-radius: 2cqw; opacity: 1; font-size: clamp(13px, 2.7cqw, 23px);
+}
+.scene-focus .scene-receiver-picture { width: 85%; height: 72%; min-height: 0; }
+.scene-focus .scene-slot-label { position: static; max-width: 100%; font-size: inherit; line-height: 1.35; white-space: normal; padding: .26em .65em; }
+.scene-focus .scene-seated-piece { width: 56%; height: 55%; top: 12%; left: 22%; }
+.scene-focus .scene-receiver:has(.scene-receipt) { border-color: var(--success); border-style: solid; }
+.scene-receipt { position: absolute; top: -1.2em; display: flex; align-items: center; gap: .4em; padding: .26em .75em; border-radius: 7px; color: #d9ffda; background: #154531; border: 1px solid #9bdaad; }
+.scene-receipt svg { width: 1em; height: 1em; stroke: currentColor; stroke-width: 3; fill: none; }
+.scene-focus .station-photo .scene-object-body { position: absolute; inset: 61% 3% 4%; min-height: 0; text-align: center; }
+.scene-focus .scene-piece-tray { height: 100%; gap: 1.4cqw; }
+.scene-focus .scene-piece { min-width: 0; min-height: 0; max-width: 35%; gap: .5cqw; padding: 1cqw; background: #112e2ab8; border-radius: 2cqw; }
+.scene-focus .scene-piece-picture { flex: 1; min-height: 0; width: 85%; height: 0; filter: drop-shadow(0 5px 5px #291b1680); }
+.scene-focus .scene-piece span { font-size: clamp(13px, 2.65cqw, 22px); }
+.scene-focus .scene-piece small { font-size: clamp(11px, 2.2cqw, 18px); }
+.scene-focus .scene-piece:disabled { opacity: .8; }
+.scene-focus .scene-piece:disabled small { color: var(--success); }
+.scene-focus .scene-piece:hover:not(:disabled), .scene-focus .scene-piece[aria-pressed=true] { border-color: var(--accent); background: #132f29ed; }
+.scene-focus .scene-object-footer { justify-content: start; gap: 1em; margin-top: 1.1em; }
+.scene-focus .scene-object-feedback { font-size: 1.02em; line-height: 1.55; margin-top: 1.7em; color: var(--accent); min-height: 1.6em; }
+.scene-focus .scene-object-error { color: var(--error); }
+.scene-focus .scene-calibration { margin-top: 1.4em; justify-content: start; }
+.scene-focus .scene-calibration-controls { min-width: 0; }
+.scene-focus .scene-knob { flex: none; }
+.scene-focus .scene-calibration input { min-height: 44px; }
+.scene-focus .scene-calibration label { font-size: .95em; }
+.scene-focus .scene-prepared .scene-receiver { cursor: default; }
+
+/* 吸附图和松手提示都在目标内部，不改变目标尺寸。 */
+#game .drop-candidate { outline: 2px dashed #ffe3a5; outline-offset: 3px; }
+#game [data-drop=accept], #game [data-drop=reject] {
+  --drop-color: #a1edaa;
+  background: #164831ed; outline: 3px solid var(--drop-color); outline-offset: 0;
+  border-color: var(--drop-color); border-style: solid; box-shadow: 0 0 0 8px #adf8bb38;
+}
+#game [data-drop=reject] { --drop-color: #ffb4a6; background: #692e27ed; box-shadow: 0 0 0 8px #ffab9336; }
+.drop-preview, .drop-prompt { position: absolute; pointer-events: none; z-index: 3; left: 50%; transform: translateX(-50%); }
+.drop-preview { top: 5%; width: 60%; height: 48%; object-fit: contain; }
+.drop-prompt { top: 52%; color: var(--drop-color); background: #102521f5; border-radius: 6px; padding: .12em .45em; font-size: clamp(12px, 2.6cqw, 20px); font-weight: 700; white-space: nowrap; }
+[data-drop] > :is(.fit-socket, .scene-receiver-picture, .scene-seated-piece, .pack-back, .pack-front, .pack-contents) { opacity: .16; }
+.scene-held :is(.fit-piece, .pack-good-art) { opacity: .25; }
+@media (max-width: 960px) {
+  .scene-focus .scene-knob { width: 92px; height: 92px; }
+  .scene-focus .scene-calibration { gap: 12px; }
+}
+@media (max-width: 480px) {
+  .scene-focus .scene-piece small { display: none; }
+  .scene-focus .scene-calibration { flex-wrap: wrap; }
+  .scene-focus .scene-object-footer { gap: 5px; }
+}

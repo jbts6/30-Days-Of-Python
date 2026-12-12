@@ -63,3 +63,41 @@
   .scene-focus .scene-calibration { flex-wrap: wrap; }
   .scene-focus .scene-object-footer { gap: 5px; }
 }
+
+/* 维修和补给直接在近景中操作，反馈不挤动落点。 */
+.fit-feedback, .pack-feedback {
+  position: absolute; left: 50%; transform: translateX(-50%); top: 3%; border-radius: 7px;
+  color: #d1f8d2; background: #12392ef5; padding: .35em .8em; max-width: 95%; width: max-content;
+  display: flex; align-items: center; gap: .35em; line-height: 1.35; font-size: clamp(12px, 2.7cqw, 20px);
+}
+.fit-feedback:empty, .pack-feedback:empty { display: none; }
+.fit-feedback.cf-error, .pack-feedback.cf-error { color: #ffc5b7; background: #5c2521f5; }
+.station-photo .fit-slot[data-drop] .fit-label small { visibility: hidden; }
+.station-photo .fit-slot[data-drop] .fit-label { background: transparent; transform: translateY(16%); }
+.station-photo .fit-slot[data-drop] .drop-prompt { top: 48%; }
+.camp-focus .station-photo:has(.pack-interaction) { aspect-ratio: 1.16; }
+.camp-focus:not([data-phase=code]) .station-photo .pack-interaction { display: none; }
+.camp-focus .station-photo .pack-interaction {
+  display: grid; width: 95%; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  margin: 0; gap: 2cqw; align-items: center; padding: 3cqw; border-radius: 2cqw;
+  background: #132e2be0; color: var(--paper);
+}
+.station-photo .pack-good { color: var(--paper); touch-action: none; font-size: clamp(12px, 3cqw, 18px); }
+.station-photo .pack-interaction .pack-good .pack-good-art { width: 11cqw; height: 13cqw; }
+.station-photo .pack-interaction .pack-box { width: 100%; height: 32cqw; border: 2px dashed #f9e6b9cc; }
+.station-photo .pack-box .drop-prompt { top: 62%; }
+.station-photo .pack-caption { font-size: clamp(12px, 3.1cqw, 18px); color: var(--accent); text-align: center; }
+.station-photo .pack-interaction[data-manifest] .pack-quantity { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px; }
+.station-photo .pack-quantity output { grid-column: 1 / -1; grid-row: 1; text-align: center; }
+.station-photo .pack-quantity .supply-choice { min-width: 0; min-height: 32px; }
+.station-photo .pack-feedback svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 3; }
+#game .station-field .learning-play { --muted: var(--ink-soft); --text: var(--ink); border: 0; padding-top: 0; }
+#game .station-field .learning-heading h3 { color: var(--ink); font-size: 1.12em; }
+#game .station-field .learning-intro { color: var(--ink-soft); }
+#game .station-field .learning-stage { color: var(--copper); }
+@media (max-width: 1100px) and (min-width: 801px), (max-width: 400px) {
+  .camp-focus .station-photo:has(.pack-interaction) { aspect-ratio: .83; }
+  .camp-focus .station-photo .pack-interaction { grid-template-columns: 1fr; }
+  .station-photo .pack-interaction .pack-box { justify-self: center; width: 42%; height: 30cqw; }
+  .station-photo .pack-feedback { top: 0; z-index: 2; }
+}

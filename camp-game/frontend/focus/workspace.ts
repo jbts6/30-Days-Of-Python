@@ -69,6 +69,9 @@ export class FocusWorkspace extends FocusView {
     this.borrow($('learning-play'), this.field);
     this.borrow($('project-controls'), this.field);
     this.borrow(requiredNode(document, '.experiment-setup'), this.field);
+    if (lesson.id === 'packing' || lesson.id === 'handover') {
+      this.borrow(requiredNode(this.field, '.pack-interaction'), this.photo);
+    }
     this.borrow($('code-story'), this.field);
     this.borrow($('experiment-results'), this.detail);
     this.field.append(this.detail);

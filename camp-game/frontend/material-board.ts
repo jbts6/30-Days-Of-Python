@@ -19,22 +19,34 @@ export function materialBoard(materials: Material[], target: string, save: SaveS
   if (!complete) board.append(element("h3", "", "手边的零件"),
     element("h3", "", target === "robot" ? "小灯身上" : "安装位置"));
   let busy = false;
+  const slots: HTMLElement[] = [];
+  const status = element('p', 'fit-feedback');
+  status.setAttribute('role', 'status');
+  const feedback = (text: string, error: boolean) => {
+    status.textContent = text;
+    status.classList.toggle('cf-error', error);
+  };
   for (const material of materials) {
     const installed = save.installed.includes(target + ":" + material.id);
     const [part, bay] = visuals[material.id];
     const slot = slotCard(material, part, bay, installed);
     if (!complete) {
+      slots.push(slot);
       const source = partCard(material, part, installed);
       board.append(source, slot);
-      if (fit && source instanceof HTMLButtonElement) bindObjectDrop(source, requiredNode<HTMLImageElement>(source, 'img'), requiredNode(slot, '.fit-socket'), async () => {
+      if (fit && source instanceof HTMLButtonElement) bindObjectDrop(source, requiredNode<HTMLImageElement>(source, 'img'), slot, async () => {
         if (busy || !board.isConnected) return;
         busy = true;
         board.setAttribute("aria-busy", "true");
-        try { await fit(material.id); }
+        feedback('正在安装…', false);
+        try {
+          if (!await fit(material.id)) feedback('安装未保存，请再试一次。', true);
+        }
         finally { busy = false; board.removeAttribute("aria-busy"); }
-      });
+      }, feedback, slots);
     } else board.append(slot);
   }
+  if (!complete) board.append(status);
   return board;
 }
 

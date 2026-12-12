@@ -88,11 +88,12 @@ export default class SupplyLab {
   }
   update(change: (state: Omit<SupplyState, 'revision'>) => Partial<Omit<SupplyState, 'revision'>>) {
     const target = this.current;
-    if (!target) return;
+    if (!target) return Promise.resolve(false);
     this.pending = this.pending.then(() => {
       const { revision, ...state } = this.save.chapters.supply;
       return this.action({ type: 'supply', target, ...state, ...change(state) });
     });
+    return this.pending;
   }
   flush() { return this.pending; }
   deactivate() { this.scene.deactivate(); }

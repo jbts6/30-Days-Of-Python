@@ -1,58 +1,21 @@
-/** 物件跟随指针；只有落进指定区域时才执行放入。 */
-export function bindObjectDrop(source: HTMLButtonElement, picture: HTMLImageElement, target: HTMLElement, place: () => void) {
-  let press: { id: number; x: number; y: number } | null = null;
-  let ghost: HTMLImageElement | null = null;
-  let suppressClick = false;
-  const over = (event: PointerEvent) => target.contains(document.elementFromPoint(event.clientX, event.clientY));
-  const moved = (event: PointerEvent) => !!press && Math.hypot(event.clientX - press.x, event.clientY - press.y) >= 6;
-  const clear = () => {
-    ghost?.remove();
-    ghost = null;
-    press = null;
-    source.classList.remove("object-held");
-    target.classList.remove("object-target", "object-over");
-  };
+import { bindSceneDrag } from './scene-objects/gestures.js';
+import { dropPreview } from './scene-objects/drop-preview.js';
 
-  source.addEventListener("pointerdown", event => {
-    if (source.disabled || !event.isPrimary || event.button !== 0) return;
-    suppressClick = false;
-    press = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    source.setPointerCapture(event.pointerId);
-  });
-
-  source.addEventListener("pointermove", event => {
-    if (press?.id !== event.pointerId || (!ghost && !moved(event))) return;
-    if (!ghost) {
-      ghost = picture.cloneNode() as HTMLImageElement;
-      ghost.classList.add("object-ghost");
-      ghost.setAttribute("aria-hidden", "true");
-      const bounds = picture.getBoundingClientRect();
-      ghost.style.width = bounds.width + "px";
-      ghost.style.height = bounds.height + "px";
-      source.after(ghost);
-      source.classList.add("object-held");
-      target.classList.add("object-target");
-    }
-    ghost.style.left = event.clientX + "px";
-    ghost.style.top = event.clientY + "px";
-    target.classList.toggle("object-over", over(event));
-  });
-
-  source.addEventListener("pointerup", event => {
-    if (press?.id !== event.pointerId) return;
-    const dragged = Boolean(ghost) || moved(event);
-    const placed = dragged && over(event);
-    suppressClick = dragged;
-    clear();
-    if (placed) place();
-  });
-
-  source.addEventListener("lostpointercapture", clear);
-  source.addEventListener("pointercancel", clear);
-  source.addEventListener("click", event => {
-    if (!suppressClick || !event.detail) place();
-    suppressClick = false;
-  });
+/** 维修和装箱保留单击直接放入，同时使用与工位相同的整框预览。 */
+export function bindObjectDrop(source: HTMLButtonElement, picture: HTMLImageElement, target: HTMLElement,
+  place: () => void, feedback: (text: string, error: boolean) => void, slots = [target]) {
+  const reason = (index: number) => target === slots[index] ? '' : '位置不对，请放到' + target.querySelector('strong')?.textContent + '。';
+  bindSceneDrag(source, picture, slots, {
+    ...dropPreview(slots, picture, reason, feedback),
+    select: place,
+    start: () => feedback('已拿起，拖到框内再松手。', false),
+    drop: index => {
+      const message = reason(index);
+      if (message) feedback(message, true);
+      else place();
+    },
+    cancel: message => feedback(message, true),
+  }, new AbortController().signal);
 }
 
 /** 创建拖放用的物件图，避免与浏览器自带的图像拖动冲突。 */

@@ -118,7 +118,13 @@ export class FocusWorkspace extends FocusView {
       }
     }
     this.readout.hidden = !(ready || ran);
-    if (!this.readout.hidden) this.readout.textContent = $('run-output').textContent;
+    if (!this.readout.hidden) {
+      const output = $('run-output').textContent ?? '';
+      const images = $('project-artifacts').querySelectorAll('summary');
+      const onlyCaseLabels = !output.replace(/^\[case-\d+\]\s*$/gm, '').trim();
+      this.readout.textContent = images.length && onlyCaseLabels
+        ? Array.from(images, node => node.textContent).join('\n') : output;
+    }
     if (phase === 'prepare') {
       this.photo.querySelector('.fit-board:not(.fit-complete)')?.remove();
       const board = $('preparation').querySelector('.fit-board');

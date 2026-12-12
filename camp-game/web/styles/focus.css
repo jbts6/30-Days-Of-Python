@@ -106,3 +106,19 @@
   .camp-focus[data-phase=code] .station-preview { flex: 0 1 auto; max-height: 20dvh; }
   .camp-focus[data-phase=code] .station-photo:has(.pack-interaction) { max-height: 48dvh; }
 }
+
+/* 图表是本次运行的结果，留出完整预览和下载入口。 */
+.camp-focus:not([data-phase=code]) .station-preview:has(.project-artifact) { max-height: 46dvh; }
+.camp-focus:not([data-phase=code]) .station-photo:has(~ .station-preview:not([hidden]) .project-artifact) {
+  aspect-ratio: 2.3;
+  max-height: 34dvh;
+}
+.camp-focus:not([data-phase=code]) .project-artifact img { max-height: clamp(110px, 46dvh - 165px, 220px); }
+.camp-focus .project-image-link + .project-image-link { margin-inline-start: 1.2em; }
+@media (min-width: 1550px) {
+  .camp-focus:not([data-phase=code]) #project-artifacts:has(.project-artifact + .project-artifact) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1em;
+  }
+}

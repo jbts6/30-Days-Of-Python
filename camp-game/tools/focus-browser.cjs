@@ -189,6 +189,14 @@ async function verifyRun(page, lesson) {
   } else await input.fill(lesson.id === 'robot' ? 'print("早上好，小灯")' : '# 观察变量类型\nprint(type(value))\nprint(type(items))');
   await page.locator('#run-code').click();
   await page.locator('.camp-focus[data-phase=review]').waitFor({ timeout: 35000 });
+  if (lesson.id === 'matplotlib_relation_line') {
+    const image = page.locator('.station-preview .project-artifact img').first();
+    await image.evaluate(img => img.decode());
+    const chart = await image.boundingBox();
+    const area = await page.locator('.station-preview').boundingBox();
+    assert.ok(chart.y + chart.height <= area.y + area.height + 1, '完整显示第一张图');
+    assert.match(await page.locator('.station-readout').innerText(), /line\.png/);
+  }
   await page.screenshot({ path: path.join(output, lesson.id + '-review.png') });
   await page.locator('#activation button').click();
   await page.locator('.camp-focus[data-phase=complete]').waitFor();
@@ -202,7 +210,7 @@ async function checkFlow(page, lesson) {
   if (lesson.project) await prepareProject(page, lesson);
   else if (id === 'type_desk') await page.locator('#preparation button').first().click();
   else await earlyTask(page, lesson);
-  if (['robot', 'type_desk', 'local_module_imports'].includes(id)) await verifyRun(page, lesson);
+  if (lesson.project || id === 'robot' || id === 'type_desk') await verifyRun(page, lesson);
   if (id === 'type_desk') {
     await page.locator('#chapter-index-button').click();
     await page.locator('.chapter-entry[data-chapter=camp]').click();
@@ -251,7 +259,7 @@ async function main(lesson) {
 
 async function run() {
   if (process.argv[2] !== 'flow') return main();
-  const ids = ['robot', 'lamp', 'radio', 'water', 'packing', 'handover', 'type_desk', 'local_module_imports'];
+  const ids = ['robot', 'lamp', 'radio', 'water', 'packing', 'handover', 'type_desk', 'local_module_imports', 'matplotlib_relation_line'];
   for (const id of process.argv[3] ? process.argv.slice(3) : ids) {
     assert.ok(ids.includes(id), '未定义专项流程 ' + id);
     await main(catalog[id]);

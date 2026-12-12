@@ -126,7 +126,7 @@
         "chapter": "standard_library_tools",
         "number": 46,
         "name": "抽样票签",
-        "receiver": "抽样收纳筒",
+        "receiver": "抽样票盘",
         "mode": "sort",
         "purpose": "分别洗牌和无放回抽样，核对清单顺序和抽中物件的唯一性。",
         "slots": [
@@ -458,7 +458,7 @@
         "lesson": "decorator_manual_syntax",
         "chapter": "higher_order_functions",
         "number": 50,
-        "name": "包装布带",
+        "name": "包装纸卷",
         "receiver": "装饰包装架",
         "mode": "sequence",
         "purpose": "手动包装并对照装饰器写法，验证实际执行。",
@@ -1093,11 +1093,11 @@
         "chapter": "regex_fieldwork",
         "number": 55,
         "name": "信号定位针",
-        "receiver": "纸面信号尺",
+        "receiver": "信号定位盘",
         "mode": "dial",
         "purpose": "用匹配位置把提取的信号标回原文本。",
         "slots": [
-          "纸面信号尺"
+          "信号定位盘"
         ],
         "items": [
           {
@@ -1114,7 +1114,7 @@
           "max": 10
         },
         "instruction": "将搜索起点调到 0 格，再按“确认刻度”。",
-        "success": "纸面信号尺的刻度已校准。",
+        "success": "信号定位盘的刻度已校准。",
         "sourceSprite": "brass_pointer_dial",
         "targetSprite": "gauge_base"
       },

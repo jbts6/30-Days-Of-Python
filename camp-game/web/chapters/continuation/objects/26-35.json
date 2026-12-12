@@ -225,7 +225,7 @@
         "lesson": "coordinate_distance",
         "chapter": "foundation_shapes",
         "number": 27,
-        "name": "测距滑尺",
+        "name": "测距旋钮",
         "receiver": "坐标测量座",
         "mode": "dial",
         "purpose": "用两桩坐标计算直线距离，给小禾一项可核对的数值，而不是凭画面猜长度。",
@@ -234,7 +234,7 @@
         ],
         "items": [
           {
-            "label": "测距滑尺",
+            "label": "测距旋钮",
             "slot": 0,
             "id": "scene_coordinate_distance_0"
           }
@@ -422,7 +422,7 @@
         "lesson": "augmented_arithmetic",
         "chapter": "operator_semantics",
         "number": 30,
-        "name": "增量砝码",
+        "name": "配重旋钮",
         "receiver": "累计旧秤",
         "mode": "dial",
         "purpose": "旧秤连续调整配重；逐步执行复合算术赋值，才能判断偏差在哪一步产生。",
@@ -431,7 +431,7 @@
         ],
         "items": [
           {
-            "label": "增量砝码",
+            "label": "配重旋钮",
             "slot": 0,
             "id": "scene_augmented_arithmetic_0"
           }
@@ -660,11 +660,11 @@
         "chapter": "text_layout",
         "number": 31,
         "name": "步长拨轮",
-        "receiver": "便条步进尺",
+        "receiver": "步长刻度盘",
         "mode": "dial",
         "purpose": "小册要取隔行或反向片段；正确切片以保留所需顺序，而不是手抄一份结果。",
         "slots": [
-          "便条步进尺"
+          "步长刻度盘"
         ],
         "items": [
           {
@@ -681,7 +681,7 @@
           "max": 10
         },
         "instruction": "将取字步长调到 2 格，再按“确认刻度”。",
-        "success": "便条步进尺的刻度已校准。",
+        "success": "步长刻度盘的刻度已校准。",
         "sourceSprite": "brass_pointer_dial",
         "targetSprite": "gauge_base"
       }
@@ -754,11 +754,11 @@
         "chapter": "text_search",
         "number": 32,
         "name": "检索指针",
-        "receiver": "站名定位尺",
+        "receiver": "站名定位盘",
         "mode": "dial",
         "purpose": "档案员需要位置也需要明确的失败行为；分别验证查找与索引方法。",
         "slots": [
-          "站名定位尺"
+          "站名定位盘"
         ],
         "items": [
           {
@@ -775,7 +775,7 @@
           "max": 10
         },
         "instruction": "将检索起点调到 3 格，再按“确认刻度”。",
-        "success": "站名定位尺的刻度已校准。",
+        "success": "站名定位盘的刻度已校准。",
         "sourceSprite": "brass_pointer_dial",
         "targetSprite": "gauge_base"
       },
@@ -783,16 +783,16 @@
         "lesson": "tab_columns",
         "chapter": "text_search",
         "number": 32,
-        "name": "列距滑块",
-        "receiver": "对齐用木尺",
+        "name": "列距旋钮",
+        "receiver": "列距刻度盘",
         "mode": "dial",
         "purpose": "不同宽度的站名要停在同一列；用真实制表符停靠规则，不能靠手填空格凑齐。",
         "slots": [
-          "对齐用木尺"
+          "列距刻度盘"
         ],
         "items": [
           {
-            "label": "列距滑块",
+            "label": "列距旋钮",
             "slot": 0,
             "id": "scene_tab_columns_0"
           }
@@ -805,7 +805,7 @@
           "max": 10
         },
         "instruction": "将制表间隔调到 4 格，再按“确认刻度”。",
-        "success": "对齐用木尺的刻度已校准。",
+        "success": "列距刻度盘的刻度已校准。",
         "sourceSprite": "brass_pointer_dial",
         "targetSprite": "gauge_base"
       }

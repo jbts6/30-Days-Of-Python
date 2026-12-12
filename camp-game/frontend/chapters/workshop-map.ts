@@ -1,9 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 室内工坊：铜管连接四处功能不同的工位。 */
-export const workshopMap: ChapterMap = {
-  place: '维修工坊 · 午后灯光', art: '/assets/workshop-art.webp',
-  title: '把会做的事，变成好用的工具。', description: '从示范台出发，给小灯装上一套能反复使用的维修工具。',
-  doneTitle: '小灯有了自己的工具箱。', doneDescription: '函数接收输入、交回结果，工坊的灯一盏盏亮起。雨夜的旧档案正在等你。',
+export const workshopMap: MapLayout = {
+  art: '/assets/workshop-art.webp',
   points: {
     routine: { x: 265, y: 574 }, calibration: { x: 500, y: 358 },
     parts_cost: { x: 730, y: 574 }, measuring: { x: 970, y: 358 },

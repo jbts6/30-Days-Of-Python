@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 岔路上的判断：独立场地与连通路径。 */
-export const decisionsMap: ChapterMap = {
-  "place": "三岔哨所 · 云影",
+export const decisionsMap: MapLayout = {
   "art": "/assets/decisions-art.webp",
-  "title": "岔路之前，先看条件。",
-  "description": "用三组不同记录核对同一套规则；学会后再前往算法路线。",
-  "doneTitle": "这一段路，已经走通了。",
-  "doneDescription": "保留你的草稿与记录。完整目录列出后续路线与前置条件。",
   points: {
     weather_branch: { x: 303, y: 485 }, gate_logic: { x: 615, y: 405 },
     warning_logic: { x: 790, y: 506 }, route_choice: { x: 1050, y: 455 },

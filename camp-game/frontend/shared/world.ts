@@ -16,11 +16,13 @@ export interface MapArt {
   furniture?: FurniturePlacement[];
   landmarks?: MapLandmark[];
 }
-export interface ChapterMap extends MapArt {
-  place: string; title: string; description: string;
-  doneTitle: string; doneDescription: string;
+export interface MapLayout extends MapArt {
   names: Record<string, string>; signAnchor?: Point;
   checkpoints?: Record<string, Point>;
+}
+export interface ChapterMap extends MapLayout {
+  place: string; title: string; description: string;
+  doneTitle: string; doneDescription: string;
 }
 export interface Homeward { open: string; after: string; motives: Record<string, string> }
 export interface StoryHandover { action: string; receipt: string }
@@ -30,7 +32,8 @@ export interface StoryScene {
   onsite?: string | false;
   handover?: StoryHandover;
 }
-export interface ContinuationStory extends Homeward {
+export interface ChapterStory extends Homeward {
+  description: string;
   id: string; number: number; title: string; place: string;
   doneTitle: string; doneDescription: string; scenes: StoryScene[];
 }

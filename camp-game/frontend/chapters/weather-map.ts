@@ -1,9 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 气象站是开阔山坡，雨量器和记录架围绕供水池布置。 */
-export const weatherMap: ChapterMap = {
-  place: '山坡气象站 · 晨光', art: '/assets/weather-art.webp',
-  title: '把这些天的天气，读给营地听。', description: '观察温度变化，读取雨量表格，再算出每天应该补多少水。',
-  doneTitle: '天气记录，成了可靠的安排。', doneDescription: '气象站恢复了。水、补给、伙伴与通讯，都可以接入最后的营地指南。',
+export const weatherMap: MapLayout = {
+  art: '/assets/weather-art.webp',
   points: {
     temperature_mean: { x: 250, y: 518 }, temperature_span: { x: 475, y: 307 },
     rain_table: { x: 735, y: 505 }, water_plan: { x: 970, y: 338 },

@@ -39,7 +39,7 @@ STATIC_TYPES = {
         "editor/run-feedback",
         "shared/lesson-access", "shared/svg", "shared/experiment", "shared/save-order", "shared/errors",
         "scenes/story-encounters", "scenes/story-actors", "scenes/props-catalog", "scenes/marker-layout",
-        "chapters/greenhouse-feedback", "chapters/homeward", "chapters/story-scenes", "chapters/scenario-controller",
+        "chapters/greenhouse-feedback", "chapters/scenario-controller",
         *(f"chapters/scenes/{name}-scene" for name in
           ("archive", "forest", "greenhouse", "services", "signal", "weather", "workshop")),
         "project-workspace", "project-editor", "project-results",
@@ -79,9 +79,9 @@ STATIC_TYPES = {
         "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "algorithms", "project", "scene-objects", "shared-furniture", "learning-play",
         "workspace", "journal",
     ]},
-    **{f"chapters/continuation/{name}.js": "text/javascript; charset=utf-8" for name in (
-        "index", "art", "shared-scenes",
-        *(f"stories-{start}-{start + 4}" for start in range(26, 76, 5)),
+    **{f"chapters/continuation/{name}.js": "text/javascript; charset=utf-8" for name in ("art", "shared-scenes")},
+    **{f"chapters/stories/{name}.js": "text/javascript; charset=utf-8" for name in (
+        "index", *(f"{start}-{start + 4}" for start in range(1, 76, 5)),
     )},
     **{url.lstrip('/'): IMAGE_TYPES[Path(url).suffix] for url in (
         *(art_url(spec[field]) for spec in SCENE_OBJECTS.values() for field in ("sourceArt", "targetArt")),

@@ -1,4 +1,4 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 
 const puddleRipples = `
   <g class="forest-puddles" fill="none" stroke="#b1d0d1" stroke-width="1.5">
@@ -7,10 +7,8 @@ const puddleRipples = `
     <g transform="translate(990 538)"><ellipse class="forest-puddle-ripple" rx="11" ry="4"/></g>
   </g>`;
 /** 开阔巡林地：林路通向一块可反复演练的石台。 */
-export const forestMap: ChapterMap = {
-  place: '巡林训练地 · 雨后', art: '/assets/forest-art.webp',
-  title: '这次，我们有了新的伙伴。', description: '按蓝图唤醒伙伴，保存各自状态，学会充能，再一起打开林间通路。',
-  doneTitle: '伙伴们，准备好一起出发了。', doneDescription: '林间通路已打开。巡检和搬运伙伴会照看营地，你和小灯继续向通讯站前进。',
+export const forestMap: MapLayout = {
+  art: '/assets/forest-art.webp',
   points: {
     blueprint: { x: 220, y: 550 }, buddy_battery: { x: 460, y: 348 },
     field_charge: { x: 700, y: 520 }, forest_battle: { x: 960, y: 536 },

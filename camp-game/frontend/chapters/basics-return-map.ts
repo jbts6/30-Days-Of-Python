@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 回到基础工位：独立场地与连通路径。 */
-export const basicsReturnMap: ChapterMap = {
-  "place": "基础工位 · 晨光",
+export const basicsReturnMap: MapLayout = {
   "art": "/assets/basics-return-art.webp",
-  "title": "认清类型，再读取记录。",
-  "description": "用三组不同记录核对同一套规则；每组输入都提前公开。",
-  "doneTitle": "这一段路，已经走通了。",
-  "doneDescription": "草稿与记录已经保留。完整目录列出后续路线与前置条件。",
   points: {
     type_desk: { x: 285, y: 345 }, cast_labels: { x: 565, y: 558 },
     truth_labels: { x: 940, y: 325 }, share_measure: { x: 955, y: 652 },

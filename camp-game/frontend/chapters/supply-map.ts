@@ -1,10 +1,8 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 林边补给棚：纸张、木格与装包走道。 */
 import { supplyShelves } from './supply-shelves.js';
-export const supplyMap: ChapterMap = {
-  place: '林边补给站 · 暖午', art: '/assets/supply-live-art.webp',
-  title: '给救援队备补给', description: '读箱里的纸条，按清单备好船上要带的物资。',
-  doneTitle: '补给装好了', doneDescription: '阿岚去联系船。带小灯去维修工坊，看看哪些工具能带上船。',
+export const supplyMap: MapLayout = {
+  art: '/assets/supply-live-art.webp',
   points: {
     parcel_label: { x: 240, y: 566 }, stockroom: { x: 540, y: 367 },
     packing: { x: 748, y: 572 }, handover: { x: 1015, y: 730 },

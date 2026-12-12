@@ -1,8 +1,8 @@
 /** 由服务公开课组元数据扩展目录，不在前后端各维护一套课号。 */
 import { chapters } from './registry.js';
 import { maps, homeward, chapterScenes } from './maps.js';
-import { batchWorkMap } from './batch-work-map.js';
-import { continuationFor } from './continuation/index.js';
+import { continuationArt } from './continuation/art.js';
+import { bindStory, storyById } from './stories/index.js';
 
 import type { ChapterMap } from '../shared/world.js';
 import type { ActionHandler, Catalog, Chapter, CourseGroup, Lesson } from '../shared/contracts.js';
@@ -38,17 +38,16 @@ function installMap(group: CourseGroup, lessons: Lesson[]) {
 }
 
 function installStory(chapter: Chapter, base: ChapterMap, catalog: Catalog) {
-  const story = continuationFor(chapter, base, catalog);
-  if (!story) return;
+  const story = storyById[chapter.id];
+  if (!story || Object.keys(story.motives).length !== chapter.ids.length
+    || !chapter.ids.every(id => Object.hasOwn(story.motives, id))) return;
   chapter.title = story.title;
-  maps[chapter.id] = story.map;
-  homeward[chapter.id] = story.homeward;
-  chapterScenes[chapter.id] = story.scenes;
+  maps[chapter.id] = bindStory({ ...base, ...continuationArt[chapter.id] }, story, Object.keys(catalog));
 }
 
 /** 在准备当前章节之前注册服务已经提供的补课目录和地图。 */
 export function installCurriculum(catalog: Catalog = {}) {
-  installStory(chapters.batch_work, batchWorkMap, catalog);
+  installStory(chapters.batch_work, maps.batch_work, catalog);
   const groups = new Map<string, { group: CourseGroup; lessons: Lesson[] }>();
   for (const lesson of Object.values(catalog)) {
     if (!lesson.course_group) continue;

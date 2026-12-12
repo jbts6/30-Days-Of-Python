@@ -170,7 +170,7 @@ export class CampMap {
     const story = homeward[chapter.id];
     const finale = done ? availableScenes(chapter, complete).find(scene => scene.finale) : null;
     $('world-title').textContent = finale?.title
-      || (done && chapter.id === 'binary_search' ? '钟房回了两声。' : done ? map.doneTitle : map.title);
+      || (done ? map.doneTitle : map.title);
     $('world-description').textContent = finale?.lines[0][1] || (done ? story.after : story.open);
     requiredNode(document, '.world-heading .eyebrow').textContent = map.place;
     this.updateJournal(map, target, complete);

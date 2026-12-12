@@ -1,9 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 高处通讯站通过三条信号线联络山谷。 */
-export const signalMap: ChapterMap = {
-  place: '山谷通讯站 · 蓝调时刻', art: '/assets/signal-art.webp',
-  title: '远方，也有人在等一个回音。', description: '检查信号、读懂响应、处理断线，把山谷消息接到一起。',
-  doneTitle: '第一声回音，穿过了山谷。', doneDescription: '北坡、水渠和营地重新建立联络。下一站整理气象记录，给大家安排用水。',
+export const signalMap: MapLayout = {
+  art: '/assets/signal-art.webp',
   points: {
     signal_status: { x: 230, y: 585 }, signal_data: { x: 475, y: 415 },
     signal_retry: { x: 735, y: 590 }, relay_messages: { x: 980, y: 425 },

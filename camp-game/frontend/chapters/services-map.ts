@@ -1,10 +1,8 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 import { lampGlow } from '../shared/svg.js';
 /** 广场围绕中央灯台，几条道路连接已恢复的营地服务。 */
-export const servicesMap: ChapterMap = {
-  place: '营地服务广场 · 黄昏', art: '/assets/services-art.webp',
-  title: '把这一路学会的，留给后来的人。', description: '写好告示、接通入口、试验响应，完成一份真正可调用的营地指南。',
-  doneTitle: '灯亮着。下一位旅人，会找到这里。', doneDescription: '第一段旅程完成。营地、水渠、工坊与伙伴都还在；原教程仍有课程等待探索，你随时可以回访与实验。',
+export const servicesMap: MapLayout = {
+  art: '/assets/services-art.webp',
   points: {
     guide_data: { x: 255, y: 515 }, route_desk: { x: 500, y: 285 },
     wsgi_gate: { x: 750, y: 515 }, camp_guide: { x: 980, y: 345 },

@@ -1,11 +1,9 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 第一章设施、标记及步行路线使用底图原始坐标。 */
 const points = { robot: { x: 458, y: 528 }, lamp: { x: 669, y: 450 }, radio: { x: 885, y: 478 } };
 
-export const campMap: ChapterMap = {
-  place: '林间营地 · 傍晚', art: '/assets/camp-art.webp',
-  title: '风暴后的林肯岛', description: '叫醒小灯，恢复营地的路灯和广播。',
-  doneTitle: '温室有人回话了', doneDescription: '带上小灯去温室找阿岚。',
+export const campMap: MapLayout = {
+  art: '/assets/camp-art.webp',
   start: { x: 427, y: 449 },
   signAnchor: { x: 508, y: 339 },
   anchors: { robot: { x: 370, y: 514 }, lamp: { x: 648, y: 435 }, radio: { x: 914, y: 466 } },

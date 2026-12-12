@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 溪边路线档案站 · 薄暮：设施与步行路径。 */
-export const routeRecordsMap: ChapterMap = {
-  "place": "溪边路线档案站 · 薄暮",
+export const routeRecordsMap: MapLayout = {
   "art": "/assets/route-records-art.webp",
-  "title": "把走过的路，留成可靠的记录。",
-  "description": "前置是溪谷工具箱，不需要先学集合。创建固定记录，再改一份不会覆盖原档的草稿。",
-  "doneTitle": "原档与草稿，各有自己的位置。",
-  "doneDescription": "这里的记录可以随时回访与重新试验。",
   points: {
     waypoint: { x: 230, y: 310 }, route_check: { x: 620, y: 310 },
     route_join: { x: 985, y: 315 }, shift_swap: { x: 825, y: 610 },

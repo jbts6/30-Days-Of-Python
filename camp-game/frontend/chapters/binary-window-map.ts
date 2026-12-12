@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 先看清一半在哪里：独立场地与连通路径。 */
-export const binaryWindowMap: ChapterMap = {
-  "place": "区间信标台 · 晴日",
+export const binaryWindowMap: MapLayout = {
   "art": "/assets/binary-window-art.webp",
-  "title": "看清区间，才能舍去一半。",
-  "description": "先预测一步，再用真实输出核对；所有边界条件公开，可以随时回访。",
-  "doneTitle": "这一段路，已经走通了。",
-  "doneDescription": "保留你的草稿与记录。完整目录列出后续路线与前置条件。",
   points: {
     sorted_gate: { x: 240, y: 497 }, middle_window: { x: 600, y: 455 },
     halve_window: { x: 905, y: 505 },

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { availableScenes, chapterScenes } from '../web/chapters/story-scenes.js';
-import { stories56 } from '../web/chapters/continuation/stories-56-60.js';
-import { stories71 } from '../web/chapters/continuation/stories-71-75.js';
+import { availableScenes, chapterScenes } from '../web/chapters/maps.js';
+import { stories56 } from '../web/chapters/stories/56-60.js';
+import { stories71 } from '../web/chapters/stories/71-75.js';
 import { actorsForScenes } from '../web/scenes/story-actors.js';
 
 function actors(scenes) {

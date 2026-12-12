@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 巡检工具架：独立场地与连通路径。 */
-export const patrolToolsMap: ChapterMap = {
-  "place": "工具架 · 山脚",
+export const patrolToolsMap: MapLayout = {
   "art": "/assets/patrol-tools-art.webp",
-  "title": "备好工具，再处理多步任务。",
-  "description": "用三组不同记录核对同一套规则；每组输入都提前公开。",
-  "doneTitle": "这一段路，已经走通了。",
-  "doneDescription": "草稿与记录已经保留。完整目录列出后续路线与前置条件。",
   points: {
     grid_patrol: { x: 275, y: 470 }, swap_posts: { x: 690, y: 500 },
     rescue_return: { x: 1020, y: 453 },

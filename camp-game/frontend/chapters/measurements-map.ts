@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 量具与计数台：独立场地与连通路径。 */
-export const measurementsMap: ChapterMap = {
-  "place": "量具台 · 箱场",
+export const measurementsMap: MapLayout = {
   "art": "/assets/measurements-art.webp",
-  "title": "算清数量，留好余量。",
-  "description": "用三组不同记录核对同一套规则；每组输入都提前公开。",
-  "doneTitle": "这一段路，已经走通了。",
-  "doneDescription": "草稿与记录已经保留。完整目录列出后续路线与前置条件。",
   points: {
     crate_divide: { x: 235, y: 552 }, power_check: { x: 530, y: 648 },
     charge_update: { x: 780, y: 487 }, daily_total: { x: 1030, y: 650 },

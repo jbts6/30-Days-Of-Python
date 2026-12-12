@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 把范围缩到答案处：独立场地与连通路径。 */
-export const binarySearchMap: ChapterMap = {
-  "place": "远眺测距站 · 夜空",
+export const binarySearchMap: MapLayout = {
   "art": "/assets/binary-search-art.webp",
-  "title": "让范围一步步缩到答案。",
-  "description": "先预测一步，再用真实输出核对；所有边界条件公开，可以随时回访。",
-  "doneTitle": "电报线接通了",
-  "doneDescription": "到测距站旁读回电。工坊已经腾出了桌子，接下来会收到沿线各站的信。",
   points: {
     binary_trace: { x: 240, y: 497 }, binary_edges: { x: 600, y: 455 },
     binary_cost: { x: 905, y: 505 },

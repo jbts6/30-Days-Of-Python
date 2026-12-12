@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 溪口物资分类所 · 晨光：设施与步行路径。 */
-export const classificationMap: ChapterMap = {
-  "place": "溪口物资分类所 · 晨光",
+export const classificationMap: MapLayout = {
   "art": "/assets/classification-art.webp",
-  "title": "把物资归类，备好出发的行囊。",
-  "description": "完成溪谷工具箱即可进入，不要求先完成元组章。集合按内容归类，不靠先后位置。",
-  "doneTitle": "分类清楚了，可以出发了。",
-  "doneDescription": "这里的记录可以随时回访与重新试验。",
   points: {
     unique_tags: { x: 235, y: 320 }, arrival_log: { x: 575, y: 310 },
     checkout_log: { x: 990, y: 320 }, shared_needs: { x: 995, y: 625 },

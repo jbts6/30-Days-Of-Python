@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 巡检调度台：独立场地与连通路径。 */
-export const schedulingMap: ChapterMap = {
-  "place": "调度台 · 路口",
+export const schedulingMap: MapLayout = {
   "art": "/assets/scheduling-art.webp",
-  "title": "沿着路标安排巡检。",
-  "description": "用三组不同记录核对同一套规则；每组输入都提前公开。",
-  "doneTitle": "这一段路，已经走通了。",
-  "doneDescription": "草稿与记录已经保留。完整目录列出后续路线与前置条件。",
   points: {
     index_route: { x: 365, y: 495 }, paired_route: { x: 480, y: 670 },
     skip_stops: { x: 810, y: 540 }, first_marker: { x: 1030, y: 640 },

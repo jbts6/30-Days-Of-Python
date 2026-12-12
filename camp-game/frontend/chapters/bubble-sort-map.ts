@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 一趟之后还有下一趟：沿用换位河堤的位置与路网。 */
-export const bubbleSortMap: ChapterMap = {
-  "place": "换位河堤 · 日落",
+export const bubbleSortMap: MapLayout = {
   "art": "/assets/bubble-step-art.webp",
-  "title": "一趟之后，再走下一趟。",
-  "description": "先预测一步，再用真实输出核对；所有边界条件公开，可以随时回访。",
-  "doneTitle": "这一段路，已经走通了。",
-  "doneDescription": "保留你的草稿与记录。完整目录列出后续路线与前置条件。",
   points: {
     bubble_rounds: { x: 255, y: 545 }, bubble_stop: { x: 620, y: 495 },
     bubble_count: { x: 1005, y: 548 },

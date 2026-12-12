@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 相邻货箱的换位：独立场地与连通路径。 */
-export const bubbleStepMap: ChapterMap = {
-  "place": "换位河堤 · 日落",
+export const bubbleStepMap: MapLayout = {
   "art": "/assets/bubble-step-art.webp",
-  "title": "看相邻货箱怎样换位。",
-  "description": "先预测一步，再用真实输出核对；所有边界条件公开，可以随时回访。",
-  "doneTitle": "这一段路，已经走通了。",
-  "doneDescription": "保留你的草稿与记录。完整目录列出后续路线与前置条件。",
   points: {
     adjacent_swap: { x: 255, y: 545 }, bubble_pass: { x: 620, y: 495 },
     bubble_peak: { x: 1005, y: 548 },

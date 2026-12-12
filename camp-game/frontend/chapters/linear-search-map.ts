@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 一盏一盏找过去：独立场地与连通路径。 */
-export const linearSearchMap: ChapterMap = {
-  "place": "沿线信标 · 傍晚",
+export const linearSearchMap: MapLayout = {
   "art": "/assets/linear-search-art.webp",
-  "title": "沿着信标，一盏盏查找。",
-  "description": "先预测一步，再用真实输出核对；所有边界条件公开，可以随时回访。",
-  "doneTitle": "这一段路，已经走通了。",
-  "doneDescription": "保留你的草稿与记录。完整目录列出后续路线与前置条件。",
   points: {
     compare_first: { x: 250, y: 470 }, linear_position: { x: 605, y: 450 },
     linear_cost: { x: 1020, y: 510 },

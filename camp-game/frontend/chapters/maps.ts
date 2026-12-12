@@ -1,4 +1,4 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 各章地图的地形、设施与步行网络。 */
 import { supplyMap } from './supply-map.js';
 import { workshopMap } from './workshop-map.js';
@@ -14,7 +14,9 @@ import { progressionMaps } from './progression-maps.js';
 import { campMap } from './camp-map.js';
 import { batchWorkMap } from './batch-work-map.js';
 
-export const maps: Record<string, ChapterMap> = {
+import { bindStory, storyById } from './stories/index.js';
+
+const layouts: Record<string, MapLayout> = {
   supply: supplyMap,
   workshop: workshopMap,
   archive: archiveMap,
@@ -29,9 +31,8 @@ export const maps: Record<string, ChapterMap> = {
   batch_work: batchWorkMap,
   camp: campMap,
   greenhouse: {
-    place: '林间温室 · 午后', art: '/assets/greenhouse-art.webp',
-    title: '温室快没水了', description: '查看水位，让喷头和遮阳帘恢复工作。',
-    doneTitle: '去上游找水', doneDescription: '温室能撑一会儿。去水渠查看堵住的闸门。',
+    art: '/assets/greenhouse-art.webp',
+
     points: {
       water: { x: 280, y: 490 }, irrigation: { x: 600, y: 490 },
       shade: { x: 940, y: 455 },
@@ -52,9 +53,8 @@ export const maps: Record<string, ChapterMap> = {
     overlay: '<rect id="map-tank-water" x="198" y="345" width="99" height="47" rx="10" fill="#81c5c2" opacity=".8"/><g class="map-spray" transform="translate(0 -55)" stroke="#acded3" stroke-width="4" stroke-dasharray="8 14"><path d="m498 385-20 65m40-65 12 65m62-65-12 65m32-65 18 65m62-65-12 65m32-65 20 65"/></g><g class="map-shade"><path d="M790 188h270v110H790Z" fill="#7d9568" stroke="#becb91" stroke-width="4"/><path d="M790 210h270m-270 28h270m-270 28h270" stroke="#465f47" stroke-width="3"/></g><g class="map-sprout" transform="translate(252 125) scale(.58)" fill="#b2d781" stroke="#d7e7b3" stroke-width="3"><path d="M602 426v-50m0 34q-39-1-32-29 28-2 32 29m0-15q2-37 33-31 4 27-33 31Z"/></g>',
   },
   waterway: {
-    place: '山溪水渠 · 清晨', art: '/assets/waterway-art.webp',
-    title: '把水送回温室', description: '沿水渠检查栈道、分水闸和蓄水池。',
-    doneTitle: '水退了，石阶下有个箱子', doneDescription: '温室有水了。去补给站和阿岚一起打开漂来的箱子。',
+    art: '/assets/waterway-art.webp',
+
     points: { route: { x: 264, y: 573 }, patrol: { x: 545, y: 427 }, gates: { x: 770, y: 387 }, reservoir: { x: 934, y: 463 } },
     nodes: [{ x: 213, y: 733 }, { x: 236, y: 629 }, { x: 264, y: 573 }, { x: 354, y: 485 }, { x: 442, y: 402 }, { x: 545, y: 427 }, { x: 658, y: 389 }, { x: 770, y: 387 }, { x: 886, y: 432 }, { x: 934, y: 463 }],
     edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]],
@@ -74,5 +74,7 @@ export const maps: Record<string, ChapterMap> = {
   },
 };
 
-export { homeward } from './homeward.js';
-export { availableScenes, chapterScenes } from './story-scenes.js';
+export const maps = Object.fromEntries(Object.entries(layouts).map(([id, layout]) =>
+  [id, bindStory(layout, storyById[id])]));
+
+export { homeward, chapterScenes, availableScenes } from './stories/index.js';

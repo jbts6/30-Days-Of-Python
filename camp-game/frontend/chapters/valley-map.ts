@@ -1,12 +1,7 @@
-import type { ChapterMap } from '../shared/world.js';
+import type { MapLayout } from '../shared/world.js';
 /** 溪谷工具棚 · 午后：设施与步行路径。 */
-export const valleyMap: ChapterMap = {
-  "place": "溪谷工具棚 · 午后",
+export const valleyMap: MapLayout = {
   "art": "/assets/valley-art.webp",
-  "title": "沿溪谷，把常用工具放回手边。",
-  "description": "建议完成第四章后前来。用长度、切片与原地修改，照料不同的清单。",
-  "doneTitle": "工具箱齐了，前方有两条新路。",
-  "doneDescription": "已完成第四章交接柜后的序列补课。第十二章路线记录与第十三章物资分类所已分别开放，可以任选其一。",
   points: {
     rack_count: { x: 240, y: 327 }, trail_cut: { x: 570, y: 327 },
     date_tag: { x: 960, y: 330 }, stock_note: { x: 930, y: 669 },

@@ -1,5 +1,5 @@
 import type { ActionHandler, Catalog, RunResult, SaveSnapshot, SelectHandler } from '../shared/contracts.js';
-import { $, element } from '../dom.js';
+import { $ } from '../dom.js';
 import { currentExperiment, scenarioLesson } from '../shared/experiment.js';
 import { verifiedCheck, workstations } from './classification-view-data.js';
 import { ClassificationView } from './classification-view.js';
@@ -23,10 +23,6 @@ export default class Classification {
   private pending: Promise<unknown> = Promise.resolve();
 
   constructor(private readonly action: ActionHandler, select: SelectHandler) {
-    const style = element('link');
-    style.rel = 'stylesheet';
-    style.href = '/styles/classification.css';
-    document.head.append(style);
     this.view = new ClassificationView({
       inspect: () => this.current ? action({ type: 'inspect', target: this.current.id }) : Promise.resolve(false),
       change: index => this.change(index),

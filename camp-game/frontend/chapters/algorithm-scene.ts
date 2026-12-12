@@ -60,7 +60,7 @@ export class AlgorithmScene {
     this.lines = check?.actual ? check.actual.split('\n') : [];
     this.controls.hidden = lesson.trace_view === 'plain' || this.lines.length < 2;
     this.status.textContent = !check ? '先运行，再查看实际记录。这里不会预播正确过程。'
-      : check.passed && ruleSatisfied ? '这组记录符合约定；全部公开条件通过后才能试用。' : '保留这次真实输出，对照右侧公开检查继续调整。';
+      : check.passed && ruleSatisfied ? '这组记录符合约定；全部公开条件通过后才能试用。' : '保留这次真实输出，展开逐组检查继续调整。';
     this.draw();
     document.querySelectorAll<HTMLElement>('[data-trace-light]').forEach(node => node.classList.toggle('lit', completed.includes(node.dataset.traceLight ?? '')));
   }

@@ -1,6 +1,6 @@
 import type { ActionHandler, Catalog, Check, JsonValue, RunResult, SaveSnapshot, ScenarioLesson, ScenarioScene } from '../shared/contracts.js';
 /** 后续章节共用公开条件、渐进提示外的输入说明与真实检查。 */
-import { $, button, element, experimentPanels, requiredNode } from '../dom.js';
+import { $, element, experimentPanels, requiredNode } from '../dom.js';
 
 import { currentExperiment, scenarioLesson } from '../shared/experiment.js';
 /** 将公开输入显示为合法的 Python 字面量。 */
@@ -18,10 +18,10 @@ export class ScenarioLab {
   scene!: ScenarioScene;
   pending!: Promise<unknown>;
   root!: HTMLDivElement;
-  choices!: HTMLDivElement;
-  buttons!: HTMLButtonElement[];
+  choices = element('select');
   summary!: HTMLParagraphElement;
   current!: string | null;
+  private confirmed = 0;
   constructor(action: ActionHandler, id: string, scene: ScenarioScene) {
     this.action = action;
     this.id = id;
@@ -29,11 +29,12 @@ export class ScenarioLab {
     this.pending = Promise.resolve();
     this.root = element('div', 'chapter-controls scenario-controls');
     this.root.dataset.chapter = id;
-    this.root.append(element('h3', '', '先选择一组现场条件'));
-    this.choices = element('div', 'scenario-choices');
-    this.buttons = [];
+    const label = element('label', '', '现场输入');
+    this.choices.setAttribute('aria-label', '切换现场条件');
+    this.choices.addEventListener('change', () => this.change(this.choices.selectedIndex));
+    label.append(this.choices);
     this.summary = element('p', 'caption');
-    this.root.append(this.choices, this.summary);
+    this.root.append(label, this.summary);
     $('experiment-controls').append(this.root);
     if (!document.querySelector('link[href="/styles/scenarios.css"]')) {
       const style = element('link');
@@ -45,7 +46,11 @@ export class ScenarioLab {
   change(scenario: number) {
     const target = this.current;
     if (!target) return;
-    this.pending = this.pending.then(() => this.action({ type: 'scenario', target, scenario }));
+    this.pending = this.pending.then(async () => {
+      if (!await this.action({ type: 'scenario', target, scenario }) && this.current === target) {
+        this.choices.selectedIndex = this.confirmed;
+      }
+    });
   }
 
   flush() { return this.pending; }
@@ -54,24 +59,16 @@ export class ScenarioLab {
   render(save: SaveSnapshot, catalog: Catalog, id: string, result: RunResult | null | undefined, dirty = false) {
     const lesson = scenarioLesson(catalog, id);
     if (!lesson) return;
+    if (this.current !== id) {
+      this.choices.replaceChildren(...lesson.scenarios.map((entry, index) => new Option(entry.label, String(index))));
+    }
     this.current = id;
     const state = save.chapters[this.id];
-    const scenario = lesson.scenarios[state.scenario ?? 0];
-    if (this.buttons.length !== lesson.scenarios.length) {
-      this.choices.replaceChildren();
-      this.buttons = lesson.scenarios.map((_, index) => {
-        const choice = button('', 'scenario-choice', () => this.change(index));
-        choice.dataset.scenario = String(index);
-        this.choices.append(choice);
-        return choice;
-      });
-    }
-    this.summary.textContent = '运行会核对全部' + lesson.scenarios.length + '组公开条件。切换只改变现场输入，保留你的代码。';
+    this.confirmed = state.scenario ?? 0;
+    this.choices.selectedIndex = this.confirmed;
+    const scenario = lesson.scenarios[this.choices.selectedIndex];
+    this.summary.textContent = '每次运行都会核对全部 ' + lesson.scenarios.length + ' 组输入。';
     experimentPanels(true);
-    this.buttons.forEach((node, index) => {
-      node.textContent = lesson.scenarios[index].label;
-      node.setAttribute('aria-pressed', String(index === state.scenario));
-    });
     requiredNode($('sensor-input'), '.caption').textContent = '现场已经提供这些变量 · 直接使用，不用重复赋值';
     $('sensor-source').textContent = Object.entries(scenario.inputs).map(([key, value]) => '# ' + (lesson.roles[key] || key) + '\n' + key + ' = ' + pythonValue(value)).join('\n');
     const { experiment, checks } = currentExperiment(save, id, this.id, result, dirty);

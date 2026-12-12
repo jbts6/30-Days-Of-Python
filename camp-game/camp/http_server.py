@@ -43,6 +43,7 @@ STATIC_TYPES = {
         *(f"chapters/scenes/{name}-scene" for name in
           ("archive", "forest", "greenhouse", "services", "signal", "weather", "workshop")),
         "project-workspace", "project-editor", "project-results",
+        "focus/view", "focus/workspace", "focus/inspection", "focus/closeup",
         "scene-furniture", "scene-objects/index", "scene-objects/view", "scene-objects/sprite-view", "scene-objects/gestures", "scene-objects/rules",
         "learning-play/index", "learning-play/view", "learning-play/labs", "learning-play/scenes", "learning-play/progress",
         "chapters/curriculum-registry", "chapters/curriculum-lab",
@@ -77,7 +78,7 @@ STATIC_TYPES = {
         "chapters/batch-work", "chapters/batch-work-map",
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
-        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "classification", "algorithms", "project", "scene-objects", "shared-furniture", "story-scenery", "learning-play",
+        "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "classification", "focus", "algorithms", "project", "scene-objects", "shared-furniture", "story-scenery", "learning-play",
         "workspace", "journal",
     ]},
     **{f"chapters/continuation/{name}.js": "text/javascript; charset=utf-8" for name in ("art", "shared-scenes")},

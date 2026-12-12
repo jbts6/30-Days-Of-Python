@@ -206,7 +206,11 @@ export class TaskPanel {
       const done = completed.includes(id);
       if (!done || chapterFor(id).id === chapterFor(this.id).id) next.append(button((done ? "回到" : "去看看") + value.name, "button secondary", () => this.onSelect(id)));
     }
-    section.append(next);
+    if (next.childElementCount) {
+      const more = element('details', 'station-next');
+      more.append(element('summary', '', '查看其他可去的工位'), next);
+      section.append(more);
+    }
     $("completion").append(section);
   }
 }

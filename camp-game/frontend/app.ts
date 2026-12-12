@@ -8,6 +8,7 @@ import { ServiceError } from './shared/errors.js';
 import { request, setToken, setTestChapter, testChapter } from "./api.js";
 import { $, toast } from "./dom.js";
 import { CampMap, ChapterIndex } from "./map.js";
+import { FocusWorkspace } from './focus/workspace.js';
 import { TaskPanel } from "./panel.js";
 import { CodeEditor } from "./editor.js";
 import { SaveSettings } from "./settings.js";
@@ -31,10 +32,14 @@ const directory = new ChapterIndex(id => campMap.visit(id),
     if (id === current) campMap.open();
   });
 const panel = new TaskPanel(act, id => campMap.visit(id));
+const focusWorkspace = new FocusWorkspace();
 const editor = new CodeEditor(acceptSave, saveStatus);
 const chapterUI = new ChapterControllers(act, select, value => campMap.showStep(value));
 editor.beforeRun = () => chapterUI.flush();
 editor.onRunStarted = () => panel.workspace.runStarted();
+editor.onRunFinished = () => {
+  if (save) focusWorkspace.render(catalog[current], save, editor.results.get(current), !!editor.drafts.get(current)?.dirty);
+};
 const settings = new SaveSettings(editor, async next => {
   current = next.selected;
   acceptSave(next);
@@ -59,11 +64,15 @@ function acceptSave(next: SaveSnapshot) {
 
 function render() {
   if (!save) return;
+  focusWorkspace.select(current, save);
   campMap.render(save, current, catalog);
   directory.render(save, catalog, current, testChapter !== null);
   panel.render(save, catalog, current);
   editor.select(current, save);
-  chapterUI.render(save, catalog, current, editor.results.get(current), editor.drafts.get(current)?.dirty);
+  const result = editor.results.get(current);
+  const dirty = !!editor.drafts.get(current)?.dirty;
+  chapterUI.render(save, catalog, current, result, dirty);
+  focusWorkspace.render(catalog[current], save, result, dirty);
 }
 
 function releaseAction() {
@@ -181,9 +190,8 @@ async function act(action: Action): Promise<boolean | undefined> {
     saveStatus("已自动保存");
     if (action.type === "fit") toast($("programming").hidden ? "这个零件装好了。" : "装好了。试着运行第一段代码吧。");
     if (action.type === "activate") {
-      toast(homeward[chapterFor(action.target).id].outcomes[action.target]);
-      if (!chapterFor(action.target).experiment) campMap.close();
-      else $("activation").querySelector("button")?.focus({ preventScroll: true });
+      if (!$('game').hasAttribute('data-station')) toast(homeward[chapterFor(action.target).id].outcomes[action.target]);
+      $("activation").querySelector("button")?.focus({ preventScroll: true });
     }
     else if (focused && $(focused)) $(focused)?.focus({ preventScroll: true });
     else if (action.type === "fit") (document.querySelector<HTMLElement>(".fit-part") || $("code-input")).focus({ preventScroll: true });

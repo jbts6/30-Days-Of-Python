@@ -32,6 +32,7 @@ export class CodeEditor {
   save!: SaveSnapshot;
   beforeRun?: () => Promise<unknown>;
   onRunStarted?: () => void;
+  onRunFinished?: () => void;
 
   constructor(onSave: (save: SaveSnapshot) => void, onStatus: (message: string, error?: boolean) => void) {
     this.onSave = onSave;
@@ -191,6 +192,7 @@ export class CodeEditor {
       this.blocked = false;
       this.displayResult();
       this.buttons();
+      this.onRunFinished?.();
     }
   }
 

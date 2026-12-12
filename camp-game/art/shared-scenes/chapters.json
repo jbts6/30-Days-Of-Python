@@ -49,7 +49,7 @@
     {
       "number": 30,
       "id": "operator_semantics",
-      "family": "measurement",
+      "family": "repair",
       "layout": 2,
       "furniture": {
         "augmented_arithmetic": "measurement_table",

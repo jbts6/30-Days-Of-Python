@@ -40,7 +40,7 @@ export const stories21: ChapterStory[] = [
   },
   {
     id: "selection_sort", number: 22,
-    title: "玻璃箱里的一声响", place: "山腰瞭望台 · 晨雾",
+    title: "玻璃箱里的一声响", place: "码头瞭望台 · 晨雾",
     open: "瞭望员在箱盖上写了四个大字：里头有灯。写完想了想，又在“灯”前面挤进去一个“薄”字。",
     description: "每回看准最小的号再动手。灯罩经不起一路颠。",
     after: "最后一箱落地，里头叮的一响。瞭望员屏住气揭开盖子。是枚纽扣。",

@@ -1359,7 +1359,7 @@ export const sharedScenes: Record<string, MapArt> = {
     ]
   },
   "operator_semantics": {
-    "art": "/assets/shared/room-measurement.webp",
+    "art": "/assets/shared/room-repair.webp",
     "overlay": "",
     "start": {
       "x": 600,
@@ -1460,52 +1460,20 @@ export const sharedScenes: Record<string, MapArt> = {
     "floor": [
       [
         {
-          "x": 270,
+          "x": 125,
           "y": 300
         },
         {
-          "x": 960,
+          "x": 1075,
           "y": 300
         },
         {
-          "x": 1020,
-          "y": 330
+          "x": 1075,
+          "y": 840
         },
         {
-          "x": 1080,
-          "y": 390
-        },
-        {
-          "x": 1080,
-          "y": 700
-        },
-        {
-          "x": 1030,
-          "y": 740
-        },
-        {
-          "x": 1010,
-          "y": 835
-        },
-        {
-          "x": 190,
-          "y": 835
-        },
-        {
-          "x": 175,
-          "y": 770
-        },
-        {
-          "x": 120,
-          "y": 730
-        },
-        {
-          "x": 120,
-          "y": 420
-        },
-        {
-          "x": 180,
-          "y": 360
+          "x": 125,
+          "y": 840
         }
       ],
       [

@@ -2,22 +2,65 @@ import type { DialSpec } from '../shared/contracts.js';
 import { dialValue, targetAt } from './rules.js';
 import type { SpritePicture } from './sprite-view.js';
 
-/** 真实拖动独立物件；点击仅选中，放置须命中承接位置。 */
-export function bindSceneDrag(source: HTMLButtonElement, picture: SpritePicture, targets: HTMLElement[], handlers: { select(keyboard: boolean): void; drop(slot: number): void; cancel(message: string): void }, signal: AbortSignal) {
-  let press: { id: number; x: number; y: number } | null = null;
+interface DragHandlers {
+  select(keyboard: boolean): void;
+  drop(slot: number): void;
+  cancel(message: string): void;
+  hover?(slot: number, ghost: SpritePicture): void;
+}
+
+function dragImage(picture: SpritePicture) {
+  const ghost = picture.cloneNode(true) as SpritePicture;
+  ghost.setAttribute('class', 'scene-object-ghost');
+  ghost.setAttribute('aria-hidden', 'true');
+  const bounds = picture.getBoundingClientRect();
+  ghost.style.width = bounds.width + 'px';
+  ghost.style.height = bounds.height + 'px';
+  document.body.append(ghost);
+  return ghost;
+}
+
+function dragPreview(source: HTMLButtonElement, picture: SpritePicture, targets: HTMLElement[], handlers: DragHandlers) {
   let ghost: SpritePicture | null = null;
-  let suppress = false;
-  const clear = () => {
+  let hovered: number | undefined;
+  function move(event: PointerEvent) {
+    if (!ghost) {
+      handlers.select(false);
+      ghost = dragImage(picture);
+      source.classList.add('scene-held');
+    }
+    ghost.style.left = event.clientX + 'px';
+    ghost.style.top = event.clientY + 'px';
+    const index = locate(targets, event);
+    if (hovered === index) return;
+    hovered = index;
+    handlers.hover?.(index, ghost);
+    targets.forEach((target, i) => target.classList.toggle('scene-over', index === i));
+  }
+  function clear() {
     ghost?.remove();
     ghost = null;
-    press = null;
+    hovered = undefined;
     source.classList.remove('scene-held');
     targets.forEach(target => target.classList.remove('scene-over'));
-  };
-  const locate = (event: PointerEvent) => {
-    const index = targetAt(targets.map(target => target.getBoundingClientRect()), event.clientX, event.clientY);
-    const hit = document.elementFromPoint(event.clientX, event.clientY);
-    return index >= 0 && targets[index].contains(hit) ? index : -1;
+  }
+  return { move, clear, get active() { return !!ghost; } };
+}
+
+function locate(targets: HTMLElement[], event: PointerEvent) {
+  const index = targetAt(targets.map(target => target.getBoundingClientRect()), event.clientX, event.clientY);
+  const hit = document.elementFromPoint(event.clientX, event.clientY);
+  return index >= 0 && targets[index].contains(hit) ? index : -1;
+}
+
+/** 真实拖动独立物件；点击仅选中，预览与松手共用同一落点判定。 */
+export function bindSceneDrag(source: HTMLButtonElement, picture: SpritePicture, targets: HTMLElement[], handlers: DragHandlers, signal: AbortSignal) {
+  let press: { id: number; x: number; y: number } | null = null;
+  const preview = dragPreview(source, picture, targets, handlers);
+  let suppress = false;
+  const clear = () => {
+    preview.clear();
+    press = null;
   };
   source.addEventListener('pointerdown', event => {
     if (source.disabled || !event.isPrimary || event.button !== 0) return;
@@ -29,36 +72,26 @@ export function bindSceneDrag(source: HTMLButtonElement, picture: SpritePicture,
   source.addEventListener('pointermove', event => {
     if (press?.id !== event.pointerId) return;
     event.stopPropagation();
-    if (!ghost && Math.hypot(event.clientX - press.x, event.clientY - press.y) < 6) return;
-    if (!ghost) {
-      handlers.select(false);
-      ghost = picture.cloneNode(true) as SpritePicture;
-      ghost.setAttribute('class', 'scene-object-ghost');
-      ghost.setAttribute('aria-hidden', 'true');
-      ghost.style.width = picture.getBoundingClientRect().width + 'px';
-      ghost.style.height = picture.getBoundingClientRect().height + 'px';
-      document.body.append(ghost);
-      source.classList.add('scene-held');
-    }
-    ghost.style.left = event.clientX + 'px';
-    ghost.style.top = event.clientY + 'px';
-    const index = locate(event);
-    targets.forEach((target, i) => target.classList.toggle('scene-over', index === i));
+    if (!preview.active && Math.hypot(event.clientX - press.x, event.clientY - press.y) < 6) return;
+    preview.move(event);
   }, { signal });
   source.addEventListener('pointerup', event => {
     if (press?.id !== event.pointerId) return;
     event.stopPropagation();
-    const dragged = Boolean(ghost), index = locate(event);
+    const dragged = preview.active, index = locate(targets, event);
     suppress = dragged;
     clear();
     if (source.hasPointerCapture(event.pointerId)) source.releasePointerCapture(event.pointerId);
     if (dragged) index >= 0 ? handlers.drop(index) : handlers.cancel('物件已放回手边，请拖到带名称的承接位置。');
   }, { signal });
   source.addEventListener('click', event => {
-    if (!suppress) handlers.select(event.detail === 0);
+    if (!suppress || !event.detail) handlers.select(event.detail === 0);
     suppress = false;
   }, { signal });
-  for (const type of ['pointercancel', 'lostpointercapture']) source.addEventListener(type, clear, { signal });
+  for (const type of ['pointercancel', 'lostpointercapture']) source.addEventListener(type, () => {
+    if (preview.active) handlers.cancel('拖动已中断，物件仍在手边。');
+    clear();
+  }, { signal });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !press) return;
     event.preventDefault();

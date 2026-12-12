@@ -6807,7 +6807,7 @@ export const sharedScenes: Record<string, MapArt> = {
     ]
   },
   "guarded_records": {
-    "art": "/assets/shared/room-storage.webp",
+    "art": "/assets/shared/room-service.webp",
     "overlay": "",
     "start": {
       "x": 600,
@@ -6938,7 +6938,7 @@ export const sharedScenes: Record<string, MapArt> = {
     ]
   },
   "loop_boundaries": {
-    "art": "/assets/shared/room-outdoor.webp",
+    "art": "/assets/shared/room-stream.webp",
     "overlay": "",
     "start": {
       "x": 600,
@@ -7027,32 +7027,56 @@ export const sharedScenes: Record<string, MapArt> = {
           "y": 300
         },
         {
-          "x": 1080,
+          "x": 1000,
           "y": 300
         },
         {
           "x": 1080,
-          "y": 730
+          "y": 360
+        },
+        {
+          "x": 1080,
+          "y": 690
         },
         {
           "x": 1020,
-          "y": 760
+          "y": 740
         },
         {
-          "x": 910,
-          "y": 835
-        },
-        {
-          "x": 200,
-          "y": 835
-        },
-        {
-          "x": 170,
+          "x": 940,
           "y": 790
         },
         {
+          "x": 860,
+          "y": 835
+        },
+        {
+          "x": 370,
+          "y": 835
+        },
+        {
+          "x": 300,
+          "y": 795
+        },
+        {
+          "x": 245,
+          "y": 770
+        },
+        {
+          "x": 220,
+          "y": 745
+        },
+        {
+          "x": 200,
+          "y": 720
+        },
+        {
+          "x": 180,
+          "y": 680
+        },
+        {
           "x": 120,
-          "y": 780
+          "y": 640
         }
       ],
       [
@@ -8442,7 +8466,7 @@ export const sharedScenes: Record<string, MapArt> = {
     ]
   },
   "standard_library_tools": {
-    "art": "/assets/shared/room-measurement.webp",
+    "art": "/assets/shared/room-workshop.webp",
     "overlay": "",
     "start": {
       "x": 600,
@@ -8543,52 +8567,20 @@ export const sharedScenes: Record<string, MapArt> = {
     "floor": [
       [
         {
-          "x": 270,
+          "x": 125,
           "y": 300
         },
         {
-          "x": 960,
+          "x": 1075,
           "y": 300
         },
         {
-          "x": 1020,
-          "y": 330
+          "x": 1075,
+          "y": 840
         },
         {
-          "x": 1080,
-          "y": 390
-        },
-        {
-          "x": 1080,
-          "y": 700
-        },
-        {
-          "x": 1030,
-          "y": 740
-        },
-        {
-          "x": 1010,
-          "y": 835
-        },
-        {
-          "x": 190,
-          "y": 835
-        },
-        {
-          "x": 175,
-          "y": 770
-        },
-        {
-          "x": 120,
-          "y": 730
-        },
-        {
-          "x": 120,
-          "y": 420
-        },
-        {
-          "x": 180,
-          "y": 360
+          "x": 125,
+          "y": 840
         }
       ],
       [
@@ -9181,7 +9173,7 @@ export const sharedScenes: Record<string, MapArt> = {
     ]
   },
   "runtime_generation_labs": {
-    "art": "/assets/shared/room-outdoor.webp",
+    "art": "/assets/shared/room-stream.webp",
     "overlay": "",
     "start": {
       "x": 600,
@@ -9238,32 +9230,56 @@ export const sharedScenes: Record<string, MapArt> = {
           "y": 300
         },
         {
-          "x": 1080,
+          "x": 1000,
           "y": 300
         },
         {
           "x": 1080,
-          "y": 730
+          "y": 360
+        },
+        {
+          "x": 1080,
+          "y": 690
         },
         {
           "x": 1020,
-          "y": 760
+          "y": 740
         },
         {
-          "x": 910,
-          "y": 835
-        },
-        {
-          "x": 200,
-          "y": 835
-        },
-        {
-          "x": 170,
+          "x": 940,
           "y": 790
         },
         {
+          "x": 860,
+          "y": 835
+        },
+        {
+          "x": 370,
+          "y": 835
+        },
+        {
+          "x": 300,
+          "y": 795
+        },
+        {
+          "x": 245,
+          "y": 770
+        },
+        {
+          "x": 220,
+          "y": 745
+        },
+        {
+          "x": 200,
+          "y": 720
+        },
+        {
+          "x": 180,
+          "y": 680
+        },
+        {
           "x": 120,
-          "y": 780
+          "y": 640
         }
       ],
       [
@@ -11962,7 +11978,7 @@ export const sharedScenes: Record<string, MapArt> = {
     ]
   },
   "time_workbench": {
-    "art": "/assets/shared/room-measurement.webp",
+    "art": "/assets/shared/room-repair.webp",
     "overlay": "",
     "start": {
       "x": 600,
@@ -12047,52 +12063,20 @@ export const sharedScenes: Record<string, MapArt> = {
     "floor": [
       [
         {
-          "x": 270,
+          "x": 125,
           "y": 300
         },
         {
-          "x": 960,
+          "x": 1075,
           "y": 300
         },
         {
-          "x": 1020,
-          "y": 330
+          "x": 1075,
+          "y": 840
         },
         {
-          "x": 1080,
-          "y": 390
-        },
-        {
-          "x": 1080,
-          "y": 700
-        },
-        {
-          "x": 1030,
-          "y": 740
-        },
-        {
-          "x": 1010,
-          "y": 835
-        },
-        {
-          "x": 190,
-          "y": 835
-        },
-        {
-          "x": 175,
-          "y": 770
-        },
-        {
-          "x": 120,
-          "y": 730
-        },
-        {
-          "x": 120,
-          "y": 420
-        },
-        {
-          "x": 180,
-          "y": 360
+          "x": 125,
+          "y": 840
         }
       ],
       [
@@ -12392,7 +12376,7 @@ export const sharedScenes: Record<string, MapArt> = {
     ]
   },
   "exception_and_unpacking": {
-    "art": "/assets/shared/room-repair.webp",
+    "art": "/assets/shared/room-service.webp",
     "overlay": "",
     "start": {
       "x": 600,

@@ -198,7 +198,7 @@
     {
       "number": 40,
       "id": "guarded_records",
-      "family": "storage",
+      "family": "service",
       "layout": 1,
       "furniture": {
         "guarded_collection_update": "archive_cabinet"
@@ -207,7 +207,7 @@
     {
       "number": 41,
       "id": "loop_boundaries",
-      "family": "outdoor",
+      "family": "stream",
       "layout": 0,
       "furniture": {
         "while_control_else": "display_pedestal",
@@ -261,7 +261,7 @@
     {
       "number": 46,
       "id": "standard_library_tools",
-      "family": "measurement",
+      "family": "workshop",
       "layout": 1,
       "furniture": {
         "statistics_module": "repair_bench",
@@ -284,7 +284,7 @@
     {
       "number": 48,
       "id": "runtime_generation_labs",
-      "family": "outdoor",
+      "family": "stream",
       "layout": 2,
       "furniture": {
         "sys_process_lab": "folding_table",
@@ -373,7 +373,7 @@
     {
       "number": 53,
       "id": "time_workbench",
-      "family": "measurement",
+      "family": "repair",
       "layout": 1,
       "furniture": {
         "clock_components": "measurement_table",
@@ -385,7 +385,7 @@
     {
       "number": 54,
       "id": "exception_and_unpacking",
-      "family": "repair",
+      "family": "service",
       "layout": 3,
       "furniture": {
         "exception_type_dispatch": "archive_cabinet",

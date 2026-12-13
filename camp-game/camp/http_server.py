@@ -79,7 +79,7 @@ STATIC_TYPES = {
     ]},
     **{"styles/" + name + ".css": "text/css; charset=utf-8" for name in [
         "tokens", "layout", "world", "panel", "editor", "companion", "greenhouse", "reference", "chapters", "supply", "scenarios", "containers", "classification", "focus", "station-objects", "algorithms", "project", "scene-objects", "shared-furniture", "story-scenery", "learning-play",
-        "workspace", "journal",
+        "workspace", "journal", "atlas",
     ]},
     **{f"chapters/continuation/{name}.js": "text/javascript; charset=utf-8" for name in ("art", "shared-scenes")},
     **{f"chapters/stories/{name}.js": "text/javascript; charset=utf-8" for name in (
@@ -89,6 +89,8 @@ STATIC_TYPES = {
         *(art_url(spec[field]) for spec in SCENE_OBJECTS.values() for field in ("sourceArt", "targetArt")),
         *(sprite['url'] for sprite in SPRITES.values()), *scene_urls(),
     )},
+    **{f"assets/atlas/{name}.png": "image/png" for name in ("residents", "light", "buddy", "machine")},
+    **{f"assets/atlas/maps/{name}.png": "image/png" for name in CHAPTERS},
     **{f"assets/story/{name}.webp": "image/webp" for name in (
         "harbour", "shelf", "windows", "bag", "bell-rope", "clock", "crossing", "drift-box", "ferry-bench",
         "flood", "handcart", "hats", "hooks", "keyring", "kit",

@@ -98,6 +98,7 @@ export default class Classification {
     }
     this.view.showExpected(save.expectedOutput);
     const hasRun = !dirty && result && result.status !== 'running' && !result.stale;
-    this.view.feedback(checks, phase !== 'prepare' && !!(hasRun || check), phase === 'code' && !!check && !done);
+    this.view.feedback(checks, phase !== 'prepare' && !!(hasRun || check),
+      phase === 'code' && !!check && !done, phase === 'code' ? result : null);
   }
 }

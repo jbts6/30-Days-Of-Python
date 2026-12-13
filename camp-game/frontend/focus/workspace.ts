@@ -111,7 +111,7 @@ export class FocusWorkspace extends FocusView {
     this.returnToReview.hidden = !done && !ready;
     this.returnToReview.textContent = done ? '查看完成记录' : '回到试用';
     this.detail.hidden = $('experiment-results').hidden || !!checks.length;
-    this.inspection.update(checks, phase !== 'prepare' && (ran || ready));
+    this.inspection.update(checks, phase !== 'prepare' && (ran || ready), phase === 'code' && !lesson.project ? result : null);
     this.preview.hidden = phase === 'prepare' || !(ran || ready);
     if (this.photo.contains($('map-effects'))) {
       for (const effect of ['is-watering', 'is-shaded', 'has-sprout', 'waterway-restored']) {

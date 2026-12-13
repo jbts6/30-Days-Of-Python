@@ -7,7 +7,9 @@ import { runFeedback } from './run-feedback.js';
 
 
 /** 将程序输出作为纯文本呈现。 */
-export function showOutput(node: HTMLElement, output: string) { node.textContent = output; }
+export function showOutput(node: HTMLElement, output: string) {
+  if (node.textContent !== output) node.textContent = output;
+}
 
 /** 展示本次运行或已保存的验证结果。 */
 export function renderResult(current: string, chapter: string, isProject: boolean, result: RunResult | undefined,

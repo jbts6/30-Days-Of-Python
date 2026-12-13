@@ -1,4 +1,4 @@
-import type { Check, Scenario } from '../shared/contracts.js';
+import type { Check, RunResult, Scenario } from '../shared/contracts.js';
 import { button, element } from '../dom.js';
 import { pythonValue } from '../chapters/scenario-lab.js';
 
@@ -41,6 +41,8 @@ export class Inspection {
   readonly panel = element('section', 'cf-inspection');
   readonly trigger = button('查看输出和逐组检查', 'text-button cf-detail', () => this.toggle(!!this.panel.hidden));
   readonly output = element('details', 'cf-output');
+  private readonly title = element('h3');
+  private readonly outputLabel = element('summary');
   scenarios: Scenario[] = [];
   private readonly checks = element('div', 'cf-checks');
   private readonly count = element('span', 'cf-count');
@@ -52,8 +54,8 @@ export class Inspection {
     this.panel.setAttribute('aria-label', '运行检查');
     this.trigger.setAttribute('aria-controls', this.panel.id);
     const heading = element('div', 'cf-inspection-heading');
-    heading.append(element('h3', '', '运行检查'), this.count, this.back);
-    this.output.append(element('summary', '', '本次运行的原始输出'));
+    heading.append(this.title, this.count, this.back);
+    this.output.append(this.outputLabel);
     this.panel.append(heading, this.checks, this.output);
     this.reset();
   }
@@ -71,7 +73,7 @@ export class Inspection {
     }
   }
 
-  /** 章节、输入组或代码变化时清除旧检查。 */
+  /** 离开工位或切换输入时清除旧检查。 */
   reset() {
     this.toggle(false, false);
     this.previous = undefined;
@@ -80,12 +82,16 @@ export class Inspection {
   }
 
   /** 直接使用检查记录的输入和输出，默认定位第一组未通过的条件。 */
-  update(checks: Check[], show: boolean) {
-    this.trigger.hidden = !show;
-    if (!show) {
+  update(checks: Check[], show: boolean, result?: RunResult | null) {
+    const previousRun = result?.stale && (result.status === 'succeeded' || result.status === 'failed');
+    this.trigger.hidden = !show && !previousRun;
+    if (this.trigger.hidden) {
       if (this.previous) this.reset();
       return;
     }
+    this.title.textContent = previousRun ? '上次运行 · 代码已修改' : '运行检查';
+    this.outputLabel.textContent = previousRun ? '上次运行的原始输出' : '本次运行的原始输出';
+    if (previousRun) checks = result.experiment?.checks ?? [];
     if (checks === this.previous) return;
     this.previous = checks;
     const passed = checks.filter(check => check.passed).length;

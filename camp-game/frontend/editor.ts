@@ -111,7 +111,7 @@ export class CodeEditor {
     const draft = this.draftFor(this.current);
     draft.code = this.catalog[this.current].project ? this.projectEditor.serialize() : $("code-input").value;
     draft.dirty = true;
-    this.results.delete(this.current);
+    this.keepLastOutput(this.current);
     this.projectResults.clear();
     this.onSave(this.save);
     const invalid = !!this.catalog[this.current].project && !!this.projectEditor.error;
@@ -122,10 +122,30 @@ export class CodeEditor {
     this.timer = setTimeout(() => this.flush().catch(error => toast(errorMessage(error), true)), 450);
   }
 
+  private keepLastOutput(id: string) {
+    const result = this.results.get(id);
+    if (this.catalog[id].project || (result && !['succeeded', 'failed'].includes(result.status))) {
+      this.results.delete(id);
+      return;
+    }
+    if (result) {
+      result.stale = true;
+      return;
+    }
+    const proof = this.save.ready[id];
+    if (proof) {
+      this.results.set(id, {
+        status: 'succeeded', stale: true, stdout: proof.output,
+        experiment: { revision: proof.state_revision, checks: proof.checks },
+      });
+    }
+  }
+
   lineNumbers() {
     const count = Math.min(600, $("code-input").value.split("\n").length);
     const result = this.current ? this.results.get(this.current) : null;
-    const errorLine = this.current && result?.status === "failed" && !this.catalog[this.current]?.project ? explainFailure(result, chapterFor(this.current)?.id).line : null;
+    const errorLine = this.current && result?.status === "failed" && !result.stale && !this.catalog[this.current]?.project
+      ? explainFailure(result, chapterFor(this.current)?.id).line : null;
     const numbers = $("line-numbers");
     numbers.replaceChildren(...Array.from({ length: count }, (_, index) => {
       const line = document.createElement("span");
@@ -207,15 +227,14 @@ export class CodeEditor {
       try { result = await request(`/api/runs/${runId}`); failures = 0; }
       catch (error) { if (++failures >= 3) throw error; continue; }
       const draft = this.drafts.get(id);
-      const outdated = (
-        this.current !== id || !draft || draft.dirty || draft.code !== code || draft.revision !== revision ||
-        this.save.generation !== generation || stateRevision(this.save, id) !== experimentRevision
-      );
+      const changedScene = this.save.generation !== generation || stateRevision(this.save, id) !== experimentRevision;
+      const outdated = changedScene || this.current !== id || !draft || draft.dirty || draft.code !== code || draft.revision !== revision;
       if (outdated) {
         result.stale = true;
         result.message = "这是先前版本的运行结果，没有改变当前进度。";
       }
-      this.results.set(id, result);
+      if (changedScene) this.results.delete(id);
+      else this.results.set(id, result);
       if (!outdated && result.save) this.onSave(result.save);
       if (result.status !== "running") return;
     }

@@ -1,4 +1,4 @@
-import type { Check, ScenarioLesson } from '../shared/contracts.js';
+import type { Check, RunResult, ScenarioLesson } from '../shared/contracts.js';
 import { $, button, element, icon } from '../dom.js';
 import { FocusView } from '../focus/view.js';
 import { showInputs } from '../focus/inspection.js';
@@ -103,8 +103,8 @@ export class ClassificationView extends FocusView {
   }
 
   /** 运行结束后才提供原始输出与各组检查。 */
-  feedback(checks: Check[], show: boolean, canReview: boolean) {
+  feedback(checks: Check[], show: boolean, canReview: boolean, result?: RunResult | null) {
     this.returnToReview.hidden = !canReview;
-    this.inspection.update(checks, show);
+    this.inspection.update(checks, show, result);
   }
 }

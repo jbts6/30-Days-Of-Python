@@ -204,12 +204,72 @@ async function verifyRun(page, lesson) {
   await input.waitFor();
 }
 
+async function verifyStationOutput(page) {
+  const target = page.locator('.cf-expected pre');
+  const input = page.locator('#code-input');
+  const choices = page.getByRole('combobox', { name: '切换现场条件' });
+  const details = page.locator('.cf-detail');
+  const expected = '山顶站：北坡石阶';
+  await input.waitFor();
+  assert.equal(await target.isVisible(), true, '首次运行前应显示预期输出');
+  assert.equal(await target.textContent(), expected);
+  assert.equal(await details.isVisible(), false);
+  await page.screenshot({ path: path.join(output, 'station-before-run.png') });
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const box = await target.boundingBox();
+  assert.ok(box.y >= 0 && box.y + box.height <= 768, '预期输出应在首屏内');
+
+  await page.locator('#run-code').click();
+  await details.click({ timeout: 35000 });
+  const checks = page.locator('.cf-inspection');
+  const raw = checks.locator('#run-output');
+  assert.equal((await raw.textContent()).trim(), '山顶站');
+  const seed = await input.inputValue();
+  const saved = page.waitForResponse(r => r.url().endsWith('/api/drafts/station_record') && r.ok());
+  const comparison = checks.locator('.cf-checks details[open] .cf-compare pre').first();
+  const colon = await selectOutput(comparison, 3, 4);
+  assert.equal(colon, '：');
+  await input.fill(seed.replace('])', '] + "' + colon + '")'));
+  await saved;
+  await page.locator('#save-status').filter({ hasText: '已自动保存' }).waitFor({ state: 'attached' });
+  assert.equal(await checks.isVisible(), true, '编辑和自动保存后应保留已展开的对照');
+  assert.match(await checks.innerText(), /上次运行/);
+  assert.equal((await raw.textContent()).trim(), '山顶站');
+  assert.equal(await selectOutput(comparison, 4, 8), '北坡石阶');
+  assert.match(await page.locator('#run-message').innerText(), /代码已修改.*山顶站：北坡石阶/);
+  await page.keyboard.press('Escape');
+  await input.fill(seed + '\n');
+  assert.equal(await target.textContent(), expected);
+  await page.screenshot({ path: path.join(output, 'station-after-edit.png') });
+  await choices.selectOption('1');
+  await target.filter({ hasText: '水渠站：石桥东侧' }).waitFor();
+  assert.equal(await details.isVisible(), false, '换卡片应清除旧的实际输出');
+  await input.fill(seed.replace('])', '] + "：" + data["route"])'));
+  await page.locator('#run-code').click();
+  await page.locator('.camp-focus[data-phase=review]').waitFor({ timeout: 35000 });
+  assert.equal((await page.locator('.station-readout').textContent()).trim(), '水渠站：石桥东侧');
+  await page.getByRole('button', { name: '回到代码' }).click();
+  await input.fill(seed);
+  assert.equal(await page.locator('#activation button').isVisible(), false);
+  assert.equal(await page.getByRole('button', { name: '回到试用' }).isVisible(), false);
+  assert.equal(await target.textContent(), '水渠站：石桥东侧');
+}
+
+async function selectOutput(node, start, end) {
+  return node.evaluate((el, [from, to]) => {
+    const selection = window.getSelection();
+    selection.setBaseAndExtent(el.firstChild, from, el.firstChild, to);
+    return selection.toString();
+  }, [start, end]);
+}
+
 async function checkFlow(page, lesson) {
   const { id } = lesson;
   await page.locator('.journal-entry[data-lesson="' + id + '"]').click();
   if (lesson.project) await prepareProject(page, lesson);
-  else if (id === 'type_desk') await page.locator('#preparation button').first().click();
+  else if (id === 'type_desk' || id === 'station_record') await page.locator('#preparation button').first().click();
   else await earlyTask(page, lesson);
+  if (id === 'station_record') await verifyStationOutput(page);
   if (lesson.project || id === 'robot' || id === 'type_desk') await verifyRun(page, lesson);
   if (id === 'type_desk') {
     await page.locator('#chapter-index-button').click();
@@ -259,7 +319,7 @@ async function main(lesson) {
 
 async function run() {
   if (process.argv[2] !== 'flow') return main();
-  const ids = ['robot', 'lamp', 'radio', 'water', 'packing', 'handover', 'type_desk', 'local_module_imports', 'matplotlib_relation_line'];
+  const ids = ['robot', 'lamp', 'radio', 'water', 'packing', 'handover', 'station_record', 'type_desk', 'local_module_imports', 'matplotlib_relation_line'];
   for (const id of process.argv[3] ? process.argv.slice(3) : ids) {
     assert.ok(ids.includes(id), '未定义专项流程 ' + id);
     await main(catalog[id]);

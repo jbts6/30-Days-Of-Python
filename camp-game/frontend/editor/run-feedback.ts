@@ -13,7 +13,7 @@ function failedCondition(check: Check) {
   if (assertion) return condition + assertion.id + '。预期 ' + shortOutput(JSON.stringify(assertion.expected))
     + '，实际 ' + shortOutput(JSON.stringify(assertion.actual)) + '。';
   if (typeof check.expected !== 'string' || typeof check.actual !== 'string') {
-    return condition + '这组没通过。对照文件和终端输出，看看哪里不同。';
+    return condition + '这组没通过。请核对文件检查结果和终端输出。';
   }
   return condition + '预期 ' + shortOutput(check.expected) + '，实际 ' + shortOutput(check.actual) + '。';
 }
@@ -23,14 +23,17 @@ export function runFeedback(result: RunResult | undefined, proof: Proof | false 
   const enabled = completed ? '已启用' : proof ? '可启用' : '未启用';
   const outcome = (execution: string, check: string, detail = '', attention = false) => ({ steps: [execution, check, enabled], detail, attention });
   if (result?.status === 'cancelled') return outcome('本次已停止', '没有检查', '可以修改代码或再次运行。');
-  if (result?.stale) return outcome('先前版本', proof ? '已通过' : '重新运行后检查', '点「运行代码」或「运行项目」，检查当前版本。');
+  const failed = result?.experiment?.checks.find(check => !check.passed);
+  if (result?.stale) {
+    const summary = failed ? failedCondition(failed) : shortOutput(result.stdout ?? '');
+    return outcome('先前版本', proof ? '已通过' : '重新运行后检查', '代码已修改 · 上次运行：' + summary);
+  }
   if (!result) return proof ? outcome('已运行', '已通过') : outcome('等待运行', '等待检查');
   if (result.status === 'running') return outcome('运行中', '等待检查', result.message);
   if (result.status !== 'succeeded') {
     const status = { failed: '出现错误', timeout: '运行超时', output_limit: '输出过多', unavailable: '暂时不可用' };
     return outcome(status[result.status], '没有通过', explainFailure(result, chapter).message, true);
   }
-  const failed = result.experiment?.checks.find(check => !check.passed);
   const rule = result.experiment?.rule_message;
   if (failed || rule) return outcome('运行成功', '需要调整', failed ? failedCondition(failed) : rule, true);
   if (proof) return outcome('运行成功', '已通过', completed ? '' : '检查通过了。点下方的按钮试一试。');

@@ -29,12 +29,12 @@ LESSONS = {
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "读取 record_path 指向的 UTF-8 JSON 文件，解析后取 station 和 route，按“站名：路线”打印一行，中间使用中文冒号。",
         "syntax": [
-            {"code": "json · 标准库模块", "text": "用 import 导入模块后，用点号访问成员。json.load 接收打开的文件对象，json.loads 接收 JSON 文本，路径只是文件的位置。"},
+            {"code": "json · 标准库模块", "text": "在程序开头写 import json，就能用点号访问这个标准库模块的功能。json.load 接收打开的文件对象，json.loads 接收 JSON 文本，路径只是文件的位置。"},
             {"code": "JSON 对象与 dict", "text": "解析后，对象变成字典，数组变成列表，字符串仍是 str。字典用方括号按键取值，文字键需要引号。"},
             {"code": "str · 拼接", "text": "加号连接字符串，不会自动插入间隔。print 接收多个参数时默认用空格分隔，sep 可以改变分隔符。"}
         ],
         "hints": [
-            "路径、打开的文件、解析后的记录分别是哪种对象？",
+            "先用 import json 导入模块，再打开 record_path 指向的文件。这里要交给解析函数的是文件还是路径？",
             "对照卡片原件，哪些键提供文字，哪些只是额外信息？",
             "换张卡片检查两段文字是否都跟着变。若只差标点，注意中文冒号和默认空格。"
         ],
@@ -72,14 +72,15 @@ LESSONS = {
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "解析字符串 raw_record。有效时打印 station 对应的站名，JSON 格式损坏时打印“记录损坏”。只处理 JSON 解析错误。",
         "syntax": [
-            {"code": "json.loads(text)", "text": "把 JSON 字符串还原成 Python 对象。格式不合法时，解析会中断并抛出 json.JSONDecodeError。有效的对象可以按字典键取值。"},
+            {"code": "json.loads(text)", "text": "先用 import json 导入模块。json.loads 把 JSON 字符串还原成 Python 对象。格式不合法时，解析会中断并抛出 json.JSONDecodeError。有效的对象可以按字典键取值。"},
+            {"code": "= · 保存结果", "text": "在等号左边写新变量名，右边写要保存的结果。第一次赋值就会创建变量，不用写 var。def 用来定义函数。"},
             {"code": "try 与 except", "text": "try 的缩进块放可能失败的操作。except 后指定异常类型，只处理匹配的错误。两个分支都用冒号引出缩进块。"},
             {"code": "异常类型", "text": "解析失败和字典缺键是两件事。缺键会引发 KeyError，宽泛捕获会掩盖这类问题。"}
         ],
         "hints": [
-            "找出处理记录时最先可能失败的操作。",
-            "损坏的文字和有效但缺字段的记录，会引发同一种错误吗？",
-            "用一张完整卡和一张残缺卡走一遍，确认每张都只有一行反馈。"
+            "现场提供了 raw_record。先写 import json，再把可能解析失败的那一步放进 try 里。",
+            "用 = 把解析结果保存到新变量，无需 var 或 def。再用带引号的键取站名。",
+            "只捕获 json.JSONDecodeError。分别用一张完整卡和一张残缺卡，检查两条分支的输出。"
         ],
         "activate": "恢复档案室", "done": "东岸的旧路线找到了。风暴过后还得再核实，先去林里问巡林员怎么到通讯站。", "concept": "你学会了：只捕获预期异常，并给出明确反馈",
         "reference": "Chinese/17_exception_handling_cn.md", "reference_title": "第 17 天 · 异常处理",

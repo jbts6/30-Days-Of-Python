@@ -30,6 +30,10 @@ def finish(save, target, code, output):
 
 
 class BranchTests(unittest.TestCase):
+    def test_first_handwritten_greeting_can_match_the_example(self):
+        passed, message = judge("robot", 'print("你好，小灯")', "你好，小灯")
+        self.assertTrue(passed, message)
+
     def test_locked_branch_and_unprepared_activation_are_rejected(self):
         save = initial_save()
         with self.assertRaises(ValueError):
@@ -62,7 +66,7 @@ class BranchTests(unittest.TestCase):
     def test_radio_requires_custom_name_and_string_concatenation(self):
         code = 'camp_name = "松果"\nprint("欢迎来到" + camp_name + "营地！")'
         self.assertTrue(judge("radio", code, "欢迎来到松果营地！\n")[0])
-        self.assertFalse(judge("radio", LESSONS["radio"]["seed"], "欢迎来到未命名营地！")[0])
+        self.assertFalse(judge("radio", 'camp_name = "未命名营地"\nprint("欢迎来到" + camp_name)', "欢迎来到未命名营地")[0])
         self.assertFalse(judge("radio", 'print("欢迎来到松果营地！")', "欢迎来到松果营地！")[0])
 
     def test_radio_records_the_last_passed_name_and_actual_welcome(self):
@@ -102,7 +106,7 @@ class BranchTests(unittest.TestCase):
     def test_unmet_goals_explain_the_first_actionable_reason(self):
         variable_reason = "电量算对了！这次请用两个变量分别记下两块电池，再把变量相加。"
         cases = [
-            ("robot", 'print("你好，小灯")', "你好，小灯", "这是原来的问候。把引号里的文字换成你想对小灯说的话，再运行一次。"),
+            ("robot", 'print()', "", "用 print 显示一句你想对小灯说的话，写 2–160 个字，先放在同一行里。"),
             ("lamp", "left = 2", "", "设备没有收到读数。用 print 把总电量显示出来。"),
             ("lamp", "print(2)", "2", "检测到 2 格，目标是 5 格，还差 3 格。"),
             ("lamp", "print(7)", "7", "检测到 7 格，目标是 5 格，多了 2 格。"),

@@ -26,8 +26,7 @@ POPULATION_RANKING = [("Argentina", 43590400), ("Algeria", 40400000),
                       ("Antigua and Barbuda", 86295), ("Andorra", 78014),
                       ("American Samoa", 57100), ("Åland Islands", 28875),
                       ("Anguilla", 13452), ("Antarctica", 1000)]
-DATA_CODE = "countries = " + repr(COUNTRIES) + "\n"
-SOLUTION = DATA_CODE + """def language_summary(records, limit):
+SOLUTION = """def language_summary(records, limit):
     counts = {}
     for country in records:
         for language in set(country['languages']):
@@ -49,11 +48,10 @@ LESSONS = [lesson("dataset_topn_functions", "参数化国家数据报告", "d10.
     "嵌套记录、频次与多字段排序",
     ["每条记录可以有多种语言，但人口属于国家。", "排名数量决定截取多少条，不能改变种类总数。", "检查并列项、空资料和请求数量大于总数的情况。"],
     SOLUTION,
-    [("空资料前10", {"n": 10, "empty": True}, (0, [], [])),
-     ("前1", {"n": 1, "empty": False}, (14, LANGUAGE_RANKING[:1], POPULATION_RANKING[:1])),
-     ("前10", {"n": 10, "empty": False}, (14, LANGUAGE_RANKING[:10], POPULATION_RANKING[:10])),
-     ("前20超过数量", {"n": 20, "empty": False}, (14, LANGUAGE_RANKING, POPULATION_RANKING))],
+    [("空资料前10", {"countries": COUNTRIES, "n": 10, "empty": True}, (0, [], [])),
+     ("前1", {"countries": COUNTRIES, "n": 1, "empty": False}, (14, LANGUAGE_RANKING[:1], POPULATION_RANKING[:1])),
+     ("前10", {"countries": COUNTRIES, "n": 10, "empty": False}, (14, LANGUAGE_RANKING[:10], POPULATION_RANKING[:10])),
+     ("前20超过数量", {"countries": COUNTRIES, "n": 20, "empty": False}, (14, LANGUAGE_RANKING, POPULATION_RANKING))],
     "node:FunctionDef node:For call:sorted call:items call:set",
-    {"n": "排名数量", "empty": "是否使用空数据"},
-    seed=DATA_CODE)]
+    {"countries": "题目提供的12条国家记录", "n": "排名数量", "empty": "是否使用空数据"})]
 GROUPS = [group("dataset_function_reports", "国家资料函数报告", LESSONS, "statistics_functions")]

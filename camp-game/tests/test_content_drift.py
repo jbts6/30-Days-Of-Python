@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from camp.catalog import LESSONS
 from camp.content import RETIRED_SEEDS
+from camp.limits import validate_cases
 from camp.progress import initial_save, source_digest
 from camp.save_schema import validate_save
 from camp.store import SaveStore
@@ -45,13 +46,39 @@ class ContentDriftTests(unittest.TestCase):
                 for note in lesson["syntax"]:
                     self.assertTrue(note["text"].strip())
                     self.assertNotRegex(note["code"], r"\n|\bprint\(|^\w+\s*=\s*\w+")
-                if int(lesson["number"]) < 19 or "project" in lesson:
+                if "project" in lesson:
                     continue
-                if target in ("repair_syntax", "dataset_topn_functions"):
-                    self.assertNotIn("print(", lesson["seed"])
-                else:
-                    self.assertEqual(lesson["seed"], "")
-                    self.assertEqual(lesson["scaffold"], "write")
+                self.assertEqual(lesson["seed"], "")
+                self.assertEqual(lesson["scaffold"], "write")
+
+    def test_only_untouched_starters_are_cleared_on_upgrade(self):
+        save = initial_save()
+        legacy = {
+            "robot": 'print("你好，小灯")',
+            "lamp": "battery_a = 2\nbattery_b = 3\npower = battery_a\nprint(power)",
+            "measuring": "import math\n\nprint(length / segment)",
+        }
+        for target, code in legacy.items():
+            save["drafts"][target] = {"code": code, "revision": 0}
+        edited = 'print("我自己的问候")'
+        save["drafts"]["radio"] = {"code": edited, "revision": 2}
+
+        loaded = validate_save(save)
+
+        for target in legacy:
+            self.assertEqual(loaded["drafts"][target]["code"], "")
+        self.assertEqual(loaded["drafts"]["radio"], {"code": edited, "revision": 2})
+
+    def test_country_records_are_provided_and_isolated_between_runs(self):
+        lesson = LESSONS["dataset_topn_functions"]
+        cases = [case["inputs"] for case in lesson["scenarios"]]
+        checked = validate_cases(cases)
+        self.assertEqual(len(checked[0]["countries"]), 12)
+        checked[0]["countries"][0]["languages"].clear()
+        self.assertTrue(cases[0]["countries"][0]["languages"])
+        self.assertTrue(checked[1]["countries"][0]["languages"])
+        with self.assertRaises(ValueError):
+            validate_cases([{"countries": [{"unknown": []}]}])
 
     def test_hint_count_is_clamped_when_lesson_has_fewer_hints(self):
         save = initial_save()

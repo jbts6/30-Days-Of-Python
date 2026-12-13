@@ -21,8 +21,6 @@ def judge(lesson, code, stdout):
 
 
 def _robot_judgment(tree, output):
-    if output == "你好，小灯":
-        return False, "这是原来的问候。把引号里的文字换成你想对小灯说的话，再运行一次。"
     has_print = any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
                     and n.func.id == "print" for n in ast.walk(tree))
     has_words = any(isinstance(n, ast.Constant) and isinstance(n.value, str)

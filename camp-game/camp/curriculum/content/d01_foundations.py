@@ -3,7 +3,7 @@ from .d01_support import group, lesson
 
 LESSONS = [
     lesson("repair_syntax", "语法维修台", "d01.syntax_debug d01.comments",
-        "修复注释中的两处错误，输出 (数量乘单价, 三引号保存的说明, 说明类型名)。",
+        "修正纸条上两处错误写法「total = quantity × price」和「note = '维修完成」。用 quantity 与 price 计算 total，再用三引号保存说明。输出 (total, note, 说明类型名)。",
         "SyntaxError 说明解释器读不懂源码，位置标记附近或上一行可能有未配对的引号、括号或不合法的符号。乘法运算符是半角星号。井号后到行末为注释，三引号包住的内容则是字符串。类型对象的 __name__ 属性给出类型名。",
         "SyntaxError · 注释与三引号",
         ["看看错误标记附近有哪些符号长得像 Python 运算符。", "逐对核对字符串的开头和结尾，确认修复后的语句会被执行。", "类型对象和类型名称不同，留意 __name__ 属性。"],
@@ -12,8 +12,7 @@ LESSONS = [
          ("单件", {"quantity": 1, "price": 4}, (4, "维修完成", "str")),
          ("批量", {"quantity": 3, "price": 8}, (24, "维修完成", "str")),
          ("负向冲销", {"quantity": -2, "price": 5}, (-10, "维修完成", "str"))],
-        "node:Mult call:type", {"quantity": "数量", "price": "单价"},
-        "# total = quantity × price\n# note = '维修完成"),
+        "node:Mult call:type", {"quantity": "数量", "price": "单价"}),
     lesson("complex_meter", "复数测量", "d01.numeric_types d03.complex",
         "用 complex 根据 real 和 imag 构造复数。输出元组，依次包含类型名、复数本身、它与其共轭的乘积。",
         "复数类型 complex 包含实部 real 和虚部 imag，它们都是数值属性。构造时按实部、虚部的顺序传入两个数。虚数单位写作 1j，共轭方法 conjugate() 保持实部、反转虚部的符号。",

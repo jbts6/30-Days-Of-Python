@@ -1,5 +1,5 @@
 """课程内容版本与可审计的内容迁移表。"""
-from .retired_starters import PRACTICE_STARTERS
+from .retired_starters import HANDWRITTEN_STARTERS, PRACTICE_STARTERS
 
 CONTENT_VERSION = 1
 
@@ -20,6 +20,14 @@ RETIRED_SEEDS = {
         'if temperature > 30:\n    print("展开")\nelse:\n    print("收起")',
     ),
 }
+
+for target, code in HANDWRITTEN_STARTERS.items():
+    RETIRED_SEEDS[target] = (*RETIRED_SEEDS.get(target, ()), code)
+
+# 后一版国家资料练习只预填了原示例的第一行数据。
+RETIRED_SEEDS["dataset_topn_functions"] += (
+    PRACTICE_STARTERS["dataset_topn_functions"].splitlines(keepends=True)[0],
+)
 
 # 内容版本升级只处理明确记录过的 ID 变更；空表代表当前版本没有重命名或删除。
 CONTENT_MIGRATIONS = {}

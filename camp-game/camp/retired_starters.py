@@ -1,5 +1,27 @@
 """用于识别旧存档中从未改动的练习代码。"""
 
+HANDWRITTEN_STARTERS = {
+    "robot": "print(\"你好，小灯\")",
+    "lamp": "battery_a = 2\nbattery_b = 3\npower = battery_a\nprint(power)",
+    "radio": "camp_name = \"未命名营地\"\nprint(\"欢迎来到\")",
+    "water": "print(water_level < 50)",
+    "irrigation": "if water_level <= 50:\n    print(\"浇水\")",
+    "shade": "if temperature > 30:\n    print(\"展开\")\n# 不高于 30 时，帘子应该收起",
+    "route": "print(checkpoints[0])",
+    "patrol": "for checkpoint in checkpoints:\n    print(\"待检查\")",
+    "gates": "for gate in range(1, gate_count):\n    print(gate)",
+    "reservoir": "water = initial_water\n# 在下面写出持续注水的规则",
+    "parcel_label": "print(\"给\" + visitor_name + \"的补给\")",
+    "stockroom": "print(stock[\"干粮\"])",
+    "packing": "# 在打印前，把装包后的余量写回 stock\nprint(stock[requested_item])",
+    "handover": "# 按 manifest 的顺序逐项核对：每行显示用品名称和份数",
+    "routine": "def inspect_device():\n    print(device_name + \"：检查完成\")\n\n# 在函数外使用这个工具，完成两次检查",
+    "calibration": "def calibrate(part):\n    print(\"齿轮：校准完成\")\n\ncalibrate(part_name)\ncalibrate(spare_name)",
+    "parts_cost": "def parts_needed(count):\n    return 0\n\nprint(parts_needed(damaged) + reserve)",
+    "measuring": "import math\n\nprint(length / segment)",
+    "repair_syntax": "# total = quantity × price\n# note = '维修完成",
+}
+
 
 BATTLE_SEED = '''class Guardian:
     def __init__(self):

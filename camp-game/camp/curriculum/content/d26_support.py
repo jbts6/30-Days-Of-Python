@@ -1,5 +1,6 @@
 """网站项目的声明构造与真实 HTTP 校验公共片段。"""
 from copy import deepcopy
+from ..project_starters import player_starter_files
 
 HTTP = '''import json, os, signal, subprocess, time
 from pathlib import Path
@@ -58,7 +59,8 @@ def project(identifier, name, objectives, goal, explanation, topic, hints,
             'hints': hints, 'roles': {'input.json': '本组公开输入', 'PORT': '服务监听端口', 'MONGO_URI': '真实数据库连接地址'},
             'objectives': objectives.split(), 'requires': [],
             'cases': [{'label': label, 'inputs': data} for label, data in cases],
-            'project': {'seedFiles': deepcopy(seed), 'commands': commands, 'stdin': ''},
+            '_retired_project_seed_files': deepcopy(seed),
+            'project': {'seedFiles': player_starter_files(seed), 'commands': commands, 'stdin': ''},
             'solution': {'version': 1, 'files': deepcopy(files), 'commands': commands, 'stdin': ''},
             'spec': {'validator': validator, 'expected': lambda data: rows(expected(data)),
                      'mongo': mongo, 'fixtures': fixtures or {}, 'version': '2026-12-09-1'}}

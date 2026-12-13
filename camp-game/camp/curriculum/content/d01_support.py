@@ -1,4 +1,5 @@
 """基础课程的声明辅助；预期值均由题目独立列出。"""
+from ..project_starters import player_starter_files
 
 
 def lesson(identifier, name, objectives, goal, explanation, topic, hints,
@@ -28,7 +29,8 @@ def project_lesson(entry, files, solution_files, commands="python main.py", stdi
     import ast
     expected = [(case["inputs"], ast.literal_eval(case["expected"]))
                 for case in entry["cases"]]
-    entry["project"] = {"seedFiles": files, "commands": commands, "stdin": stdin}
+    entry["_retired_project_seed_files"] = dict(files)
+    entry["project"] = {"seedFiles": player_starter_files(files), "commands": commands, "stdin": stdin}
     entry["solution"] = {"version": 1, "files": solution_files,
                          "commands": commands, "stdin": stdin}
     validator = ("import json\n"

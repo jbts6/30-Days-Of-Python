@@ -71,7 +71,7 @@ def _lesson(entry, group, chapter_number, number):
         'done': '这组工具已经通过公开检查，可以带着同一条规则处理下一组记录。',
         'reading': [], 'label': entry['name'], 'chapter': chapter_number,
         'number': str(number), 'trace_view': 'plain', 'materials': [],
-        'scaffold': 'modify' if entry.get('project') or entry.get('seed') else 'write',
+        'scaffold': 'write',
         'activate': '启用' + entry['name'],
         'reference': entry.get('reference', _reference(entry)),
         'reference_title': entry.get('reference_title', '原教材 · 对应知识点'),
@@ -132,4 +132,23 @@ def reference_solutions(groups=None):
         for entry in group['lessons']:
             code = entry['solution']
             result[entry['id']] = json.dumps(code, ensure_ascii=False) if isinstance(code, dict) else code
+    return result
+
+
+def retired_project_seeds(groups=None):
+    """构造供 revision==0 存档迁移使用的旧项目草稿，只供后端读取。"""
+    result = {}
+    for group in load_groups() if groups is None else groups:
+        for entry in group['lessons']:
+            project = entry.get('project')
+            old_files = entry.get('_retired_project_seed_files')
+            if project is None or old_files is None:
+                continue
+            previous = json.dumps({
+                'version': 1,
+                'files': old_files,
+                'commands': project['commands'],
+                'stdin': project.get('stdin', ''),
+            }, ensure_ascii=False)
+            result[entry['id']] = (previous,)
     return result

@@ -46,9 +46,14 @@ class ContentDriftTests(unittest.TestCase):
                 for note in lesson["syntax"]:
                     self.assertTrue(note["text"].strip())
                     self.assertNotRegex(note["code"], r"\n|\bprint\(|^\w+\s*=\s*\w+")
-                if "project" in lesson:
-                    continue
-                self.assertEqual(lesson["seed"], "")
+                if lesson.get("project"):
+                    project = json.loads(lesson["seed"])
+                    self.assertTrue(project["files"])
+                    for name, code in project["files"].items():
+                        if not name.startswith("fixtures/"):
+                            self.assertEqual(code, "", f"{target}/{name}")
+                else:
+                    self.assertEqual(lesson["seed"], "")
                 self.assertEqual(lesson["scaffold"], "write")
 
     def test_only_untouched_starters_are_cleared_on_upgrade(self):
@@ -79,6 +84,16 @@ class ContentDriftTests(unittest.TestCase):
         self.assertTrue(checked[1]["countries"][0]["languages"])
         with self.assertRaises(ValueError):
             validate_cases([{"countries": [{"unknown": []}]}])
+
+    def test_introductory_variable_and_json_import_notes_are_explicit(self):
+        assignment = next(note for note in LESSONS["lamp"]["syntax"] if note["code"] == "= · 赋值")
+        self.assertIn("不用 var 或 def", assignment["text"])
+        assignment_hint = next(hint for hint in LESSONS["record_repair"]["syntax"]
+                               if hint["code"] == "= · 保存结果")
+        self.assertIn("不用写 var", assignment_hint["text"])
+        import_hint = next(hint for hint in LESSONS["record_repair"]["hints"]
+                           if "import json" in hint)
+        self.assertIn("try", import_hint)
 
     def test_hint_count_is_clamped_when_lesson_has_fewer_hints(self):
         save = initial_save()

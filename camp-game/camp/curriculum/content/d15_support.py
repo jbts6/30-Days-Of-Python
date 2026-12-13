@@ -1,5 +1,7 @@
 """数据与实验课程声明工具；预期由作者独立列出。"""
+from copy import deepcopy
 from textwrap import dedent, indent
+from ..project_starters import player_starter_files
 from .d15_observer import LIVE_OBSERVER, live_expected
 
 
@@ -56,7 +58,8 @@ def project(entry, files=None, commands="python main.py", extra_validator="",
     solution_files = {"main.py": main, **(files or {})}
     seed_files = {"main.py": "import json\nfrom pathlib import Path\ndata = json.loads(Path('input.json').read_text(encoding='utf-8'))\n# 按本关要求完成真实操作，再保存 JSON 结果。\nPath('result.json').write_text('null')\n"}
     seed_files.update({name: value for name, value in (files or {}).items() if name.startswith("fixtures/")})
-    entry["project"] = {"seedFiles": seed_files, "commands": commands, "stdin": ""}
+    entry["_retired_project_seed_files"] = deepcopy(seed_files)
+    entry["project"] = {"seedFiles": player_starter_files(seed_files), "commands": commands, "stdin": ""}
     entry["solution"] = {"version": 1, "files": solution_files, "commands": commands, "stdin": ""}
     validator = "import ast, json\n" + f"answers = {answers!r}\nrequirements = {entry['requires']!r}\n"
     validator += """expected = next(value for inputs, value in answers if inputs == input_data)

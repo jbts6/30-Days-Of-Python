@@ -43,7 +43,7 @@ unique, languages = language_summary(records, n)
 print((unique, languages, most_populated(records, n)))
 """
 LESSONS = [lesson("dataset_topn_functions", "参数化国家数据报告", "d10.dataset_topn d11.dataset_functions",
-    "根据教材的历史数据 countries 实现 language_summary 和 most_populated，均接收记录与 n。输出语言种类数、前 n 种语言及国家数、前 n 个国家及人口。每种语言在一国内只算一次，均按数值降序、同值按名称升序。empty 为真时使用空数据。",
+    "题目已提供教材的历史数据 countries，每条记录包含 name、population、languages。实现 language_summary 和 most_populated，均接收记录与 n。输出语言种类数、前 n 种语言及国家数、前 n 个国家及人口。每种语言在一国内只算一次，均按数值降序、同值按名称升序。empty 为真时使用空数据。",
     "每条国家记录包含名称、人口和语言列表，来自教材中的历史数据。频次字典把类别映射到次数，集合可用于识别重复项。sorted 的 key 接收函数，元组形式的比较键会先比较第一项，仅在相等时比较下一项。",
     "嵌套记录、频次与多字段排序",
     ["每条记录可以有多种语言，但人口属于国家。", "排名数量决定截取多少条，不能改变种类总数。", "检查并列项、空资料和请求数量大于总数的情况。"],

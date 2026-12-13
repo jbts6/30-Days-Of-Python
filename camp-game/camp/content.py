@@ -1,5 +1,6 @@
 """课程内容版本与可审计的内容迁移表。"""
 from .retired_starters import HANDWRITTEN_STARTERS, PRACTICE_STARTERS
+from .curriculum.builder import retired_project_seeds
 
 CONTENT_VERSION = 1
 
@@ -23,6 +24,9 @@ RETIRED_SEEDS = {
 
 for target, code in HANDWRITTEN_STARTERS.items():
     RETIRED_SEEDS[target] = (*RETIRED_SEEDS.get(target, ()), code)
+
+for target, seeds in retired_project_seeds().items():
+    RETIRED_SEEDS[target] = (*RETIRED_SEEDS.get(target, ()), *seeds)
 
 # 后一版国家资料练习只预填了原示例的第一行数据。
 RETIRED_SEEDS["dataset_topn_functions"] += (

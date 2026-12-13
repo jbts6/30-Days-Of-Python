@@ -81,7 +81,7 @@ def decode_project_draft(code, lesson):
     try:
         workspace = json.loads(code, object_pairs_hook=_unique_object)
     except (json.JSONDecodeError, RecursionError) as error:
-        raise ValueError("项目草稿格式不完整，请恢复示例后重新编辑。") from error
+        raise ValueError("项目草稿格式不完整，请重置项目后重新编辑。") from error
     return validate_workspace(workspace, lesson)
 
 

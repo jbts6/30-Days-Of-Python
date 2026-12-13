@@ -107,6 +107,7 @@ export class FocusWorkspace extends FocusView {
       : done ? 'complete' : ready ? 'review' : 'code';
     const ran = !!result && !dirty && !result.stale && result.status !== 'running';
     if (this.root.dataset.phase !== phase) this.transition(lesson, phase);
+    this.showExpected(save.expectedOutput);
     this.returnToReview.hidden = !done && !ready;
     this.returnToReview.textContent = done ? '查看完成记录' : '回到试用';
     this.detail.hidden = $('experiment-results').hidden || !!checks.length;

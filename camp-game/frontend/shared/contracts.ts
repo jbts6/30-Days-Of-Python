@@ -51,6 +51,7 @@ export interface SupplyState extends ChapterState {
   quantity: number; manifest: Record<string, number>;
 }
 export interface SaveSnapshot {
+  expectedOutput?: string;
   schema_version: number; content_version: number; generation: string; selected: string;
   inspected: string[]; inventory: string[]; installed: string[]; completed: string[];
   ready: Record<string, Proof | undefined>; hints: Record<string, number>; drafts: Record<string, Draft>;

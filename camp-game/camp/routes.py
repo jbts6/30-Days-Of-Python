@@ -1,6 +1,6 @@
 """固定的本机 JSON 接口及请求字段校验。"""
 from .errors import RequestError
-from .catalog import public_catalog
+from .catalog import expected_output_for, public_catalog
 from .reference import read_guide, read_reference
 from .learning_play import learning_feedback
 
@@ -12,10 +12,12 @@ def require_fields(data, fields):
 
 
 def dispatch(server, method, path, body, *, service, compact=False):
-    """统一附带本次存档已经揭晓的学习解析。"""
+    """为工位附带当前预期输出和已经揭晓的学习解析。"""
     status, result = _dispatch(server, method, path, body, service=service, compact=compact)
     if isinstance(result, dict) and isinstance(result.get("save"), dict):
         save = result["save"]
+        if path != "/api/save/export":
+            result["expected_output"] = expected_output_for(save)
         result["learning_feedback"] = {target: learning_feedback(save, target)
                                        for target in save.get("learning", {})}
     return status, result

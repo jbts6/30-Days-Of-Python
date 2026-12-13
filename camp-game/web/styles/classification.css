@@ -145,6 +145,23 @@
 .cf-inputs select:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 .cf-inputs pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 1em/1.8 var(--code-font); }
 .cf-inputs p { color: var(--ink-soft); font-size: .9em; }
+.cf-expected {
+  flex: none;
+  grid-column: 1 / -1;
+  margin-inline: calc(var(--cf-space) * .65);
+  padding-block: .8em 1em;
+  border-top: 1px solid var(--paper-rule);
+  font-size: max(15px, .93em);
+}
+.cf-expected pre {
+  margin: .35em 0 0;
+  max-height: 15dvh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  font: 1.05em/1.6 var(--code-font);
+}
 #game .cf-code .editor-workspace { display: flex; flex-direction: column; gap: 10px; margin-top: 1em; }
 #game .cf-code .editor-heading { margin: 0; color: var(--muted); min-height: 1.6em; }
 #game .cf-code .code-editor { height: clamp(210px, 32dvh, 480px); font-size: 1.15em; }
@@ -168,7 +185,7 @@
 .cf-report .cf-detail { margin-top: .5em; }
 
 /* 保留原近景的固有尺寸，检查内容仅在左栏滚动。 */
-.cf-station:has(.cf-inspection:not([hidden])) > :is(.cf-photo, .cf-inputs) { visibility: hidden; }
+.cf-station:has(.cf-inspection:not([hidden])) > :is(.cf-photo, .cf-inputs, .cf-expected) { visibility: hidden; }
 .cf-inspection {
   --inset: clamp(16px, 1.5vw, 32px);
   position: absolute; inset: 0; z-index: 1;

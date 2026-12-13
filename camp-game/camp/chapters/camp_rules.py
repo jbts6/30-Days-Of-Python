@@ -1,6 +1,8 @@
 """第一章学习目标；实际执行由容器负责。"""
 import ast
 
+LAMP_POWER = 5
+
 
 def judge(lesson, code, stdout):
     """返回学习目标是否达标及具体原因；AST 不充当执行隔离。"""
@@ -46,9 +48,9 @@ def _lamp_judgment(tree, output):
         number = float(output)
     except ValueError:
         return False, "设备需要一个电量数字。用 print 显示两块电池的总电量。"
-    if number != 5:
-        difference = f"还差 {5 - number:g}" if number < 5 else f"多了 {number - 5:g}"
-        return False, f"检测到 {number:g} 格，目标是 5 格，{difference} 格。"
+    if number != LAMP_POWER:
+        difference = f"还差 {LAMP_POWER - number:g}" if number < LAMP_POWER else f"多了 {number - LAMP_POWER:g}"
+        return False, f"检测到 {number:g} 格，目标是 {LAMP_POWER} 格，{difference} 格。"
     additions = [n for n in ast.walk(tree) if isinstance(n, ast.BinOp)
                  and isinstance(n.op, ast.Add) and isinstance(n.left, ast.Name)
                  and isinstance(n.right, ast.Name) and n.left.id != n.right.id]

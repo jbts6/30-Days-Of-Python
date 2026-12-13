@@ -1,6 +1,8 @@
 """汇总已注册章节的公开课程内容。"""
 from copy import deepcopy
-from .chapters import CHAPTERS, prerequisites
+from .chapters import CHAPTERS, chapter_of, prerequisites, greenhouse_rules, waterway_rules, supply_rules
+from .chapters.camp_rules import LAMP_POWER
+from .chapters.scenario_chapter import ScenarioChapter
 from .scene_objects import public_spec, material_targets
 from .learning_play_content import public_pilot
 
@@ -38,6 +40,25 @@ def public_catalog(chapter_id=None, *, directory=False):
             lesson["prerequisites"] = list(required.get(target, ()))
             catalog[target] = lesson
     return catalog
+
+
+def expected_output_for(save):
+    """按判题时的当前输入预览打印目标。空字符串代表无需输出，None 代表没有固定目标。"""
+    target = save["selected"]
+    chapter = chapter_of(target)
+    state = save["chapters"][chapter.id]
+    if isinstance(chapter, ScenarioChapter):
+        return chapter.expected_output(target, chapter.public_cases(target, state)[0])
+    if chapter.id in ("waterway", "supply"):
+        rules = waterway_rules if chapter.id == "waterway" else supply_rules
+        return rules.expected_output(target, rules.public_cases(target, state)[0])
+    if chapter.id == "greenhouse":
+        if target == "water" and state["prediction"] is None:
+            return None
+        return greenhouse_rules.expected_output(target, state["water_level"], state["temperature"])
+    if target == "lamp":
+        return str(LAMP_POWER)
+    return None
 
 
 def material_map():

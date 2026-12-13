@@ -49,6 +49,10 @@ export async function request(path: string, method = "GET", body?: unknown, chap
       throw new ServiceError(typeof detail.message === 'string' ? detail.message : '操作没有完成，请重试。', response.status, detail.save);
     }
     const data = value.data;
+    if (record(data) && record(data.save) && typeof data.expected_output === 'string') {
+      // 预览随本次现场快照刷新，导出的存档只包含持久化字段。
+      data.save.expectedOutput = data.expected_output;
+    }
     if (record(data) && record(data.save) && typeof data.save.generation === 'string' && record(data.learning_feedback)) {
       const generation = data.save.generation;
       const known = feedback.get(generation) || {};

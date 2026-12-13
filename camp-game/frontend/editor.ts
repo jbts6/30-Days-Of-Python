@@ -58,7 +58,6 @@ export class CodeEditor {
       }
     });
     $("run-code").addEventListener("click", () => this.run());
-    $("select-greeting").addEventListener("click", () => this.selectGreeting());
     $("cancel-run").addEventListener("click", () => this.cancel());
     $("reset-code").addEventListener("click", () => this.reset());
     $("retry-save").addEventListener("click", () => this.flush().catch(error => toast(errorMessage(error), true)));
@@ -193,6 +192,13 @@ export class CodeEditor {
       if (this.beforeRun) await this.beforeRun();
       await this.flush();
       const { code, revision } = this.draftFor(id);
+      if (!code.trim()) {
+        this.results.set(id, {
+          status: 'incomplete', stdout: '',
+          message: id === 'robot' ? '先写下第一句问候，再运行。' : '先根据题目和提示写好代码，再运行。',
+        });
+        return;
+      }
       const generation = this.save.generation;
       const experimentRevision = stateRevision(this.save, id);
       const started = await request("/api/runs", "POST", { lesson: id, code, revision });
@@ -255,10 +261,11 @@ export class CodeEditor {
     if (this.active || this.blocked) return;
     const draft = this.draftFor(this.current);
     const seed = this.catalog[this.current].seed;
-    const question = seed === "" ? "清空这一关的代码草稿？通关进度会保留。"
-      : "用课程示例替换当前草稿？已经修好的设施会保留。";
+  const question = this.catalog[this.current].project
+    ? "重置项目代码和运行设置？通关进度会保留。"
+    : "清空这一关的代码草稿？通关进度会保留。";
     if (draft.code !== seed && !confirm(question)) return;
-    if (this.catalog[this.current].project) this.projectEditor.select(this.current, this.catalog[this.current], seed);
+  if (this.catalog[this.current].project) this.projectEditor.select(this.current, this.catalog[this.current], seed, true);
     else $("code-input").value = seed;
     this.input();
   }
@@ -267,18 +274,11 @@ export class CodeEditor {
     if (!this.current) return;
     const result = this.results.get(this.current);
     const previous = !this.drafts.get(this.current)?.dirty && save?.ready[this.current];
-    const step = this.current === 'robot' ? robotStep(result, !!previous,
-      this.draftFor('robot').code !== this.catalog.robot.seed, this.save.completed.includes('robot')) : null;
+  const step = this.current === 'robot' ? robotStep(result, !!previous,
+    !!this.draftFor('robot').code.trim(), this.save.completed.includes('robot')) : null;
     renderResult(this.current, chapterFor(this.current).id, !!this.catalog[this.current].project,
       result, previous, this.save.completed.includes(this.current), this.projectResults, step);
     this.lineNumbers();
-  }
-
-  selectGreeting() {
-    const input = $("code-input");
-    const seed = this.catalog.robot.seed;
-    input.focus();
-    if (input.value === seed) input.setSelectionRange(seed.indexOf('"') + 1, seed.lastIndexOf('"'));
   }
 
   buttons() {

@@ -10,7 +10,7 @@ import { LearningPlay } from './learning-play/index.js';
 import { WorkspaceLayout } from './editor/workspace-layout.js';
 
 const goalTerms: Record<string, string[]> = {
-  robot: ["运行原来的问候", "引号里的文字"],
+  robot: ["print", "括号", "带引号的问候"],
   lamp: ["总电量", "结果等于 5"],
   radio: ["+", "camp_name", "木路牌"],
   parcel_label: ["首尾的空格", "给姓名的补给"],
@@ -124,9 +124,9 @@ export class TaskPanel {
     setInstruction($("code-goal"), lesson.goal, goalTerms[this.id]);
     const chapter = chapterFor(this.id);
     $("output-title").textContent = chapter.outputLabel;
-    const scaffold = { modify: '修改示例', complete: '补全规则', write: '自己书写' }[lesson.scaffold] || '编写代码';
+  const scaffold = '自己书写';
     requiredNode(document, '.editor-heading label').textContent = scaffold + (' · ' + chapter.editorLabel);
-    $("reset-code").textContent = lesson.seed === "" ? "清空代码" : "恢复示例";
+  $("reset-code").textContent = lesson.project ? "重置项目" : "清空代码";
     setInstruction($('code-help'), chapter.help);
     this.renderSyntax(lesson);
     this.renderHints(lesson);

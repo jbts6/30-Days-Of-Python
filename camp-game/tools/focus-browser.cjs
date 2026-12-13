@@ -172,8 +172,18 @@ async function prepareProject(page, lesson) {
 
 async function verifyRun(page, lesson) {
   const input = page.locator('#code-input');
+  if (lesson.id === 'robot') {
+    assert.equal(await input.inputValue(), '', '新玩家应从空白代码框开始');
+    assert.match(await page.locator('#robot-run-note').textContent(), /print/);
+    await page.locator('#hint-button').click();
+    await page.locator('#hints .hint').waitFor();
+    assert.equal(await input.inputValue(), '', '点击提示只展开讲解，不填入代码');
+    assert.match(await page.locator('#hints .hint').first().textContent(), /print/);
+    await page.screenshot({ path: path.join(output, 'robot-first-step.png') });
+  }
   if (lesson.id === 'type_desk') await input.fill('print(value)\nprint(items)');
   await page.locator('#run-code').click();
+  if (lesson.id === 'robot') await page.locator('#run-message').filter({ hasText: '先写下第一句问候，再运行。' }).waitFor();
   const details = page.locator('.cf-detail');
   await details.click({ timeout: 35000 });
   await page.locator('.cf-inspection:visible').waitFor();
@@ -340,7 +350,10 @@ async function main(lesson) {
     const page = await browser.newPage({ viewport, hasTouch: lesson?.id === 'robot', reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    page.on('response', response => { if (response.status() >= 400) errors.push(response.url()); });
+  page.on('response', response => {
+    const rejectedEmptyRun = response.url().endsWith('/api/runs') && response.status() >= 400 && response.status() < 500;
+    if (response.status() >= 400 && !rejectedEmptyRun) errors.push(response.url());
+  });
     page.setDefaultTimeout(8000);
     await page.goto(address);
     await page.locator('#game[aria-busy=false]').waitFor();
@@ -353,7 +366,7 @@ async function main(lesson) {
       console.error(errors);
       throw error;
     }
-    assert.deepEqual(errors, []);
+    assert.deepEqual(errors, [], errors.join("\n"));
     if (!lesson) console.log('工位布局与控件检查通过。');
   } finally {
     await browser?.close();

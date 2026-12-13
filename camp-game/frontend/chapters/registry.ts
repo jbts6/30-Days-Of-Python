@@ -8,7 +8,7 @@ export const chapters: Record<string, Chapter> = {
   // 注册顺序在文件末尾保持公开章号顺序。
   camp: {
     id: 'camp', number: '第1章', title: storyById.camp.title, ids: ['robot', 'lamp', 'radio'],
-    experiment: false, editorLabel: 'Python', help: '括号和引号也要保留。Ctrl / ⌘ + Enter 运行。',
+  experiment: false, editorLabel: 'Python', help: '从空白处写出程序。括号和引号使用英文半角。Ctrl / ⌘ + Enter 运行。',
     outputLabel: '设备的输出',
   },
   greenhouse: {

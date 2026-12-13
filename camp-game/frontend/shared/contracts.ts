@@ -64,7 +64,7 @@ export interface ProjectResult {
   transcript?: string; artifacts?: Artifact[]; files?: Record<string, string>;
   assertions?: { id: string; expected: JsonValue; actual: JsonValue; passed: boolean }[];
 }
-export type RunStatus = 'running' | 'succeeded' | 'failed' | 'cancelled' | 'timeout' | 'output_limit' | 'unavailable';
+export type RunStatus = 'running' | 'succeeded' | 'failed' | 'cancelled' | 'timeout' | 'output_limit' | 'unavailable' | 'incomplete';
 export interface RunResult {
   status: RunStatus; stdout?: string;
   message?: string; stale?: boolean; experiment?: Experiment; project?: ProjectResult;

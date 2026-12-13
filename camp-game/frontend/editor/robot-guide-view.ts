@@ -12,9 +12,8 @@ export function renderRobotGuide(current: string, step: ReturnType<typeof robotS
   const note = $("robot-run-note");
   if (title.textContent !== step.title) title.textContent = step.title;
   if (note.textContent !== step.note) {
-    setInstruction(note, step.note, ["运行代码", "只改引号里的字", "再运行一次", "再运行", "按下唤醒键", "输出区的说明"]);
+    setInstruction(note, step.note, ["print", "英文圆括号", "英文引号", "运行代码", "按下唤醒键", "给我一点提示"]);
   }
-  $("select-greeting").hidden = !step.select;
   if (step.status) $("run-status").textContent = step.status;
-  return step.state === "ready" || !!step.select;
+  return step.state === "ready";
 }

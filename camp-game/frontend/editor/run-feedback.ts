@@ -7,7 +7,9 @@ function shortOutput(text: string) {
 }
 
 function failedCondition(check: Check) {
-  const inputs = Object.entries(check.inputs).map(([name, value]) => name + ' = ' + JSON.stringify(value)).join('，');
+  const inputs = Object.entries(check.inputs).map(([name, value]) => name === 'countries' && Array.isArray(value)
+    ? '题目提供的国家记录（' + value.length + '条）'
+    : name + ' = ' + JSON.stringify(value)).join('，');
   const condition = inputs ? '输入 ' + shortOutput(inputs) + '。' : '';
   const assertion = check.assertions?.find(item => item.passed === false);
   if (assertion) return condition + assertion.id + '。预期 ' + shortOutput(JSON.stringify(assertion.expected))
@@ -29,6 +31,7 @@ export function runFeedback(result: RunResult | undefined, proof: Proof | false 
     return outcome('先前版本', proof ? '已通过' : '重新运行后检查', '代码已修改 · 上次运行：' + summary);
   }
   if (!result) return proof ? outcome('已运行', '已通过') : outcome('等待运行', '等待检查');
+  if (result.status === 'incomplete') return outcome('等待输入', '尚未运行', result.message);
   if (result.status === 'running') return outcome('运行中', '等待检查', result.message);
   if (result.status !== 'succeeded') {
     const status = { failed: '出现错误', timeout: '运行超时', output_limit: '输出过多', unavailable: '暂时不可用' };

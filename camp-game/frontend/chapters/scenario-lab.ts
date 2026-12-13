@@ -12,6 +12,16 @@ export function pythonValue(value: JsonValue): string {
   return JSON.stringify(value);
 }
 
+/** 把嵌套课程数据缩写为记录数，避免输入面板重复展开整份教材数据。 */
+export function scenarioInputNotes(inputs: Record<string, JsonValue>, roles: Record<string, string> = {}) {
+  return Object.entries(inputs).map(([key, value]) => {
+    if (key === 'countries' && Array.isArray(value)) {
+      return '# ' + (roles[key] || key) + '，共 ' + value.length + ' 条记录；代码中可直接使用 ' + key;
+    }
+    return '# ' + (roles[key] || key) + '\n' + key + ' = ' + pythonValue(value);
+  }).join('\n');
+}
+
 export class ScenarioLab {
   action!: ActionHandler;
   id!: string;
@@ -70,7 +80,7 @@ export class ScenarioLab {
     this.summary.textContent = '每次运行都会核对全部 ' + lesson.scenarios.length + ' 组输入。';
     experimentPanels(true);
     requiredNode($('sensor-input'), '.caption').textContent = '现场已经提供这些变量 · 直接使用，不用重复赋值';
-    $('sensor-source').textContent = Object.entries(scenario.inputs).map(([key, value]) => '# ' + (lesson.roles[key] || key) + '\n' + key + ' = ' + pythonValue(value)).join('\n');
+  $('sensor-source').textContent = scenarioInputNotes(scenario.inputs, lesson.roles);
     const { experiment, checks } = currentExperiment(save, id, this.id, result, dirty);
     this.renderChecks(lesson, checks);
     this.scene.render(lesson, scenario, checks[0], save.completed, !experiment?.rule_message);
@@ -83,14 +93,14 @@ export class ScenarioLab {
     if (!checks.length) {
       for (const scenario of lesson.scenarios) {
         const row = element('li', 'scenario-check');
-        row.append(element('strong', '', scenario.label), element('span', '', Object.entries(scenario.inputs).map(([k, v]) => k + ' = ' + pythonValue(v)).join('\n')));
+      row.append(element('strong', '', scenario.label), element('span', '', scenarioInputNotes(scenario.inputs, lesson.roles)));
         $('experiment-checks').append(row);
       }
       return;
     }
     for (const check of checks) {
       const row = element('li', 'scenario-check');
-      row.append(element('strong', '', Object.entries(check.inputs).map(([k, v]) => k + ' = ' + pythonValue(v)).join('\n')));
+    row.append(element('strong', '', scenarioInputNotes(check.inputs, lesson.roles)));
       row.append(element('span', '', '预期：' + check.expected), element('span', '', '实际：' + (check.actual || '没有输出')));
       row.append(element('b', check.passed ? 'success' : 'error', check.passed ? '符合' : '再看看'));
       $('experiment-checks').append(row);

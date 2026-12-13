@@ -10,11 +10,11 @@ const textFiles = (value: unknown): value is Record<string, string> => object(va
 export function parseWorkspace(code: string): Workspace {
   let value: unknown;
   try { value = JSON.parse(code); }
-  catch { throw new Error('项目草稿无法读取，请恢复示例后重新编辑。'); }
+ catch { throw new Error('项目草稿无法读取，请重置项目后重新编辑。'); }
   if (!object(value) || value.version !== 1 || !textFiles(value.files)
     || Object.keys(value).sort().join(',') !== 'commands,files,stdin,version'
     || typeof value.commands !== 'string' || typeof value.stdin !== 'string') {
-    throw new Error('项目草稿的版本或内容不完整，请恢复示例后重新编辑。');
+    throw new Error('项目草稿的版本或内容不完整，请重置项目后重新编辑。');
   }
   return { version: 1, files: value.files, commands: value.commands, stdin: value.stdin };
 }

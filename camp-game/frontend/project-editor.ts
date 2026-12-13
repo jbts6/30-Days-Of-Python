@@ -35,7 +35,7 @@ export class ProjectEditor {
   }
 
   /** 切换课例或同步存档，不重设正在编辑的相同内容或焦点。 */
-  select(id: string, lesson: Lesson, code: string) {
+ select(id: string, lesson: Lesson, code: string, reset = false) {
     const enabled = !!lesson?.project;
     $('project-controls').hidden = !enabled;
     $('project-filebar').hidden = !enabled;
@@ -54,7 +54,7 @@ export class ProjectEditor {
     const changed = this.id !== id;
     this.workspace = parseWorkspace(code);
     this.id = id;
-    if (changed || !Object.hasOwn(this.workspace.files, this.activePath)) this.activePath = Object.keys(this.workspace.files)[0];
+ if (changed || reset || !Object.hasOwn(this.workspace.files, this.activePath)) this.activePath = Object.keys(this.workspace.files)[0];
     if (changed) $('project-file-form').hidden = true;
     this.syncInputs();
     this.renderTabs();
@@ -179,7 +179,7 @@ export class ProjectEditor {
 
   deleteFile() {
     if (!this.workspace) return;
-    if (this.disabled || !confirm('删除文件「' + this.activePath + '」？恢复示例可以找回最初的文件。')) return;
+ if (this.disabled || !confirm('删除文件「' + this.activePath + '」？重置项目可以找回初始文件。')) return;
     this.capture();
     try { removeProjectFile(this.workspace, this.activePath); }
     catch (error) { this.showFileError(error); return; }

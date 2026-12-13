@@ -14,8 +14,8 @@ export function showOutput(node: HTMLElement, output: string) {
 /** 展示本次运行或已保存的验证结果。 */
 export function renderResult(current: string, chapter: string, isProject: boolean, result: RunResult | undefined,
   previous: Proof | false | undefined, completed: boolean, projectResults: ProjectResults, step: ReturnType<typeof robotStep> | null) {
-  const hasOutput = result && result.status !== 'running';
-  const output = hasOutput ? result.project?.transcript || result.stdout || '（本次没有输出。）' : previous ? previous.output || '（本次没有输出。）' : "运行之后，设备会把结果显示在这里。";
+  const hasOutput = result && !['running', 'incomplete'].includes(result.status);
+  const output = hasOutput ? result.project?.transcript || result.stdout || '（本次没有输出。）' : result?.status === 'incomplete' ? '代码框还是空白。先写下第一行代码。' : previous ? previous.output || '（本次没有输出。）' : "运行之后，设备会把结果显示在这里。";
   showOutput($("run-output"), output);
   projectResults.render(isProject && hasOutput && !result.stale ? result.project : null);
   const feedback = runFeedback(result, previous, completed, chapter);

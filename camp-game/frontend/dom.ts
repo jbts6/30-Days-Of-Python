@@ -97,7 +97,6 @@ interface PageElements {
   "robot-run-guide": HTMLElement;
   "robot-run-title": HTMLElement;
   "robot-run-note": HTMLElement;
-  "select-greeting": HTMLButtonElement;
   "run-code": HTMLButtonElement;
   "cancel-run": HTMLButtonElement;
   "reset-code": HTMLButtonElement;

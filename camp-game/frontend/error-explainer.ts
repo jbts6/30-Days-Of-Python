@@ -9,9 +9,14 @@ export function explainFailure(result: RunResult | null | undefined, chapter = '
   let explanation = result.message ?? "";
   const nameError = output.match(/NameError: name '(\w+)' is not defined(?:\. Did you mean: '(\w+)'\?)?/);
   if (nameError) {
-    explanation = nameError[2]
-      ? "Python 没找到 " + nameError[1] + "，是不是想写 " + nameError[2] + "？"
-      : "Python 没找到 " + nameError[1] + "。检查拼写；普通文字要放在引号里。";
+    const module = nameError[1];
+    if (module === "math" || module === "json") {
+      explanation = "Python 没有找到标准库模块 " + module + "。在代码开头单独写 import " + module + "，再使用它的功能。";
+    } else {
+      explanation = nameError[2]
+        ? "Python 没找到 " + module + "，是不是想写 " + nameError[2] + "？"
+        : "Python 没找到 " + module + "。检查拼写；普通文字要放在引号里。";
+    }
   } else if (output.includes("IndexError")) {
     explanation = "下标超出范围了。正下标从 0 到 len(序列) - 1；负下标不能小于 -len(序列)，空序列没有可读取的位置。";
   } else if (output.includes("TypeError") && output.includes("tuple") && output.includes("item assignment")) {

@@ -1,15 +1,15 @@
 """基础课程的声明辅助；预期值均由题目独立列出。"""
 
 
-def lesson(identifier, name, objectives, goal, explanation, example, hints,
-           solution, cases, requires, roles, seed=None):
+def lesson(identifier, name, objectives, goal, explanation, topic, hints,
+           solution, cases, requires, roles, seed=""):
     """将显式的四组输入和 Python 值整理为标准输出契约。"""
     return {
         "id": identifier, "name": name, "objectives": objectives.split(),
         "goal": goal, "explanation": explanation,
-        "syntax": [{"code": example, "explanation": "示例中的输出写在注释中；练习需使用现场输入，不能抄写固定结果。"}],
+        "syntax": [{"code": topic, "explanation": explanation}],
         "hints": hints, "solution": solution,
-        "seed": seed or "# 现场输入已提供。按目标构造结果，再用 print(repr(result)) 输出。\nresult = None\nprint(repr(result))",
+        "seed": seed,
         "cases": [{"label": label, "inputs": inputs, "expected": repr(expected)}
                   for label, inputs, expected in cases],
         "requires": requires.split(), "roles": roles,

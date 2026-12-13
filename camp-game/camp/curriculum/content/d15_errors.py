@@ -4,8 +4,8 @@ from .d15_support import group, lesson
 SYNTAX = lesson("repair_syntax_names", "故障纸条与正确程序", "d15.syntax_error d15.name_error",
     "分别compile两张坏纸条并捕获SyntaxError，记录[类型,lineno]；写正确循环计算1到count的和。另读取拼错的misspelled_count，再exec('saved=total\\ntotal=1',{})观察先用后定义，捕获两次NameError。输出[语法诊断列表,两个名称错误类型,总和]。",
     "语法错误发生在执行前，箭头附近可能缺冒号、括号或引号；先看文件名与行号，再检查该行前后。compile(text, filename, 'exec') 允许把坏程序作为数据检查，不让整关无法启动。NameError 发生在执行时：名称拼错、尚未定义都会导致查找失败。修复要统一变量名并先赋值，不能把错误消息当计算结果。",
-    "try:\n    compile('if True print(7)', '<note>', 'exec')\nexcept SyntaxError as error:\n    print(error.lineno)  # 1\ncount = 3\nprint(count)",
-    ["对两个字符串各用一次compile；except SyntaxError as error可读取lineno。", "两个独立try分别观察拼错和先用后定义，exec传空字典避免借用外部total。", "正确版本先定义total=0，再用带冒号的for累加，最后完整闭合print；这同时修复定义顺序与语法。"],
+    "compile、SyntaxError 与 NameError",
+    ["先区分程序无法解析和运行中找不到名字。", "查看异常对象的行号字段，分别记录每张纸条。", "不要让一次诊断中断后续实验，检查每次执行时能看见哪些名字。"],
     r"""errors = []
 for source in [broken_a, broken_b]:
     try:
@@ -33,8 +33,8 @@ print(repr(result))""",
 BOUNDS = lesson("repair_lookup_errors", "边界与缺失登记", "d15.index_error d15.key_error d15.attribute_error",
     "对 readings[index]、stock[key]、text.uper() 各捕获对应错误；越界返回'越界'，缺键返回'缺键'，错误方法改用 upper。输出三项列表。",
     "列表合法正索引从0到长度减1，负索引从-1到负长度；空列表没有合法索引。字典缺键报 KeyError，和列表越界的 IndexError 不同。AttributeError 表示对象没有指定成员，字符串方法是 upper 而不是 uper。每个 try 只包围一个可能失败的操作，让修复与失败来源对应。",
-    "try:\n    value = [8][2]\nexcept IndexError:\n    value = '越界'\nprint('hi'.upper())  # HI",
-    ["分别捕获 IndexError、KeyError，不要返回同一种错误。", "先调用 text.uper()，在 AttributeError 分支改为 text.upper()。", "三项依次为序列读取、字典读取、修复后的大写字符串。"],
+    "IndexError、KeyError 与 AttributeError",
+    ["序列位置、映射键和对象成员各有自己的访问规则。", "负下标并不一定越界。", "一次访问失败后，另两项仍要各自给出结果。"],
     """try:
     first = readings[index]
 except IndexError:
@@ -55,10 +55,10 @@ print(repr(result))""",
      ("超过负边界", {"readings": [1], "index": -2, "stock": {"a": 0}, "key": "a", "text": "营地x"}, ['越界', 0, '营地X'])], "node:Try call:upper")
 
 VALUES = lesson("repair_value_errors", "数值故障分诊", "d15.type_error d15.value_error d15.zero_division_error",
-    "先尝试 raw+1 并捕获 TypeError，再计算(int(raw)+1)/divisor。输出 [诊断, 结果]；转换失败为['ValueError',None]，除零为['ZeroDivisionError',None]，成功诊断保留'TypeError'。",
+    "尝试给 raw 直接加 1，记录 TypeError。再把 raw 转成整数，加 1 后除以 divisor。输出诊断与结果组成的列表。成功保留原诊断，失败记录转换或除零异常的类型名，结果记为 None。",
     "TypeError 是操作不接受当前类型，例如字符串与整数相加；ValueError 是类型可接受但内容不合法，例如 int('雨')；ZeroDivisionError 是除数为零。本关 raw 始终是字符串。修复时先显式转换，保留无效文字与零分母两种业务反馈。不要用裸 except 把所有错误隐藏成同一个结果。",
-    "try:\n    print(int('12') / 3)  # 4.0\nexcept (ValueError, ZeroDivisionError):\n    print('无法计算')",
-    ["先尝试raw+1并捕获TypeError，再开始实际计算。", "int转换和除法放在另一个try，分别捕获ValueError和ZeroDivisionError。", "成功分支第一个字段仍是最初捕获的TypeError名称。"],
+    "TypeError、ValueError 与 ZeroDivisionError",
+    ["把整个计算拆成操作数检查、转换与除法三个阶段。", "哪个阶段出错决定了后面的动作能否执行。", "当两个问题同时存在时，按实际执行顺序记录先出现的错误。"],
     """try:
     raw + 1
 except TypeError as error:
@@ -74,10 +74,10 @@ print(repr(result))""",
      ("非法内容", {"raw": "雨", "divisor": 2}, ['ValueError', None]), ("负数", {"raw": "-3", "divisor": 4}, ['TypeError', -0.5])], "node:Try call:int")
 
 IMPORTS = lesson("repair_import_errors", "导入与成员分诊", "d15.import_error d15.module_not_found",
-    "importlib.import_module(module) 成功诊断为'正常'，失败记录 ModuleNotFoundError；再正确导入math。尝试from math import missing_member并捕获ImportError。输出 [模块诊断, 成员错误类型, math.isqrt(number)]。",
+    "用 importlib 按 module 指定的名字导入模块，成功记为“正常”，失败记为 ModuleNotFoundError。另尝试从 math 导入 missing_member，捕获 ImportError。输出模块诊断、成员错误类型名和用 math 求得的 number 的整数平方根。",
     "ModuleNotFoundError 表示模块搜索失败：先核对拼写，再核对当前解释器及其pip，不能见到导入错误就随意安装包。ImportError还可能是模块存在但成员不存在；本关math是标准库，missing_member并不存在。真实隔离环境中未安装依赖的情形将在‘独立环境与依赖’项目亲手验证。",
-    "import importlib\nmath = importlib.import_module('math')\nprint(math.isqrt(30))  # 5\n# from math import missing_member 会报 ImportError",
-    ["模块导入单独放在try；成功时诊断为'正常'。", "后面始终import math，使用exec尝试错误成员导入并捕获ImportError。", "用math.isqrt(number)计算整数平方根。"],
+    "importlib · 模块搜索与属性查找",
+    ["先判断失败的是导入模块还是读取成员。", "标准库模块能加载，也可能没有请求的属性。", "核对每项诊断是否来自对应操作，别把不同问题归到同一类。"],
     """import importlib
 try:
     importlib.import_module(module)

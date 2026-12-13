@@ -50,6 +50,10 @@ for path in request_paths:
     response = camp_web.request(app, path)
     print(response.status_code, response.text)'''
 
+VALUES_STARTER = '# 现场输入已提供。按目标构造结果，再用 print(repr(result)) 输出。\nresult = None\nprint(repr(result))'
+
+RESULT_STARTER = '# 现场输入已提供。完成处理后输出 result。\nresult = None\nprint(repr(result))\n'
+
 PRACTICE_STARTERS = {
     "logbook": 'with open(record_path, encoding="utf-8") as record:\n    first_line = record.readline()\n\nprint(record_path)',
     "station_record": 'import json\n\nwith open(record_path, encoding="utf-8") as record:\n    data = json.load(record)\n\nprint(data["station"])',
@@ -133,4 +137,43 @@ PRACTICE_STARTERS = {
     "filter_readings": 'alerts = [level for level in readings]\nprint(alerts)',
     "flatten_batches": 'batches = [first_batch, second_batch, third_batch]\nprint([batch for batch in batches])',
     "order_labels": 'print(sorted(labels))',
+    "repair_syntax": "# 错误示例：total = quantity × price\n# 错误示例：note = '维修完成\n# 修正后取消注释，并输出目标元组。\nprint(None)",
+    **dict.fromkeys((
+        "complex_meter", "container_shapes", "coordinate_distance",
+        "identifier_gate", "cast_workbench", "minimum_arguments",
+        "augmented_arithmetic", "augmented_bits", "comparison_board",
+        "identity_and_membership", "formula_models", "string_literals",
+        "format_styles", "string_unpack", "string_steps",
+        "text_case_methods", "count_and_edges", "find_and_index",
+        "tab_columns", "letter_predicates", "numeric_unicode",
+        "join_strip_replace", "list_construction", "list_star_and_step",
+        "insert_and_pop", "list_delete_clear", "list_copy_alias",
+        "list_join_methods", "list_count_index", "list_inplace_order",
+        "median_partition", "tuple_methods", "tuple_unpack_delete",
+        "set_lifecycle", "set_union_intersection", "set_relations_differences",
+        "unique_word_kinds", "dictionary_record", "dictionary_get_membership",
+        "dictionary_pop_del", "dictionary_popitem_clear", "dictionary_views",
+        "dictionary_shallow_copy", "guarded_collection_update", "while_control_else",
+        "for_iterable_shapes", "range_directions", "loop_filter_reverse",
+        "function_return_types", "function_argument_binding", "function_varargs",
+        "function_kwargs", "collection_function_contract", "collection_edit_function",
+        "factorial_prime_functions", "quadratic_function", "statistics_functions",
+        "statistics_module", "math_module_tools", "string_character_pools",
+        "random_range_contract", "shuffle_sample_contract", "combined_comprehension",
+        "comprehension_record_shapes", "nested_unpack_powers", "lambda_multiple_arguments",
+        "function_objects", "closure_factories", "decorator_manual_syntax",
+        "decorator_order", "decorator_forward_arguments", "map_iterators",
+        "filter_predicates", "reduce_accumulator", "functional_pipeline",
+        "group_and_rank_records",
+    ), VALUES_STARTER),
+    "dataset_topn_functions": "countries = [{'name': 'Afghanistan', 'population': 27657145, 'languages': ['Pashto', 'Uzbek', 'Turkmen']}, {'name': 'Åland Islands', 'population': 28875, 'languages': ['Swedish']}, {'name': 'Albania', 'population': 2886026, 'languages': ['Albanian']}, {'name': 'Algeria', 'population': 40400000, 'languages': ['Arabic']}, {'name': 'American Samoa', 'population': 57100, 'languages': ['English', 'Samoan']}, {'name': 'Andorra', 'population': 78014, 'languages': ['Catalan']}, {'name': 'Angola', 'population': 25868000, 'languages': ['Portuguese']}, {'name': 'Anguilla', 'population': 13452, 'languages': ['English']}, {'name': 'Antarctica', 'population': 1000, 'languages': ['English', 'Russian']}, {'name': 'Antigua and Barbuda', 'population': 86295, 'languages': ['English']}, {'name': 'Argentina', 'population': 43590400, 'languages': ['Spanish', 'Guaraní']}, {'name': 'Armenia', 'population': 2994400, 'languages': ['Armenian', 'Russian']}]\n# 实现两个返回报告数据的函数，再使用 n 和 empty。\nprint(None)",
+    **dict.fromkeys((
+        "repair_syntax_names", "repair_lookup_errors", "repair_value_errors",
+        "repair_import_errors", "clock_components", "parse_schedule",
+        "date_time_parts", "duration_arithmetic", "exception_type_dispatch",
+        "exception_event_flow", "starred_manifest", "keyword_dispatch",
+        "regex_signal_locations", "regex_pattern_boundaries", "regex_distance_report",
+        "regex_cleanup_frequency", "instance_defaults_isolation", "inheritance_dispatch",
+        "statistics_class_report", "person_account_ledger",
+    ), RESULT_STARTER),
 }

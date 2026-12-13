@@ -2,10 +2,10 @@
 from .d15_support import group, lesson, project
 
 HISTOGRAM = project(lesson("matplotlib_histogram", "直方图读分布", "d24.plot_histogram",
-    "用matplotlib的fig,ax=plt.subplots(figsize=(4,3))，ax.hist(values,bins=[0,2,4,6])，标题Distribution，x轴Value，y轴Count，保存histogram.png（dpi=80）。result=[计数列表,边界列表,标题,x轴名,y轴名]；保留全局fig、ax供真实图形核验。",
+    "用 Matplotlib 的 subplots 和 hist 绘制 values 的直方图，分箱边界为 0、2、4、6。画布 4×3 英寸，标题 Distribution，轴名 Value 和 Count，保存 histogram.png（80 dpi）。result 依次含计数列表、边界列表、标题、横轴名、纵轴名。保留全局 fig、ax。",
     "直方图按数值区间统计数量，不是给每个样本画一根柱。bins的边界通常左闭右开，最后一格包含右端点，因此值6进入最后一格。fig代表整个图，ax代表坐标区域；标签帮助读者理解变量与单位。容器使用Agg后端保存PNG，不调用交互窗口。图像必须真实可解码、严格小于1000000字节，校验还会检查实际柱高和轴文字。",
-    "import matplotlib.pyplot as plt\nfig,ax=plt.subplots(figsize=(4,3))\ncounts,edges,_=ax.hist([1,1,3],bins=[0,2,4])\nprint(counts.tolist())  # [2.0,1.0]\nfig.savefig('demo.png',dpi=80)",
-    ["ax.hist返回counts、edges、patches；不要另画bar代替直方图。", "ax.set(title='Distribution',xlabel='Value',ylabel='Count')。", "fig.tight_layout()后savefig；result从返回值和ax.get_*读取。"],
+    "Matplotlib · Figure、Axes 与直方图",
+    ["画布负责保存，坐标轴负责绘制。先区分两个对象。", "数一数分箱边界之间有几个区间。", "用恰好落在边界上的值核对计数，报告应与实际图形一致。"],
     """import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -27,10 +27,10 @@ checks.append({'id':'real-histogram','expected':True,'actual':bool(valid),'passe
 """,extra_expected=lambda d:[{'id':'real-histogram','expected':True}])
 
 LINE = project(lesson("matplotlib_relation_line", "关系曲线与刻度", "d24.plot_line",
-    "x为输入列表，y=a*x+b；使用ax.plot(x,y,marker='o')。标题Relation，x轴Time，y轴Reading，xticks=x，保存line.png（4×3英寸,dpi80）。result=[x,y,标题,x轴名,y轴名,刻度列表]；保留全局fig、ax。",
+    "用输入 x、斜率 a 和截距 b 计算直线上的 y。用 plot 绘制圆点标记的折线，标题 Relation，轴名 Time 和 Reading，横轴刻度取 x，保存 line.png（4×3 英寸，80 dpi）。result 依次含 x、y、标题、横轴名、纵轴名、刻度列表。保留全局 fig、ax。",
     "折线图展示按顺序排列的点之间的关系。x和y长度必须相同，先根据输入计算y再绘图；点的坐标比截图外观更能验证数据正确性。xlabel、ylabel和title说明含义，xticks控制显示哪些横轴位置。本课有负斜率、常量和单点情形，不能把一张固定图作为所有场景的答案。",
-    "import matplotlib.pyplot as plt\nx=[0,2,4]; y=[3*v+1 for v in x]\nfig,ax=plt.subplots(); ax.plot(x,y,marker='o')\nax.set(xlabel='Time',ylabel='Reading',title='Relation')",
-    ["y用输入a与b计算；保留x的顺序。", "ax.set_xticks(data['x'])确保指定刻度。", "结果用ax.lines[0].get_xdata/get_ydata与轴文字读取。"],
+    "Axes.plot · 数据点、标记和刻度",
+    ["先核对横坐标与纵坐标能否一一配对。", "刻度的位置不一定就是绘制出来的所有点的位置。", "从坐标轴上读回标题、轴名和刻度，再对照保存的图。"],
     """import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -55,10 +55,10 @@ checks.append({'id':'real-line-data','expected':True,'actual':bool(valid),'passe
 """,extra_expected=lambda d:[{'id':'real-line-data','expected':True}])
 
 DISTRIBUTION = project(lesson("seaborn_normal_distribution", "采样与密度形状", "d24.plot_distribution",
-    "用RandomState(seed).normal(mean,std,size=500)生成samples，sns.histplot(samples,bins=12,kde=True,ax=ax)绘制；标题Normal sample，x轴Value，y轴Count，保存distribution.png（4×3,dpi80）。result=[样本数,柱数,标题,存在密度曲线]；保留fig、ax、samples。",
+    "用 seed 初始化 RandomState，按 mean 和 std 生成 500 个正态样本。用 Seaborn 的 histplot 绘制 12 箱的直方图，叠加核密度曲线。标题 Normal sample，轴名 Value 和 Count，保存 distribution.png（4×3 英寸，80 dpi）。result 依次含样本数、柱数、标题、是否存在密度曲线。保留 fig、ax、samples。",
     "Seaborn在Matplotlib坐标轴上提供统计绘图。histplot展示区间频数，kde=True叠加平滑密度形状；密度曲线是估计，不表示每个样本点。mean移动分布中心，std改变展开程度；固定种子便于复现。本关不使用已弃用的distplot。校验器检查真实样本、柱高、轴标签和曲线，既不能只保存空图，也不能伪造描述JSON。",
-    "import numpy as np,seaborn as sns,matplotlib.pyplot as plt\nvalues=np.random.RandomState(5).normal(10,2,500)\nfig,ax=plt.subplots(); sns.histplot(values,bins=12,kde=True,ax=ax)",
-    ["先按固定seed与参数生成500项，不能直接绘制理论曲线替代样本。", "sns.histplot传入ax，柱形与密度线留在同一坐标区域。", "len(ax.patches)应为12，len(ax.lines)>0；保存后文件需小于1000000字节。"],
+    "Seaborn · 频数直方图与核密度曲线",
+    ["同一组样本可以同时用柱形和曲线表达。", "分箱数量和样本数量代表不同的东西。", "核对图中是真的有曲线，报告里也要保留实际样本数。"],
     """import numpy as np,seaborn as sns,matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

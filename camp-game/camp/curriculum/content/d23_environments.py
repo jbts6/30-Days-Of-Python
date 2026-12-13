@@ -28,8 +28,8 @@ Path(sys.argv[1]).write_text(json.dumps(data))
 ENV = project(lesson("venv_dependency_lifecycle", "独立环境与依赖重建", "d20.pip_install_uninstall d20.pip_inspect_freeze d23.create_activate_venv d23.venv_dependency_lifecycle d15.module_not_found",
     "按终端脚本创建.venv和rebuild，离线安装Flask/requests，list/show/freeze，激活并退出，第二环境按requirements重建，第一环境卸载requests。main读取探针文件，写.gitignore包含.venv/和rebuild/；用rebuild的Python运行entry.py（输出输入name）。result为[初始无requests,安装后有,卸载后无,第二环境仍有,激活隔离,退出恢复,版本重建一致,freeze含Flask,show含Name,入口输出]。",
     "venv隔离解释器前缀和第三方包；应使用目标解释器-m pip避免装错环境。本容器使用Linux激活命令. .venv/bin/activate，Windows PowerShell对应.venv\\Scripts\\Activate.ps1，退出均为deactivate。/wheelhouse是已准备好的真实离线wheel，不是模拟安装。freeze记录版本，另一环境按清单重建；卸载只影响当前环境。环境目录应忽略，提交源码和requirements即可。",
-    "# Linux实验终端\npython -m venv .venv\n.venv/bin/python -m pip install --no-index --find-links=/wheelhouse Flask\n.venv/bin/python -m pip freeze > requirements.txt\n# Windows激活：.venv\\Scripts\\Activate.ps1",
-    ["终端步骤会生成before/installed/removed/rebuilt/active/inactive六份真实探针。", "比较prefix与base判断是否位于venv；激活后executable应指向.venv/bin/python，退出应回原解释器。", "用subprocess.check_output(['rebuild/bin/python','entry.py',name],text=True)；entry.py读取sys.argv[1]。"],
+    "venv、pip 与依赖清单",
+    ["先确认每条命令操作的是哪个解释器。", "区分安装、查看包信息与导出版本清单。", "在第二个环境里验证依赖能否仅凭清单重建。"],
     r"""import subprocess
 def read(name):
     return json.loads(Path(name+'.json').read_text())

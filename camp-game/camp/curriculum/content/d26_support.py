@@ -46,7 +46,7 @@ def rows(value):
     return [{'id': '真实项目证据', 'expected': value}]
 
 
-def project(identifier, name, objectives, goal, explanation, example, hints,
+def project(identifier, name, objectives, goal, explanation, topic, hints,
             cases, files, validator, expected, expected_code, *, seed=None,
             commands='python serve.py &', mongo=False, fixtures=None):
     """创建完整课程记录；答案只保存在私有 solution。"""
@@ -54,7 +54,7 @@ def project(identifier, name, objectives, goal, explanation, example, hints,
     validator += chr(10) + 'expected = ' + expected_code + chr(10)
     validator += "checks = [{'id': '真实项目证据', 'expected': expected, 'actual': actual, 'passed': actual == expected}]\n"
     return {'id': identifier, 'name': name, 'goal': goal, 'explanation': explanation,
-            'syntax': [{'code': example, 'explanation': '先运行示例理解接口；任务使用 input.json 中不同的四组数据。'}],
+            'syntax': [{'code': topic, 'explanation': explanation}],
             'hints': hints, 'roles': {'input.json': '本组公开输入', 'PORT': '服务监听端口', 'MONGO_URI': '真实数据库连接地址'},
             'objectives': objectives.split(), 'requires': [],
             'cases': [{'label': label, 'inputs': data} for label, data in cases],

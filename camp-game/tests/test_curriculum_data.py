@@ -21,9 +21,9 @@ def entries():
 
 class DataCurriculumTests(unittest.TestCase):
     def test_every_audited_gap_has_an_operational_lesson(self):
-        audit = json.loads((ROOT / ".superpowers/sdd/full-course-audit-days15-30.json").read_text(encoding="utf-8"))
+        audit = json.loads((ROOT / "docs/design/full-course-coverage.json").read_text(encoding="utf-8"))
         expected = {item["id"] for item in audit["objectives"]
-                    if item["day"] <= 25 and item["status"] != "covered"}
+                    if 15 <= item["day"] <= 25 and item.get("baseline_status", item["status"]) != "covered"}
         actual = {identifier for entry in entries() for identifier in entry["objectives"]}
         self.assertEqual(expected - actual, set())
 

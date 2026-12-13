@@ -4,8 +4,8 @@ from .d15_support import group, lesson, project, file_evidence
 TEXT = project(lesson("text_file_statistics", "文本计数与邮箱登记", "d19.text_file_analysis",
     "把text写report.txt并重读。行数按splitlines；词为ASCII字母连续串（转小写），邮箱按[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}提取并按出现顺序去重。输出[行数,词数,邮箱列表,前n词频]，词频同次数按字母序。",
     "文件分析先确定单位：空文件是0行，末尾单个换行不额外增加一行；本题词只统计ASCII字母串，中文不拆成英文词。邮箱提取是教学模式，不完整覆盖邮件协议。词频统计会包含邮箱中的字母片段，这个口径需要明示，否则同一文件会产生不同答案。所有分析必须来自重读的真实文件。",
-    "from pathlib import Path\nPath('report.txt').write_text('Rain rain\\nWind',encoding='utf-8')\nprint(len(Path('report.txt').read_text().splitlines()))  # 2",
-    ["写入后with open读取全文，避免直接用输入变量替代文件。", "findall(r'[A-Za-z]+',text.lower())提取词；邮箱用另一模式。", "邮箱list(dict.fromkeys(...))保序去重，Counter排序后取n。"],
+    "splitlines、正则匹配与文本计数",
+    ["先分别确定什么算一行、一个词和一个邮箱地址。", "文件末尾的换行与中间的空行影响不同。", "检查词的大小写规则有没有意外改变邮箱原文。"],
     r"""import re
 from collections import Counter
 Path('report.txt').write_text(data['text'],encoding='utf-8')
@@ -22,8 +22,8 @@ result = [len(text.splitlines()),len(words),emails,[list(item) for item in ranki
 COUNTRIES = project(lesson("country_json_ranking", "国家记录排序", "d19.json_rank_aggregation",
     "用json.dump将records写countries.json，再load读取。统计每条记录languages中的语言出现次数，按次数降序/语言名升序取前n；按population数值降序/name升序取前n国家。输出[语言排行,国家[name,population]排行]。",
     "JSON中的人口应该是数值，字符串排序会把'90'排在'100'前。本关每国语言列表无内部重复，多国使用同一语言时应累计。先读文件再生成两个独立排行：语言按频次，国家按人口。n=0得到空表，n超过记录数返回全部；同值增加名称排序确保结果可复算。",
-    "from collections import Counter\ncounts=Counter(['en','zh','en'])\nprint(counts['en'])  # 2\nprint(sorted([['A',90],['B',100]],key=lambda x:-x[1]))",
-    ["dump/load写读真实countries.json。", "Counter(lang for country in records for lang in country['languages'])。", "两个排行分别排序切片[:n]，输出JSON列表而非元组。"],
+    "json.load · 嵌套记录与排名",
+    ["人口是一个数，每条记录里的语言却可能有多个。", "两个排名的计数单位分别是什么？", "检查并列时的顺序，以及请求数大于实际条目数的情况。"],
     """from collections import Counter
 with open('countries.json','w',encoding='utf-8') as f:
     json.dump(data['records'],f,ensure_ascii=False)
@@ -41,8 +41,8 @@ result = [[list(pair) for pair in languages],[[row['name'],row['population']] fo
 SIMILAR = project(lesson("text_similarity_pipeline", "可解释的文本相似度", "d19.text_similarity_pipeline",
     "将left/right写a.txt/b.txt。重读后转小写，以ASCII字母串分词，删除stop列表中的词。输出[左排序词集合,右排序词集合,左排序词频,右排序词频,Jaccard分数]。分数=交集数/并集数，四舍五入6位；两边都空为1。",
     "相似度需要先说明清理与计分规则。本题使用词集合的Jaccard，重复词不会增加交并集大小，但另输出词频帮助解释重复。停用词移除在分词后进行，不能直接删除文本子串。完全相同集合得1，无交集得0；两边都空按约定得1，避免除零。这是简单词面指标，不能代表语义理解。",
-    "a={'rain','wind'}; b={'rain','sun'}\nprint(len(a&b)/len(a|b))  # 1/3\n# 两边空时需明确约定",
-    ["两个文件分别读取，findall转词后用stop集合过滤。", "Counter输出按词字母序；集合sorted保证顺序。", "并集为空返回1.0，否则round(len(intersection)/len(union),6)。"],
+    "集合与 Jaccard 相似度",
+    ["先统一两份文本的分词和过滤规则。", "重复出现的词是否应该反复影响集合大小？", "两份词集都为空时，分母会变成多少？"],
     r"""import re
 from collections import Counter
 Path('a.txt').write_text(data['left'],encoding='utf-8')

@@ -53,8 +53,8 @@ checks.append({'id':'real-http-requests','expected':[True]*len(required_routes),
 TEXT = project(lesson("requests_real_text", "读懂 HTTP 回信", "d20.requests_text_headers",
     "用requests.get读取本地/text和/missing，timeout=2；输出[成功状态码,Content-Type,text,404状态码,两响应是否已关闭]到result.json。",
     "本关终端启动真正的本地HTTP服务，/text内容随input.json变化；它不需要公网，也不是模拟requests接口。status_code表示HTTP状态，headers包含内容类型和字符集，text按响应编码解码。404也是HTTP响应，不等于连接失败。with requests.get(...)确保连接资源关闭；timeout限制等待，避免无限卡住。",
-    "import requests\nwith requests.get('http://127.0.0.1:8000/text',timeout=2) as response:\n    print(response.status_code,response.headers['Content-Type'])",
-    ["两个请求都加timeout=2，分别with管理。", "在with内保存status_code、headers与text。", "离开with后检查response.raw.closed，再写result.json。"],
+    "requests.Response · 状态、响应头与正文",
+    ["一个响应中哪些信息来自头部，哪些来自正文？", "文字和原始字节的长度未必相同。", "资源不存在时，也可能收到完整的 HTTP 回信。"],
     """import requests
 with requests.get('http://127.0.0.1:8000/text',timeout=2) as response:
     status, kind, text = response.status_code,response.headers['Content-Type'],response.text
@@ -67,8 +67,8 @@ result = [status,kind,text,absent,response.raw.closed and missing.raw.closed]"""
 API = project(lesson("requests_json_analysis", "汇总各站的回信", "d20.requests_json_aggregation",
     "GET /api并response.json。每条记录含name、range='低 - 高'、languages、text；提取所有端点（非负整数），输出[端点min/max/mean/median/pstdev(6位),语言频次,文字词频,记录name列表]；空端点统计为None，频表按键排序。",
     "response.json解析响应体，并不保证响应状态成功，所以先raise_for_status。真实API常把范围写成字符串，必须先解释单位和端点再统计。本课统一非负整数端点，将所有记录的两个端点合并，标准差使用总体口径pstdev。语言与文字频表来自同一份响应，但文字先lower再提取ASCII词；空列表有明确输出。",
-    "import statistics,re\nvalues=[int(x) for x in re.findall(r'\\d+','3 - 7')]\nprint(statistics.mean(values))  # 5",
-    ["requests.get后raise_for_status，再response.json。", "所有range用findall取两个端点；statistics.mean/median/pstdev。", "Counter累计languages和text词，sorted(counter.items())整理频表。"],
+    "Response.json 与区间数据",
+    ["确认解析后的顶层对象和每条记录分别是什么类型。", "区间字符串的两个端点都要按数字理解。", "检查多条记录共享同一种语言时怎样计数，再核对空响应。"],
     r"""import requests,re,statistics
 from collections import Counter
 with requests.get('http://127.0.0.1:8000/api',timeout=2) as response:
@@ -85,9 +85,9 @@ result = [stats,[list(x) for x in sorted(languages.items())],[list(x) for x in s
 
 BROWSER = project(lesson("webbrowser_open_request", "标准库浏览器调度", "d20.webbrowser_module d20.package_roles",
     "用webbrowser.register注册名为capture的GenericBrowser，命令为sys.executable加fixtures/browser_capture.py与%s；调用webbrowser.get('capture').open(url)。读取browser-request.json输出[open返回值,记录URL,工具分类映射]。分类键database/web/html/gui/science/network分别值pymongo/flask/beautifulsoup4/tkinter/numpy/requests。",
-    "webbrowser是标准库，无需pip安装，它把URL交给浏览器程序。无图形界面的容器使用真实GenericBrowser子进程记录打开请求，而不是声称已显示窗口。个人电脑默认webbrowser.open会调用已注册浏览器。包用途概览只要求认识：pymongo数据库、Flask网页、BeautifulSoup解析HTML、tkinter标准库GUI、NumPy科学数组、requests网络；这是用途说明，不是要求每个库另做一套课程。",
-    "import webbrowser\n# 有桌面的个人电脑可执行：\n# webbrowser.open('http://localhost:8000/page')\n# tkinter、webbrowser属于标准库，requests需要安装。",
-    ["GenericBrowser接收[sys.executable,'fixtures/browser_capture.py','%s']。", "register后get('capture').open(data['url'])，程序会真实创建记录文件。", "分类是原教材库清单的说明；本关实际练习是浏览器调度，不能用print替代open。"],
+    "标准库 webbrowser 把地址交给浏览器控制器。register 登记控制器，get 按名称取回控制器，open 发出打开请求。GenericBrowser 能调用一个外部程序，参数模板中的 %s 代表网址。这里通过捕获程序记录请求。",
+    "webbrowser · 控制器与打开请求",
+    ["先确认需要登记的是哪一种控制器。", "区分模块接受的地址和底层程序收到的参数。", "用捕获结果核对实际打开请求，注意原有顺序。"],
     """import webbrowser,sys
 webbrowser.register('capture',None,webbrowser.GenericBrowser([sys.executable,'fixtures/browser_capture.py','%s']))
 opened = webbrowser.get('capture').open(data['url'])

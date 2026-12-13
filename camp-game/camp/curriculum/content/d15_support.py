@@ -3,14 +3,14 @@ from textwrap import dedent, indent
 from .d15_observer import LIVE_OBSERVER, live_expected
 
 
-def lesson(identifier, name, objectives, goal, explanation, example, hints,
+def lesson(identifier, name, objectives, goal, explanation, topic, hints,
            solution, cases, requires, roles=None):
     """声明四种公开条件及私有解法，普通课以 repr 输出结构。"""
     return {"id": identifier, "name": name, "objectives": objectives.split(),
             "goal": goal, "explanation": explanation,
-            "syntax": [{"code": example, "explanation": "先运行这个小例子理解数据流，再把相同规则应用到现场输入；示例不是本题答案。"}],
+            "syntax": [{"code": topic, "explanation": explanation}],
             "hints": hints, "solution": dedent(solution).strip() + "\n",
-            "seed": "# 现场输入已提供。完成处理后输出 result。\nresult = None\nprint(repr(result))\n",
+            "seed": "",
             "cases": [{"label": label, "inputs": inputs, "expected": repr(expected)}
                       for label, inputs, expected in cases],
             "requires": requires.split(), "roles": roles or {key: "现场输入：" + key for key in cases[0][1]}}

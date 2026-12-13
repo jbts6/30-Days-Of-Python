@@ -2,10 +2,10 @@
 from .d15_support import group, lesson, project
 
 SEQUENCES = project(lesson("numpy_sequences_complex", "等差等距与复数", "d24.numpy_sequences d24.numpy_complex",
-    "输出[np.arange(start,stop,step),np.linspace(start,stop,num,endpoint=True),同样linspace但endpoint=False,np.logspace(0,2,3),复数数组的[real,imag]列表,dtype.kind]；浮点数组round6。复数由real与imag一一配对后np.array(...,dtype=np.complex128)。",
+    "用 NumPy 生成从 start 到 stop 的 arange 步长序列、两组 num 项的 linspace 序列（含终点和不含终点）、指数从 0 到 2 的三项 logspace 序列。把 real 与 imag 配对构造 complex128 数组。依次输出四组序列、实部与虚部对列表、复数类型的 kind，浮点数保留六位。",
     "arange以步长控制，终点半开；linspace以数量控制，默认包含终点，endpoint=False则排除。logspace在线性指数位置生成10的幂，因此0到2的3点是1、10、100，不是1、50、100。复数包含实部与虚部，complex128保留两者，不能astype(float)丢掉虚部。JSON不直接支持复数，所以拆成实虚部对。",
-    "import numpy as np\nprint(np.arange(1,6,2).tolist())  # [1,3,5]\nprint(np.linspace(0,1,3).tolist())  # [0.0,0.5,1.0]\nprint(np.array([1+2j],dtype=np.complex128).imag.tolist())",
-    ["前三个序列分别控制步长、含端点数量、不含端点数量。", "np.logspace(0,2,3)表示10的0、1、2次方。", "complex(r,i)配对，np.stack([z.real,z.imag],axis=1).tolist()输出。"],
+    "arange、linspace、logspace 与复数数组",
+    ["步长和样本数是两种不同的约束。", "检查是否包含终点，以及对数间隔以什么为基准。", "实部与虚部按位置对应，最终数组应保留复数类型。"],
     """import numpy as np
 start,stop,step,num=data['start'],data['stop'],data['step'],data['num']
 z=np.array([complex(r,i) for r,i in zip(data['real'],data['imag'])],dtype=np.complex128)
@@ -16,10 +16,10 @@ result=[np.arange(start,stop,step).tolist(),np.round(np.linspace(start,stop,num)
      ("负区间",dict(start=-3,stop=1,step=1,num=2,real=[3],imag=[-4]),[[-3,-2,-1,0],[-3.0,1.0],[-3.0,-1.0],[1.0,10.0,100.0],[[3.0,-4.0]],'c'])], "call:arange call:linspace call:logspace call:array"))
 
 LINEAR = project(lesson("numpy_linear_algebra", "点积矩阵积与行列式", "d24.numpy_matrix_array d24.numpy_linear_algebra",
-    "分别计算np.dot(u,v)（维度不符输出'维度不匹配'）、np.matmul(a,b)、a*b逐元素乘、a的det（round6）；另用np.matrix(a)与np.asarray转换为数组，复制后把第一行改0。输出[点积,矩阵积,逐元素积,行列式,改行后的数组]。a/b均为2×2。",
+    "用 NumPy 计算 u 与 v 的点积（维度不符时记为“维度不匹配”）、两个二阶方阵 a 与 b 的矩阵积及逐元素积、a 的行列式（保留六位小数）。再用 matrix 和 asarray 完成类型转换，把副本的第一行清零。依次输出四个计算结果和改过的数组。",
     "向量点积把对应乘积求和，矩阵乘法用左行与右列点积；数组的*是逐元素乘，因此与matmul结果一般不同。二维行列式ad-bc可手算验证。原教材使用np.matrix，这里只认识旧接口并用asarray转回推荐的ndarray；新项目优先array和matmul，避免matrix的*语义混淆。维度不相容应明确反馈。",
-    "import numpy as np\na=np.array([[1,2],[3,4]])\nprint(np.dot([1,2],[3,4]))  # 11\nprint(round(float(np.linalg.det(a)),6))  # -2.0",
-    ["dot单独放try/except ValueError，其他矩阵运算仍继续。", "np.matmul(a,b)和(a*b)分别tolist。", "converted=np.asarray(np.matrix(a)).copy()，converted[0,:]=0。"],
+    "dot、matmul、逐元素乘法与行列式",
+    ["写下左右操作数的形状，标出需要相等的维度。", "逐项相乘和行列配对求和得到的数值通常不同。", "确认维度不适用的部分能单独报告，其他计算仍然执行。"],
     """import numpy as np
 a,b=np.array(data['a']),np.array(data['b'])
 try:
@@ -37,8 +37,8 @@ result=[dot,np.matmul(a,b).tolist(),(a*b).tolist(),round(float(np.linalg.det(a))
 AXIS = project(lesson("numpy_axis_statistics", "按列与按行归约", "d24.numpy_axis_reductions",
     "将matrix转float数组；对axis=0、axis=1分别计算min、max、sum、mean，round6并tolist。输出[按列四项,按行四项]。",
     "axis表示被归约掉的维度。二维axis=0把各行合并，得到每列统计；axis=1把各列合并，得到每行统计。不要把axis=0理解为‘只看第0行’。非方阵能直观看到结果长度：2×3数组按列得到3项，按行得到2项。均值可能是小数，dtype=float避免整数截断。",
-    "import numpy as np\na=np.array([[1,2,3],[4,5,6]])\nprint(a.sum(axis=0).tolist())  # [5,7,9]\nprint(a.sum(axis=1).tolist())  # [6,15]",
-    ["for axis in [0,1]依次构造一组归约。", "四项分别a.min(axis=axis)、max、sum、mean。", "np.round(...,6).tolist()统一输出。"],
+    "axis · 归约与结果形状",
+    ["先标明哪一个维度会在统计后消失。", "用一个行数和列数不同的数组判断结果长度。", "检查平均值有没有因为过早转成整数而丢失小数。"],
     """import numpy as np
 a=np.array(data['matrix'],dtype=float)
 result=[]

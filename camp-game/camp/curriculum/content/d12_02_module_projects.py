@@ -18,9 +18,9 @@ def multiply(a, b):
 """
 MODULE = lesson("local_module_imports", "两文件模块实验", "d12.module_create d12.from_alias",
     "建立camp_tools.py与main.py。工具模块提供add、multiply和LABEL='营地工具'；主脚本实际使用import、from多成员/as、import *，输出四项JSON：[两次加法结果,乘法结果,LABEL]。",
-    "模块就是可导入的.py文件，import camp_tools后通过camp_tools.add调用；from camp_tools import add, multiply as times导入两个成员并给乘法别名。import *一般不推荐，因为名称来源不清；此实验仅识读它，用__all__=['LABEL']限定星号只导入标签。模块不应在导入时主动运行主程序或读取input.json。",
-    "# tools.py: def double(x): return x * 2\n# main.py: from tools import double as twice\n# print(twice(3))  # 6",
-    ["在独立camp_tools.py中定义函数并return结果。", "main.py从input.json读a、b，用三种导入形式完成四项输出。", "校验器会在另一进程导入camp_tools，直接调用两个函数，不能只在main.py打印答案。"],
+    "一个可导入的 .py 文件就是模块。import 引入模块名，成员用点号访问。from 配合 import 可以直接引入多个成员，用 as 起别名。模块中的 __all__ 是名称列表，用于规定通配导入公开哪些成员。",
+    "模块、导入别名与 __all__",
+    ["把工具定义和使用工具的入口分别放在哪个文件？", "比较导入整个模块和只导入成员时可用的名字。", "检查别名以及通配导入实际对外公开的成员。"],
     "", [("零", {"a": 0, "b": 0}, [0, 0, 0, "营地工具"]),
          ("正数", {"a": 2, "b": 3}, [5, 5, 6, "营地工具"]),
          ("负数", {"a": -2, "b": 4}, [2, 2, -8, "营地工具"]),
@@ -73,8 +73,8 @@ print(json.dumps([data['note'], True, True], ensure_ascii=False))
 OS = lesson("os_workspace_lab", "换个目录找工具", "d12.os",
     "用os.mkdir建survey，chdir进入并写note.txt，再回原目录；另建空目录empty_room后rmdir删除。写os_report.json保存root/inside/restored三个getcwd结果，最后输出JSON：[note,已回原目录,empty_room已不存在]。",
     "getcwd给出当前工作目录，chdir改变相对路径的基准；必须先保存原目录再进入子目录。mkdir创建一个目录，已存在会FileExistsError；rmdir只删除空目录，不删除文件或非空目录。本实验每组独立工作区，保留survey/note.txt作为真实产物供检查。",
-    "import os\noriginal = os.getcwd()\nos.mkdir('scratch')\nos.chdir('scratch')\nos.chdir(original)\nos.rmdir('scratch')",
-    ["先root=os.getcwd()，再创建survey并chdir。", "写文件之后os.chdir(root)，empty_room要先建后删。", "报告里inside应是root下的survey；校验器读取真实目录与note.txt，不相信打印成功。"],
+    "os · 工作目录与相对路径",
+    ["每次切换目录前，记下当前相对路径以哪里为起点。", "删除空目录的操作对非空目录有什么限制？", "确认报告生成时的工作目录，别把它留在新建子目录里。"],
     "", [("空文字", {"note": ""}, ["", True, True]), ("中文", {"note": "巡查完成"}, ["巡查完成", True, True]),
          ("换行", {"note": "A\nB"}, ["A\nB", True, True]), ("符号", {"note": "x=3"}, ["x=3", True, True])],
     "call:mkdir call:chdir call:getcwd call:rmdir", {"note": "需要真实写入的文字"})

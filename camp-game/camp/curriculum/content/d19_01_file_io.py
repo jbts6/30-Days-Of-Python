@@ -4,8 +4,8 @@ from .d15_support import group, lesson, project
 READ = project(lesson("file_read_methods", "同一文件的四种读法", "d19.read_variants",
     "将input.json中的text以UTF-8写入notes.txt。分别重新打开文件调用read、read(n)、readlines、逐行迭代；输出result.json为[全文,前n字符,readlines列表,迭代列表,全文splitlines列表,最后句柄closed]。",
     "文件读取会移动游标，因此比较不同方式时要重新打开文件。read返回字符串，read(n)限制字符数，readlines返回保留换行的行列表，逐行迭代节省内存；splitlines默认去掉换行。with结束会自动关闭文件，即使处理过程发生异常。本题含空行、末尾换行和中文，n按字符而非UTF-8字节计算。",
-    "with open('note.txt','w',encoding='utf-8') as f:\n    f.write('甲\\n乙\\n')\nwith open('note.txt',encoding='utf-8') as f:\n    print(f.readlines())  # ['甲\\n','乙\\n']",
-    ["先write(text)，每个读取方式另开一个with。", "逐行迭代用[line for line in f]，不strip行。", "离开最后一个with后读取f.closed；result保留原始换行。"],
+    "文本文件 · 游标、read 与 readlines",
+    ["连续读同一个文件时，第二次从哪里开始？", "比较按行读取与字符串分行时换行符的去留。", "离开文件管理块后，查看文件对象的关闭状态。"],
     """with open('notes.txt','w',encoding='utf-8') as f:
     f.write(data['text'])
 with open('notes.txt',encoding='utf-8') as f:
@@ -27,8 +27,8 @@ checks.append({'id':'file-content','expected':input_data['text'],'actual':conten
 MODES = project(lesson("file_modes_and_delete", "写入模式与安全清理", "d19.file_modes_write_append d19.file_delete_exists",
     "x创建note.txt写first，a追加second，读取后w覆盖replacement；再次x应捕获FileExistsError。用wb/rb往返UTF-8字节。对missing.txt调用exists后按存在才remove，创建并删除remove.txt；keep目录保留。输出[追加文本,覆盖文本,x冲突,字节列表,已删除,缺失反馈,目录保留]。",
     "r只读且要求文件存在，w写入会截断旧内容，a只追加，x拒绝覆盖已有文件；t是默认文本，b按字节读写，二进制模式不接收encoding。os.path.exists只能说明路径存在，目录也可能存在；删除文件前应确认isfile，不能拿remove删除目录。本实验所有操作都限制在容器项目目录，保留keep目录以验证清理边界。",
-    "with open('new.txt','x',encoding='utf-8') as f:\n    f.write('一')\nwith open('new.txt','a',encoding='utf-8') as f:\n    f.write('二')  # 内容成为一二",
-    ["依次x、a、r、w、r；第二次x捕获FileExistsError。", "data['replacement'].encode('utf-8')写入raw.bin，再rb读成list。", "os.path.exists与os.path.isfile配合remove；keep只mkdir不删除。"],
+    "文件模式 x、a、w 与 FileExistsError",
+    ["记录每次打开之前文件是否存在。", "追加和覆盖对原有内容分别会产生什么影响？", "尝试独占创建失败时，核对旧内容是否还在。"],
     """import os
 with open('note.txt','x',encoding='utf-8') as f:
     f.write(data['first'])
@@ -66,8 +66,8 @@ checks.append({'id':'disk-state','expected':expected_files,'actual':actual_files
 JSON = project(lesson("json_persistence_lab", "关闭之后仍能读取", "d19.json_encode d19.json_file_persistence",
     "将data中的payload用dumps编码（ensure_ascii=False,indent=2），再用dump写record.json；启动另一Python进程load该文件。输出 [编码后loads值,子进程读取值,中文未转义,包含缩进换行]。",
     "JSON只表示数据，不保存Python类或函数。dumps返回字符串，dump向文件写入；loads解析字符串，load从文件读取。UTF-8文件编码和ensure_ascii=False是两件事：前者控制字节，后者控制是否把中文写成\\u转义。indent=2便于人读。另一个进程重读能证明数据确实已持久化，而不是只保留在内存变量中。",
-    "import json\ntext=json.dumps({'站点':['北门']},ensure_ascii=False,indent=2)\nprint(json.loads(text))  # {'站点':['北门']}",
-    ["encoded=json.dumps(payload,ensure_ascii=False,indent=2)。", "with open(...,'w',encoding='utf-8')后json.dump；退出with再启动子进程。", "subprocess.check_output([sys.executable,'-c',...])读取结果，json.loads还原。"],
+    "json · 文件与字符串序列化",
+    ["先区分内存里的数据、JSON 文本和磁盘上的文件。", "字符转义与文件编码分别在哪个阶段发生？", "关闭文件后重新读取，验证结构与原始数据一致。"],
     r"""import subprocess, sys
 payload = data['payload']
 encoded = json.dumps(payload,ensure_ascii=False,indent=2)

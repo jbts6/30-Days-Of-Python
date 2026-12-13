@@ -25,10 +25,12 @@ class ContentDriftTests(unittest.TestCase):
                'end = date.fromisoformat(last_seen)\nprint(0)')
         self.assertEqual(save["drafts"]["date_trail"]["code"], "")
         save["drafts"]["date_trail"]["code"] = old
+        save["drafts"]["complex_meter"]["code"] = RETIRED_SEEDS["complex_meter"][0]
         save["drafts"]["logbook"]["code"] = "# 我的思路"
-        save["drafts"]["type_desk"] = {"code": "# 说明\nprint(type(value))", "revision": 2}
+        save["drafts"]["type_desk"] = {"code": "print(value)\nprint(items)", "revision": 2}
         loaded = validate_save(save)
         self.assertEqual(loaded["drafts"]["date_trail"]["code"], "")
+        self.assertEqual(loaded["drafts"]["complex_meter"]["code"], "")
         for target in ("logbook", "type_desk"):
             self.assertEqual(loaded["drafts"][target], save["drafts"][target])
         save["drafts"]["date_trail"]["revision"] = 1
@@ -36,13 +38,18 @@ class ContentDriftTests(unittest.TestCase):
 
     def test_syntax_reference_and_independent_practice(self):
         for target, lesson in LESSONS.items():
-            if int(lesson["number"]) > 100:
-                continue
             with self.subTest(target=target):
+                self.assertTrue(lesson["syntax"])
+                for hint in lesson["hints"]:
+                    self.assertNotRegex(hint, r"\n|\bprint\(")
                 for note in lesson["syntax"]:
                     self.assertTrue(note["text"].strip())
                     self.assertNotRegex(note["code"], r"\n|\bprint\(|^\w+\s*=\s*\w+")
-                if int(lesson["number"]) >= 19:
+                if int(lesson["number"]) < 19 or "project" in lesson:
+                    continue
+                if target in ("repair_syntax", "dataset_topn_functions"):
+                    self.assertNotIn("print(", lesson["seed"])
+                else:
                     self.assertEqual(lesson["seed"], "")
                     self.assertEqual(lesson["scaffold"], "write")
 

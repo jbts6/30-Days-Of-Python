@@ -24,7 +24,7 @@ def _validate_entry(entry):
         raise ValueError(entry['id'] + '需要三条非空提示。')
     if not entry.get('syntax') or any(not item.get('code') or not item.get('explanation')
                                     for item in entry['syntax']):
-        raise ValueError(entry['id'] + '缺少语法示例和解释。')
+        raise ValueError(entry['id'] + '缺少语法主题和解释。')
     if len(entry.get('cases', ())) != 4:
         raise ValueError(entry['id'] + '需要四组公开条件。')
     if not entry.get('objectives') or not entry.get('solution'):
@@ -49,6 +49,13 @@ def _seed(entry):
                       ensure_ascii=False)
 
 
+def _syntax(entry):
+    notes = [{'code': note['code'], 'text': note['explanation']} for note in entry['syntax']]
+    if notes[0]['text'] != entry['explanation']:
+        notes[0]['text'] = entry['explanation'] + '\n\n' + notes[0]['text']
+    return notes
+
+
 def _lesson(entry, group, chapter_number, number):
     scenarios = [{'id': 'case-' + str(index + 1), 'label': case['label'],
                   'name': case['label'], 'inputs': deepcopy(case['inputs']),
@@ -58,16 +65,14 @@ def _lesson(entry, group, chapter_number, number):
         'id': entry['id'], 'name': entry['name'], 'title': entry.get('title', entry['name']),
         'description': entry.get('description', entry['explanation']),
         'clue': entry.get('clue', entry['explanation']), 'seed': _seed(entry),
-        'goal': entry['goal'], 'syntax': [
-            {'code': note['code'], 'text': (entry['explanation'] + chr(10) * 2 if index == 0 else '')
-             + note['explanation']} for index, note in enumerate(entry['syntax'])
-        ],
+        'goal': entry['goal'], 'syntax': _syntax(entry),
         'hints': list(entry['hints']), 'roles': dict(entry.get('roles', {})),
         'scenarios': scenarios, 'concept': '你练习了：' + entry['name'],
         'done': '这组工具已经通过公开检查，可以带着同一条规则处理下一组记录。',
         'reading': [], 'label': entry['name'], 'chapter': chapter_number,
         'number': str(number), 'trace_view': 'plain', 'materials': [],
-        'scaffold': 'modify', 'activate': '启用' + entry['name'],
+        'scaffold': 'modify' if entry.get('project') or entry.get('seed') else 'write',
+        'activate': '启用' + entry['name'],
         'reference': entry.get('reference', _reference(entry)),
         'reference_title': entry.get('reference_title', '原教材 · 对应知识点'),
         'objectives': list(entry['objectives']),

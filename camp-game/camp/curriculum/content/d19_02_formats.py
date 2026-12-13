@@ -2,10 +2,10 @@
 from .d15_support import group, lesson, project, file_evidence
 
 CSV = project(lesson("csv_schema_reader", "带引号的表格", "d19.csv_schema_delimiter",
-    "把csv_text写news.csv，用csv.reader(delimiter=delimiter)读取表头与位置列；按表头找到title列，大小写不敏感统计含keyword的标题。输出 [表头,数据行列表,匹配标题,数量]。",
-    "CSV不是简单的逗号split：带引号字段中可以包含分隔符，换行处理也有专门规则。open(newline='')让csv模块处理换行，delimiter指定分隔符。reader返回位置列表，先读表头再index('title')能适应列顺序变化。空标题不匹配非空关键词；本题保留标题原文，条件比较时才lower。",
-    "import csv,io\nrows=list(csv.reader(io.StringIO('title,n\\n\"雨,晴\",2\\n')))\nprint(rows[1])  # ['雨,晴','2']",
-    ["先写文件，再用newline=''和指定delimiter读取。", "header=next(reader)，position=header.index('title')。", "过滤keyword.lower() in row[position].lower()，输出原标题。"],
+    "将 csv_text 写入 news.csv，用 csv.reader 按 delimiter 读取表头和数据行。按列名定位 title，忽略大小写查找包含 keyword 的标题。输出表头、各数据行、匹配的标题原文和数量。",
+    "CSV 的引号内允许出现分隔符，不能只按某个字符切开。csv.reader 的 delimiter 参数指定分隔符，迭代时每行得到一个字符串列表。第一行可以提供列名，列表的 index 方法返回指定值首次出现的位置。",
+    "csv.reader · 分隔符、引号与表头",
+    ["引号内也可能出现列分隔符。", "表头位置变化时，怎样找到同一列？", "比较时可以忽略大小写，输出时检查原来的标题是否保留。"],
     """import csv
 Path('news.csv').write_text(data['csv_text'],encoding='utf-8')
 with open('news.csv',encoding='utf-8',newline='') as f:
@@ -23,8 +23,8 @@ result = [header,rows,matches,len(matches)]""",
 EXCEL = project(lesson("excel_real_workbook", "工作簿与单元格", "d19.excel_workbook",
     "用openpyxl.Workbook创建weather工作表，表头name/value，写入input.rows并保存measurements.xlsx；用load_workbook重开并读取sheetnames、A1、value列总和；若requested后缀不是.xlsx返回'仅支持.xlsx'，否则返回行数。result为[表名列表,A1,数值总和,请求结果]。",
     "Excel工作簿包含多个工作表，工作表由有坐标的单元格组成；A1表示第1列第1行。本课使用真正的.xlsx压缩XML工作簿及openpyxl解析器，不把CSV改扩展名冒充Excel。保存并重新打开后才能验证磁盘格式。扩展名检查属于入口反馈，无法证明文件内容一定有效；真实文件仍需解析器检查。",
-    "from openpyxl import Workbook,load_workbook\nbook=Workbook(); book.active.title='demo'\nbook.active.append(['name','value'])\nbook.save('demo.xlsx')\nprint(load_workbook('demo.xlsx').sheetnames)  # ['demo']",
-    ["Workbook().active取得默认表，改名weather后append表头与每条数据。", "save后load_workbook(...,data_only=True)，iter_rows(min_row=2,values_only=True)。", "检查requested.endswith('.xlsx')；校验器还会独立打开生成文件。"],
+    "openpyxl · 工作簿、工作表与单元格",
+    ["先区分工作簿与其中的一张表。", "确认表头是否包含在数据行数里。", "保存后重新打开，核对数字单元格有没有变成文本。"],
     """from openpyxl import Workbook, load_workbook
 book = Workbook()
 sheet = book.active
@@ -51,8 +51,8 @@ book.close()
 XML = project(lesson("xml_tree_reader", "带属性的树", "d19.xml_tree",
     "把xml_text写stations.xml，用ElementTree.parse与getroot解析。输出 [根tag,根attrib,每个直接station子节点的[id,去边空白后的全文]]。",
     "XML用嵌套标签表示树结构，属性与文本不同；根节点的tag是标签名，attrib是属性字典。parse读取文件，getroot取得树根，findall('station')只找直接匹配子节点。text只拿当前节点首段文字，itertext能合并嵌套标签里的文字。本题保留属性值为字符串，重复子节点全部保留。",
-    "import xml.etree.ElementTree as ET\nroot=ET.fromstring('<camp id=\"A\"><station>北</station></camp>')\nprint(root.tag,root.attrib)  # camp {'id':'A'}",
-    ["ET.parse('stations.xml').getroot()取得根节点。", "对root.findall('station')遍历，使用node.get('id','')。", "''.join(node.itertext()).strip()保留嵌套文字。"],
+    "ElementTree · 元素、属性与文本",
+    ["分清树根、子节点、属性和文本各自的位置。", "标签内部仍有子标签时，直接读取文本可能漏掉哪些部分？", "检查重复节点和缺失属性，不要让后来的记录覆盖前面的记录。"],
     """import xml.etree.ElementTree as ET
 Path('stations.xml').write_text(data['xml_text'],encoding='utf-8')
 root = ET.parse('stations.xml').getroot()

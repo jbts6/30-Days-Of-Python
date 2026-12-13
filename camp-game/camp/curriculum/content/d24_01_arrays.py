@@ -4,8 +4,8 @@ from .d15_support import group, lesson, project
 CREATE = project(lesson("numpy_array_types", "数组的形状与类型", "d24.numpy_array_creation d24.numpy_shape_dtype_size",
     "从values列表创建int数组、从tuple(values)创建float数组、创建bool数组；从matrix创建二维int数组。输出[三种数组tolist,二维shape列表,size,int数组astype(float)列表,astype(str)列表,astype(bool)列表,四个dtype.kind]。",
     "NumPy数组把同类型数值放在统一结构中，dtype决定存储和运算方式；bool把0转False，非零转True。shape表示每个维度长度，size是全部元素数，二维非方阵更容易检查行列是否颠倒。astype返回转换后的数组，不会原地修改原数组；tolist把NumPy标量转成可写JSON的Python值。整数的具体位宽可能随平台变化，因此核对kind而非假设int64。",
-    "import numpy as np\na=np.array([[1,2,3],[4,5,6]],dtype=int)\nprint(a.shape,a.size,a.dtype.kind)  # (2,3) 6 i\nprint(a.astype(float).tolist())",
-    ["分别np.array(values,dtype=int)、np.array(tuple(values),dtype=float)、np.array(values,dtype=bool)。", "二维数组shape转list，size转int以便JSON序列化。", "dtype.kind依次为i/f/b/i；字符串转换从整数数组开始。"],
+    "ndarray · dtype、shape、ndim 与 size",
+    ["分清数组元素的类型和整个数组的形状。", "行数、列数、维度数、总元素数各自描述什么？", "检查布尔数组如何表示零和非零值。"],
     """import numpy as np
 a=np.array(data['values'],dtype=int)
 b=np.array(tuple(data['values']),dtype=float)
@@ -16,10 +16,10 @@ result=[a.tolist(),b.tolist(),c.tolist(),list(matrix.shape),int(matrix.size),a.a
      for label,v,m in [('非方阵',[0,2,-1],[[1,2,3],[4,5,6]]),('空向量',[],[[0,0]]),('单列',[5],[[1],[2],[3]]),('布尔转换',[-2,0,3],[[9]])]], "call:array call:astype call:tolist"))
 
 ARITHMETIC = project(lesson("numpy_vector_operations", "七种逐元素运算", "d24.numpy_vector_arithmetic",
-    "把values变成float数组，与非零scalar分别做+、-、*、/、//、%、**；每项np.round(...,6).tolist，按此顺序写result.json。",
+    "创建 values 的浮点数组，与非零 scalar 依次做加、减、乘、普通除法、整除、取余和乘方。各结果用 NumPy 保留六位小数，转成列表，按顺序写入 result.json。",
     "NumPy算术对每个元素执行运算，标量会广播到整个数组。/是真除法，//是向下取整除法，负数时尤其不同于截断；%与向下取整配套，**表示幂。本课只用非零标量且数据规模很小，强调同一表达式替代逐项Python循环的向量化语义。浮点显示统一保留6位避免无关尾差。",
-    "import numpy as np\na=np.array([-3,2],dtype=float)\nprint((a//2).tolist())  # [-2.0,1.0]\nprint((a%2).tolist())  # [1.0,0.0]",
-    ["np.array(...,dtype=float)后七种运算各产生数组。", "顺序严格为加、减、乘、真除、整除、取余、幂。", "对每个数组np.round(value,6).tolist()，不是对整个结果字符串round。"],
+    "ndarray · 广播与逐元素算术",
+    ["一个标量和一整组值运算时，结果形状由什么决定？", "负数的整除与余数尤其容易和截断混淆。", "把数组交给 JSON 之前，确认类型已经能被序列化。"],
     """import numpy as np
 a=np.array(data['values'],dtype=float)
 s=data['scalar']
@@ -29,9 +29,9 @@ result=[np.round(value,6).tolist() for value in [a+s,a-s,a*s,a/s,a//s,a%s,a**s]]
 
 INDEX = project(lesson("numpy_index_grids", "行列切片与网格赋值", "d24.numpy_index_slice d24.numpy_assign_zero_one",
     "matrix至少2×3。保存第一行、第二列、前2行后2列矩形、双轴反转；copy后把[0,0]改value、[-1,-1]改-value。输出上述5项，再输出与原形状相同的int zeros与ones。",
-    "二维索引用a[row,column]，整列a[:,1]，矩形a[:2,-2:]；切片的终点不包含在内，步长-1反向遍历。切片可能与原数组共享数据，因此本关修改前使用copy保留读取阶段结果。zeros和ones按形状创建规则网格，dtype=int避免把计数写成小数。行与列含义不能靠方阵蒙混。",
-    "import numpy as np\na=np.array([[1,2,3],[4,5,6]])\nprint(a[:,1].tolist())  # [2,5]\nprint(a[::-1,::-1].tolist())  # [[6,5,4],[3,2,1]]",
-    ["四个读取表达式依次a[0]、a[:,1]、a[:2,-2:]、a[::-1,::-1]。", "b=a.copy()后做两次元素赋值，避免修改前面引用。", "np.zeros(a.shape,dtype=int)、np.ones(a.shape,dtype=int)各tolist。"],
+    "二维数组在同一对方括号中用逗号分开行与列。单个整数选定一个位置并消去对应的轴，切片则保留这一维。省略两端时可以选中整条轴，负步长可以倒序。基础切片常与原数组共享存储，copy 会创建独立副本。zeros 和 ones 接收形状与元素类型。",
+    "二维索引、切片与视图",
+    ["先确定逗号两侧分别控制哪个轴。", "选取一行和选取一块矩形，得到的维数是否相同？", "修改角落后，检查之前保存的片段有没有跟着改变。"],
     """import numpy as np
 a=np.array(data['matrix'],dtype=int)
 result=[a[0].tolist(),a[:,1].tolist(),a[:2,-2:].tolist(),a[::-1,::-1].tolist()]

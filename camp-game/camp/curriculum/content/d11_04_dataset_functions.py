@@ -44,10 +44,10 @@ unique, languages = language_summary(records, n)
 print((unique, languages, most_populated(records, n)))
 """
 LESSONS = [lesson("dataset_topn_functions", "参数化国家数据报告", "d10.dataset_topn d11.dataset_functions",
-    "实现language_summary(records,n)与most_populated(records,n)，输出 (语言种类数,前n语言及国家数,人口前n国家及人口)。empty为True时使用空数据。",
-    "种子保留原教材国家数据前12条历史快照，不代表当今人口。嵌套遍历语言列表，每个国家每种语言只计一次；不同语言用字典累计。频次降序、并列语言名升序，人口降序、并列国家名升序。把n做参数后同一函数适用于前10、前20，n超过总数时返回全部；空数据返回(0,[],[])。",
-    "rows = [{'name': '甲', 'population': 8}, {'name': '乙', 'population': 3}]\nprint([r['name'] for r in sorted(rows, key=lambda r: -r['population'])[:1]])  # ['甲']",
-    ["循环国家，再循环set(country['languages'])，用get累加。", "语言排序key为(-数量,名称)，人口排序key为(-人口,国家名)。", "函数返回数据，由外层按empty选择records，最后输出三项元组。"],
+    "根据教材的历史数据 countries 实现 language_summary 和 most_populated，均接收记录与 n。输出语言种类数、前 n 种语言及国家数、前 n 个国家及人口。每种语言在一国内只算一次，均按数值降序、同值按名称升序。empty 为真时使用空数据。",
+    "每条国家记录包含名称、人口和语言列表，来自教材中的历史数据。频次字典把类别映射到次数，集合可用于识别重复项。sorted 的 key 接收函数，元组形式的比较键会先比较第一项，仅在相等时比较下一项。",
+    "嵌套记录、频次与多字段排序",
+    ["每条记录可以有多种语言，但人口属于国家。", "排名数量决定截取多少条，不能改变种类总数。", "检查并列项、空资料和请求数量大于总数的情况。"],
     SOLUTION,
     [("空资料前10", {"n": 10, "empty": True}, (0, [], [])),
      ("前1", {"n": 1, "empty": False}, (14, LANGUAGE_RANKING[:1], POPULATION_RANKING[:1])),
@@ -55,5 +55,5 @@ LESSONS = [lesson("dataset_topn_functions", "参数化国家数据报告", "d10.
      ("前20超过数量", {"n": 20, "empty": False}, (14, LANGUAGE_RANKING, POPULATION_RANKING))],
     "node:FunctionDef node:For call:sorted call:items call:set",
     {"n": "排名数量", "empty": "是否使用空数据"},
-    seed=DATA_CODE + "# 实现两个返回报告数据的函数，再使用 n 和 empty。\nprint(None)")]
+    seed=DATA_CODE)]
 GROUPS = [group("dataset_function_reports", "国家资料函数报告", LESSONS, "statistics_functions")]

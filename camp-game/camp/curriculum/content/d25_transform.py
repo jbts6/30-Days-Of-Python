@@ -2,10 +2,10 @@
 from .d15_support import group, lesson, project
 
 DERIVED = project(lesson("pandas_aligned_columns", "单位换算与索引对齐", "d25.column_create_modify d25.column_round_dtype",
-    "用records建立以name为索引的DataFrame，height_cm/weight为数字字符串。先定位无法转换的姓名，失败输出['非法数字',姓名列表]。成功astype(float)，height_m=height_cm/100，BMI=weight/height_m**2并round(2)，age=year-birth；加入tags列表列，再以bonus映射建立Series赋bonus列。输出[reset_index后的records, BMI的dtype.kind, 原索引列表]。",
-    "列表赋列按位置对应，Series赋列按索引标签对齐，即使bonus键顺序相反也不能串人。字符串数字不能直接参与乘除，先用to_numeric(errors='coerce')定位非法值，再astype转换。round保留数值类型，不是字符串格式化；厘米需先换算米，BMI才有正确单位。年龄采用输入年份减出生年，是按年近似，不涉及生日日期。",
-    "import pandas as pd\ndf=pd.DataFrame({'v':[1,2]},index=['a','b'])\ndf['bonus']=pd.Series({'b':20,'a':10})\nprint(df['bonus'].tolist())  # [10,20]",
-    ["frame.set_index('name')，两列to_numeric检查isna后取非法索引。", "成功分支height_cm和weight分别astype(float)，然后计算新列。", "frame['tags']=tags是位置赋值；frame['bonus']=pd.Series(bonus)是标签对齐。"],
+    "由 records 创建以 name 为索引的 DataFrame。检查身高和体重文字，无法转换时输出“非法数字”和姓名列表。成功时用 astype 转成浮点数，新增米制身高 height_m、体重除以身高米数平方的 BMI（两位小数）、按 year 和 birth 计算的 age。按位置加入 tags，并通过 Series 按姓名对齐 bonus。输出还原索引后的记录、BMI 的 dtype.kind 和原索引列表。",
+    "列表赋列按位置对应，Series 赋列按索引标签对齐。pandas.to_numeric 可以把不合法的数字标成缺失值，astype 转换整列类型。数值列可以逐项运算，round 保留数值类型，reset_index 可以把索引移回普通列。",
+    "Series 对齐、astype 与布尔索引",
+    ["转换失败时，要能把有问题的单元格追溯到姓名。", "以列表赋列和以带标签的序列赋列，按什么对齐？", "检查身高单位和索引恢复后的字段，留意缺失的奖励项。"],
     """import pandas as pd
 frame=pd.DataFrame(data['records']).set_index('name')
 invalid=pd.to_numeric(frame['height_cm'],errors='coerce').isna()|pd.to_numeric(frame['weight'],errors='coerce').isna()
@@ -27,9 +27,9 @@ else:
 
 OUTLIER = project(lesson("pandas_outlier_replacement", "改正异常的读数", "d25.boolean_filter_outlier",
     "values建立value列。value>limit视为异常，其余正常；只用正常值均值替换异常。输出[异常行索引,正常行索引,替换均值或None,修复后value列表]；全异常写None，空表均值None。结果round6。",
-    "布尔掩码是一列与行对齐的真假值，df.loc[mask,'value']既能读取也能赋值。仅算出替换值不会改变表，必须显式写回。为了避免异常值抬高自己的替换基准，只对正常样本mean；若没有正常样本，就没有可靠均值，本题用缺失值表示。阈值是明示业务规则，不宣称统计上所有极端值都是错误。",
-    "import pandas as pd\ndf=pd.DataFrame({'value':[2,4,100]})\nbad=df['value']>10\ndf.loc[bad,'value']=df.loc[~bad,'value'].mean()\nprint(df['value'].tolist())  # [2,4,3]",
-    ["mask=frame['value']>limit，正常掩码为~mask。", "normal=frame.loc[~mask,'value']，为空则replacement=None。", "frame.loc[mask,'value']=replacement；输出时把NaN转换None。"],
+    "布尔掩码是一列与数据行对齐的真假值。loc 按标签或掩码选择行与列，既能读取也能写入。mean 只统计传给它的样本，空样本没有可用均值。缺失值和数值零的统计含义不同。",
+    "布尔掩码与缺失值",
+    ["哪些值参与均值，哪些值才需要被替换？", "检查恰好等于阈值的记录被归到哪一边。", "如果没有可用的正常读数，就没有可靠的替换均值。"],
     """import pandas as pd
 frame=pd.DataFrame({'value':data['values']},dtype=float)
 mask=frame['value']>data['limit']
@@ -45,10 +45,10 @@ result=[bad,good,replacement,cleaned]""",
      ("空表",dict(values=[],limit=5),[[],[],None,[]])], "call:DataFrame call:mean"))
 
 TITLES = project(lesson("pandas_title_report", "新闻标题筛选报告", "d25.title_filter_report",
-    "把csv_text写news.csv并read_csv，title列fillna('').astype(str)。用str.contains正则python|javascript，case=False、na=False筛选。输出[全部标题列表,匹配标题列表,匹配数,匹配数/总数(6位,空表0),报告]；报告为'共N条，技术标题M条'。",
+    "把 csv_text 写入 news.csv 并用 pandas 读取，title 的缺失值填为空串，转成文字。用 str.contains 忽略大小写查找含 Python 或 JavaScript 的标题，缺失值视为不匹配。输出全部标题列表、匹配标题列表、匹配数、匹配占比（六位小数，空表为 0）、“共N条，技术标题M条”报告。",
     "文本列仍是Series，可使用.str批量执行字符串操作。contains适合关键词包含判断，case=False统一大小写，na=False明确缺失值不匹配；本关先填空便于输出完整标题。一个标题同时含两种语言也只算一行，Java不会误当JavaScript，JavaScript也不要求单词边界。报告中的数字必须来自实际筛选结果，不编造发现。",
-    "import pandas as pd\ns=pd.Series(['PYTHON tips',None,'Java'])\nprint(s.str.contains('python|javascript',case=False,na=False).tolist())  # [True,False,False]",
-    ["read_csv后titles=frame['title'].fillna('').astype(str)。", "mask=titles.str.contains(r'python|javascript',case=False,na=False)。", "count=int(mask.sum())，total=len(titles)，空表比例设0.0。"],
+    "Series.str · 缺失文本与模式匹配",
+    ["空标题应如何参与分母和匹配判断？", "同一标题命中两个词时，报告按标题计数还是按词计数？", "核对大小写、只出现 Java 的标题和完全空的表格。"],
     r"""import pandas as pd
 Path('news.csv').write_text(data['csv_text'],encoding='utf-8')
 frame=pd.read_csv('news.csv')

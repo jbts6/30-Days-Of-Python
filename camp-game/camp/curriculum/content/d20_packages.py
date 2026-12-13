@@ -3,9 +3,9 @@ from .d15_support import group, lesson, project
 
 PACKAGE = project(lesson("local_package_modules", "自己的两模块包", "d20.local_package",
     "创建campkit/__init__.py、campkit/units.py、campkit/report.py。units.to_cm把米乘100，report.label(name,value)返回name+':'+数值字符串；main从包导入两个模块调用，result为[厘米数,标签]。",
-    "模块是.py文件，包是组织模块的目录，传统包包含__init__.py。本课项目根目录是解释器运行入口，因此可直接from campkit import units, report，无需改sys.path或写机器绝对路径。函数定义放在对应模块，主程序负责读输入、调用和输出；导入时不应偷偷运行交互输入。",
-    "# tools/units.py\ndef double(value):\n    return value*2\n# main.py\n# from tools import units\n# print(units.double(3))",
-    ["编辑器新增三个包文件；__init__.py可只写包说明。", "units和report各负责一个函数，main只做调用。", "result=[units.to_cm(data['meters']),report.label(data['name'],...)]。"],
+    "模块通常对应一个 .py 文件，普通包目录中的 __init__.py 会在导入包时执行。绝对导入从可查找的包名开始，相对导入用前导点表示当前包或上级包。定义函数时不会执行函数体，模块顶层语句则在首次导入时运行。",
+    "包、__init__.py 与相对导入",
+    ["画出包目录和各模块之间的关系。", "工具模块公开了哪些名字，报告模块从哪里取得它们？", "用包外的调用者检查导入路径和返回值。"],
     """from campkit import units, report
 value = units.to_cm(data['meters'])
 result = [value,report.label(data['name'],value)]""",

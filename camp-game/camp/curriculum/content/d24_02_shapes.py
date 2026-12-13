@@ -2,10 +2,10 @@
 from .d15_support import group, lesson, project
 
 RESHAPE = project(lesson("numpy_reshape_copy", "形状变换与副本", "d24.numpy_reshape_flatten",
-    "把values建数组，reshape(rows,cols)，flatten后若非空将flat[0]改99；输出[二维数组,flat列表,原数组列表]。元素数不匹配则输出'形状不匹配'。",
+    "把 values 创建为数组，用 reshape 改为 rows 行 cols 列。用 flatten 展平，非空时把展平结果的首项改为 99。依次输出二维结果、展平列表、原数组列表。元素数不匹配时输出“形状不匹配”。",
     "reshape不改变元素数量，只改变查看维度；新形状的乘积必须等于size。flatten返回独立的一维副本，改变它不应改动二维数组或原数组。本关通过改副本第一项验证这个区别。不要用只打印shape的程序代替数据变换，预期还核对元素顺序和原数据是否保留。",
-    "import numpy as np\na=np.array([2,4,6,8]).reshape(2,2)\nb=a.flatten(); b[0]=0\nprint(a.tolist())  # [[2,4],[6,8]]",
-    ["try里调用a.reshape(data['rows'],data['cols'])。", "b.flatten()后检查flat.size再改第一项。", "except ValueError只返回'形状不匹配'，成功返回三份实际数据。"],
+    "reshape、flatten 与内存共享",
+    ["改变形状前后，哪一个数量必须一致？", "一维结果是否和原数组共用底层存储？", "改变一维结果后重新看二维数组，同时考虑输入为空的情况。"],
     """import numpy as np
 a=np.array(data['values'])
 try:
@@ -22,10 +22,10 @@ except ValueError:
      ("空形状",dict(values=[],rows=0,cols=3),[[],[],[]])], "call:reshape call:flatten"))
 
 STACK = project(lesson("numpy_stack_repeat", "横竖组合与重复", "d24.numpy_stack d24.numpy_tile_repeat",
-    "a、b为一维数组；输出[hstack列表,hstack形状,vstack列表或'长度不匹配',tile(a,times)列表,repeat(a,times)列表]。",
+    "用 hstack 和 vstack 组合一维数组 a、b，并用 tile 和 repeat 分别将 a 整段和逐项重复 times 次。依次输出横向结果、横向形状、纵向结果和两种重复结果。纵向无法组合时该项记为“长度不匹配”。",
     "hstack把一维向量首尾连接，所以长度可以不同；vstack把向量变成多行，要求每行长度一致。tile重复整个序列，repeat逐个元素重复，两者长度可能相同而顺序不同。空向量和times=0都应有合理空结果；必须实际调用四个NumPy函数，不能把不同语义都写成列表乘法。",
-    "import numpy as np\nprint(np.tile([1,2],2).tolist())  # [1,2,1,2]\nprint(np.repeat([1,2],2).tolist())  # [1,1,2,2]",
-    ["h=np.hstack([a,b])，形状list(h.shape)。", "vstack放try，ValueError时给指定文本。", "tile和repeat都使用同一个times，以突出顺序区别。"],
+    "hstack、vstack、tile 与 repeat",
+    ["区分沿轴拼接和增加一个维度。", "整段重复与把每个元素重复多次，顺序有什么差别？", "两段长度不相同时，检查哪种堆叠要求它们一致。"],
     """import numpy as np
 a,b=np.array(data['a']),np.array(data['b'])
 h=np.hstack([a,b])
@@ -41,9 +41,9 @@ result=[h.tolist(),list(h.shape),v,np.tile(a,data['times']).tolist(),np.repeat(a
 
 BOARD = project(lesson("numpy_checkerboard", "切片构造棋盘", "d24.numpy_checkerboard",
     "创建rows×cols的int zeros；用两组步长为2的切片赋1，使左上为0、横竖相邻格不同。输出[棋盘列表,1的数量]。",
-    "棋盘是二维索引规律的综合应用。偶数行的奇数列为1，奇数行的偶数列为1，其余保留0；a[::2,1::2]和a[1::2,::2]对应两种格子。步长切片自然覆盖奇数尺寸，不需要假设行列数相同。用sum计算1的总数还能检查边缘行列有没有遗漏。",
-    "import numpy as np\na=np.zeros((2,3),dtype=int)\na[::2,1::2]=1\na[1::2,::2]=1\nprint(a.tolist())  # [[0,1,0],[1,0,1]]",
-    ["shape使用输入rows与cols，dtype=int。", "两条切片赋值分别覆盖偶行奇列和奇行偶列。", "int(board.sum())转换为可序列化整数。"],
+    "二维数组的两个轴可以独立切片，冒号分隔起点、终点和步长。步长控制在该轴上每次跨过几个位置，起点决定选中哪一组格子。给一个切片赋标量时，NumPy 会把值写到全部选中的格子里。",
+    "二维步长切片与广播赋值",
+    ["画一个小矩形，分别观察奇数行和偶数行。", "横向相邻和纵向相邻的格子都应不同。", "用奇数行、奇数列验证边界，再核对左上角。"],
     """import numpy as np
 board=np.zeros((data['rows'],data['cols']),dtype=int)
 board[::2,1::2]=1

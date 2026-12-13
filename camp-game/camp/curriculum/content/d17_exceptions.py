@@ -2,10 +2,10 @@
 from .d15_support import group, lesson
 
 FLOW = lesson("exception_event_flow", "异常的完整路径", "d17.multiple_exception_handlers d17.exception_else_finally d17.exception_object",
-    "计算10/int(raw)，分别处理TypeError、ValueError、ZeroDivisionError，记录异常类型。raw='unknown'时raise RuntimeError('未知故障')；宽泛except记录'说明:'+str(error)后重新raise。输出 [事件列表, 数值或None]；未知错误的外层传播事件在收尾之后。",
+    "把 raw 转成整数，计算 10 除以它的值。成功记录“成功”，分别处理类型错误、值错误、除零错误并记录异常名。raw 为 unknown 时抛出消息为“未知故障”的 RuntimeError，在通用分支记录“说明:消息”后重新抛出。每次记录“收尾”，外层收到异常时再记“传播:类型名”。输出事件列表和数值，失败时数值记为 None。",
     "try只放可能失败的操作，多个except按异常类型处理。else只在try未抛异常时执行，finally无论成功、已捕获还是继续传播都会执行。except Exception as error可读取异常对象，但宽泛捕获应在明确边界记录后重新raise；本关内层不吞掉RuntimeError，外层仅观察传播顺序。类型名比不同Python版本可能变化的错误全文更稳定。",
-    "events=[]\ntry:\n    value=int('8')\nexcept ValueError as error:\n    events.append(type(error).__name__)\nelse:\n    events.append('成功')\nfinally:\n    events.append('收尾')",
-    ["内层try先记录'开始'，为unknown显式raise RuntimeError('未知故障')。", "三个except各记录类型名，else记录'成功'，finally记录'收尾'。", "外层except RuntimeError追加'传播:RuntimeError'；初始value=None。"],
+    "try、except、else、finally 与 raise",
+    ["标出仅成功时发生的动作和无论如何都要发生的动作。", "区分内层处理的错误和继续向外传递的错误。", "对照事件顺序，检查向外抛出时清理动作是否已经发生。"],
     """events, value = [], None
 try:
     try:
@@ -34,10 +34,10 @@ print(repr(result))""",
      ("除零",{"raw":"0"},[['开始','ZeroDivisionError','收尾'],None]),("未知故障",{"raw":"unknown"},[['开始','说明:未知故障','收尾','传播:RuntimeError'],None])], "node:Try node:Raise")
 
 DISPATCH = lesson("exception_type_dispatch", "四种输入四条路径", "d17.multiple_exception_handlers",
-    "在try中计算12/int(raw)；成功输出['成功',结果]，分别捕获TypeError、ValueError、ZeroDivisionError并输出[类型名,None]。不得使用同一个宽泛except替代三个分支。",
+    "把 raw 转为整数，计算 12 除以该数的结果。成功输出由“成功”和结果组成的列表。分别处理 TypeError、ValueError、ZeroDivisionError，失败时输出异常类型名和 None 组成的列表。",
     "同一个计算表达式可以在不同阶段失败：int([])不接受列表而报TypeError，int('雨')接受字符串类型但内容无效而报ValueError，int('0')转换成功但随后除零。异常处理应对应失败原因，让调用者知道应改输入类型、内容还是业务值。成功路径不应执行任何except，else适合集中处理成功返回。",
-    "try:\n    value=12/int('4')\nexcept ValueError:\n    print('内容非法')\nelse:\n    print(value)  # 3.0",
-    ["把转换和除法放在同一个try中，但使用三个except子句。", "except TypeError as error可用type(error).__name__取得稳定类型名。", "else构造成功结果，最后统一print(repr(result))。"],
+    "异常分派与具体异常类型",
+    ["参数类型不合适与文字内容无法转换各自在哪一步发生？", "转换成功之后，除法还有什么失败的可能？", "核对每种错误只进入自己的分支，正常结果只记录一次。"],
     """try:
     value=12/int(raw)
 except TypeError as error:
@@ -53,10 +53,10 @@ print(repr(result))""",
      ("文字非法",{'raw':'雨'},['ValueError',None]),("除零",{'raw':'0'},['ZeroDivisionError',None])], "node:Try call:int")
 
 UNPACK = lesson("starred_manifest", "变长清单拆装", "d17.starred_unpacking d17.iterable_spreading",
-    "用first,*middle,last拆分items（至少2项），用*将prefix、middle、suffix保序合并；定义pair(a,b)返回a+b，用pair(*[first,last])调用。输出 [first,middle,last,合并列表,首尾和,items]。",
+    "用星号解包把 items 分成首项、中间列表和末项，再用星号合并 prefix、中间列表和 suffix。定义两数相加的 pair，展开首尾两项调用。依次输出首项、中间列表、末项、合并列表、首尾和、原列表。",
     "赋值中的星号接收剩余元素，结果始终是列表，即使剩余0项。函数调用中的*则把序列拆成多个位置参数；列表字面量中的*把元素展开加入新列表。三种写法方向不同，但都保留原有顺序，不自动去重，也不修改来源。固定接收项比输入多时仍会报ValueError。",
-    "first,*rest,last=[4,5,6,7]\nprint(rest)  # [5,6]\nprint([0,*rest,9])  # [0,5,6,9]",
-    ["first,*middle,last=items，middle可能为空。", "merged=[*prefix,*middle,*suffix]，不要用set去重。", "pair需要两个参数；pair(*[first,last])展开恰好两个值。"],
+    "星号解包与可迭代对象展开",
+    ["先确定两端固定的元素。", "星号在赋值左侧与在容器或调用内部起的作用不同。", "当中间没有元素时，检查相邻两段的先后和类型。"],
     """first, *middle, last = items
 def pair(a,b):
     return a+b
@@ -68,10 +68,10 @@ print(repr(result))""",
      ("负值",dict(items=[-3,0,4],prefix=[8,9],suffix=[]),[-3,[0],4,[8,9,0],1,[-3,0,4]])], "node:Starred node:FunctionDef")
 
 PACK = lesson("keyword_dispatch", "位置与关键字打包", "d17.dict_unpacking d17.args_kwargs_packing",
-    "定义dispatch(*args,**kwargs)，返回 [args类型名,kwargs类型名,sum(args),按键排序的键值对列表]；定义label(name,role)返回name+':'+role，以显式关键字和**person各调用一次。输出 [dispatch结果,两次label结果]。",
+    "用 dispatch 收集由 numbers 和 fields 展开的位置和关键字参数，返回两种容器的类型名、位置参数之和、按键排序的键值对列表。另用 label 将 name 与 role 用英文冒号连接。输出 dispatch 的结果、显式关键字与展开 person 两种调用 label 的结果。",
     "定义函数时*args把额外位置参数收进元组，**kwargs把额外关键字参数收进字典；调用时*和**又将容器展开。**映射的键必须是字符串且与参数名匹配，重复提供同一参数会报TypeError。kwargs并不是对象的特殊属性，它只是常用变量名。排序输出能让任意字段的显示顺序明确。",
-    "def label(name,role):\n    return name+':'+role\nprint(label(**{'role':'侦察','name':'阿青'}))  # 阿青:侦察",
-    ["dispatch内部用type(args).__name__和type(kwargs).__name__核对容器。", "键值对用[[key,kwargs[key]] for key in sorted(kwargs)]。", "label(name=person['name'],role=person['role'])与label(**person)应完全相同。"],
+    "*args 与 **kwargs · 收集和展开",
+    ["区分按位置收到的值和按名称收到的值。", "先检查函数内部看到的两种容器类型。", "核对关键字结果的排序，确保展开时没有丢掉名称。"],
     """def dispatch(*args, **kwargs):
     return [type(args).__name__,type(kwargs).__name__,sum(args),[[key,kwargs[key]] for key in sorted(kwargs)]]
 def label(name,role):

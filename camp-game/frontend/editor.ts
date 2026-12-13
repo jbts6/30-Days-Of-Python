@@ -255,7 +255,9 @@ export class CodeEditor {
     if (this.active || this.blocked) return;
     const draft = this.draftFor(this.current);
     const seed = this.catalog[this.current].seed;
-    if (draft.code !== seed && !confirm("用课程示例替换当前草稿？已经修好的设施会保留。")) return;
+    const question = seed === "" ? "清空这一关的代码草稿？通关进度会保留。"
+      : "用课程示例替换当前草稿？已经修好的设施会保留。";
+    if (draft.code !== seed && !confirm(question)) return;
     if (this.catalog[this.current].project) this.projectEditor.select(this.current, this.catalog[this.current], seed);
     else $("code-input").value = seed;
     this.input();

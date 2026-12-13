@@ -172,6 +172,7 @@ async function prepareProject(page, lesson) {
 
 async function verifyRun(page, lesson) {
   const input = page.locator('#code-input');
+  if (lesson.id === 'type_desk') await input.fill('print(value)\nprint(items)');
   await page.locator('#run-code').click();
   const details = page.locator('.cf-detail');
   await details.click({ timeout: 35000 });
@@ -211,6 +212,7 @@ async function verifyStationOutput(page) {
   const details = page.locator('.cf-detail');
   const expected = '山顶站：北坡石阶';
   await input.waitFor();
+  assert.equal(await input.inputValue(), '');
   assert.equal(await target.isVisible(), true, '首次运行前应显示预期输出');
   assert.equal(await target.textContent(), expected);
   assert.equal(await details.isVisible(), false);
@@ -223,12 +225,14 @@ async function verifyStationOutput(page) {
   const run = await page.locator('#run-code').boundingBox();
   assert.ok(run.y + run.height <= 768, '预期输出和运行按钮应同时出现在首屏');
 
+  const seed = 'import json\nwith open(record_path, encoding="utf-8") as record:\n' +
+    '    data = json.load(record)\nprint(data["station"])';
+  await input.fill(seed);
   await page.locator('#run-code').click();
   await details.click({ timeout: 35000 });
   const checks = page.locator('.cf-inspection');
   const raw = checks.locator('#run-output');
   assert.equal((await raw.textContent()).trim(), '山顶站');
-  const seed = await input.inputValue();
   const saved = page.waitForResponse(r => r.url().endsWith('/api/drafts/station_record') && r.ok());
   const comparison = checks.locator('.cf-checks details[open] .cf-compare pre').first();
   const colon = await selectOutput(comparison, 3, 4);
@@ -273,13 +277,43 @@ async function selectOutput(node, start, end) {
   }, [start, end]);
 }
 
+async function verifyDatePractice(page) {
+  const input = page.locator('#code-input');
+  const reset = page.getByRole('button', { name: '清空代码' });
+  await input.waitFor();
+  assert.equal(await input.inputValue(), '');
+  assert.equal(await page.locator('.cf-expected pre').textContent(), '6');
+  await page.locator('#lesson-syntax summary').click();
+  const notes = page.locator('#syntax-notes');
+  const reference = await notes.innerText();
+  for (const term of ['YYYY-MM-DD', 'year', 'month', 'day', 'timedelta', '.days']) {
+    assert.ok(reference.includes(term), term);
+  }
+  assert.doesNotMatch(reference, /print\(|first_seen|last_seen|later - earlier/);
+  await notes.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(output, 'date-reference.png') });
+  await input.fill('# 先理解输入');
+  page.once('dialog', dialog => dialog.dismiss());
+  await reset.click();
+  assert.equal(await input.inputValue(), '# 先理解输入');
+  page.once('dialog', dialog => dialog.accept());
+  await reset.click();
+  assert.equal(await input.inputValue(), '');
+  await input.fill('from datetime import date\na = date.fromisoformat(first_seen)\n' +
+    'b = date.fromisoformat(last_seen)\nprint((b - a).days)');
+  assert.equal(await notes.isVisible(), true);
+  await page.locator('#run-code').click();
+  await page.locator('.camp-focus[data-phase=review]').waitFor({ timeout: 35000 });
+}
+
 async function checkFlow(page, lesson) {
   const { id } = lesson;
   await page.locator('.journal-entry[data-lesson="' + id + '"]').click();
   if (lesson.project) await prepareProject(page, lesson);
-  else if (id === 'type_desk' || id === 'station_record') await page.locator('#preparation button').first().click();
+  else if (['type_desk', 'station_record', 'date_trail'].includes(id)) await page.locator('#preparation button').first().click();
   else await earlyTask(page, lesson);
   if (id === 'station_record') await verifyStationOutput(page);
+  if (id === 'date_trail') await verifyDatePractice(page);
   if (lesson.project || id === 'robot' || id === 'type_desk') await verifyRun(page, lesson);
   if (id === 'type_desk') {
     await page.locator('#chapter-index-button').click();
@@ -329,7 +363,7 @@ async function main(lesson) {
 
 async function run() {
   if (process.argv[2] !== 'flow') return main();
-  const ids = ['robot', 'lamp', 'radio', 'water', 'packing', 'handover', 'station_record', 'type_desk', 'local_module_imports', 'matplotlib_relation_line'];
+  const ids = ['robot', 'lamp', 'radio', 'water', 'packing', 'handover', 'station_record', 'date_trail', 'type_desk', 'local_module_imports', 'matplotlib_relation_line'];
   for (const id of process.argv[3] ? process.argv.slice(3) : ids) {
     assert.ok(ids.includes(id), '未定义专项流程 ' + id);
     await main(catalog[id]);

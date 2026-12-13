@@ -15,7 +15,7 @@ def validate_source(code):
     if not isinstance(code, str):
         raise ValueError("代码必须是一段文字。")
     if not code.strip():
-        raise ValueError("先写一句代码，或恢复示例再运行。")
+        raise ValueError("先写一句代码再运行。")
     if len(code.encode("utf-8")) > SOURCE_BYTES:
         raise ValueError("代码超过 16 KiB，请缩短后再运行。")
     if "\x00" in code:

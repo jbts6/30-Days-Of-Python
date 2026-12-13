@@ -17,7 +17,7 @@ def build_lessons(chapter, number, start, reference, entries):
             "done": "这一站已经恢复。换组条件再试，或继续前往下一站。",
             "reading": [], "label": entry["label"], "chapter": number, "number": str(start + offset),
             "trace_view": entry["view"],
-            "materials": [], "scaffold": entry.get("scaffold", "modify"),
+            "materials": [], "scaffold": entry.get("scaffold", "write"),
             "activate": "启用" + entry["name"], "reference": reference,
             "reference_title": entry["reference_title"],
         }

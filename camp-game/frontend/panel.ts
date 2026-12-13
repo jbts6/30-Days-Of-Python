@@ -126,6 +126,7 @@ export class TaskPanel {
     $("output-title").textContent = chapter.outputLabel;
     const scaffold = { modify: '修改示例', complete: '补全规则', write: '自己书写' }[lesson.scaffold] || '编写代码';
     requiredNode(document, '.editor-heading label').textContent = scaffold + (' · ' + chapter.editorLabel);
+    $("reset-code").textContent = lesson.seed === "" ? "清空代码" : "恢复示例";
     setInstruction($('code-help'), chapter.help);
     this.renderSyntax(lesson);
     this.renderHints(lesson);
@@ -158,7 +159,7 @@ export class TaskPanel {
     }
   }
 
-  /** 沿用存档中的提示次数，依次展开观察方向、写法和其他情境的示例。 */
+  /** 沿用存档中的提示次数，逐条展开思路。 */
   renderHints(lesson: Lesson) {
     const count = this.save.hints[this.id] || 0;
     const hints = $("hints");
@@ -171,7 +172,7 @@ export class TaskPanel {
     trigger.setAttribute("aria-expanded", String(count > 0));
     trigger.disabled = count >= lesson.hints.length;
     trigger.textContent = trigger.disabled ? "已展开全部提示" :
-      ["给我一点提示", "看看怎么写", "再看一个例子"][count];
+      ["给我一点提示", "再给一点提示", "看最后一条提示"][count];
   }
 
   renderActivate(lesson: Lesson) {

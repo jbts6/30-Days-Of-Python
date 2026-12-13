@@ -10,7 +10,7 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
     "description": "复制items，用保存待插入值、移动与插回的方式整理前两项，其他位置保持不动；打印列表。",
     "goal": "复制items，用保存待插入值、移动与插回的方式整理前两项，其他位置保持不动；打印列表。",
     "clue": "先把第二项存到key。大于key的前项向右移动，空出来的位置最后填key；不是把key覆盖掉。",
-    "seed": "work = list(items)\nif len(work) > 1:\n    work[1] = work[0]\nprint(work)",
+    "seed": "",
     "roles": {
       "items": "现场提供的整数列表；先复制再修改"
     },
@@ -87,15 +87,13 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
     ],
     "kind": "prefix_insert",
     "syntax": [
-      {
-        "code": "key = values[i]\nvalues[j + 1] = values[j]\nvalues[j + 1] = key",
-        "text": "先把第二项存到key。大于key的前项向右移动，空出来的位置最后填key；不是把key覆盖掉。"
-      }
+      {"code": "暂存与覆盖", "text": "读取一个列表项到局部变量后，重新给原位置赋值不会覆盖该变量保存的值。"},
+      {"code": "移动与插入", "text": "移动是把某项复制到另一个位置。空位指下一次可以覆盖的位置，未必真的存着空值。"}
     ],
     "hints": [
       "先拿住待插入值，移动其他记录时才不会丢失它。",
-      "语法形状：key = values[i]\nvalues[j + 1] = values[j]\nvalues[j + 1] = key",
-      "另一个题材的例子：\ncards = [7, 2]\nheld = cards[1]\ncards[1] = cards[0]\ncards[0] = held\nprint(cards)"
+      "考虑移动时哪一个值可能会被覆盖。",
+      "核对第二项以后的元素顺序和内容。"
     ],
     "reference_title": "算法手记 · 比较、轨迹与边界",
     "label": "把新记录插进队伍",
@@ -108,7 +106,7 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
     "description": "输入除最后一项外已升序。复制后只把末项插到前缀的正确位置，打印结果；空或单项保持。",
     "goal": "输入除最后一项外已升序。复制后只把末项插到前缀的正确位置，打印结果；空或单项保持。",
     "clue": "从有序前缀右端往左比较，较大条目逐一右移。j可以降到-1；先检查j>=0，再访问该位置。",
-    "seed": "work = list(items)\nprint(work)",
+    "seed": "",
     "roles": {
       "items": "现场提供的整数列表；先复制再修改"
     },
@@ -186,15 +184,13 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
     ],
     "kind": "shift_gap",
     "syntax": [
-      {
-        "code": "while j >= 0 and values[j] > key:\n    values[j + 1] = values[j]\n    j -= 1",
-        "text": "从有序前缀右端往左比较，较大条目逐一右移。j可以降到-1；先检查j>=0，再访问该位置。"
-      }
+      {"code": "while 与短路求值", "text": "while 在每轮开始时验证条件。用 and 连接条件时，只有左侧成立才计算右侧，可以保护有边界要求的访问。"},
+      {"code": "负下标", "text": "向左越过开头时，-1 会重新指向末项。在插入过程中，边界必须由位置本身决定。"}
     ],
     "hints": [
       "新项比所有前项小时，要一路移动到位置0。",
-      "语法形状：while j >= 0 and values[j] > key:\n    values[j + 1] = values[j]\n    j -= 1",
-      "另一个题材的例子：\nprint(\"前缀先有序，才能在遇到不大于key的值时停止\")"
+      "从已有序区域的哪一端开始，能为新值连续腾出空间？",
+      "新值比所有前项都大时，也要保留它。"
     ],
     "reference_title": "算法手记 · 比较、轨迹与边界",
     "label": "把新记录插进队伍",
@@ -207,7 +203,7 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
     "description": "完成插入排序；从第二项起，每插好一项打印列表，最后再打印最终列表。",
     "goal": "完成插入排序；从第二项起，每插好一项打印列表，最后再打印最终列表。",
     "clue": "已整理区域在左边。每一轮保存当前key，向右移动较大前项，再把key放进空位；下一轮只多纳入一项。",
-    "seed": "work = list(items)\nprint(work)",
+    "seed": "",
     "roles": {
       "items": "现场提供的整数列表；先复制再修改"
     },
@@ -284,15 +280,13 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
     ],
     "kind": "insertion_rounds",
     "syntax": [
-      {
-        "code": "for i in range(1, length):\n    key = values[i]\n    # 移动前项，填回key",
-        "text": "已整理区域在左边。每一轮保存当前key，向右移动较大前项，再把key放进空位；下一轮只多纳入一项。"
-      }
+      {"code": "有序前缀", "text": "插入排序每轮把一个新元素纳入已排好的区域。前缀内部有序不代表它们已处于全局最终位置。"},
+      {"code": "内外层变量", "text": "外层位置描述这一轮的范围，内层位置描述移动到哪里。内层结束后，仍可读取本轮暂存的值。"}
     ],
     "hints": [
       "每轮左边应有序，右边尚未纳入的记录不该预先排好。",
-      "语法形状：for i in range(1, length):\n    key = values[i]\n    # 移动前项，填回key",
-      "另一个题材的例子：\nfor length in range(2, 5):\n    print(\"本轮整理前\", length, \"项\")"
+      "把新值加入前缀视作一整轮，移动一次只是其中的一步。",
+      "观察每一行中已经有序的部分是否恰好多了一项。"
     ],
     "reference_title": "算法手记 · 比较、轨迹与边界",
     "label": "把新记录插进队伍",
@@ -305,7 +299,7 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
     "description": "新一批读数仍用插入排序。自行写代码，按每插一项、最终结果的顺序打印状态；不要导入排序工具。",
     "goal": "新一批读数仍用插入排序。自行写代码，按每插一项、最终结果的顺序打印状态；不要导入排序工具。",
     "clue": "把上两站的规则迁移到新数据。保留原输入副本；负数、重复值和已排序清单都遵守同一个有序前缀规则。",
-    "seed": "# 独立写出插入排序和逐趟输出\npass",
+    "seed": "",
     "roles": {
       "items": "现场提供的整数列表；先复制再修改"
     },
@@ -387,15 +381,13 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
     ],
     "kind": "insertion_transfer",
     "syntax": [
-      {
-        "code": "key / 向右移动 / 插回空位",
-        "text": "把上两站的规则迁移到新数据。保留原输入副本；负数、重复值和已排序清单都遵守同一个有序前缀规则。"
-      }
+      {"code": "插入排序 · 相等元素", "text": "稳定排序保留相同值原有的相对次序。严格比较与非严格比较对重复值的处理不同。"},
+      {"code": "list · 副本", "text": "建立外层副本后，可以改写位置并观察各轮状态，同时保留输入的原顺序。"}
     ],
     "hints": [
       "数据内容变了，判断规则不应跟着改成固定答案。",
-      "语法形状：key / 向右移动 / 插回空位",
-      "另一个题材的例子：\nqueue = [6, 1]\nheld = queue[1]\nqueue[1] = queue[0]\nqueue[0] = held\nprint(queue)"
+      "跟踪当前空位，确认向左移动的过程中不会越过边界。",
+      "检查重复值数量和输出行数，防止覆盖时丢项。"
     ],
     "reference_title": "算法手记 · 比较、轨迹与边界",
     "label": "把新记录插进队伍",

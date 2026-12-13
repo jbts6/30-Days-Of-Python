@@ -10,7 +10,7 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     "description": "分两行打印value和items的类型；在代码中保留一行说明性注释。",
     "goal": "分两行打印value和items的类型；在代码中保留一行说明性注释。",
     "clue": "type(value)返回类型，打印后会看到class标记。#后是给人看的注释，不参与计算；文字数字和数字不是同一种类型。",
-    "seed": "print(value)\nprint(items)",
+    "seed": "",
     "roles": {
       "value": "待辨认的值",
       "items": "一个清单"
@@ -49,15 +49,13 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     ],
     "kind": "type_desk",
     "syntax": [
-      {
-        "code": "# 说明\ntype(value)",
-        "text": "type(value)返回类型，打印后会看到class标记。#后是给人看的注释，不参与计算；文字数字和数字不是同一种类型。"
-      }
+      {"code": "type · 对象类型", "text": "单参数的 type 返回一个类型对象。打印它时能看到类名，外观相似的值可能属于不同的类。"},
+      {"code": "# · 行注释", "text": "字符串外的井号表示注释开始，到行尾为止。解释器会跳过其中的文字。"}
     ],
     "hints": [
       "第一组的12带引号，第二组没有；打印它们的值容易看错。",
-      "语法形状：# 说明\ntype(value)",
-      "另一个题材的例子：\nname = \"松林\"\nprint(type(name))"
+      "值显示出来相同，所属类型也一定一样吗？",
+      "除了两行类型信息，还需要一行只给读代码的人看的说明。"
     ],
     "reference_title": "第2、3天 · 变量、内置函数与运算",
     "label": "回到基础工位",
@@ -70,7 +68,7 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     "description": "分两行打印count_text转成整数、weight_text转成小数后的值。",
     "goal": "分两行打印count_text转成整数、weight_text转成小数后的值。",
     "clue": "int(text)把整数文字转成整数；float(text)保留小数。只有格式有效的数字文字才能转换，本关输入均有效。",
-    "seed": "print(count_text)\nprint(weight_text)",
+    "seed": "",
     "roles": {
       "count_text": "整数形式的文字",
       "weight_text": "小数形式的文字"
@@ -104,15 +102,13 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     ],
     "kind": "cast_labels",
     "syntax": [
-      {
-        "code": "int(text) / float(text)",
-        "text": "int(text)把整数文字转成整数；float(text)保留小数。只有格式有效的数字文字才能转换，本关输入均有效。"
-      }
+      {"code": "int 与 float", "text": "int 可以解析整数字符串，float 可以解析带小数点的数字字符串。带小数点的文字不能直接按整数字符串解析。"},
+      {"code": "ValueError", "text": "能否转换取决于字符串的内容。空串和包含单位的数字文字通常需要先处理。"}
     ],
     "hints": [
       "原样打印会让第一行的错误暂时藏起来；第二行的0.0能帮助核对类型。",
-      "语法形状：int(text) / float(text)",
-      "另一个题材的例子：\nage = \"7\"\nheight = \"1.25\"\nprint(int(age) + 1)\nprint(float(height) * 2)"
+      "观察小数点，哪一个输入需要保留它？",
+      "用带前导零的整数文字检查，完成转换后格式会随数值类型变化。"
     ],
     "reference_title": "第2、3天 · 变量、内置函数与运算",
     "label": "回到基础工位",
@@ -125,7 +121,7 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     "description": "第一行打印count的文字表示，第二行打印items的真假值。",
     "goal": "第一行打印count的文字表示，第二行打印items的真假值。",
     "clue": "str(value)得到文字表示；bool(value)得到真假。空列表为False，非空列表为True，不看里面的数字是不是0。",
-    "seed": "print(count)\nprint(items)",
+    "seed": "",
     "roles": {
       "count": "需要转成文字的数量",
       "items": "可能为空的列表"
@@ -163,15 +159,13 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     ],
     "kind": "truth_labels",
     "syntax": [
-      {
-        "code": "str(value) / bool(values)",
-        "text": "str(value)得到文字表示；bool(value)得到真假。空列表为False，非空列表为True，不看里面的数字是不是0。"
-      }
+      {"code": "str · 转成文字", "text": "str 创建对象的字符串表示。数字和表示它的字符串打印时可能长得一样，能参与的运算却不同。"},
+      {"code": "bool · 真值", "text": "空容器、数值零和空字符串的真值为假。非空列表即便只装着一个值为零的元素，真值也为真。"}
     ],
     "hints": [
       "装着0的盒子仍然不是空盒子。",
-      "语法形状：str(value) / bool(values)",
-      "另一个题材的例子：\nprint(str(25))\nprint(bool([False]))\nprint(bool([]))"
+      "区分容器本身和容器里的元素。",
+      "把空列表和装着空字符串的列表分别代入，看真值是否相同。"
     ],
     "reference_title": "第2、3天 · 变量、内置函数与运算",
     "label": "回到基础工位",
@@ -184,7 +178,7 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     "description": "把total平均分给people，只打印保留两位小数后的数值，不补末尾的0。",
     "goal": "把total平均分给people，只打印保留两位小数后的数值，不补末尾的0。",
     "clue": "/做普通除法，可能得到小数；round(value, 2)返回保留两位小数的数值，不负责补齐显示宽度。人数始终大于0。",
-    "seed": "print(total // people)",
+    "seed": "",
     "roles": {
       "total": "待分配总量",
       "people": "大于0的人数"
@@ -218,15 +212,13 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     ],
     "kind": "share_measure",
     "syntax": [
-      {
-        "code": "round(amount / count, 2)",
-        "text": "/做普通除法，可能得到小数；round(value, 2)返回保留两位小数的数值，不负责补齐显示宽度。人数始终大于0。"
-      }
+      {"code": "/ · 普通除法", "text": "两个整数做普通除法会得到浮点数。除数为零会触发 ZeroDivisionError。"},
+      {"code": "round(number, ndigits)", "text": "第二个参数指定保留到的小数位数。结果是数值，末尾不会强行补零。恰好在中间时取邻近的偶数位。"}
     ],
     "hints": [
       "10分给3人不该只剩3；7分给2人也不是3。",
-      "语法形状：round(amount / count, 2)",
-      "另一个题材的例子：\nprint(round(5 / 4, 2))"
+      "先保留分配过程中产生的小数。",
+      "最后一步要得到数值，固定显示两位的文本会多出哪些字符？"
     ],
     "reference_title": "第2、3天 · 变量、内置函数与运算",
     "label": "回到基础工位",

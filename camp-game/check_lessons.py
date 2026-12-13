@@ -7,8 +7,7 @@ from camp.catalog import LESSONS
 from camp.chapters import CHAPTERS, chapter_of
 from camp.progress import judge
 from camp.runner import DockerRunner
-from camp.chapters.forest_content import BATTLE_SEED
-from camp.chapters.services_content import GUIDE_SEED
+from camp.retired_starters import BATTLE_SEED, GUIDE_SEED
 from container_solutions import SOLUTIONS as CONTAINER_SOLUTIONS
 from progression_solutions import SOLUTIONS as PROGRESSION_SOLUTIONS
 
@@ -82,7 +81,10 @@ def check_lessons(runner, targets=None):
     for target, solution in SOLUTIONS.items():
         if targets and target not in targets:
             continue
-        passed, reason = check_program(runner, target, LESSONS[target]["seed"], require_success=False)
+        starter = LESSONS[target]["seed"]
+        passed, reason = False, "从空白开始编写"
+        if starter:
+            passed, reason = check_program(runner, target, starter, require_success=False)
         if target != "water" and (passed or not reason):
             failures.append(target + " 的种子不应直接达标，且应说明原因")
         solved, message = check_program(runner, target, solution)

@@ -10,7 +10,7 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     "description": "分两行打印total能装多少整箱，以及还剩多少件；箱容量size大于0。",
     "goal": "分两行打印total能装多少整箱，以及还剩多少件；箱容量size大于0。",
     "clue": "//给出向下取整的商，%给出余数。本关数量非负；total = 商 × size + 余数，余数小于size。",
-    "seed": "print(total / size)\nprint(size)",
+    "seed": "",
     "roles": {
       "total": "非负物资数",
       "size": "每箱正整数容量"
@@ -44,15 +44,13 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     ],
     "kind": "crate_divide",
     "syntax": [
-      {
-        "code": "amount // size / amount % size",
-        "text": "//给出向下取整的商，%给出余数。本关数量非负；total = 商 × size + 余数，余数小于size。"
-      }
+      {"code": "// · 向下取整除法", "text": "整数相除时把商向负无穷方向取整，得到整数。正数情形下，它只计完整的份数。"},
+      {"code": "% · 取余", "text": "余数表示按这个商分配后剩下的部分。除数为正时，余数从 0 开始且小于除数。"}
     ],
     "hints": [
       "整除的一组余数应为0，空库存的整箱数也为0。",
-      "语法形状：amount // size / amount % size",
-      "另一个题材的例子：\nprint(17 // 5)\nprint(17 % 5)"
+      "先把完整箱数与没装满的件数分开。",
+      "如果剩下的件数还能装一整箱，说明商或余数有误。"
     ],
     "reference_title": "第2、3天 · 变量、内置函数与运算",
     "label": "量具与计数台",
@@ -65,7 +63,7 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     "description": "分两行打印base的exponent次方，以及offset到0的距离。",
     "goal": "分两行打印base的exponent次方，以及offset到0的距离。",
     "clue": "**是乘方；abs(value)返回绝对值，距离不会为负。这里指数非负，不用^表示乘方。",
-    "seed": "print(base * exponent)\nprint(offset)",
+    "seed": "",
     "roles": {
       "base": "整数底数",
       "exponent": "非负整数指数",
@@ -103,15 +101,13 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     ],
     "kind": "power_check",
     "syntax": [
-      {
-        "code": "base ** power / abs(delta)",
-        "text": "**是乘方；abs(value)返回绝对值，距离不会为负。这里指数非负，不用^表示乘方。"
-      }
+      {"code": "** · 乘方", "text": "左边是底数，右边是指数。乘方的优先级高于左边的一元负号，负底数可用括号标明范围。"},
+      {"code": "abs · 绝对值", "text": "实数的绝对值是它与零的距离。正负相反的两个数距离相同。"}
     ],
     "hints": [
       "指数为0时结果不是0；负偏移的距离也不该是负数。",
-      "语法形状：base ** power / abs(delta)",
-      "另一个题材的例子：\nprint(5 ** 2)\nprint(abs(-7))"
+      "乘方和乘法的符号只有一个字符的差别。",
+      "正负两个方向相同的偏移量，到原点的距离应相同。"
     ],
     "reference_title": "第2、3天 · 变量、内置函数与运算",
     "label": "量具与计数台",
@@ -124,7 +120,7 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     "description": "先把gain加到charge，再把更新后的charge乘以multiplier，最后打印charge；使用+=和*=。",
     "goal": "先把gain加到charge，再把更新后的charge乘以multiplier，最后打印charge；使用+=和*=。",
     "clue": "x += amount相当于x = x + amount；x *= factor继续更新同一个变量。顺序不同，结果可能不同。",
-    "seed": "charge += gain\nprint(charge)",
+    "seed": "",
     "roles": {
       "charge": "初始电量",
       "gain": "补充量",
@@ -163,15 +159,13 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     ],
     "kind": "charge_update",
     "syntax": [
-      {
-        "code": "value += amount\nvalue *= factor",
-        "text": "x += amount相当于x = x + amount；x *= factor继续更新同一个变量。顺序不同，结果可能不同。"
-      }
+      {"code": "+= 与 *=", "text": "增强赋值先读取左侧当前值，执行相应运算，再把结果写回。两种符号分别对应加法和乘法。"},
+      {"code": "执行次序", "text": "语句从上到下依次执行。后一句读到的是上一次写回的值，交换两句可能改变结果。"}
     ],
     "hints": [
       "先补充再翻倍，不等于先翻倍再补充。",
-      "语法形状：value += amount\nvalue *= factor",
-      "另一个题材的例子：\nscore = 4\nscore += 3\nscore *= 2\nprint(score)"
+      "分两次记录变量的变化。",
+      "核对第二次计算使用的是哪一个时刻的值。"
     ],
     "reference_title": "第2、3天 · 变量、内置函数与运算",
     "label": "量具与计数台",
@@ -184,7 +178,7 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     "description": "分两行打印readings的总和、最大值与最小值之差。清单保证非空。",
     "goal": "分两行打印readings的总和、最大值与最小值之差。清单保证非空。",
     "clue": "sum(values)累计所有数值；max和min读取两端。总和描述整体，最大值减最小值描述跨度。",
-    "seed": "print(len(readings))\nprint(max(readings))",
+    "seed": "",
     "roles": {
       "readings": "至少一项的整数读数"
     },
@@ -225,15 +219,13 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     ],
     "kind": "daily_total",
     "syntax": [
-      {
-        "code": "sum(values) / max(values) - min(values)",
-        "text": "sum(values)累计所有数值；max和min读取两端。总和描述整体，最大值减最小值描述跨度。"
-      }
+      {"code": "sum · 求和", "text": "对一组数值累加，默认从 0 开始。负数也会按原符号参加运算。"},
+      {"code": "max 与 min", "text": "分别返回最大值和最小值，不要求输入排好序。只有一个值时，两者相同。"}
     ],
     "hints": [
       "单个读数的跨度是0；有负数时总和也可能为0。",
-      "语法形状：sum(values) / max(values) - min(values)",
-      "另一个题材的例子：\nrain = [1, 3, 2]\nprint(sum(rain))\nprint(max(rain) - min(rain))"
+      "把所有值都用到的统计量与只依赖两个极值的统计量分开。",
+      "把读数顺序倒过来，两行都不应改变。"
     ],
     "reference_title": "第2、3天 · 变量、内置函数与运算",
     "label": "量具与计数台",

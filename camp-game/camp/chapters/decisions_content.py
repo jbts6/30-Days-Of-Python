@@ -10,7 +10,7 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
     "description": "temperature低于0打印结冰，低于20但不低于0打印凉爽，其他打印温暖。只输出一行。",
     "goal": "temperature低于0打印结冰，低于20但不低于0打印凉爽，其他打印温暖。只输出一行。",
     "clue": "elif是前一个if未成立时才检查的分支。一条if/elif/else链只执行其中一块；注意0和20的边界。",
-    "seed": "if temperature < 20:\n    print(\"凉爽\")\nelse:\n    print(\"温暖\")",
+    "seed": "",
     "roles": {
       "temperature": "整数温度"
     },
@@ -39,15 +39,13 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
     ],
     "kind": "weather_branch",
     "syntax": [
-      {
-        "code": "if 条件:\n    ...\nelif 另一条件:\n    ...\nelse:\n    ...",
-        "text": "elif是前一个if未成立时才检查的分支。一条if/elif/else链只执行其中一块；注意0和20的边界。"
-      }
+      {"code": "if、elif、else", "text": "同一组分支按从上到下的顺序匹配，只有第一个成立的分支会执行。多个独立的 if 则会各自判断。"},
+      {"code": "区间端点", "text": "严格小于不含边界，小于等于包含边界。前一个条件已经排除的范围，后续分支不会再遇到。"}
     ],
     "hints": [
       "两个独立if可能对同一个温度打印两次。",
-      "语法形状：if 条件:\n    ...\nelif 另一条件:\n    ...\nelse:\n    ...",
-      "另一个题材的例子：\nscore = 75\nif score < 60:\n    print(\"补练\")\nelif score < 90:\n    print(\"通过\")\nelse:\n    print(\"熟练\")"
+      "让温度逐个经过分界值。",
+      "用 0 和 20 验证两个边界各自只命中一个分支。"
     ],
     "reference_title": "第3、9天 · 逻辑与条件",
     "label": "岔路上的判断",
@@ -60,7 +58,7 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
     "description": "ready为真且raining为假时打印出发，否则打印等待。用and和not表达。",
     "goal": "ready为真且raining为假时打印出发，否则打印等待。用and和not表达。",
     "clue": "and要求两边都成立；not反转真假。准备好和没有下雨必须同时满足。",
-    "seed": "if ready:\n    print(\"出发\")\nelse:\n    print(\"等待\")",
+    "seed": "",
     "roles": {
       "ready": "是否准备完毕",
       "raining": "是否正在下雨"
@@ -94,15 +92,13 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
     ],
     "kind": "gate_logic",
     "syntax": [
-      {
-        "code": "condition_a and not condition_b",
-        "text": "and要求两边都成立；not反转真假。准备好和没有下雨必须同时满足。"
-      }
+      {"code": "and · 逻辑与", "text": "只有两侧条件都成立时，整体才为真。左侧已经为假时会跳过右侧的求值。"},
+      {"code": "not · 取反", "text": "把后面的真值反转为布尔值。它的优先级高于 and，可以用括号明确取反范围。"}
     ],
     "hints": [
       "第二组已经准备好，但仍然下雨。",
-      "语法形状：condition_a and not condition_b",
-      "另一个题材的例子：\ncharged = True\nbroken = False\nprint(charged and not broken)"
+      "找出两个条件中表述为否定的那一个。",
+      "分别想象只有一项满足和两项都满足的情形。"
     ],
     "reference_title": "第3、9天 · 逻辑与条件",
     "label": "岔路上的判断",
@@ -115,7 +111,7 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
     "description": "smoke或alarm任意一个为真打印巡检，两个都为假才打印安静。",
     "goal": "smoke或alarm任意一个为真打印巡检，两个都为假才打印安静。",
     "clue": "or只需一边成立。它不同于and；把三个条件组逐一代入会看出差别。",
-    "seed": "if smoke and alarm:\n    print(\"巡检\")\nelse:\n    print(\"安静\")",
+    "seed": "",
     "roles": {
       "smoke": "是否发现烟雾",
       "alarm": "传感器是否报警"
@@ -148,15 +144,13 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
     ],
     "kind": "warning_logic",
     "syntax": [
-      {
-        "code": "condition_a or condition_b",
-        "text": "or只需一边成立。它不同于and；把三个条件组逐一代入会看出差别。"
-      }
+      {"code": "or · 逻辑或", "text": "只要至少有一项为真，整体就为真。左侧已为真时会跳过右侧。"},
+      {"code": "布尔条件", "text": "逻辑运算可以直接放进分支条件。多个条件同时成立时，同一分支仍只执行一次。"}
     ],
     "hints": [
       "两种警报只响一种，也不能漏掉。",
-      "语法形状：condition_a or condition_b",
-      "另一个题材的例子：\ndoor_open = False\nwindow_open = True\nprint(door_open or window_open)"
+      "把四种真假组合列出来。",
+      "两种警报都响时，也应只有一行响应。"
     ],
     "reference_title": "第3、9天 · 逻辑与条件",
     "label": "岔路上的判断",
@@ -166,10 +160,10 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
     "id": "route_choice",
     "name": "雨棚路牌",
     "title": "嵌套决策与条件表达式",
-    "description": "下雨时，有棚covered打印室内，无棚打印等待；不下雨打印山路。第二行fuel至少5打印够用，否则补给。",
-    "goal": "下雨时，有棚covered打印室内，无棚打印等待；不下雨打印山路。第二行fuel至少5打印够用，否则补给。",
+    "description": "用嵌套条件选择路线。下雨且有棚 covered 时打印室内，下雨没棚打印等待，不下雨打印山路。第二行用条件表达式判断 fuel，至少 5 打印够用，否则打印补给。",
+    "goal": "用嵌套条件选择路线。下雨且有棚 covered 时打印室内，下雨没棚打印等待，不下雨打印山路。第二行用条件表达式判断 fuel，至少 5 打印够用，否则打印补给。",
     "clue": "缩进的if可以放在另一个if里面，表示先作一层决定。a if condition else b是有返回值的条件表达式，用于简短的二选一。",
-    "seed": "print(\"山路\")\nprint(fuel)",
+    "seed": "",
     "roles": {
       "raining": "是否下雨",
       "covered": "是否有可用雨棚",
@@ -207,15 +201,13 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
     ],
     "kind": "route_choice",
     "syntax": [
-      {
-        "code": "if 外层条件:\n    if 内层条件:\n        ...\nvalue_a if condition else value_b",
-        "text": "缩进的if可以放在另一个if里面，表示先作一层决定。a if condition else b是有返回值的条件表达式，用于简短的二选一。"
-      }
+      {"code": "嵌套 if", "text": "内层判断属于外层的某个分支。else 与对应的 if 左对齐，缩进决定哪种情况下才检查内层条件。"},
+      {"code": "条件表达式", "text": "形式为 真值表达式 if 条件 else 假值表达式。它产生一个值，只计算被选中的一边。"}
     ],
     "hints": [
       "雨棚只在下雨后才影响路线，燃料说明仍要单独输出。",
-      "语法形状：if 外层条件:\n    if 内层条件:\n        ...\nvalue_a if condition else value_b",
-      "另一个题材的例子：\nscore = 3\nprint(\"长线\" if score > 4 else \"短线\")"
+      "用嵌套分支表达路线判断，另一个独立选择用条件表达式。",
+      "不下雨时改变是否有棚，路线应该一致。燃料恰好为 5 时再核对第二行。"
     ],
     "reference_title": "第3、9天 · 逻辑与条件",
     "label": "岔路上的判断",

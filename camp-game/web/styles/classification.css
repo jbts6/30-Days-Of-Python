@@ -176,6 +176,18 @@
 .cf-code .hint { white-space: pre-wrap; }
 .cf-code .lesson-syntax > summary { width: fit-content; display: list-item; cursor: pointer; color: var(--accent); padding: 10px 0; font-size: .95em; }
 .cf-code .lesson-syntax > summary:focus-visible { outline: 2px solid var(--accent); }
+.cf-code .syntax-notes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24em), 1fr));
+  gap: 12px 28px;
+  padding-left: 0;
+}
+.cf-code .syntax-note { min-width: 0; overflow-wrap: anywhere; color: var(--paper); font-size: .9em; }
+.cf-code .syntax-note > code { font-size: 1em; }
+@media (min-width: 801px) and (min-height: 801px) {
+  #game .cf-code:has(.lesson-syntax[open] .syntax-note:nth-child(3)) .code-editor {
+    height: clamp(190px, 20dvh, 320px);
+  }
+}
 .cf-feedback { display: flex; align-items: center; gap: 1em; }
 .cf-feedback #run-message { flex: 1; min-width: 0; }
 .cf-detail { flex: none; font-size: .93em; }

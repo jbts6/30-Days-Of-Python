@@ -5,10 +5,18 @@ LESSONS = {
         "id": "logbook", "name": "值班簿", "label": "雨夜档案室", "chapter": 6, "number": "19",
         "title": "从文件里读出线索", "description": "值班员找出了旧船的记录。第一行写路线，第二行是备注，先读出路线。",
         "clue": "record_path是文件位置，不是内容。open打开文件，readline读取一行；with结束时会自动关好文件。",
-        "materials": [], "scaffold": "modify", "seed": 'with open(record_path, encoding="utf-8") as record:\n    first_line = record.readline()\n\nprint(record_path)',
+        "materials": [], "scaffold": "write", "seed": "",
         "goal": "读取 record_path 指向的UTF-8记录，只打印第一行线索，去掉行末换行。不要打印路径或整份记录。",
-        "syntax": [{"code": 'with open("/course/example.txt", encoding="utf-8") as file:', "text": "with管理打开的文件，缩进内可以读取；这里的示例路径不属于当前课例。"}, {"code": "line = file.readline()", "text": "取得一行字符串，通常带有行末换行。"}],
-        "hints": ["种子已经读取了第一行。看看最后打印的是文件位置，还是读到的内容。", "first_line保存读取的文字，可以用strip去掉首尾空白，再打印它。", '另一本手册：\nwith open("/course/example.txt", encoding="utf-8") as file:\n    title = file.readline()\nprint(title.strip())\n把这里的变量对应到值班簿。'],
+        "syntax": [
+            {"code": "open · 文本文件", "text": "路径字符串标识文件的位置。open 的第一个参数是路径，默认只读，encoding 指定解码方式，如 utf-8。它返回文件对象。"},
+            {"code": "with … as …", "text": "在 as 后给打开的对象起名，行末加冒号。缩进块结束时文件会自动关闭，读到的字符串仍可使用。"},
+            {"code": "readline() 与 rstrip()", "text": "文件的 readline 每次读取一行，通常保留换行符。字符串的 rstrip 可指定要从右端去掉的字符，换行符写作 \\n。"}
+        ],
+        "hints": [
+            "先辨认现场给的是文件位置还是文件里的字。",
+            "文件有两行，想想哪种读取方式可以在第一行结束时停下。",
+            "如果输出多了空行，检查读回的字符串末尾和输出函数各带了几个换行。"
+        ],
         "activate": "点亮值班簿台灯", "done": "你找到了第一行路线。旁边的站点卡用另一种格式记着更完整的信息。", "concept": "你学会了：文件路径和文件内容不同，读取后才能使用文字",
         "reference": "Chinese/19_file_handling_cn.md", "reference_title": "第 19 天 · 文件处理",
         "roles": {"record_path": "镜像内的只读值班簿路径，第一行是线索"},
@@ -18,10 +26,18 @@ LESSONS = {
         "id": "station_record", "name": "站点卡盒", "label": "雨夜档案室", "chapter": 6, "number": "20",
         "title": "让记录恢复成有名称的数据", "description": "每张JSON卡都登记了站名和路线。解析之后，它就能像补给站的字典那样按名称读取。",
         "clue": "json.load从文件解析JSON。得到字典后，station和route分别对应站名和路线；JSON文字不是Python字典本身。",
-        "materials": [], "scaffold": "modify", "seed": 'import json\n\nwith open(record_path, encoding="utf-8") as record:\n    data = json.load(record)\n\nprint(data["station"])',
-        "goal": "解析JSON文件后，打印“站名：路线”，站名取station，路线取route。保留中文冒号，换卡片也能读取。",
-        "syntax": [{"code": "import json", "text": "标准库json负责在JSON文字与Python数据之间转换。"}, {"code": 'data = json.loads(\'{"name":"小雨"}\')', "text": "loads解析字符串，load解析打开的文件；得到的数据可以按键读取。"}],
-        "hints": ["现在只显示站名。路线已经在同一字典里，找到它对应的键。", "用data里的station和route拼接，中间放中文冒号；不需要重新写死站名。", '另一张人物卡：\nimport json\ncard = json.loads(\'{"name":"小雨","job":"园丁"}\')\nprint(card["name"] + " / " + card["job"])'],
+        "materials": [], "scaffold": "write", "seed": "",
+        "goal": "读取 record_path 指向的 UTF-8 JSON 文件，解析后取 station 和 route，按“站名：路线”打印一行，中间使用中文冒号。",
+        "syntax": [
+            {"code": "json · 标准库模块", "text": "用 import 导入模块后，用点号访问成员。json.load 接收打开的文件对象，json.loads 接收 JSON 文本，路径只是文件的位置。"},
+            {"code": "JSON 对象与 dict", "text": "解析后，对象变成字典，数组变成列表，字符串仍是 str。字典用方括号按键取值，文字键需要引号。"},
+            {"code": "str · 拼接", "text": "加号连接字符串，不会自动插入间隔。print 接收多个参数时默认用空格分隔，sep 可以改变分隔符。"}
+        ],
+        "hints": [
+            "路径、打开的文件、解析后的记录分别是哪种对象？",
+            "对照卡片原件，哪些键提供文字，哪些只是额外信息？",
+            "换张卡片检查两段文字是否都跟着变。若只差标点，注意中文冒号和默认空格。"
+        ],
         "activate": "归好站点卡盒", "done": "站点和路线重新对应起来了。时间线还需要确认这些线索相隔了几天。", "concept": "你学会了：解析JSON后像字典一样按键读取结构化记录",
         "reference": "Chinese/19_file_handling_cn.md", "reference_title": "第 19 天 · 文件与JSON",
         "roles": {"record_path": "包含station和route字段的只读JSON卡片"},
@@ -30,24 +46,41 @@ LESSONS = {
     "date_trail": {
         "id": "date_trail", "name": "时间线", "label": "雨夜档案室", "chapter": 6, "number": "21",
         "title": "跨过月底，时间仍能算对", "description": "两条记录可能跨月、跨年，甚至经过闰日。只减去日期末尾的数字，遇到月底就会出错。",
-        "clue": "date.fromisoformat把年-月-日文字转换成日期。两个日期相减得到时间差，用.days读取天数。",
-        "materials": [], "scaffold": "complete", "seed": 'from datetime import date\n\nstart = date.fromisoformat(first_seen)\nend = date.fromisoformat(last_seen)\nprint(0)',
-        "goal": "计算从first_seen到last_seen经过的天数。使用解析得到的start和end日期，打印整数天数；覆盖跨年和闰日。",
-        "syntax": [{"code": 'date.fromisoformat("2026-05-01")', "text": "把标准格式的文字变成可以计算的日期。"}, {"code": "duration = later - earlier", "text": "日期相减得到时间差；duration.days是间隔天数。"}],
-        "hints": ["开始和结束都已解析成日期。想想结束减开始得到什么。", "用end减start得到时间差，再读取days；直接打印时间差会多出英文单位。", '另一段行程：\nfrom datetime import date\nleave = date.fromisoformat("2026-05-30")\narrive = date.fromisoformat("2026-06-02")\nprint((arrive - leave).days)'],
+        "clue": "日历知道每个月有多少天。看看日期和时间差各自表示什么。",
+        "materials": [], "scaffold": "write", "seed": "",
+        "goal": "first_seen 和 last_seen 是 YYYY-MM-DD 格式的日期字符串。把它们解析成日期，计算从前者到后者经过的天数，只打印整数。要能处理跨年和闰日。",
+        "syntax": [
+            {"code": "datetime 模块 · date 与 datetime", "text": "date 表示日历日期，year、month、day 分别是年、月、日，都是整数。datetime 还记录时、分、秒。两种类型都在 datetime 模块里，可用 from 模块名 import 类型名 导入。"},
+            {"code": "date.fromisoformat(text)", "text": "把 ISO 日期字符串解析为 date。这里的 YYYY-MM-DD 依次是四位年、两位月、两位日，例如 2028-02-29。不存在的日期会引发 ValueError。"},
+            {"code": "日期运算 · timedelta", "text": "两个日期相减得到时间差 timedelta，先后顺序决定正负，跨年和闰日会自动计入。日期加减时间差得到另一个日期，两个日期不能相加。"},
+            {"code": ".day 与 .days", "text": "date 的 .day 表示当月几号。timedelta 的 .days 表示时间差中的整数天数，可以为负。两者都是属性，用点号读取，末尾不用括号。"}
+        ],
+        "hints": [
+            "先看输入的引号。两条记录现在是文字，还是能参与日历计算的值？",
+            "试想 12 月 31 日到元旦。数的是跨过了几个午夜，单看日号够用吗？",
+            "如果结果带着英文单位，先辨认拿到的对象类型，再查它有哪些整数属性。若正负相反，检查运算方向。"
+        ],
         "activate": "接通档案时间线", "done": "跨月的记录终于能按间隔核对。最后还剩一张被雨水损坏的记录。", "concept": "你学会了：用日期对象处理跨月、跨年与闰日",
         "reference": "Chinese/16_python_datetime.md", "reference_title": "第 16 天 · 日期与时间",
-        "roles": {"first_seen": "较早一条记录的日期", "last_seen": "较晚一条记录的日期"},
+        "roles": {"first_seen": "开始日期字符串，格式为 YYYY-MM-DD", "last_seen": "结束日期字符串，格式为 YYYY-MM-DD"},
         "scenarios": [{"label": "普通间隔", "inputs": {"first_seen": "2026-12-01", "last_seen": "2026-12-07"}}, {"label": "跨过年末", "inputs": {"first_seen": "2026-12-31", "last_seen": "2027-01-02"}}, {"label": "经过闰日", "inputs": {"first_seen": "2028-02-28", "last_seen": "2028-03-01"}}]
     },
     "record_repair": {
         "id": "record_repair", "name": "记录修复台", "label": "雨夜档案室", "chapter": 6, "number": "22",
         "title": "读不出来，也要说明原因", "description": "一些JSON记录少了括号。遇到损坏记录时，程序应该说明“记录损坏”，其他记录照常显示站名。",
         "clue": "try放可能出错的操作；对应的except只在这种错误发生时执行。json.JSONDecodeError表示JSON无法解析。",
-        "materials": [], "scaffold": "complete", "seed": 'import json\n\ntry:\n    data = json.loads(raw_record)\n    print(data["station"])\nexcept json.JSONDecodeError:\n    print("暂时跳过")',
-        "goal": "完整记录打印station站名，损坏JSON打印“记录损坏”。只处理JSON解析错误，不把所有异常都静默跳过。",
-        "syntax": [{"code": "try:\n    value = int(text)", "text": "把可能失败的转换放在try内。"}, {"code": 'except ValueError:\n    print("不是整数")', "text": "只捕获预期的错误并说明发生了什么。"}],
-        "hints": ["程序已经把正常与损坏记录分开，损坏时的反馈却还不准确。", "JSONDecodeError对应JSON格式损坏；这个分支要给出任务要求的清晰反馈，正常分支继续读取站名。", '另一种输入：\ntry:\n    age = int(text)\n    print(age)\nexcept ValueError:\n    print("年龄格式不正确")\n处理预期错误，保留正常路径。'],
+        "materials": [], "scaffold": "write", "seed": "",
+        "goal": "解析字符串 raw_record。有效时打印 station 对应的站名，JSON 格式损坏时打印“记录损坏”。只处理 JSON 解析错误。",
+        "syntax": [
+            {"code": "json.loads(text)", "text": "把 JSON 字符串还原成 Python 对象。格式不合法时，解析会中断并抛出 json.JSONDecodeError。有效的对象可以按字典键取值。"},
+            {"code": "try 与 except", "text": "try 的缩进块放可能失败的操作。except 后指定异常类型，只处理匹配的错误。两个分支都用冒号引出缩进块。"},
+            {"code": "异常类型", "text": "解析失败和字典缺键是两件事。缺键会引发 KeyError，宽泛捕获会掩盖这类问题。"}
+        ],
+        "hints": [
+            "找出处理记录时最先可能失败的操作。",
+            "损坏的文字和有效但缺字段的记录，会引发同一种错误吗？",
+            "用一张完整卡和一张残缺卡走一遍，确认每张都只有一行反馈。"
+        ],
         "activate": "恢复档案室", "done": "东岸的旧路线找到了。风暴过后还得再核实，先去林里问巡林员怎么到通讯站。", "concept": "你学会了：只捕获预期异常，并给出明确反馈",
         "reference": "Chinese/17_exception_handling_cn.md", "reference_title": "第 17 天 · 异常处理",
         "roles": {"raw_record": "记录原文，可能是完整JSON或损坏文字"},

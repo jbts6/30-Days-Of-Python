@@ -19,6 +19,33 @@ from camp.store import SaveStore
 
 
 class ContentDriftTests(unittest.TestCase):
+    def test_independent_practice_replaces_only_untouched_starters(self):
+        save = initial_save()
+        old = ('from datetime import date\n\nstart = date.fromisoformat(first_seen)\n'
+               'end = date.fromisoformat(last_seen)\nprint(0)')
+        self.assertEqual(save["drafts"]["date_trail"]["code"], "")
+        save["drafts"]["date_trail"]["code"] = old
+        save["drafts"]["logbook"]["code"] = "# 我的思路"
+        save["drafts"]["type_desk"] = {"code": "# 说明\nprint(type(value))", "revision": 2}
+        loaded = validate_save(save)
+        self.assertEqual(loaded["drafts"]["date_trail"]["code"], "")
+        for target in ("logbook", "type_desk"):
+            self.assertEqual(loaded["drafts"][target], save["drafts"][target])
+        save["drafts"]["date_trail"]["revision"] = 1
+        self.assertEqual(validate_save(save)["drafts"]["date_trail"]["code"], old)
+
+    def test_syntax_reference_and_independent_practice(self):
+        for target, lesson in LESSONS.items():
+            if int(lesson["number"]) > 100:
+                continue
+            with self.subTest(target=target):
+                for note in lesson["syntax"]:
+                    self.assertTrue(note["text"].strip())
+                    self.assertNotRegex(note["code"], r"\n|\bprint\(|^\w+\s*=\s*\w+")
+                if int(lesson["number"]) >= 19:
+                    self.assertEqual(lesson["seed"], "")
+                    self.assertEqual(lesson["scaffold"], "write")
+
     def test_hint_count_is_clamped_when_lesson_has_fewer_hints(self):
         save = initial_save()
         save["hints"]["robot"] = len(LESSONS["robot"]["hints"])

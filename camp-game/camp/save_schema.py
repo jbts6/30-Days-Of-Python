@@ -118,6 +118,7 @@ def reconcile(save):
     unknown = (draft_keys | hint_keys) - lessons
     if unknown:
         raise ValueError("存档包含未登记的课程内容，请使用匹配版本的课程迁移。")
+    updated_starters = 0
     for target, lesson in LESSONS.items():
         if target not in result["drafts"]:
             result["drafts"][target] = {"code": lesson["seed"], "revision": 0}
@@ -129,12 +130,14 @@ def reconcile(save):
         if draft["revision"] == 0 and draft["code"] in RETIRED_SEEDS.get(target, ()):
             if draft["code"] != lesson["seed"]:
                 draft["code"] = lesson["seed"]
-                notes.append(f"{lesson['name']}还没有编辑过，已换成当前课程示例。")
+                updated_starters += 1
         maximum = len(lesson["hints"])
         if result["hints"][target] > maximum:
             result["hints"][target] = maximum
             notes.append(f"{lesson['name']}的提示进度已按当前课程调整。")
 
+    if updated_starters:
+        notes.append(f"已更新 {updated_starters} 关未编辑的起始内容。")
     if result["selected"] not in lessons:
         result["selected"] = next(iter(lessons), "robot")
         notes.append("当前选中的设施已下线，已切换到营地入口。")

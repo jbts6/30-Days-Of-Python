@@ -7,10 +7,10 @@ LESSONS, RULES, KINDS = build_lessons("binary_search", 25, 94, "docs/design/algo
     "id": "binary_trace",
     "name": "闭区间搜索台",
     "title": "循环收缩直到找到或耗尽",
-    "description": "用闭区间二分：每轮先打印left mid right，最终打印下标；找不到打印-1。重复目标允许返回实际检查到的任一正确位置。",
-    "goal": "用闭区间二分：每轮先打印left mid right，最终打印下标；找不到打印-1。重复目标允许返回实际检查到的任一正确位置。",
-    "clue": "while left<=right时区间仍有候选。相等可return；其他情况排除已比较的中点。循环结束仍未命中才返回-1。",
-    "seed": "def search(values, target):\n    left = 0\n    right = len(values) - 1\n    while left < right:\n        mid = (left + right) // 2\n        print(left, mid, right)\n        return -1\n    return -1\nprint(search(items, wanted))",
+    "description": "写函数在 items 中按闭区间二分查找 wanted。每轮打印左端、中点、右端下标，最后打印命中的下标，找不到打印 -1。重复目标允许返回实际检查到的任一匹配位置。",
+    "goal": "写函数在 items 中按闭区间二分查找 wanted。每轮打印左端、中点、右端下标，最后打印命中的下标，找不到打印 -1。重复目标允许返回实际检查到的任一匹配位置。",
+    "clue": "两个端点相等时还有一个候选。每轮继续之前，候选数量必须比先前少，否则循环可能停在同一位置。",
+    "seed": "",
     "roles": {
       "items": "已按升序排列的整数列表，可能为空或重复",
       "wanted": "要查找的整数"
@@ -95,15 +95,13 @@ LESSONS, RULES, KINDS = build_lessons("binary_search", 25, 94, "docs/design/algo
     ],
     "kind": "binary_trace",
     "syntax": [
-      {
-        "code": "while left <= right:\n    mid = (left + right) // 2\n    print(left, mid, right)",
-        "text": "while left<=right时区间仍有候选。相等可return；其他情况排除已比较的中点。循环结束仍未命中才返回-1。"
-      }
+      {"code": "while · 闭区间", "text": "两个端点相等时还有一个候选。每轮继续之前，候选数量必须比先前少，否则循环可能停在同一位置。"},
+      {"code": "return · 提前结束", "text": "从循环内返回会终止整个函数。输出查找轨迹时，更新边界前后的数字对应不同的时刻。"}
     ],
     "hints": [
       "只剩一个位置时仍要比较；把<=写成<会漏掉它。",
-      "语法形状：while left <= right:\n    mid = (left + right) // 2\n    print(left, mid, right)",
-      "另一个题材的例子：\nleft, right = 0, 0\nprint(left <= right)\nprint(left < right)"
+      "记录的是这一轮开始时的边界。",
+      "查找函数返回之后还要报告结果，空输入没有轨迹行。"
     ],
     "reference_title": "算法手记 · 比较、轨迹与边界",
     "label": "把范围缩到答案处",
@@ -113,10 +111,10 @@ LESSONS, RULES, KINDS = build_lessons("binary_search", 25, 94, "docs/design/algo
     "id": "binary_edges",
     "name": "边界复核站",
     "title": "独立处理空表与重复目标",
-    "description": "在新的有序清单上独立写出同样的闭区间二分轨迹与结果。必须真实访问返回的位置；不要求首个或最后一个重复值。",
-    "goal": "在新的有序清单上独立写出同样的闭区间二分轨迹与结果。必须真实访问返回的位置；不要求首个或最后一个重复值。",
+    "description": "写函数在有序的 items 中用闭区间二分查找 wanted。每轮打印左端、中点、右端下标，最后打印实际命中的下标或 -1。重复值不要求命中第一处。",
+    "goal": "写函数在有序的 items 中用闭区间二分查找 wanted。每轮打印左端、中点、右端下标，最后打印实际命中的下标或 -1。重复值不要求命中第一处。",
     "clue": "先想空表初始区间，再想首尾命中和目标落在间隙。重复值只需找到一个相等位置，无需额外遍历全表。",
-    "seed": "# 自行定义查找函数并打印实际窗口\npass",
+    "seed": "",
     "roles": {
       "items": "已按升序排列的整数列表，可能为空或重复",
       "wanted": "要查找的整数"
@@ -206,15 +204,13 @@ LESSONS, RULES, KINDS = build_lessons("binary_search", 25, 94, "docs/design/algo
     ],
     "kind": "binary_edges",
     "syntax": [
-      {
-        "code": "空表right=-1 / 单项left==right",
-        "text": "先想空表初始区间，再想首尾命中和目标落在间隙。重复值只需找到一个相等位置，无需额外遍历全表。"
-      }
+      {"code": "二分查找 · 重复值", "text": "相同的值可能占据一段连续位置。查到任一匹配位置与查到第一处匹配，需要不同的停止规则。"},
+      {"code": "整数下标", "text": "列表的下标须为整数。普通除法会产生浮点数，整除可以保留整数类型。"}
     ],
     "hints": [
       "不要为重复值写固定位置，换组条件下相等位置会改变。",
-      "语法形状：空表right=-1 / 单项left==right",
-      "另一个题材的例子：\nvalues = [4, 4]\nprint(values[0] == values[1])"
+      "用只剩一个候选的例子核对终止条件。",
+      "确认返回的下标确实在某一轮被访问过。"
     ],
     "reference_title": "算法手记 · 比较、轨迹与边界",
     "label": "把范围缩到答案处",
@@ -224,10 +220,10 @@ LESSONS, RULES, KINDS = build_lessons("binary_search", 25, 94, "docs/design/algo
     "id": "binary_cost",
     "name": "两条搜索路线表",
     "title": "用实际次数比较搜索方法",
-    "description": "先打印二分每轮left mid right，再打印找到的下标；最后两行分别打印顺序查找的比较次数、二分实际轮数。两种方法都在命中时停止。",
-    "goal": "先打印二分每轮left mid right，再打印找到的下标；最后两行分别打印顺序查找的比较次数、二分实际轮数。两种方法都在命中时停止。",
+    "description": "用函数分别在 items 中顺序查找和二分查找 wanted。先逐轮打印二分的左端、中点、右端下标，再打印二分结果下标或 -1。最后两行分别打印顺序比较次数和二分轮数，命中即停止。",
+    "goal": "用函数分别在 items 中顺序查找和二分查找 wanted。先逐轮打印二分的左端、中点、右端下标，再打印二分结果下标或 -1。最后两行分别打印顺序比较次数和二分轮数，命中即停止。",
     "clue": "一次二分轮次检查一个中点。记录真实轮数，再和顺序从头找的次数对照；二分并非每一组都更少，首项命中就是反例。",
-    "seed": "print(-1)\nprint(len(items))\nprint(0)",
+    "seed": "",
     "roles": {
       "items": "已按升序排列的整数列表，可能为空或重复",
       "wanted": "要查找的整数"
@@ -312,15 +308,13 @@ LESSONS, RULES, KINDS = build_lessons("binary_search", 25, 94, "docs/design/algo
     ],
     "kind": "binary_cost",
     "syntax": [
-      {
-        "code": "steps += 1\n# 返回结果时同时返回steps",
-        "text": "一次二分轮次检查一个中点。记录真实轮数，再和顺序从头找的次数对照；二分并非每一组都更少，首项命中就是反例。"
-      }
+      {"code": "比较次数", "text": "顺序查找一次检查一个位置，二分查找一次检查一个中点。两种方法的计数单位都是实际检查的候选数。"},
+      {"code": "作用域与返回值", "text": "不同函数调用各自拥有局部变量。函数可以把位置和本次累计的次数一起返回给调用方。"}
     ],
     "hints": [
       "先看真实次数，不要把“二分总是更快”写成固定结论。",
-      "语法形状：steps += 1\n# 返回结果时同时返回steps",
-      "另一个题材的例子：\nwalk_steps = 1\njump_steps = 2\nprint(walk_steps < jump_steps)"
+      "让两种查找各自记账，只有实际访问候选时才计一次。",
+      "目标就在第一项时，顺序查找甚至可能更早命中。"
     ],
     "reference_title": "算法手记 · 比较、轨迹与边界",
     "label": "把范围缩到答案处",

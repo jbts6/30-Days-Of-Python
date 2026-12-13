@@ -116,6 +116,7 @@ async function verifyTags(page) {
   await capture(page, 'code');
   await page.locator('#hint-button').click();
   await page.locator('#hints').waitFor();
+  await page.locator('#code-input').fill('tags = labels\nprint(tags)\nprint(len(tags))\nprint(wanted in tags)');
   await page.locator('#run-code').click();
   await page.locator('#run-code:enabled').waitFor();
   await waitFor(page, 'code');

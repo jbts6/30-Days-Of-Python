@@ -7,18 +7,18 @@ ENTRIES = [
     {
         "id": "convert_readings", "name": "换算台", "title": "把逐项换算写成列表推导式",
         "label": "维修工坊 · 回访",
-        "description": "巡查员交来一批以米记的绳长。原来的循环已经算对，小灯想把整套换算写成一行。",
-        "clue": "先运行现有循环，记下结果，再用列表推导式写出同一份换算清单。",
-        "seed": "centimeters = []\nfor length in lengths:\n    centimeters.append(length * 100)\nprint(centimeters)",
+        "description": "巡查员交来一批以米记的绳长，工坊需要一份按原顺序登记的厘米清单。",
+        "clue": "每根绳长都采用同一种换算规则，清单长短可以变化。",
+        "seed": "",
         "goal": "用列表推导式把 lengths 中每个长度从米换算成厘米，保持清单顺序，打印新列表。",
         "syntax": [
-            {"code": "[n + 1 for n in [2, 5]]", "text": "按 for 的顺序取出 2 和 5，每次计算前面的 n + 1，得到 [3, 6]。从 for 开始读，再回到前面看每项怎么算。"},
-            {"code": "[n + 1 for n in []]", "text": "空列表没有可取的项，表达式一次也不会计算，结果是 []。"},
+            {"code": "列表推导式", "text": "方括号内先写每项的结果表达式，再用 for 和 in 声明迭代变量与来源。执行时先取一项，再计算表达式。"},
+            {"code": "结果类型", "text": "推导式产生新列表。没有可迭代的元素时，结果为空列表，原来的顺序和重复次数都能保留。"}
         ],
         "hints": [
-            "观察每轮 append 的内容。它决定了推导式前面应该算什么。",
-            "把 append 括号里的表达式放在方括号开头，接上原来的 for 部分。不要带冒号。",
-            "给每个编号加两位：\nplaces = [1, 4]\nprint([n + 2 for n in places])\n会打印 [3, 6]。",
+            "先想清楚一根绳长换算后是什么数。",
+            "推导式的一部分决定从哪里取值，另一部分决定每个结果怎么算。",
+            "用零、重复长度和空清单检查，换单位不会改变绳子的数量。"
         ],
         "roles": {"lengths": "以米计的绳长列表"},
         "scenarios": [
@@ -35,17 +35,17 @@ ENTRIES = [
         "label": "维修工坊 · 回访",
         "description": "每个水箱的报警线都可以不同。巡查员需要一份达到报警线的读数清单，便于找出要去的地方。",
         "clue": "把条件放在 for 后面。先决定要不要这一项，再决定把什么放入新列表。",
-        "seed": "alerts = [level for level in readings]\nprint(alerts)",
-        "scaffold": "complete",
+        "seed": "",
+        "scaffold": "write",
         "goal": "在列表推导式末尾加筛选条件。按原顺序打印 readings 中大于或等于 limit 的所有读数。",
         "syntax": [
-            {"code": "[n for n in [1, 3, 5] if n > 2]", "text": "末尾的 if 是筛选。1 被跳过，3 和 5 被保留，得到 [3, 5]。"},
-            {"code": "n >= 3", "text": "大于或等于会保留刚好碰到阈值的数。换成 > 就会漏掉这一项。"},
+            {"code": "推导式的 if 子句", "text": "放在 for 子句后的 if 决定当前项是否进入结果。未通过的项不会产生任何占位值。"},
+            {"code": "比较边界", "text": "大于和大于等于的区别只出现在相等时。筛选依据与保留下来的值可以是两种不同的表达式。"}
         ],
         "hints": [
-            "先看第二组的两个边界读数，它们刚好等于报警线。",
-            "让 level 与 limit 比较，把 if 条件接在 for 子句之后。",
-            "挑出及格分：\nmarks = [55, 60, 75]\nprint([m for m in marks if m >= 60])\n结果是 [60, 75]。",
+            "找一组刚好等于报警线的读数。",
+            "判断条件决定保留哪些项，不能让判断的真假值替代原始读数。",
+            "如果所有读数都不达标，最终仍应得到一个列表。"
         ],
         "roles": {"readings": "按采样顺序登记的读数", "limit": "本组报警线"},
         "scenarios": [
@@ -62,17 +62,17 @@ ENTRIES = [
         "label": "维修工坊 · 回访",
         "description": "编号按送来的批次分开登记。现在要按批次先后合成一张纸，同一批里的编号也要留在原来的顺序。",
         "clue": "推导式里的多个 for 与嵌套循环同序。先取一整批，再从这批里逐项取编号。",
-        "seed": "batches = [first_batch, second_batch, third_batch]\nprint([batch for batch in batches])",
-        "scaffold": "complete",
-        "goal": "示例开头已将三批编号放入嵌套列表 batches。修改最后一行，用一个含两层 for 的列表推导式把编号摊成一份列表。保留先后顺序和重复项，空批自然跳过。",
+        "seed": "",
+        "scaffold": "write",
+        "goal": "把 first_batch、second_batch 和 third_batch 按顺序组成嵌套列表。用一个含两层 for 的列表推导式展开编号并打印，保留顺序和重复项，跳过空批次。",
         "syntax": [
-            {"code": "[n for row in [[1, 2], [], [4]] for n in row]", "text": "先从外层取出一行，再从该行取 n。空行没有可取的编号，结果是 [1, 2, 4]。"},
-            {"code": "for row in rows:\n    for n in row:", "text": "把推导式的 for 依次读成这两层循环。外层名字必须先出现，后面的内层才能使用它。"},
+            {"code": "嵌套列表", "text": "外层中的一个元素本身也可以是一份列表。一次遍历只进入一层，空的子列表不含可供读取的项目。"},
+            {"code": "多个 for 子句", "text": "推导式中的迭代子句从左向右展开，后面的子句可以引用前面绑定的名字。最前面的表达式决定每个输出元素的类型。"}
         ],
         "hints": [
-            "打印原样代码会得到一摞小清单，每个元素仍是列表。本关要打印里面的编号。",
-            "第一个 for 从 batches 取出 batch，第二个 for 从 batch 取出一个编号。",
-            "按信封顺序摊开车票：\nenvelopes = [[21, 24], [30]]\nprint([ticket for envelope in envelopes for ticket in envelope])\n结果是 [21, 24, 30]。",
+            "三份批次各自都是列表，最终列表中的每个元素又是什么？",
+            "比较先读整批再读批内编号与反过来的区别。",
+            "中间一批为空时，后面的批次仍应保留，重复编号也要留下。"
         ],
         "roles": {"first_batch": "第一批编号，可以为空", "second_batch": "第二批编号，可以为空", "third_batch": "第三批编号，可以为空"},
         "scenarios": [
@@ -89,17 +89,17 @@ ENTRIES = [
         "label": "维修工坊 · 回访",
         "description": "待装的标签带着原始空白。小灯要先把短标签取出来，标签原文还得留给档案员核对。",
         "clue": "排序只需要一个用来比较的值。lambda 临时定义一个函数，把这件事交给 sorted。",
-        "seed": "print(sorted(labels))",
+        "seed": "",
         "scaffold": "write",
         "goal": "用 sorted 和 lambda 按标签去除首尾空白后的长度从短到长排序。打印排好的原始标签，长度相同时保持登记顺序。",
         "syntax": [
-            {"code": "lambda word: len(word)", "text": "word 是参数，冒号后是返回的表达式。小函数没有 def 或 return 语句。"},
-            {"code": "sorted([12, -3, 6], key=lambda n: abs(n))", "text": "key 决定拿什么值比较，输出仍包含原来的元素。这里按绝对值排序，得到 [-3, 6, 12]。比较值相同的元素保持先后顺序。"},
+            {"code": "sorted · key", "text": "key 接收一个函数，它为每一项计算比较依据。排序结果仍包含原对象，比较依据相同时保留原始先后。"},
+            {"code": "lambda 与字符串", "text": "lambda 后写参数，冒号后写一个表达式，表达式的值自动作为返回值。strip 去掉首尾空白，len 统计字符个数。"}
         ],
         "hints": [
-            "用有空白和同长度的一组试试，字典顺序跟长度顺序有什么区别？",
-            "在 sorted 的 key 参数中写一个 lambda。函数接收单个标签，返回先 strip 再 len 得到的长度。",
-            "按十位数排序：\ncards = [28, 13, 24]\nprint(sorted(cards, key=lambda card: card // 10))\n结果是 [13, 28, 24]，十位相同的 28 和 24 保持先后顺序。",
+            "比较说明标签原文和用来排名的数字。",
+            "去掉首尾空白只发生在比较过程中，想想哪个对象需要保留原样。",
+            "用两个去掉空白后同样长的标签，核对顺序是否仍与登记时相同。"
         ],
         "roles": {"labels": "要排序的标签原文列表，部分原文含首尾空白"},
         "scenarios": [

@@ -1,0 +1,106 @@
+/* 标记中心与世界坐标对齐。放大题签不会改变站点的点击中心。 */
+.hotspot {
+  position: absolute;
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%) scale(var(--label-scale, 1));
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+.hotspot-pin {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #ffebbb;
+  border-radius: 50%;
+  background: #183d36;
+  box-shadow: 0 2px 5px #10281fb3, 0 0 0 3px #0f302e50;
+}
+.hotspot-pin i { width: 7px; height: 7px; transform: rotate(45deg); background: #fbe7ad; }
+.hotspot[aria-disabled="true"] .hotspot-pin { width: 18px; height: 18px; background: #193b35e6; }
+.hotspot[aria-disabled="true"] i { width: 5px; height: 5px; border-radius: 50%; }
+.hotspot.done i { width: 6px; height: 10px; border: solid #c6ecc2; border-width: 0 2px 2px 0; background: none; }
+.hotspot.active .hotspot-pin { background: var(--accent); border-color: #fff3c5; box-shadow: 0 0 0 4px #4e351373, 0 0 18px #ffc574; }
+.hotspot.active i { background: var(--surface-deep); }
+.hotspot.active.done i { background: none; border-color: var(--surface-deep); }
+.hotspot-label {
+  position: absolute;
+  bottom: calc(50% + 19px);
+  width: max-content;
+  padding: 6px 13px;
+  display: grid;
+  gap: 2px;
+  white-space: nowrap;
+  border-radius: 4px;
+  border: 1px solid #d5b879;
+  background: var(--surface-deep);
+  box-shadow: 0 3px 10px #071d1b60, inset 0 0 0 2px #1f4d40;
+  color: var(--paper);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+}
+.hotspot-label b { font: 600 15px/1.45 var(--display-font); letter-spacing: .06em; }
+.hotspot-label small { color: var(--accent); font-size: 12px; }
+.hotspot.active .hotspot-label {
+  color: var(--ink);
+  background: #fff1cd;
+  border-color: #ffdb90;
+  box-shadow: 0 3px 10px #1a211e60, inset 0 0 0 2px #fff1cd, inset 0 0 0 3px #b8914b99;
+}
+.hotspot.active .hotspot-label small { color: #80441f; }
+.hotspot:not(:hover, :focus-visible) small { display: none; }
+.hotspot:is(.active, :hover, :focus-visible) .hotspot-label { opacity: 1; transform: none; pointer-events: auto; }
+.hotspot:is(:hover, :focus-visible) { z-index: 10; }
+.hotspot:is(:hover, :focus-visible) .hotspot-pin { transform: scale(1.13); }
+.hotspot:focus-visible { outline: 2px solid var(--paper); box-shadow: 0 0 0 6px var(--pine); }
+.hotspot:active .hotspot-pin { transform: scale(.92); }
+
+.story-person::before {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  width: 62px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #3429189e, #38291600 73%);
+}
+.story-person-name {
+  color: #fff3d0;
+  background: #143832ed;
+  border-color: #ffdea38c;
+  font-size: 13px;
+  padding: 1px 7px;
+  transform: translateY(105%) scale(var(--label-scale, 1));
+}
+.walking-robot { width: 62px; height: 79px; }
+.walking-robot:not(.dormant) .robot-figure, .robot-name { display: none; }
+.walking-robot:not(.dormant)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--coat-art, url('/assets/atlas/light.png')) center bottom / contain no-repeat;
+  filter: drop-shadow(0 2px 1px #36250050);
+  transform-origin: 50% 95%;
+}
+.walking-robot[data-coat="rust"] { --coat-art: url('/assets/wardrobe/rust.webp'); }
+.walking-robot[data-coat="polished"] { --coat-art: url('/assets/wardrobe/polished.webp'); }
+.walking-robot[data-coat="rain"] { --coat-art: url('/assets/wardrobe/rain.webp'); }
+.walking-robot[data-coat="courier"] { --coat-art: url('/assets/wardrobe/courier.webp'); }
+.walking-robot.facing-left::after { scale: -1 1; }
+.robot-shadow { width: 48px; left: 7px; background: #34281865; filter: blur(2px); }
+@media (prefers-reduced-motion: no-preference) {
+  .hotspot-label, .hotspot-pin { transition: opacity 150ms, transform 150ms; }
+  .walking-robot.walking::after { animation: lamp-step 380ms ease-in-out infinite; }
+}
+@keyframes lamp-step {
+  0%, 100% { transform: rotate(-3deg); }
+  25%, 75% { transform: translateY(-3px); }
+  50% { transform: rotate(3deg); }
+}

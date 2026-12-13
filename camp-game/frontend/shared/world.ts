@@ -9,7 +9,7 @@ export interface MapLandmark { x: number; y: number; width: number; art: SpriteA
 export interface Point { x: number; y: number }
 export type Edge = [number, number];
 export interface MapArt {
-  art: string; overlay: string; start?: Point;
+  art: string; foreground?: string; overlay: string; start?: Point;
   points: Record<string, Point>; anchors: Record<string, Point>;
   nodes: Point[]; edges: Edge[];
   floor?: Point[][];

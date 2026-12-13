@@ -19,17 +19,16 @@
   --atmosphere: linear-gradient(154deg, #31545b45, transparent 47%);
 }
 .map-stage[data-chapter="numpy_samples_missing"] {
-  --light: saturate(.27) brightness(.68);
-  --atmosphere: radial-gradient(ellipse 59% 26% at 11% 3%, #d4e7edbd, transparent),
-    linear-gradient(#b0cad685, #526f7b44 39%, #243e4c44);
+  --light: saturate(.87) brightness(.96);
+  --atmosphere: radial-gradient(ellipse 59% 26% at 11% 3%, #d4e7ed55, transparent);
 }
 [data-chapter="numpy_samples_missing"] .map-scene-mist { opacity: .18; }
 [data-chapter="numpy_samples_missing"] [data-detail="watch-lamp"] { filter: brightness(1.3); }
 .map-stage[data-chapter="scientific_plot_workshop"],
 .map-stage[data-chapter="pandas_table_basics"],
 .map-stage[data-chapter="pandas_transform_report"] {
-  --light: saturate(.45) brightness(.8);
-  --atmosphere: linear-gradient(#c2dddfaa, #6a94a53b 15%, #243e4c22 37%);
+  --light: saturate(.95);
+  --atmosphere: linear-gradient(#c2dddf42, transparent 34%);
 }
 [data-chapter="scientific_plot_workshop"] { --haze: .51; }
 [data-chapter="pandas_table_basics"] { --haze: .28; }
@@ -37,14 +36,14 @@
 .story-scenery [data-detail="windows"] { opacity: calc(1 - var(--haze, 0)); }
 [data-chapter="complete_rest"] [data-detail="harbour"] { filter: saturate(.45) brightness(.48); }
 .map-stage:is([data-chapter="guarded_records"], [data-chapter="exception_and_unpacking"]) {
-  --light: saturate(.42) brightness(.79);
-  --atmosphere: linear-gradient(175deg, #34486566, #47616f40 44%, transparent);
+  --light: saturate(.94);
+  --atmosphere: linear-gradient(175deg, #34486522, transparent 44%);
 }
 .map-stage:is([data-chapter="time_workbench"], [data-chapter="complete_rest"]) {
-  --light: saturate(.36) brightness(.65);
+  --light: saturate(.92) brightness(.97);
   --atmosphere: radial-gradient(ellipse 33% 55% at 18% 12%, #ffb45145, transparent),
     radial-gradient(ellipse 27% 48% at 84% 13%, #ffad4254, transparent),
-    linear-gradient(#0c253a69, #19385677 50%, #14293e88);
+    linear-gradient(#0c253a29, #19385622 50%, #14293e38);
 }
 .map-stage[data-chapter="complete_capstone"] {
   --light: saturate(.68) brightness(.86);

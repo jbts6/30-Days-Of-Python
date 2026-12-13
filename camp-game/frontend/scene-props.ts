@@ -29,13 +29,9 @@ function sprite(key: string, coordinates: [number, number][], chapter: string, l
   return node;
 }
 
-function terrain(chapter: string, fallback: string) {
-  return objects[chapter]?.length ? "/assets/" + chapter + "-terrain.webp" : fallback;
-}
-
 /** 在换图前解码地形和精灵，避免显示一帧空地图。 */
-export function prepareScene(chapter: string, fallback: string, furniture: FurniturePlacement[] = [], landmarks: MapLandmark[] = []) {
-  const files = [terrain(chapter, fallback), ...sceneryFiles(chapter)];
+export function prepareScene(chapter: string, art: string, furniture: FurniturePlacement[] = [], landmarks: MapLandmark[] = []) {
+  const files = [art, ...sceneryFiles(chapter)];
   if (objects[chapter]?.length) files.push("/assets/" + chapter + "-props.webp");
   files.push(...furniturePages(furniture, landmarks));
   return Promise.all([...new Set(files)].map(src => {
@@ -46,11 +42,10 @@ export function prepareScene(chapter: string, fallback: string, furniture: Furni
 }
 
 /** 安装独立的精灵和放在物件轮廓上的可访问控件。 */
-export function mountScene(chapter: string, fallbackArt: string, visit: SelectHandler, wardrobe: () => void, furniture: FurniturePlacement[] = [], landmarks: MapLandmark[] = []) {
+export function mountScene(chapter: string, art: string, visit: SelectHandler, wardrobe: () => void, furniture: FurniturePlacement[] = [], landmarks: MapLandmark[] = []) {
   const props = objects[chapter] || [];
   const observation = $('scene-observation');
   const stage = $('map-stage');
-  const art = terrain(chapter, fallbackArt);
   observation.hidden = true;
   stage.classList.toggle('has-scene-props', props.length > 0);
   stage.style.setProperty('--map-terrain', 'url("' + art + '")');

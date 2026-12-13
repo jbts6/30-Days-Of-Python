@@ -64,7 +64,7 @@ export class FocusWorkspace extends FocusView {
     this.location.textContent = map.place + '　/　' + lesson.name;
     const landscape = closeup(map, lesson.id);
     this.photo.append(landscape, this.receipt);
-    if (lesson.chapter === 'greenhouse' || lesson.chapter === 'waterway') {
+    if (lesson.chapter === 'greenhouse' || lesson.chapter === 'waterway' || lesson.id === 'forest_battle') {
       this.borrow($('map-effects'), landscape);
     }
     this.borrow($('installed-parts'), this.photo);

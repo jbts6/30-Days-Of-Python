@@ -3,6 +3,7 @@
 /* 地图、工位和检查共用设施图，取景范围随任务切换。 */
 .station-landscape { position: absolute; z-index: -1; aspect-ratio: 4/3; pointer-events: none; }
 .station-art { display: block; width: 100%; height: 100%; }
+.station-art + .station-art { position: absolute; inset: 0; }
 .station-landscape .shared-furniture-object { width: 75%; height: 70%; }
 .station-photo { display: grid; place-items: center; }
 .station-photo:has(.fit-board) .station-art { filter: brightness(.7); }

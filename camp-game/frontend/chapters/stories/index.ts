@@ -1,4 +1,5 @@
 import type { ChapterStory, ChapterMap, MapLayout, Homeward, StoryScene } from '../../shared/world.js';
+import { objects } from '../../scenes/props-catalog.js';
 import { stories1 } from './1-5.js';
 import { stories6 } from './6-10.js';
 import { stories11 } from './11-15.js';
@@ -33,7 +34,9 @@ export function bindStory(layout: MapLayout, story: ChapterStory, lessons: strin
     if (!scene.finale) return [scene];
     return lessons.length === 255 ? [{ ...scene, requires: lessons }] : [];
   });
-  return { ...layout, title, place, description, doneTitle, doneDescription };
+  const art = '/assets/atlas/maps/' + id + '.png';
+  const foreground = objects[id]?.length ? '/assets/' + id + '-props.webp' : undefined;
+  return { ...layout, art, foreground, title, place, description, doneTitle, doneDescription };
 }
 
 /** 按设施进度筛选可回看的片段。 */

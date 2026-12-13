@@ -73,9 +73,10 @@ export class BattleReplay {
     this.nextButton.disabled = !this.frames.length || this.position >= this.frames.length;
     this.playButton.disabled = !this.frames.length;
     this.resetButton.disabled = !this.frames.length;
-    $('map-stage').classList.toggle('battle-strike', frame?.action === '攻击');
-    $('map-stage').classList.toggle('battle-guard', shield > 0);
-    $('map-stage').classList.toggle('battle-open', !!frame && barrier === 0 && shield >= 0);
+    const arena = $('map-effects').classList;
+    arena.toggle('battle-strike', frame?.action === '攻击');
+    arena.toggle('battle-guard', shield > 0);
+    arena.toggle('battle-open', !!frame && barrier === 0 && shield >= 0);
     const shieldLabel = $('forest-shield-value'), barrierLabel = $('forest-barrier-value');
     if (shieldLabel) shieldLabel.textContent = '护盾 ' + shield;
     if (barrierLabel) barrierLabel.textContent = '障碍 ' + barrier;

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { installCurriculum } from '../web/chapters/curriculum-registry.js';
 import { chapters, lessonOpen } from '../web/chapters/registry.js';
 import { maps, homeward, chapterScenes, availableScenes } from '../web/chapters/maps.js';
@@ -17,6 +17,28 @@ const groups = [...new Map(Object.values(catalog).filter(lesson => lesson.course
   .map(lesson => [lesson.course_group.id, lesson.course_group])).values()]
   .filter(group => group.number >= 26 && group.number <= 75);
 installCurriculum(catalog);
+
+test('真实目录为 75 章提供独立的地图，近景前景也能从磁盘加载', () => {
+  const scenes = Object.keys(chapters).map(id => maps[id]);
+  assert.equal(scenes.length, 75);
+  assert.equal(new Set(scenes.map(map => map.art)).size, scenes.length);
+  for (const { art, foreground } of scenes) {
+    assert.match(art, /[.]png$/);
+    assert.ok(existsSync(new URL('web' + art, root)), art);
+    if (foreground) assert.ok(existsSync(new URL('web' + foreground, root)), foreground);
+  }
+});
+
+test('同地点换章沿用小灯的通行范围和路网，允许底图随时间变化', () => {
+  const locations = new Map();
+  for (const { place, nodes, edges, floor } of Object.values(maps)) {
+    const navigation = { nodes, edges, floor };
+    if (locations.has(place)) assert.deepEqual(navigation, locations.get(place), place);
+    else locations.set(place, navigation);
+  }
+  assert.equal(maps.bubble_step.place, maps.bubble_sort.place);
+  assert.equal(maps.text_layout.place, maps.text_search.place);
+});
 
 test('真实50章均有独立事件、完整任务动机和实际进度场景', () => {
   assert.equal(Object.keys(catalog).length, 255);

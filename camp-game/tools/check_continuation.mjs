@@ -38,11 +38,24 @@ for (const asset of shared.provenance) {
 let lessons = 0;
 const recipesById = new Map(recipes.map(recipe => [recipe.id, recipe]));
 const backgroundsByFamily = new Map(shared.provenance.map(asset => [asset.id, asset.url]));
+const atlas = read('art/atlas/chapters.json');
+assert.equal(atlas.length, 75);
+assert.deepEqual(new Set(atlas.map(entry => entry.id)), new Set(Object.keys(chapters)));
+const paintings = new Set();
+for (const { id } of atlas) {
+  const { art } = maps[id];
+  assert.equal(art, `/assets/atlas/maps/${id}.png`);
+  const body = readFileSync(new URL('web' + art, root));
+  assert.deepEqual(sharedArt.imageInfo(body, art).size, [1448, 1086], id);
+  const digest = createHash('sha256').update(body).digest('hex');
+  assert.ok(!paintings.has(digest), id + ' 重复使用了其他章节的地图');
+  paintings.add(digest);
+}
 for (const recipe of recipes) {
   const map = maps[recipe.id];
   const room = recipe.sameSceneAs ? recipesById.get(recipe.sameSceneAs) : recipe;
   const expectedArt = room.art || backgroundsByFamily.get(room.family);
-  assert.equal(map.art, expectedArt);
+  assert.equal(shared.maps[recipe.id].art, expectedArt);
   for (const asset of [...map.furniture.map(placement => placement.object), ...(map.landmarks || []).map(item => item.art)]) {
     assert.ok(previews.has(asset.url), asset.url);
     assert.ok(Math.max(...asset.sourceSize) <= 144, asset.id);
@@ -65,4 +78,4 @@ for (const recipe of recipes) {
   }
 }
 assert.equal(lessons, 159);
-console.log('通过75章255课覆盖、10共享环境、12家具及159个设施的寻路校验。');
+console.log('已核对 75 张独立地图、255 课、10 组环境参考、12 件家具和续章 159 个设施的寻路。');

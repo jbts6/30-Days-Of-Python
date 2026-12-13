@@ -52,8 +52,8 @@
   13% { opacity: .62; }
   56%, 100% { opacity: 0; transform: scale(1.34); }
 }
-.forest-arena { opacity: .45; }
-.battle-active .forest-arena { opacity: 1; }
+.forest-readout { display: none; }
+.station-landscape .forest-readout { display: inline; }
 .forest-shield, .forest-strike { opacity: 0; }
 .battle-guard .forest-shield, .battle-strike .forest-strike { opacity: 1; }
 .forest-enemy { transition: opacity 250ms; }
@@ -62,8 +62,6 @@
 .battle-active { box-shadow: inset 0 0 80px #be9a5440; }
 @keyframes forest-lunge { 50% { transform: translateX(18px); } }
 .map-stage[data-chapter="forest"] { background: radial-gradient(ellipse at 70% 40%, #bca86430, #163a3600 75%); }
-.hotspot[data-facility="blueprint"], .hotspot[data-facility="field_charge"] { flex-direction: column-reverse; transform: translateX(-50%) scale(var(--label-scale, 1)) translateY(-100%); }
-.hotspot[data-facility="blueprint"] .hotspot-pin, .hotspot[data-facility="field_charge"] .hotspot-pin { margin: 7px 0 0; }
 .signal-preview p { margin: 0; white-space: pre-wrap; }
 .signal-node circle { fill: #344f59; stroke: #7daba9; stroke-width: 6; }
 .signal-node.selected circle { fill: #e0c990; stroke: #e4e0b7; }
@@ -80,8 +78,6 @@
 .weather-water { opacity: .15; }
 .weather-restored .weather-water { opacity: .8; }
 .map-stage[data-chapter="weather"] { background: radial-gradient(ellipse at 60% 20%, #a6bd7538, #173b3500 75%); }
-.hotspot[data-facility="temperature_mean"], .hotspot[data-facility="rain_table"] { flex-direction: column-reverse; transform: translateX(-50%) scale(var(--label-scale, 1)) translateY(-100%); }
-.hotspot[data-facility="temperature_mean"] .hotspot-pin, .hotspot[data-facility="rain_table"] .hotspot-pin { margin: 7px 0 0; }
 .services-preview p, .services-preview pre { margin: 0; }
 .services-preview pre { white-space: pre-wrap; max-height: 100px; overflow: auto; color: var(--text); font: 11px/1.6 var(--code-font); }
 .service-lamp circle { fill: #718165; stroke: #d6c891; stroke-width: 5; }

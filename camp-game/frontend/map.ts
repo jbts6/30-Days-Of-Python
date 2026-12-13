@@ -97,10 +97,13 @@ export class CampMap {
     $('map-effects').innerHTML = map.overlay + walkOverlay(map);
     $('map-hotspots').replaceChildren(...chapter.ids.map(id => {
       const anchor = map.anchors[id];
+      const arrival = map.points[id];
       const hotspot = button('', 'hotspot', () => { this.lastHotspot = hotspot; this.visit(id); });
       hotspot.dataset.facility = id;
       hotspot.style.left = anchor.x + 'px';
-      hotspot.style.top = anchor.y + 'px';
+      // 给停在设施前的小灯留出头顶空间，不改变路线和近景的取景中心。
+      const aboveLamp = Math.abs(anchor.x - arrival.x) < 82 && anchor.y <= arrival.y;
+      hotspot.style.top = (aboveLamp ? Math.min(anchor.y, arrival.y - 104) : anchor.y) + 'px';
       const pin = element('span', 'hotspot-pin');
       pin.append(element('i'));
       const label = element('span', 'hotspot-label');
@@ -142,7 +145,7 @@ export class CampMap {
     const chapter = chapterFor(current), map = maps[chapter.id];
     const previousMap = this.chapter ? maps[this.chapter] : null;
     const changed = this.chapter !== chapter.id;
-    const sameScene = changed && previousMap?.place === map.place && previousMap.art === map.art;
+    const sameScene = changed && previousMap?.place === map.place;
     if (changed) this.mount(chapter);
     this.renderSign(map, save.chapters.camp.sign);
     const complete = new Set(save.completed);

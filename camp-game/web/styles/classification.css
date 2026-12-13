@@ -132,7 +132,7 @@
 .cf-status { margin-top: 2.5em; color: var(--accent); }
 .cf-error { color: var(--error); }
 
-/* 编程时左侧保留近景和本组输入，主区域只显示题目与编辑器。 */
+/* 左侧保留近景和本组输入，预期输出紧邻代码框。 */
 .classification-focus[data-phase=code] .cf-stage { grid-template-columns: 32% minmax(0, 1fr); }
 .classification-focus[data-phase=code] .cf-station { background: var(--paper); color: var(--ink); align-self: stretch; }
 .classification-focus[data-phase=code] .cf-desk { padding-block: min(var(--cf-space), 2.6dvh); }
@@ -145,22 +145,24 @@
 .cf-inputs select:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 .cf-inputs pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 1em/1.8 var(--code-font); }
 .cf-inputs p { color: var(--ink-soft); font-size: .9em; }
-.cf-expected {
-  flex: none;
-  grid-column: 1 / -1;
-  margin-inline: calc(var(--cf-space) * .65);
-  padding-block: .8em 1em;
-  border-top: 1px solid var(--paper-rule);
-  font-size: max(15px, .93em);
+.cf-expected:not([hidden]) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1em;
+  padding: .55em 1em;
+  background: var(--surface-deep);
+  border-radius: 8px;
 }
+.cf-expected strong { color: var(--accent); font-size: .95em; }
 .cf-expected pre {
-  margin: .35em 0 0;
+  margin: 0;
   max-height: 15dvh;
   overflow: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   user-select: text;
-  font: 1.05em/1.6 var(--code-font);
+  font: 1.08em/1.55 var(--code-font);
 }
 #game .cf-code .editor-workspace { display: flex; flex-direction: column; gap: 10px; margin-top: 1em; }
 #game .cf-code .editor-heading { margin: 0; color: var(--muted); min-height: 1.6em; }
@@ -185,7 +187,7 @@
 .cf-report .cf-detail { margin-top: .5em; }
 
 /* 保留原近景的固有尺寸，检查内容仅在左栏滚动。 */
-.cf-station:has(.cf-inspection:not([hidden])) > :is(.cf-photo, .cf-inputs, .cf-expected) { visibility: hidden; }
+.cf-station:has(.cf-inspection:not([hidden])) > :is(.cf-photo, .cf-inputs) { visibility: hidden; }
 .cf-inspection {
   --inset: clamp(16px, 1.5vw, 32px);
   position: absolute; inset: 0; z-index: 1;

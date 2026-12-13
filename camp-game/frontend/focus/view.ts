@@ -29,7 +29,7 @@ export class FocusView {
     this.status.setAttribute('role', 'status');
     this.expectedText.setAttribute('aria-live', 'polite');
     this.expected.append(element('strong', '', '预期输出'), this.expectedText);
-    this.station.append(this.inputs, this.expected, this.inspection.panel);
+    this.station.append(this.inputs, this.inspection.panel);
     this.report.append(this.results, this.controls);
     const desk = this.desk;
     desk.append(this.title, this.goal, this.status, this.code, this.report);
@@ -49,7 +49,7 @@ export class FocusView {
 
   /** 仅在目标变化时替换文本，避免自动保存打断选中和复制。 */
   showExpected(output: string | undefined) {
-    this.expected.hidden = this.inputs.hidden || output === undefined;
+    this.expected.hidden = this.code.hidden || output === undefined;
     const text = output === '' ? '（无需输出）' : output ?? '';
     if (this.expectedText.textContent !== text) this.expectedText.textContent = text;
   }
@@ -67,6 +67,7 @@ export class FocusView {
     const editor = requiredNode($('programming'), '.editor-workspace');
     this.borrow($('executor-warning'), this.code);
     this.borrow(editor, this.code);
+    requiredNode(editor, '.code-editor').before(this.expected);
     this.borrow($('hint-button'), requiredNode(editor, '.editor-actions'));
     this.borrow($('reference-button'), requiredNode(editor, '.editor-actions'));
     this.borrow($('run-message'), this.feedbackRow);
@@ -85,6 +86,7 @@ export class FocusView {
   /** 保留编辑器实例和草稿，恢复通用工作区的节点顺序。 */
   close() {
     this.inspection.reset();
+    this.expected.remove();
     $('activation').hidden = false;
     for (const [node, marker] of this.borrowed) marker.replaceWith(node);
     this.borrowed.clear();

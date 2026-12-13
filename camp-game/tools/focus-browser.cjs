@@ -216,8 +216,12 @@ async function verifyStationOutput(page) {
   assert.equal(await details.isVisible(), false);
   await page.screenshot({ path: path.join(output, 'station-before-run.png') });
   await page.setViewportSize({ width: 1366, height: 768 });
-  const box = await target.boundingBox();
-  assert.ok(box.y >= 0 && box.y + box.height <= 768, '预期输出应在首屏内');
+  const box = await page.locator('.cf-expected').boundingBox();
+  const editor = await page.locator('#project-code-panel').boundingBox();
+  assert.ok(box.y >= 0 && box.y + box.height <= editor.y && Math.abs(box.x - editor.x) <= 1,
+    '预期输出应紧靠代码框上方并与它左对齐');
+  const run = await page.locator('#run-code').boundingBox();
+  assert.ok(run.y + run.height <= 768, '预期输出和运行按钮应同时出现在首屏');
 
   await page.locator('#run-code').click();
   await details.click({ timeout: 35000 });
@@ -233,6 +237,7 @@ async function verifyStationOutput(page) {
   await saved;
   await page.locator('#save-status').filter({ hasText: '已自动保存' }).waitFor({ state: 'attached' });
   assert.equal(await checks.isVisible(), true, '编辑和自动保存后应保留已展开的对照');
+  assert.equal(await target.isVisible(), true, '左侧展开逐组对照时仍能查看代码框上方的预期输出');
   assert.match(await checks.innerText(), /上次运行/);
   assert.equal((await raw.textContent()).trim(), '山顶站');
   assert.equal(await selectOutput(comparison, 4, 8), '北坡石阶');
@@ -252,6 +257,11 @@ async function verifyStationOutput(page) {
   await input.fill(seed);
   assert.equal(await page.locator('#activation button').isVisible(), false);
   assert.equal(await page.getByRole('button', { name: '回到试用' }).isVisible(), false);
+  assert.equal(await target.textContent(), '水渠站：石桥东侧');
+  await page.locator('.cf-bar button').click();
+  assert.equal(await target.count(), 0, '关闭工位时应从共用编辑器移除预期输出');
+  await page.locator('.journal-entry[data-lesson="station_record"]').click();
+  await input.waitFor();
   assert.equal(await target.textContent(), '水渠站：石桥东侧');
 }
 

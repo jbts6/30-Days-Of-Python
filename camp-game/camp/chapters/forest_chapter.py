@@ -1,5 +1,6 @@
 """巡林伙伴的实例、属性、方法与可重试回合。"""
 import ast
+from .forest_blueprint import blueprint_error
 from .forest_content import LESSONS
 from .scenario_chapter import ScenarioChapter
 
@@ -15,9 +16,12 @@ class ForestChapter(ScenarioChapter):
     def rule_error(self, target, code):
         """课程需要实例及其方法，不能只写出结果文字。"""
         try:
-            nodes = list(ast.walk(ast.parse(code)))
-        except SyntaxError:
+            tree = ast.parse(code)
+        except (SyntaxError, ValueError, RecursionError):
             return "先修好语法，再创建伙伴并观察它的状态。"
+        if target == "blueprint":
+            return blueprint_error(tree)
+        nodes = list(ast.walk(tree))
         class_name = "Guardian" if target == "forest_battle" else "Scout"
         blueprint = next((n for n in nodes if isinstance(n, ast.ClassDef) and n.name == class_name), None)
         if not blueprint:

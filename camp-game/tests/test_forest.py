@@ -15,6 +15,48 @@ class ForestTests(unittest.TestCase):
             self.assertFalse(chapter.rule_error(target, SOLUTIONS[target]))
             self.assertTrue(chapter.rule_error(target, 'print("硬写结果")'))
 
+    def test_blueprint_requires_the_printed_name_to_come_from_the_instance(self):
+        chapter = ForestChapter()
+        scout = "class Scout:\n    def __init__(self, name):\n        self.name = name\n"
+        for code in (
+            "class Scout:\n    pass\nScout()\nprint(partner_name)",
+            scout + "partner = Scout(partner_name)\nprint(partner_name)",
+            scout + "partner = Scout(partner_name)\nvalue = partner.name\nvalue = partner_name\nprint(value)",
+            scout + "partner = Scout(partner_name)\nvalue = partner.name\nif True:\n    value = partner_name\nprint(value)",
+            scout + "class Other:\n    name = partner_name\nScout = lambda name: Other()\nprint(Scout(partner_name).name)",
+            scout + "if False:\n    print(Scout(partner_name).name)\nprint(partner_name)",
+            scout + "partner = Scout('青禾')\npartner.name = partner_name\nprint(partner.name)",
+            scout.replace("self.name = name", "self.name = partner_name") + "print(Scout(partner_name).name)",
+            scout + "partner = Scout(partner_name)\nprint(partner.name if False else partner_name)",
+        ):
+            with self.subTest(code=code):
+                self.assertTrue(chapter.rule_error("blueprint", code))
+
+    def test_blueprint_accepts_equivalent_ways_to_read_the_name(self):
+        chapter = ForestChapter()
+        scout = "class Scout:\n    def __init__(self, name):\n        self.name = name\n"
+        for body in (
+            "print(Scout(partner_name).name)",
+            "buddy = Scout(name=partner_name)\nprint(buddy.name)",
+            "buddy = Scout(partner_name)\nlabel = buddy.name\nprint(label)",
+            "buddy = Scout(partner_name)\nprint(f'{buddy.name}')",
+            "name = partner_name\nbuddy: Scout = Scout(name)\nprint(str(buddy.name))",
+        ):
+            with self.subTest(body=body):
+                self.assertEqual(chapter.rule_error("blueprint", scout + body), "")
+
+    def test_blueprint_rejects_a_previous_shortcut_even_with_three_correct_outputs(self):
+        chapter = ForestChapter()
+        state = chapter.initial_state()
+        checks = [
+            {"inputs": values, "expected": values["partner_name"], "actual": values["partner_name"], "passed": True}
+            for values in chapter.public_cases("blueprint", state)
+        ]
+        proof = {"state_revision": state["revision"], "checks": checks, "output": checks[0]["actual"]}
+        chapter.validate_proof("blueprint", SOLUTIONS["blueprint"], state, proof)
+        with self.assertRaises(ValueError):
+            chapter.validate_proof("blueprint", "class Scout:\n    pass\nScout()\nprint(partner_name)", state, proof)
+
     def test_battle_checks_shield_and_obstacle_each_turn(self):
         chapter = ForestChapter()
         for scenario in chapter.lessons["forest_battle"]["scenarios"]:

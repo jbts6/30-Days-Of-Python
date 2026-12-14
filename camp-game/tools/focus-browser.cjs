@@ -319,7 +319,7 @@ async function verifyDatePractice(page) {
 async function checkFlow(page, lesson) {
   const { id } = lesson;
   await page.locator('.journal-entry[data-lesson="' + id + '"]').click();
-  if (id === 'blueprint') return require('./forest-reuse.cjs')(page, output);
+  if (id === 'blueprint' || id === 'signal_status') return require('./code-reuse.cjs')(page, output, id);
   if (lesson.project) await prepareProject(page, lesson);
   else if (['type_desk', 'station_record', 'date_trail'].includes(id)) await page.locator('#preparation button').first().click();
   else await earlyTask(page, lesson);
@@ -390,7 +390,7 @@ async function main(lesson) {
 
 async function run() {
   if (process.argv[2] !== 'flow') return main();
-  const ids = ['robot', 'lamp', 'radio', 'water', 'packing', 'handover', 'blueprint', 'station_record', 'date_trail', 'type_desk', 'local_module_imports', 'matplotlib_relation_line'];
+  const ids = ['robot', 'lamp', 'radio', 'water', 'packing', 'handover', 'blueprint', 'signal_status', 'station_record', 'date_trail', 'type_desk', 'local_module_imports', 'matplotlib_relation_line'];
   for (const id of process.argv[3] ? process.argv.slice(3) : ids) {
     assert.ok(ids.includes(id), '未定义专项流程 ' + id);
     await main(catalog[id]);

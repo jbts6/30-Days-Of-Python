@@ -73,6 +73,7 @@ class Node {
     this.classList = { add() {}, remove() {}, toggle() {} };
   }
   append(...nodes) { this.children.push(...nodes); }
+  after(node) { this.nextElementSibling = node; }
   replaceChildren(...nodes) { this.children = nodes; }
   setAttribute(name, value) { this.attributes[name] = String(value); }
   removeAttribute(name) { delete this.attributes[name]; }
@@ -161,6 +162,7 @@ function editorState(t) {
 
 test('CodeEditor保存整个工作区，reset保留确认并重置全部文件和命令', async t => {
   const { $, editor, save } = editorState(t);
+  assert.equal($('project-filebar').nextElementSibling.hidden, true, '项目关不提供单文件代码沿用');
   $('code-input').value = 'print(9)';
   editor.input();
   $('project-commands').value = 'python -m main';

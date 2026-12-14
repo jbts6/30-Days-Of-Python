@@ -117,15 +117,28 @@ async function checkBattle(page, solution, output) {
   await page.locator('.camp-focus[data-phase=complete]').waitFor();
 }
 
-module.exports = async function checkForestReuse(page, output) {
+module.exports = async function checkReuse(page, output, start) {
+  const ids = start === 'signal_status'
+    ? ['signal_status', 'signal_data', 'signal_retry', 'relay_messages']
+    : ['blueprint', 'buddy_battery', 'field_charge', 'forest_battle'];
   const solutions = JSON.parse(execFileSync('python', ['-X', 'utf8', '-c',
-    'import json; from check_lessons import SOLUTIONS; print(json.dumps([SOLUTIONS[key] for key in ("blueprint", "buddy_battery", "field_charge", "forest_battle")]))',
+    'import json, sys; from check_lessons import SOLUTIONS; print(json.dumps([SOLUTIONS[key] for key in sys.argv[1:]]))', ...ids,
   ], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', windowsHide: true }));
-  const first = '# 我自己的巡林伙伴  \n\n' + solutions[0] + '\n';
   const reuse = page.getByRole('button', { name: '沿用上一关代码', exact: true });
   await page.getByRole('button', { name: '走近看看' }).click();
   await page.locator('#code-input').waitFor();
   assert.ok(await reuse.isHidden());
+  if (start === 'signal_status') {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    for (let index = 1; index < ids.length; index++) {
+      const code = '# 来自上一关  \n\n' + solutions[index - 1] + '\n';
+      await completeAndAdvance(page, code, ids[index]);
+      await checkCopy(page, ids[index - 1], ids[index], code, output);
+    }
+    console.log('第八章三次沿用均保留原文和独立草稿，首关不跨章复制。');
+    return;
+  }
+  const first = '# 我自己的巡林伙伴  \n\n' + solutions[0] + '\n';
   await completeAndAdvance(page, first, 'buddy_battery');
   await checkCopy(page, 'blueprint', 'buddy_battery', first, output);
   await page.reload();

@@ -260,9 +260,10 @@ export class CodeEditor {
 
   private previousDraft() {
     const id = this.current;
-    if (id !== 'buddy_battery' && id !== 'field_charge') return;
-    if (this.draftFor(id).code !== '') return;
-    const previous = this.catalog[id].prerequisites[0];
+    if (!id || this.catalog[id].project || this.catalog[id].seed || this.draftFor(id).code !== '') return;
+    const order = chapterFor(id).ids;
+    const previous = order[order.indexOf(id) - 1];
+    if (!previous || !this.catalog[previous] || this.catalog[previous].project) return;
     const code = this.save.drafts[previous]?.code;
     if (!this.save.completed.includes(previous) || !code?.trim()) return;
     return { code, name: this.catalog[previous].name };
@@ -276,7 +277,7 @@ export class CodeEditor {
     input.setRangeText(previous.code, 0, 0, 'start');
     this.input();
     input.focus({ preventScroll: true });
-    toast(`已沿用「${previous.name}」的代码，请按本关的现场输入修改。`);
+    toast(`已从「${previous.name}」复制代码。这里的修改不会影响上一关。`);
   }
 
   reset() {

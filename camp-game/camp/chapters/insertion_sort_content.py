@@ -6,8 +6,8 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
   {
     "id": "prefix_insert",
     "name": "两张记录夹",
-    "title": "先整理长度为二的前缀",
-    "description": "复制items，用保存待插入值、移动与插回的方式整理前两项，其他位置保持不动；打印列表。",
+    "title": "先排好头两张卡",
+    "description": "抽出第二张卡。要是它的号码更小，就把第一张往后挪一格，给它腾出地方。",
     "goal": "复制items，用保存待插入值、移动与插回的方式整理前两项，其他位置保持不动；打印列表。",
     "clue": "先把第二项存到key。大于key的前项向右移动，空出来的位置最后填key；不是把key覆盖掉。",
     "seed": "",
@@ -102,8 +102,8 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
   {
     "id": "shift_gap",
     "name": "末尾插入槽",
-    "title": "把末项插入有序前缀",
-    "description": "输入除最后一项外已升序。复制后只把末项插到前缀的正确位置，打印结果；空或单项保持。",
+    "title": "最后一张卡该插在哪儿？",
+    "description": "前面的卡片已经排好了。拿起最后一张，从右往左看，把比它大的卡片往后挪。",
     "goal": "输入除最后一项外已升序。复制后只把末项插到前缀的正确位置，打印结果；空或单项保持。",
     "clue": "从有序前缀右端往左比较，较大条目逐一右移。j可以降到-1；先检查j>=0，再访问该位置。",
     "seed": "",
@@ -199,8 +199,8 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
   {
     "id": "insertion_rounds",
     "name": "逐项入架台",
-    "title": "每轮扩大一个有序前缀",
-    "description": "完成插入排序；从第二项起，每插好一项打印列表，最后再打印最终列表。",
+    "title": "把卡片一张张插好",
+    "description": "从第二张卡开始，每次拿一张，插到前面那叠里合适的位置。每插好一张就记下整叠的顺序。",
     "goal": "完成插入排序；从第二项起，每插好一项打印列表，最后再打印最终列表。",
     "clue": "已整理区域在左边。每一轮保存当前key，向右移动较大前项，再把key放进空位；下一轮只多纳入一项。",
     "seed": "",
@@ -295,8 +295,8 @@ LESSONS, RULES, KINDS = build_lessons("insertion_sort", 23, 87, "docs/design/alg
   {
     "id": "insertion_transfer",
     "name": "异地档案箱",
-    "title": "换数据独立写出插入过程",
-    "description": "新一批读数仍用插入排序。自行写代码，按每插一项、最终结果的顺序打印状态；不要导入排序工具。",
+    "title": "换一叠卡，再排一次",
+    "description": "这次换了一批号码。还用刚才的插法，自己把每一步写出来，再核对最后的顺序。",
     "goal": "新一批读数仍用插入排序。自行写代码，按每插一项、最终结果的顺序打印状态；不要导入排序工具。",
     "clue": "把上两站的规则迁移到新数据。保留原输入副本；负数、重复值和已排序清单都遵守同一个有序前缀规则。",
     "seed": "",

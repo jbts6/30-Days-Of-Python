@@ -6,8 +6,8 @@ LESSONS, RULES, KINDS = build_lessons("scheduling", 17, 68, "Chinese/10_loops.md
   {
     "id": "index_route",
     "name": "位置刻度尺",
-    "title": "按下标走遍清单",
-    "description": "用 range 和 len 遍历 items 的位置，每行打印下标与对应条目，以空格分隔。空清单没有输出。",
+    "title": "给每一站编上号",
+    "description": "把站点照原来的顺序念一遍，每个站名前面带上它在清单里的位置。从 0 开始数。",
     "goal": "用 range 和 len 遍历 items 的位置，每行打印下标与对应条目，以空格分隔。空清单没有输出。",
     "clue": "len(items)给出长度，range(length)从0到length之前。items[i]读取该位置；最后一个合法下标是长度减1。",
     "seed": "",
@@ -62,8 +62,8 @@ LESSONS, RULES, KINDS = build_lessons("scheduling", 17, 68, "Chinese/10_loops.md
   {
     "id": "paired_route",
     "name": "并排行程表",
-    "title": "配对并给记录编号",
-    "description": "用 zip 和 enumerate 把 names 与 counts 按位置配对，从 1 开始编号。每行打印编号、名字和数量。长度不同时以较短清单为准。",
+    "title": "把人名和站数对起来",
+    "description": "一张单子写人名，另一张写每个人要跑几站。照顺序一一配对，哪张先念完就停。",
     "goal": "用 zip 和 enumerate 把 names 与 counts 按位置配对，从 1 开始编号。每行打印编号、名字和数量。长度不同时以较短清单为准。",
     "clue": "zip把多张清单按位置配对，到最短清单结束。enumerate(pairs, 1)同时给出从1开始的编号；可用嵌套解包接住一对值。",
     "seed": "",
@@ -126,8 +126,8 @@ LESSONS, RULES, KINDS = build_lessons("scheduling", 17, 68, "Chinese/10_loops.md
   {
     "id": "skip_stops",
     "name": "暂停检修牌",
-    "title": "跳过本轮与暂留空位",
-    "description": "stops中只打印正数；遇到0先用pass保留检修占位，再用continue跳过非正数。",
+    "title": "跳过暂时封闭的站点",
+    "description": "正数代表能去的站点。碰到 0，给以后要写的检修步骤留个位置。0 和负数都不用报站。",
     "goal": "stops中只打印正数；遇到0先用pass保留检修占位，再用continue跳过非正数。",
     "clue": "pass什么也不做，只让暂未填写的代码块保持合法。continue立刻跳到下一轮；它和结束整个循环的break不同。",
     "seed": "",
@@ -185,8 +185,8 @@ LESSONS, RULES, KINDS = build_lessons("scheduling", 17, 68, "Chinese/10_loops.md
   {
     "id": "first_marker",
     "name": "找到即停旗",
-    "title": "break与循环的else",
-    "description": "打印items里wanted第一次出现的下标，找到后break；如果整轮未找到，用循环else打印-1。",
+    "title": "找到第一块路标就停",
+    "description": "找到要找的路标就记下位置，不用再往前走。一路走到头都没找到，才报 -1。",
     "goal": "打印items里wanted第一次出现的下标，找到后break；如果整轮未找到，用循环else打印-1。",
     "clue": "break结束最近一层循环；for的else仅在没有被break打断时执行，包括空列表。循环else与if的else不要混淆。",
     "seed": "",

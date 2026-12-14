@@ -4,6 +4,8 @@ import importlib
 import json
 import pkgutil
 
+from .introductions import INTRODUCTIONS
+
 
 def load_groups():
     """按稳定模块名读取已交付课组，不扫描或执行工作区任意文件。"""
@@ -57,18 +59,19 @@ def _syntax(entry):
 
 
 def _lesson(entry, group, chapter_number, number):
+    title, description = INTRODUCTIONS.get(entry['id'], (entry['name'], entry['explanation']))
     scenarios = [{'id': 'case-' + str(index + 1), 'label': case['label'],
                   'name': case['label'], 'inputs': deepcopy(case['inputs']),
                   **({'stdin': case['stdin']} if 'stdin' in case else {})}
                  for index, case in enumerate(entry['cases'])]
     lesson = {
-        'id': entry['id'], 'name': entry['name'], 'title': entry.get('title', entry['name']),
-        'description': entry.get('description', entry['explanation']),
+        'id': entry['id'], 'name': entry['name'], 'title': entry.get('title', title),
+        'description': entry.get('description', description),
         'clue': entry.get('clue', entry['explanation']), 'seed': _seed(entry),
         'goal': entry['goal'], 'syntax': _syntax(entry),
         'hints': list(entry['hints']), 'roles': dict(entry.get('roles', {})),
         'scenarios': scenarios, 'concept': '你练习了：' + entry['name'],
-        'done': '这组工具已经通过公开检查，可以带着同一条规则处理下一组记录。',
+        'done': '这几组都试过了，结果都对。可以接着往下走了。',
         'reading': [], 'label': entry['name'], 'chapter': chapter_number,
         'number': str(number), 'trace_view': 'plain', 'materials': [],
         'scaffold': 'write',

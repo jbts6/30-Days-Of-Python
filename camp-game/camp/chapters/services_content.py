@@ -3,7 +3,7 @@
 LESSONS = {
     "guide_data": {
         "id": "guide_data", "name": "旅人告示牌", "label": "营地服务广场", "chapter": 10, "number": "35",
-        "title": "把欢迎词装进可传递的数据", "description": "告示牌上的欢迎词，之后也要交给服务读取。用字典组织字段，再转换成可以传递的JSON文字。",
+        "title": "把欢迎词写进告示牌", "description": "告示牌要显示营地名和欢迎词。把它们放进同一个字典，再转成指南亭能读的 JSON 文本。",
         "clue": "Python字典和JSON文字不是同一种值。json.dumps把数据编码成JSON；json.loads把文字解析回来。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "创建字典，camp 字段取 camp_name，message 字段取 welcome。用 json 模块将它转换成 JSON 文字并打印。键顺序、空格和中文转义不影响结果。",
@@ -23,7 +23,7 @@ LESSONS = {
     },
     "route_desk": {
         "id": "route_desk", "name": "入口分流台", "label": "营地服务广场", "chapter": 10, "number": "36",
-        "title": "同一个服务，认出不同入口", "description": "请求路径说明旅人要找什么。根路径/显示欢迎词，/water显示水渠状态，未知入口要明确告诉对方。",
+        "title": "问路和找水，分别怎么答？", "description": "来访的人打开首页，就给他看欢迎词。打开 /water，就告诉他水渠的情况。要是地址写错了，也得回他一句。",
         "clue": "路由本质上可以先用函数和条件判断理解：接收path，返回对应内容。这个函数在下一关会接到服务请求上。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "定义 route 函数，路径 / 返回 welcome，/water 返回“水渠通畅”，其他路径返回“没有这个入口”。用 request_path 调用并打印返回值。",
@@ -43,7 +43,7 @@ LESSONS = {
     },
     "wsgi_gate": {
         "id": "wsgi_gate", "name": "服务试验台", "label": "营地服务广场", "chapter": 10, "number": "37",
-        "title": "真正接住一次请求", "description": "WSGI是Python应用与服务之间的一种约定。app接收请求环境environ和响应回调start_response；课程客户端在同一进程调用它，不开放网络端口。",
+        "title": "试着回一条消息", "description": "写一个叫 app 的函数，让它收到请求后回一句话。营地会在本机替你试一下，不用自己开服务器。",
         "clue": "start_response先设置状态和内容类型，app返回一组字节作为正文。文字通过encode('utf-8')变成字节；print并不是返回网页内容。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "定义 WSGI 应用 app，以 200 状态返回 message 的 UTF-8 纯文本正文。用 camp_web.request 访问根路径，分两行打印状态码和正文。",
@@ -65,7 +65,7 @@ LESSONS = {
     },
     "camp_guide": {
         "id": "camp_guide", "name": "营地指南亭", "label": "营地服务广场", "chapter": 10, "number": "38",
-        "title": "给下一位旅人留下一份指南", "description": "选择一个指南主题，把营地名字、主题和指引内容连接起来。程序将在同一进程接受指南、健康检查和未知入口三种请求。",
+        "title": "给下一位旅人留份指南", "description": "有人要看指南，有人想知道指南亭还在不在工作，也有人走错了门。选个主题，试试这三种情况你会怎么答。",
         "clue": "三个分支分别负责不同用途：指南返回JSON数据，健康检查返回ready=true，未知路径返回404和说明。JSON用true，Python字典里写True。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "定义 WSGI 应用 app，用 camp_web.request 依次访问 request_paths，每行打印状态码、空格和正文。/guide 返回 200 和 JSON，camp、theme、message 分别取自 camp_name、theme、guide_message。/health 返回 200 和 ready 为真的 JSON 对象。其他路径返回 404 和“没有这个入口”。",

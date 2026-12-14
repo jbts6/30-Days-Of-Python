@@ -6,8 +6,8 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
   {
     "id": "weather_branch",
     "name": "三色温标",
-    "title": "互斥的多条分支",
-    "description": "temperature低于0打印结冰，低于20但不低于0打印凉爽，其他打印温暖。只输出一行。",
+    "title": "今天结冰了吗？",
+    "description": "零度以下会结冰，到了 20 度就算暖和了。刚好 0 度、刚好 20 度，告示牌上该写什么？",
     "goal": "temperature低于0打印结冰，低于20但不低于0打印凉爽，其他打印温暖。只输出一行。",
     "clue": "elif是前一个if未成立时才检查的分支。一条if/elif/else链只执行其中一块；注意0和20的边界。",
     "seed": "",
@@ -54,8 +54,8 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
   {
     "id": "gate_logic",
     "name": "出发门闩",
-    "title": "两个条件都满足才出发",
-    "description": "ready为真且raining为假时打印出发，否则打印等待。用and和not表达。",
+    "title": "什么情况下可以出发？",
+    "description": "出发前看两件事：准备好了吗？雨停了吗？两样都没问题，才让队伍出发。",
     "goal": "ready为真且raining为假时打印出发，否则打印等待。用and和not表达。",
     "clue": "and要求两边都成立；not反转真假。准备好和没有下雨必须同时满足。",
     "seed": "",
@@ -107,8 +107,8 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
   {
     "id": "warning_logic",
     "name": "双路警铃",
-    "title": "任意一个条件就要行动",
-    "description": "smoke或alarm任意一个为真打印巡检，两个都为假才打印安静。",
+    "title": "什么时候要去巡检？",
+    "description": "看见烟，或者听见警报，碰上其中任何一种就要去巡检。两边都没动静才算安静。",
     "goal": "smoke或alarm任意一个为真打印巡检，两个都为假才打印安静。",
     "clue": "or只需一边成立。它不同于and；把三个条件组逐一代入会看出差别。",
     "seed": "",
@@ -159,8 +159,8 @@ LESSONS, RULES, KINDS = build_lessons("decisions", 16, 64, "Chinese/09_condition
   {
     "id": "route_choice",
     "name": "雨棚路牌",
-    "title": "嵌套决策与条件表达式",
-    "description": "用嵌套条件选择路线。下雨且有棚 covered 时打印室内，下雨没棚打印等待，不下雨打印山路。第二行用条件表达式判断 fuel，至少 5 打印够用，否则打印补给。",
+    "title": "先选路，再查燃料",
+    "description": "不下雨就走山路。下雨时还得看看有没有棚子。选完路，别忘了查一查燃料够不够。",
     "goal": "用嵌套条件选择路线。下雨且有棚 covered 时打印室内，下雨没棚打印等待，不下雨打印山路。第二行用条件表达式判断 fuel，至少 5 打印够用，否则打印补给。",
     "clue": "缩进的if可以放在另一个if里面，表示先作一层决定。a if condition else b是有返回值的条件表达式，用于简短的二选一。",
     "seed": "",

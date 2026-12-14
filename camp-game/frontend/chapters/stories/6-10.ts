@@ -90,9 +90,9 @@ export const stories6: ChapterStory[] = [
     doneDescription: "东湾还能进船。阿岚要去气象站，问问什么时候出发合适。",
     motives: {
       signal_status: "东岸的声音断了。帮通讯员看看，哪座站接通了，哪座站正忙，哪座根本找不到。",
-      signal_data: "北坡、水渠和营地都能报气温。气象员只要温度，不用抄整份回信。",
-      signal_retry: "对面没来得及接。等这次呼叫超时，再叫一遍。",
-      relay_messages: "几座站的消息挤在一起了。照清单一条条收，别漏了是谁说的。",
+      signal_data: "气象员摊开航行簿：“那边现在多少度？我这儿还差一个数。”",
+      signal_retry: "“刚才还听得见呢。”通讯员把耳机递给你，里面只剩一阵沙沙声。",
+      relay_messages: "通讯员拿着两张没署名的纸条：“‘山路畅通’是哪儿报的来着？下回咱们把站名也记上吧。”"
     },
     outcomes: {
       signal_status: "通讯员把能接通的站圈了出来，又在正忙的那一栏折了个角。",

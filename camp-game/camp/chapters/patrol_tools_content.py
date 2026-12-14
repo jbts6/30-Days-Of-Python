@@ -6,8 +6,8 @@ LESSONS, RULES, KINDS = build_lessons("patrol_tools", 18, 72, "Chinese/10_loops.
   {
     "id": "grid_patrol",
     "name": "方格巡检区",
-    "title": "内层循环为每一行重新开始",
-    "description": "按行优先打印rows×columns的坐标，格式为行号:列号，从0开始；任一维为0则没有输出。",
+    "title": "一排一排查过去",
+    "description": "从第一排最左边开始，走到头再换下一排。每换一排，列号都要从 0 重新数。",
     "goal": "按行优先打印rows×columns的坐标，格式为行号:列号，从0开始；任一维为0则没有输出。",
     "clue": "外层循环每走到一行，内层循环都完整走过列。内层用自己的变量，不要覆盖行号。",
     "seed": "",
@@ -58,8 +58,8 @@ LESSONS, RULES, KINDS = build_lessons("patrol_tools", 18, 72, "Chinese/10_loops.
   {
     "id": "swap_posts",
     "name": "换位轨道",
-    "title": "交换列表中的两个位置",
-    "description": "先用list(items)建副本，交换副本的a、b位置；分两行打印副本和原items。",
+    "title": "调换两个岗哨的位置",
+    "description": "在副本上交换两个岗哨。换完把两张表摆在一起，看看原来的那张有没有跟着变。",
     "goal": "先用list(items)建副本，交换副本的a、b位置；分两行打印副本和原items。",
     "clue": "左侧可以是两个列表位置；右侧先取出原来的两个值，再一起赋给左侧。先复制，才能保留原清单。",
     "seed": "",
@@ -125,8 +125,8 @@ LESSONS, RULES, KINDS = build_lessons("patrol_tools", 18, 72, "Chinese/10_loops.
   {
     "id": "rescue_return",
     "name": "及时返回哨",
-    "title": "return可以从循环里离开函数",
-    "description": "定义first_ready(values, limit)，返回首个至少为limit的值，找不到返回-1；调用它处理items与threshold并打印。",
+    "title": "哪一个读数先达标？",
+    "description": "从头往后找，碰到第一个达到要求的读数就把它交回来。要的是这个数本身，不是它排在第几个。",
     "goal": "定义first_ready(values, limit)，返回首个至少为limit的值，找不到返回-1；调用它处理items与threshold并打印。",
     "clue": "return结束整个函数，不只结束这一轮循环。没有命中时的return应放在循环外，否则还没检查后续条目就退出了。",
     "seed": "",

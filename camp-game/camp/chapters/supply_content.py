@@ -22,8 +22,8 @@ LESSONS = {
     },
     "stockroom": {
         "id": "stockroom", "name": "物资货架", "label": "林边补给站", "chapter": 4, "number": "12",
-        "title": "按名称找到那格物资",
-        "description": "按清单上的用品名称查货架，看看每样还剩多少。",
+        "title": "看看货架上还剩多少",
+        "description": "清单上写的是用品名，货架上记的是每样还剩多少。试着用名字直接查到数量。",
         "clue": "列表用位置编号找一项，字典用名称这样的“键”找对应的“值”。这里的键是用品名，值是库存数。",
         "materials": [], "scaffold": "write",
         "seed": "",
@@ -42,8 +42,8 @@ LESSONS = {
     },
     "packing": {
         "id": "packing", "name": "打包台", "label": "林边补给站", "chapter": 4, "number": "13",
-        "title": "装进包裹，也更新货架",
-        "description": "选好用品与份数，在试配包裹里分出物资。程序还要记下货架上剩下多少。",
+        "title": "装好一份，记下一笔",
+        "description": "从货架上取走几份，库存就得少几份。装好包以后，看看架上还剩多少。",
         "clue": "算出一个新数不会自动更新字典。要把结果放回同一个键的位置，下次读取才会得到新数量。",
         "materials": [], "scaffold": "write",
         "seed": "",

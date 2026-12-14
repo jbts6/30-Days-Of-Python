@@ -4,7 +4,7 @@ from .forest_battle import BATTLE_TEMPLATE, BATTLE_VALIDATOR
 LESSONS = {
     "blueprint": {
         "id": "blueprint", "name": "伙伴蓝图", "label": "巡林训练地", "chapter": 7, "number": "23",
-        "title": "蓝图与站在面前的伙伴", "description": "类像一张蓝图，对象是按蓝图造出的具体伙伴。给新伙伴登记名字，不要让所有人都叫“未命名”。",
+        "title": "给巡林伙伴起个名字", "description": "先写一份造伙伴的蓝图，叫作 Scout 类。再照这份蓝图造出一个伙伴，让它记住自己的名字。",
         "clue": "class定义类，Scout(...)创建对象。__init__在创建时接收输入，self代表这一次创建的对象；self.name保存它自己的名字。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "定义 Scout 类，创建时用 name 参数设置同名属性。用 partner_name 创建一个实例，再打印这个实例保存的名字。",
@@ -25,7 +25,7 @@ LESSONS = {
     },
     "buddy_battery": {
         "id": "buddy_battery", "name": "伙伴整备架", "label": "巡林训练地", "chapter": 7, "number": "24",
-        "title": "每个伙伴保管自己的状态", "description": "搬运伙伴和巡检伙伴使用同一份蓝图，却带着不同电量。改一位伙伴的状态，不应覆盖另一位。",
+        "title": "两位伙伴各有多少电？", "description": "用同一个 Scout 类造出两个伙伴。一个带队，一个巡检，各自记住自己的名字和电量。",
         "clue": "每次调用Scout都会创建新的对象。初始化参数会交给这一个对象，self.energy保存它自己的电量。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "定义 Scout 类，让每个实例保存自己的 name 和 energy。用两组现场数据创建两个实例，先后打印带队和巡检伙伴的名字与电量，每人一行，中间一个空格。",
@@ -46,7 +46,7 @@ LESSONS = {
     },
     "field_charge": {
         "id": "field_charge", "name": "林间充能台", "label": "巡林训练地", "chapter": 7, "number": "25",
-        "title": "让伙伴自己完成动作", "description": "伙伴的方法可以读取和改变自己的属性。充能不是只报一个数字，而是把新增电量存回伙伴。",
+        "title": "给伙伴充一次电", "description": "充完电再查，伙伴记住的应该是新的电量。把加电这件事写进伙伴自己的 charge 方法里。",
         "clue": "方法是在类里面定义的函数。partner.charge(...)调用时，Python会自动把partner交给self；括号内只写新增电量。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "定义 Scout 类，用 initial_energy 创建伙伴并保存 energy 属性。实现并调用 charge 方法，让伙伴充入 charge_gain，再打印更新后的电量。",
@@ -66,7 +66,7 @@ LESSONS = {
     },
     "forest_battle": {
         "id": "forest_battle", "name": "林间演练场", "label": "巡林训练地", "chapter": 7, "number": "26",
-        "title": "先护住伙伴，再打开通路", "description": "失控的旧拦路装置每被攻击一次都会反震。先建立护盾，再连续攻击；回合日志会真实驱动地图中的演练。失败可以直接重试。",
+        "title": "先护住伙伴，再打开通路", "description": "伙伴每碰一下拦路的装置，自己也会受到反震。你来写它怎么防御、怎么出手。写好后，演练场会照着行动清单一回合一回合地试。",
         "clue": "伙伴 Bot 管护盾，拦路装置 Guardian 管障碍。伙伴攻击时，两边的状态都会改变。系统会按顺序调用你的方法。",
         "materials": [], "scaffold": "methods", "seed": BATTLE_TEMPLATE, "validator": BATTLE_VALIDATOR,
         "goal": "补全伙伴 Bot 和装置 Guardian 的方法。用 __init__ 保存各自的参数。defend 让 guard 增加 guard_gain；strike 让 god.barrier 减少 power（最低为 0），让 guard 减去 god.retaliation（护盾可为负）。系统用 test() 循环判定，不用写 print。",

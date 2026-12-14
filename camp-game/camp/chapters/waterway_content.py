@@ -2,8 +2,8 @@
 LESSONS = {
     "route": {
         "id": "route", "name": "巡检牌", "label": "山溪水渠", "chapter": 3, "number": "07",
-        "title": "从清单里找到下一站",
-        "description": "水没有流回温室。先在巡检牌排好取水口、石桥和水车的检查顺序。",
+        "title": "排好巡查顺序",
+        "description": "水还没流到温室。取水口、石桥和水车，先去哪儿，下一站又去哪儿？把这三站按顺序写进清单。",
         "clue": "清单告诉你有哪些地点，位置编号告诉你这次读取哪一项。第一项编号为 0，第二项为 1。",
         "materials": [], "scaffold": "write",
         "seed": "",
@@ -22,8 +22,8 @@ LESSONS = {
     },
     "patrol": {
         "id": "patrol", "name": "巡渠栈道", "label": "山溪水渠", "chapter": 3, "number": "08",
-        "title": "沿着清单逐站巡检",
-        "description": "三处检查点都要查看。不要重复写三次固定地点，让小灯依次处理清单中的每一项。",
+        "title": "沿着清单逐站巡查",
+        "description": "今天要查三处，明天也许还要多跑几站。让小灯照清单走，清单上有几站就查几站。",
         "clue": "for 每次取出一项，交给循环变量；缩进里的动作会为每一项执行一次。",
         "materials": [], "scaffold": "write",
         "seed": "",
@@ -63,7 +63,7 @@ LESSONS = {
     "reservoir": {
         "id": "reservoir", "name": "蓄水池", "label": "山溪水渠", "chapter": 3, "number": "10",
         "title": "水够了，就停下来",
-        "description": "每轮注入 flow 单位水。只要水量还低于目标，就继续注水；达到或超过目标后停下。",
+        "description": "水箱每次进的水一样多。没到水位线就接着加，刚好到线或超过了，都要停下来。",
         "clue": "while 每轮先判断条件。循环里必须改变水量，否则条件会一直成立。",
         "materials": [], "scaffold": "write",
         "seed": "",

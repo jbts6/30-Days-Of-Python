@@ -3,7 +3,7 @@ from ..course_environment import RUNTIME_ROOT
 LESSONS = {
     "logbook": {
         "id": "logbook", "name": "值班簿", "label": "雨夜档案室", "chapter": 6, "number": "19",
-        "title": "从文件里读出线索", "description": "值班员找出了旧船的记录。第一行写路线，第二行是备注，先读出路线。",
+        "title": "找出航行簿上的路线", "description": "记录的第一行写着航线，第二行是值班员的备注。船主只要第一行。",
         "clue": "record_path是文件位置，不是内容。open打开文件，readline读取一行；with结束时会自动关好文件。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "读取 record_path 指向的UTF-8记录，只打印第一行线索，去掉行末换行。不要打印路径或整份记录。",
@@ -24,7 +24,7 @@ LESSONS = {
     },
     "station_record": {
         "id": "station_record", "name": "站点卡盒", "label": "雨夜档案室", "chapter": 6, "number": "20",
-        "title": "让记录恢复成有名称的数据", "description": "每张JSON卡都登记了站名和路线。解析之后，它就能像补给站的字典那样按名称读取。",
+        "title": "从站点卡里找出航线", "description": "每张卡都用 JSON 记着站名和路线。把它读成字典，就能像查补给一样，按名字取出这两项。",
         "clue": "json.load从文件解析JSON。得到字典后，station和route分别对应站名和路线；JSON文字不是Python字典本身。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "读取 record_path 指向的 UTF-8 JSON 文件，解析后取 station 和 route，按“站名：路线”打印一行，中间使用中文冒号。",
@@ -45,7 +45,7 @@ LESSONS = {
     },
     "date_trail": {
         "id": "date_trail", "name": "时间线", "label": "雨夜档案室", "chapter": 6, "number": "21",
-        "title": "跨过月底，时间仍能算对", "description": "两条记录可能跨月、跨年，甚至经过闰日。只减去日期末尾的数字，遇到月底就会出错。",
+        "title": "两次巡查隔了几天？", "description": "从 1 月 31 日到 2 月 1 日只隔了一天。要是光拿 1 减 31，结果就不对了。这次把年月日放在一起算。",
         "clue": "日历知道每个月有多少天。看看日期和时间差各自表示什么。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "first_seen 和 last_seen 是 YYYY-MM-DD 格式的日期字符串。把它们解析成日期，计算从前者到后者经过的天数，只打印整数。要能处理跨年和闰日。",
@@ -67,7 +67,7 @@ LESSONS = {
     },
     "record_repair": {
         "id": "record_repair", "name": "记录修复台", "label": "雨夜档案室", "chapter": 6, "number": "22",
-        "title": "读不出来，也要说明原因", "description": "一些JSON记录少了括号。遇到损坏记录时，程序应该说明“记录损坏”，其他记录照常显示站名。",
+        "title": "碰到读不出的记录怎么办？", "description": "有些记录缺了个括号，读不成 JSON。遇到这种情况就写下“记录损坏”，读得出来的照常报站名。",
         "clue": "try放可能出错的操作；对应的except只在这种错误发生时执行。json.JSONDecodeError表示JSON无法解析。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "解析字符串 raw_record。有效时打印 station 对应的站名，JSON 格式损坏时打印“记录损坏”。只处理 JSON 解析错误。",

@@ -6,8 +6,8 @@ LESSONS, RULES, KINDS = build_lessons("linear_search", 19, 75, "docs/design/algo
   {
     "id": "compare_first",
     "name": "第一盏信标",
-    "title": "先明确一次比较",
-    "description": "清单非空时打印首项是否等于wanted；空清单打印False。",
+    "title": "第一盏灯的号码对吗？",
+    "description": "先看清单上有没有灯。要是有，就拿头一盏的号码和铁牌比一比。",
     "goal": "清单非空时打印首项是否等于wanted；空清单打印False。",
     "clue": "查找从一次相等比较开始。先用长度保护下标0；空列表不能直接访问第一项。",
     "seed": "",
@@ -110,8 +110,8 @@ LESSONS, RULES, KINDS = build_lessons("linear_search", 19, 75, "docs/design/algo
   {
     "id": "linear_position",
     "name": "逐项探测尺",
-    "title": "找到就返回位置",
-    "description": "定义查找函数，按下标从左到右检查items；打印wanted第一次出现的位置，不存在打印-1。",
+    "title": "从头找，找到就停",
+    "description": "灯没有按号码排，只能一盏盏看。遇上两个同号的，记下先碰见的那个位置就行。",
     "goal": "定义查找函数，按下标从左到右检查items；打印wanted第一次出现的位置，不存在打印-1。",
     "clue": "顺序查找逐项比较。命中就return下标；循环结束后才return -1。重复值返回第一次出现的位置。",
     "seed": "",
@@ -213,8 +213,8 @@ LESSONS, RULES, KINDS = build_lessons("linear_search", 19, 75, "docs/design/algo
   {
     "id": "linear_cost",
     "name": "实际步数表",
-    "title": "结果和比较次数分开看",
-    "description": "写一个顺序查找函数，用增强赋值记录比较次数。分两行打印 wanted 在 items 中的首次下标和实际比较次数。找不到返回 -1，空清单次数为 0。",
+    "title": "一路看过几盏灯？",
+    "description": "查到的位置和比较的次数可不一样。比如第一盏就对上了，它的位置是 0，你却已经比过一次了。",
     "goal": "写一个顺序查找函数，用增强赋值记录比较次数。分两行打印 wanted 在 items 中的首次下标和实际比较次数。找不到返回 -1，空清单次数为 0。",
     "clue": "每检查一个条目，次数加1；return可把位置和次数打包返回，再解包。不存在时要检查全部条目。",
     "seed": "",

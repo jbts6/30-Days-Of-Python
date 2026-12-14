@@ -11,13 +11,13 @@ export const stories26: ChapterStory[] = [
     doneDescription: "小禾正在测量棚。把这张单子带给她看看。",
     motives: {
       convert_readings: "阿岚的卷尺上标的是厘米。把用米记的长度也换成厘米，按原来的顺序报给她。",
-      filter_readings: "挑出够长的材料，刚好够的也要。先送来的放前面。",
+      filter_readings: "巡查员又送来一叠水箱的读数：“你替我看看，有哪几个水箱得赶紧去一趟？”",
       flatten_batches: "一批批回信按送到的顺序排开。两张信签撞了号，也都留着。",
       order_labels: "按字数从少到多排列信签。数的时候不计两头的空白，抄的时候照原样。一样长的别换位置。",
     },
     outcomes: {
       convert_readings: "绳长都记成了厘米。师傅把卷尺往腰间一挂。",
-      filter_readings: "不够长的料挑出来了，刚好够的那根还在。",
+      filter_readings: "巡查员接过你圈好的读数，指着其中一个说：“这个刚好到线，我先去看看。”",
       flatten_batches: "几摞纸接成一长列，同号的签子一张没丢。",
       order_labels: "短签放进衣袋，最长的那张露出半个角。",
     },

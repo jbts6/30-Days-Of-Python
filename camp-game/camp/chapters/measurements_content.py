@@ -6,8 +6,8 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
   {
     "id": "crate_divide",
     "name": "整箱计数台",
-    "title": "整数除法和余数",
-    "description": "分两行打印total能装多少整箱，以及还剩多少件；箱容量size大于0。",
+    "title": "能装满几箱？",
+    "description": "一箱能装多少件已经知道了。先算能装满几箱，再看看还剩多少件得散着放。",
     "goal": "分两行打印total能装多少整箱，以及还剩多少件；箱容量size大于0。",
     "clue": "//给出向下取整的商，%给出余数。本关数量非负；total = 商 × size + 余数，余数小于size。",
     "seed": "",
@@ -59,8 +59,8 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
   {
     "id": "power_check",
     "name": "能量校准盘",
-    "title": "乘方与绝对值",
-    "description": "分两行打印base的exponent次方，以及offset到0的距离。",
+    "title": "算倍率，看指针偏了多远",
+    "description": "一只表要把同一个数连乘几次，另一只表只看指针离零有多远，偏左偏右都算距离。",
     "goal": "分两行打印base的exponent次方，以及offset到0的距离。",
     "clue": "**是乘方；abs(value)返回绝对值，距离不会为负。这里指数非负，不用^表示乘方。",
     "seed": "",
@@ -116,8 +116,8 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
   {
     "id": "charge_update",
     "name": "电量接线台",
-    "title": "用复合赋值更新同一个值",
-    "description": "先把gain加到charge，再把更新后的charge乘以multiplier，最后打印charge；使用+=和*=。",
+    "title": "先充电，再调倍率",
+    "description": "先把新充的电加进去，再按倍率调整电量。第二步要接着第一步的结果算，别又从原来的电量开始。",
     "goal": "先把gain加到charge，再把更新后的charge乘以multiplier，最后打印charge；使用+=和*=。",
     "clue": "x += amount相当于x = x + amount；x *= factor继续更新同一个变量。顺序不同，结果可能不同。",
     "seed": "",
@@ -174,8 +174,8 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
   {
     "id": "daily_total",
     "name": "巡检汇总台",
-    "title": "总和与读数跨度",
-    "description": "分两行打印readings的总和、最大值与最小值之差。清单保证非空。",
+    "title": "今天收了多少货？",
+    "description": "每趟车送来的件数都记在清单上。算出一天的总数，再比比送得最多和最少的两趟差了几件。",
     "goal": "分两行打印readings的总和、最大值与最小值之差。清单保证非空。",
     "clue": "sum(values)累计所有数值；max和min读取两端。总和描述整体，最大值减最小值描述跨度。",
     "seed": "",

@@ -6,8 +6,8 @@ LESSONS, RULES, KINDS = build_lessons("bubble_step", 20, 78, "docs/design/algori
   {
     "id": "adjacent_swap",
     "name": "相邻双轨",
-    "title": "先交换一对相邻值",
-    "description": "复制items；若至少两项且前两项逆序，交换这两项，其他位置不动；打印副本。",
+    "title": "前两箱要不要换位置？",
+    "description": "只看最前面的两只箱子。大号在前就互换位置，顺序没错就别动。后面的箱子先放着。",
     "goal": "复制items；若至少两项且前两项逆序，交换这两项，其他位置不动；打印副本。",
     "clue": "升序要求左值不大于右值。交换时先保留两边原值；只有一项或空清单时没有一对可比较。",
     "seed": "",
@@ -102,8 +102,8 @@ LESSONS, RULES, KINDS = build_lessons("bubble_step", 20, 78, "docs/design/algori
   {
     "id": "bubble_pass",
     "name": "沿河推送带",
-    "title": "一次走过所有相邻对",
-    "description": "复制items，从左向右逐对比较，逆序就交换；完整走一趟后打印列表。",
+    "title": "从堤头走到堤尾",
+    "description": "每次只比挨着的两箱，大号在前就交换。往前走一格再比，看看走完一趟会变成什么样。",
     "goal": "复制items，从左向右逐对比较，逆序就交换；完整走一趟后打印列表。",
     "clue": "一趟比较的左下标是0到长度减2；交换后继续向右。较大的值会一路移动，一趟不保证整个列表都有序。",
     "seed": "",
@@ -199,8 +199,8 @@ LESSONS, RULES, KINDS = build_lessons("bubble_step", 20, 78, "docs/design/algori
   {
     "id": "bubble_peak",
     "name": "右端确认灯",
-    "title": "一趟能确定什么",
-    "description": "先做一趟从左到右的相邻交换；第一行打印列表，第二行打印右端值；空列表第二行打印None。",
+    "title": "走完一趟，谁排在最后？",
+    "description": "从左到右挨个比较、交换。走完一趟，整排箱子未必都排好了，最后一只的号码却有个特点。",
     "goal": "先做一趟从左到右的相邻交换；第一行打印列表，第二行打印右端值；空列表第二行打印None。",
     "clue": "一趟后最右端是这批最大值。这里通过比较得到它，不调用max；空列表没有右端条目，用None说明。",
     "seed": "",

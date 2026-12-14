@@ -6,8 +6,8 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
   {
     "id": "type_desk",
     "name": "类型铭牌",
-    "title": "先辨认值的类型",
-    "description": "分两行打印value和items的类型；在代码中保留一行说明性注释。",
+    "title": "看起来一样，类型也一样吗？",
+    "description": "纸上的 12 和带引号的“12”，Python 会把它们当成同一种东西吗？查一查收到的值分别是什么类型。",
     "goal": "分两行打印value和items的类型；在代码中保留一行说明性注释。",
     "clue": "type(value)返回类型，打印后会看到class标记。#后是给人看的注释，不参与计算；文字数字和数字不是同一种类型。",
     "seed": "",
@@ -64,8 +64,8 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
   {
     "id": "cast_labels",
     "name": "读数转接器",
-    "title": "把文字读数转成数字",
-    "description": "分两行打印count_text转成整数、weight_text转成小数后的值。",
+    "title": "把标签上的数字读出来",
+    "description": "标签上写的件数和重量都是文字。件数按整数记，重量可能带小数，把它们换成能计算的数。",
     "goal": "分两行打印count_text转成整数、weight_text转成小数后的值。",
     "clue": "int(text)把整数文字转成整数；float(text)保留小数。只有格式有效的数字文字才能转换，本关输入均有效。",
     "seed": "",
@@ -117,8 +117,8 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
   {
     "id": "truth_labels",
     "name": "标记转接器",
-    "title": "文字表示和真假值不同",
-    "description": "第一行打印count的文字表示，第二行打印items的真假值。",
+    "title": "空着，还是装了个零？",
+    "description": "试着把数量写成文字，再判断清单里有没有东西。空清单和只装了一个 0 的清单，结果一样吗？",
     "goal": "第一行打印count的文字表示，第二行打印items的真假值。",
     "clue": "str(value)得到文字表示；bool(value)得到真假。空列表为False，非空列表为True，不看里面的数字是不是0。",
     "seed": "",
@@ -174,8 +174,8 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
   {
     "id": "share_measure",
     "name": "分配量尺",
-    "title": "除法和保留小数位",
-    "description": "把total平均分给people，只打印保留两位小数后的数值，不补末尾的0。",
+    "title": "每人能分到多少？",
+    "description": "把总量平分给每个人，结果四舍五入到小数点后两位。要是刚好能分完，末尾不用特意补零。",
     "goal": "把total平均分给people，只打印保留两位小数后的数值，不补末尾的0。",
     "clue": "/做普通除法，可能得到小数；round(value, 2)返回保留两位小数的数值，不负责补齐显示宽度。人数始终大于0。",
     "seed": "",

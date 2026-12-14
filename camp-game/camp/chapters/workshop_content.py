@@ -2,7 +2,7 @@
 LESSONS = {
     "routine": {
         "id": "routine", "name": "示范台", "label": "小灯维修工坊", "chapter": 5, "number": "15",
-        "title": "写好工具，还要调用它", "description": "小灯要在工具上船前做两次检查。把检查动作写成一个函数，让小灯用它检查两次。",
+        "title": "让小灯检查两次", "description": "上船前，同一件设备得检查两遍。把检查的步骤写成一个函数，再让小灯调用两次。",
         "clue": "def 后面的缩进代码先被保存下来。只有调用函数时，它们才会执行；定义本身不会打印。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "定义无参数函数 inspect_device，用 device_name 打印“设备名：检查完成”。在函数外调用两次，每次一行。",
@@ -22,7 +22,7 @@ LESSONS = {
     },
     "calibration": {
         "id": "calibration", "name": "校准架", "label": "小灯维修工坊", "chapter": 5, "number": "16",
-        "title": "一个工具，接收不同零件", "description": "给每种零件复制一个函数，很快就会乱。校准架需要一个能接收名称的工具。",
+        "title": "换个零件，也能校准", "description": "正件和备件都要校准，做法一样，只有名字不同。把零件名交给同一个函数就行。",
         "clue": "参数是函数内部用来接住输入的名字。调用时传进去的值不同，同一个函数就能处理不同零件。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "定义 calibrate(part)，打印“名称：校准完成”。在函数外依次传入 part_name 和 spare_name，各调用一次。",
@@ -42,7 +42,7 @@ LESSONS = {
     },
     "parts_cost": {
         "id": "parts_cost", "name": "回收秤", "label": "小灯维修工坊", "chapter": 5, "number": "17",
-        "title": "把结果交给下一步", "description": "每个损坏部件要用两个零件修好，出发时还要带上 reserve 份备用。计算工具应该交回一个数字，供外面继续相加。",
+        "title": "算算要带多少零件", "description": "修一个部件要用两个零件。先让函数算出修理要用的数量，拿到结果后，再把备用的那份加上。",
         "clue": "print 把内容显示出来；return 把结果交还给调用它的地方。没有 return 的函数，返回的是 None。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "定义 parts_needed(count)，返回 count 个部件所需的零件数，每个部件用 2 份。在函数外传入 damaged，把返回值加上 reserve，再打印总数。",
@@ -62,7 +62,7 @@ LESSONS = {
     },
     "measuring": {
         "id": "measuring", "name": "精密尺", "label": "小灯维修工坊", "chapter": 5, "number": "18",
-        "title": "借用现成的工具箱", "description": "电线按整段领取。需要10米而每段4米时，领取2段不够，3段才够；整除时不要多领。",
+        "title": "电线至少要领几段？", "description": "电线只能整段领。要接 10 米线，每段 4 米，两段不够，得领三段。要是长度正好够，就不用多领。",
         "clue": "标准库已经装好一些常用工具。import 载入模块，math.ceil 能把数字向上取到最近的整数。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "使用 math 模块的向上取整功能，打印覆盖 length 米至少需要多少段电线，每段 segment 米。既不能少领，也不要在刚好整除时多领。",

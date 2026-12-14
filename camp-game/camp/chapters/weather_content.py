@@ -5,7 +5,7 @@ from ..course_environment import RUNTIME_ROOT
 LESSONS = {
     "temperature_mean": {
         "id": "temperature_mean", "name": "温度记录台", "label": "山坡气象站", "chapter": 9, "number": "31",
-        "title": "用平均值概括这几天", "description": "一组温度有高有低。平均值把每个记录都考虑进去，不是只拿第一天代表整个时段。",
+        "title": "算算这几天的平均气温", "description": "有的日子冷，有的日子热。把每天的温度都算进去，看看这几天平均有多少度。",
         "clue": "statistics.mean计算平均值；也可以用总和除以数量。图上每个点都来自当前temperatures输入。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "打印temperatures中全部温度的平均值。可以调用statistics.mean，或自己用总和与数量计算；20和20.0都认可。",
@@ -25,7 +25,7 @@ LESSONS = {
     },
     "temperature_span": {
         "id": "temperature_span", "name": "冷热对照架", "label": "山坡气象站", "chapter": 9, "number": "32",
-        "title": "平均值之外，还要看波动", "description": "平均温度相近的两周，冷热变化可能很不同。用最高值减最低值，看看这批记录的范围。",
+        "title": "最冷和最暖差几度？", "description": "两周的平均气温可能一样，一周却比另一周冷得多、热得也多。找出最高温和最低温，算算差了几度。",
         "clue": "max和min分别取最高、最低数值。数据顺序不是保证，第一项不一定最低，最后一项也不一定最高。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "打印最高温与最低温之差。当前列表不一定排序，换一批记录仍要成立。",
@@ -45,7 +45,7 @@ LESSONS = {
     },
     "rain_table": {
         "id": "rain_table", "name": "雨量表格柜", "label": "山坡气象站", "chapter": 9, "number": "33",
-        "title": "一行行读完这张表", "description": "CSV的第一行是列名，后面每行是一条记录。DictReader会把每行变成字典，但单元格内容仍是文字。",
+        "title": "这几天一共下了多少雨？", "description": "雨量表第一行写的是列名。往下每行记了一天的雨量，读出来还是文字，得先转成数字才能相加。",
         "clue": "读取rainfall列之后，用int转成整数再累加。不要拼接数字文字，也不要把temperature列当作降雨量。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "用 csv 模块读取 data_path 指向的 UTF-8 表格，把每行 rainfall 转成整数并累计，最后只打印总降雨量。",
@@ -66,7 +66,7 @@ LESSONS = {
     },
     "water_plan": {
         "id": "water_plan", "name": "供水安排板", "label": "山坡气象站", "chapter": 9, "number": "34",
-        "title": "让数据改变每天的安排", "description": "每天的需水量固定，降雨可以抵掉一部分。雨已经足够时就不再补水，不能出现负数供水。",
+        "title": "列一张每天的浇水单", "description": "下多少雨，就少浇多少水。要是当天的雨已经够了，补水量就记作 0。",
         "clue": "逐日计算daily_need减rain，最低是0。数据只决定这批安排，不是对真实未来天气作预测。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "按rainfall顺序逐行打印补水量：每日需求daily_need减当天降雨，结果最低为0。",

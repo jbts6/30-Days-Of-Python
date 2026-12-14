@@ -17,17 +17,17 @@ class SignalChapter(ScenarioChapter):
         try:
             nodes = list(ast.walk(ast.parse(code)))
         except SyntaxError:
-            return "先修好语法，再查看通讯站的响应。"
+            return "先改好报错那一行，再试着联系站点。"
         imports = {a.asname or a.name for n in nodes if isinstance(n, ast.Import) for a in n.names if a.name == "camp_requests"}
         functions = {a.asname or a.name for n in nodes if isinstance(n, ast.ImportFrom) and n.module == "camp_requests" for a in n.names if a.name == "get"}
         used = any(isinstance(n, ast.Call) and (isinstance(n.func, ast.Name) and n.func.id in functions or
             isinstance(n.func, ast.Attribute) and n.func.attr == "get" and isinstance(n.func.value, ast.Name) and n.func.value.id in imports) for n in nodes)
         if not used:
-            return "使用已预装的camp_requests发起离线请求，再读取真实响应。"
+            return "还没发出请求。先导入 camp_requests，再用它的 get 方法联系站点。"
         if target == "signal_retry" and not any(isinstance(n, ast.ExceptHandler) for n in nodes):
-            return "捕获Timeout后重试一次，不要忽略超时或无限重试。"
+            return "第一次请求会超时。用 try 和 except 捕获 camp_requests.Timeout，再请求一次。"
         if target == "relay_messages" and not any(isinstance(n, ast.For) for n in nodes):
-            return "用for依次访问列表里的节点，保留当前清单的顺序。"
+            return "用 for 按清单顺序联系每座站，每次只取一个地址。"
         return ""
 
     def expected_output(self, target, values):

@@ -6,8 +6,8 @@ LESSONS, RULES, KINDS = build_lessons("selection_sort", 22, 84, "docs/design/alg
   {
     "id": "minimum_position",
     "name": "最低值指针",
-    "title": "记录最小值的位置",
-    "description": "逐项比较，打印最小值第一次出现的下标；空清单打印-1。不要调用min或index。",
+    "title": "最小的号码在哪里？",
+    "description": "先别搬箱子。拿眼前的号码和目前最小的比，记住小号所在的位置。同号的就选靠前那只。",
     "goal": "逐项比较，打印最小值第一次出现的下标；空清单打印-1。不要调用min或index。",
     "clue": "扫描时保留目前最小值的位置，比较的是值，保存的是下标。遇到相等值不更新，可保留第一次出现的位置。",
     "seed": "",
@@ -102,8 +102,8 @@ LESSONS, RULES, KINDS = build_lessons("selection_sort", 22, 84, "docs/design/alg
   {
     "id": "selection_place",
     "name": "首位装箱台",
-    "title": "扫描结束后只换一次",
-    "description": "复制items，扫描最小值的位置，最后把它与位置0交换；打印列表。空列表不交换。",
+    "title": "看准了再搬",
+    "description": "从头看到尾，找到号码最小的箱子，再把它和第一只换位置。中途遇到更小的，先记下来就好。",
     "goal": "复制items，扫描最小值的位置，最后把它与位置0交换；打印列表。空列表不交换。",
     "clue": "选择排序先看完未整理区域，再做交换。它不是一遇到小值就连着交换；本关只安放第一个位置。",
     "seed": "",
@@ -198,8 +198,8 @@ LESSONS, RULES, KINDS = build_lessons("selection_sort", 22, 84, "docs/design/alg
   {
     "id": "selection_rounds",
     "name": "逐位整理场",
-    "title": "扩大已整理的前缀",
-    "description": "完成选择排序；每放好一个位置打印一次列表，最后再打印最终列表。只需放好前n-1个位置。",
+    "title": "一次排好一只箱子",
+    "description": "第一只排好，就从剩下的箱子里再挑最小的。这样往下排，剩最后一只时还需要再找吗？",
     "goal": "完成选择排序；每放好一个位置打印一次列表，最后再打印最终列表。只需放好前n-1个位置。",
     "clue": "外层start标明已整理前缀的末端；每趟只在start到末尾找最小值，然后放到start。相等时保留先遇到的位置。",
     "seed": "",

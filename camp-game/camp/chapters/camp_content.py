@@ -49,8 +49,8 @@ LESSONS = {
     },
     "radio": {
         "id": "radio", "name": "广播", "label": "广播小屋",
-        "title": "留下一句欢迎", "number": "03",
-        "description": "广播还开不了。修好它，让岛上的人知道这个营地已经有人。",
+        "title": "告诉大家你在哪儿", "number": "03",
+        "description": "修好广播，报出营地的名字。岛上要是还有人，就能听见你了。",
         "clue": "话筒旁贴着一行小字：“先报营地的名字，免得人家找错门。”备用天线就在桌边。",
         "materials": [{"id": "antenna", "name": "备用天线", "detail": "桌边那根完好的短天线", "slot": "广播天线接口"}],
         "seed": "",

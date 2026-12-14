@@ -6,8 +6,8 @@ LESSONS, RULES, KINDS = build_lessons("binary_window", 24, 91, "docs/design/algo
   {
     "id": "sorted_gate",
     "name": "有序检查门",
-    "title": "二分之前先验证有序",
-    "description": "逐对检查items是否为非递减顺序，打印True或False；空表、单项与相等相邻值都算有序。",
+    "title": "站号真的排好了吗？",
+    "description": "如果后一个号码比前一个小，就不能放心地从中间找。相邻两站号码相同，倒不影响查找。",
     "goal": "逐对检查items是否为非递减顺序，打印True或False；空表、单项与相等相邻值都算有序。",
     "clue": "二分查找依靠有序关系排除半边。逐对检查相邻值即可发现逆序；本关不排序输入，只报告是否具备前提。",
     "seed": "",
@@ -102,8 +102,8 @@ LESSONS, RULES, KINDS = build_lessons("binary_window", 24, 91, "docs/design/algo
   {
     "id": "middle_window",
     "name": "中点标尺",
-    "title": "用闭区间描述搜索窗口",
-    "description": "非空items分一行打印left mid right，初始left为0、right为最后下标、mid用整数除法；空表打印空区间。",
+    "title": "先看正中那一站",
+    "description": "把两头的站也算进去，找出中间那站。要是正中有两站，就选靠左的那一站。",
     "goal": "非空items分一行打印left mid right，初始left为0、right为最后下标、mid用整数除法；空表打印空区间。",
     "clue": "闭区间包含左右两端。mid=(left+right)//2；它是下标，不是中间条目的值。空表初始right=-1，不能取中点条目。",
     "seed": "",
@@ -198,8 +198,8 @@ LESSONS, RULES, KINDS = build_lessons("binary_window", 24, 91, "docs/design/algo
   {
     "id": "halve_window",
     "name": "半边路障",
-    "title": "一次比较后缩小闭区间",
-    "description": "left=0、right=最后下标；非空时比较中点，小于wanted则left=mid+1，大于则right=mid-1，相等保持；打印更新后的left right。空表打印0 -1。",
+    "title": "可以排除哪一半？",
+    "description": "把中间的站号和要找的号码比一比。要是没找对，就圈出还值得查的那一段，中间那站不用再看了。",
     "goal": "left=0、right=最后下标；非空时比较中点，小于wanted则left=mid+1，大于则right=mid-1，相等保持；打印更新后的left right。空表打印0 -1。",
     "clue": "升序数据中，中点左边的值都不大于中点值，右边都不小于它。一次比较可以排除一整段候选。",
     "seed": "",

@@ -5,9 +5,9 @@ from .progression_content import build_lessons
 
 ENTRIES = [
     {
-        "id": "convert_readings", "name": "换算台", "title": "把逐项换算写成列表推导式",
+        "id": "convert_readings", "name": "换算台", "title": "把米换成厘米",
         "label": "维修工坊 · 回访",
-        "description": "巡查员交来一批以米记的绳长，工坊需要一份按原顺序登记的厘米清单。",
+        "description": "巡查员量绳子用的是米，工坊的尺子上标的是厘米。把每根绳子的长度换算好，别打乱顺序。",
         "clue": "每根绳长都采用同一种换算规则，清单长短可以变化。",
         "seed": "",
         "goal": "用列表推导式把 lengths 中每个长度从米换算成厘米，保持清单顺序，打印新列表。",
@@ -31,9 +31,9 @@ ENTRIES = [
         "requires": ["node:ListComp"], "kind": "list", "view": "list",
     },
     {
-        "id": "filter_readings", "name": "读数筛选盘", "title": "只留下达到阈值的读数",
+        "id": "filter_readings", "name": "读数筛选盘", "title": "哪些水箱到了报警线？",
         "label": "维修工坊 · 回访",
-        "description": "每个水箱的报警线都可以不同。巡查员需要一份达到报警线的读数清单，便于找出要去的地方。",
+        "description": "每个读数都和报警线比一比，刚好到线的也要留下。照原来的顺序抄，巡查员才知道先去哪儿。",
         "clue": "把条件放在 for 后面。先决定要不要这一项，再决定把什么放入新列表。",
         "seed": "",
         "scaffold": "write",
@@ -58,9 +58,9 @@ ENTRIES = [
         "requires": ["node:ListComp"], "kind": "list", "view": "list",
     },
     {
-        "id": "flatten_batches", "name": "批次登记架", "title": "把多批记录摊成一份清单",
+        "id": "flatten_batches", "name": "批次登记架", "title": "把几批记录合成一张单子",
         "label": "维修工坊 · 回访",
-        "description": "编号按送来的批次分开登记。现在要按批次先后合成一张纸，同一批里的编号也要留在原来的顺序。",
+        "description": "每批记录各占一张纸。把它们按收到的顺序接起来，同一批里的号码也别调换。",
         "clue": "推导式里的多个 for 与嵌套循环同序。先取一整批，再从这批里逐项取编号。",
         "seed": "",
         "scaffold": "write",
@@ -85,9 +85,9 @@ ENTRIES = [
         "requires": ["node:ListComp"], "kind": "list", "view": "list",
     },
     {
-        "id": "order_labels", "name": "短签整理台", "title": "给排序传入一个小函数",
+        "id": "order_labels", "name": "短签整理台", "title": "先拿最短的标签",
         "label": "维修工坊 · 回访",
-        "description": "待装的标签带着原始空白。小灯要先把短标签取出来，标签原文还得留给档案员核对。",
+        "description": "标签两头有空格，量长短时先不算它们。排完还得把原文交回档案室，别把空格真的删掉。",
         "clue": "排序只需要一个用来比较的值。lambda 临时定义一个函数，把这件事交给 sorted。",
         "seed": "",
         "scaffold": "write",

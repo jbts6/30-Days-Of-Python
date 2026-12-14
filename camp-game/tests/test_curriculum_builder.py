@@ -54,6 +54,20 @@ class CurriculumBuilderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '提示'):
             build([group])
 
+    def test_opening_is_separate_from_the_full_lesson(self):
+        from camp.catalog import public_catalog
+        from camp.curriculum.introductions import INTRODUCTIONS
+
+        catalog = public_catalog()
+        for target, lesson in catalog.items():
+            with self.subTest(target=target):
+                opening = lesson['description']
+                self.assertTrue(opening.strip())
+                self.assertNotEqual(opening, lesson['goal'])
+                if lesson.get('course_group'):
+                    self.assertEqual((lesson['title'], opening), INTRODUCTIONS[target])
+                    self.assertNotEqual(opening, lesson['syntax'][0]['text'])
+
 
 if __name__ == '__main__':
     unittest.main()

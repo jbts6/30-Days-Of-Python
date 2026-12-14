@@ -1,4 +1,5 @@
-"""每一步先讲清对象概念，战斗复用已学过的条件与循环。"""
+"""从创建伙伴到用两个对象的方法完成演练。"""
+from .forest_battle import BATTLE_TEMPLATE, BATTLE_VALIDATOR
 
 LESSONS = {
     "blueprint": {
@@ -66,22 +67,26 @@ LESSONS = {
     "forest_battle": {
         "id": "forest_battle", "name": "林间演练场", "label": "巡林训练地", "chapter": 7, "number": "26",
         "title": "先护住伙伴，再打开通路", "description": "失控的旧拦路装置每被攻击一次都会反震。先建立护盾，再连续攻击；回合日志会真实驱动地图中的演练。失败可以直接重试。",
-        "clue": "Guardian的两个方法操作同一对象的护盾和障碍值。攻击降低障碍，也受到反震；障碍不能低于0，护盾小于0代表演练未通过。",
-        "materials": [], "scaffold": "write", "seed": "",
-        "goal": "定义 Guardian 类，初始护盾为 0、障碍为 barrier。按 actions 行动，防御增加 guard_gain 护盾，攻击调用 strike 使障碍减少 power（最低为 0）、护盾减少 retaliation。每轮打印动作、护盾、障碍，空格分隔。最后障碍归零且护盾非负时打印“通路打开”，否则打印“再试一次”。",
+        "clue": "伙伴 Bot 管护盾，拦路装置 Guardian 管障碍。伙伴攻击时，两边的状态都会改变。系统会按顺序调用你的方法。",
+        "materials": [], "scaffold": "methods", "seed": BATTLE_TEMPLATE, "validator": BATTLE_VALIDATOR,
+        "goal": "补全伙伴 Bot 和装置 Guardian 的方法。用 __init__ 保存各自的参数。defend 让 guard 增加 guard_gain；strike 让 god.barrier 减少 power（最低为 0），让 guard 减去 god.retaliation（护盾可为负）。系统用 test() 循环判定，不用写 print。",
         "syntax": [
-            {"code": "__init__ · 初始状态", "text": "每次创建实例都会执行初始化。需要跨多次调用保留的值应存在实例属性里。"},
-            {"code": "方法与状态", "text": "同一对象的不同方法通过 self 共享属性。一次调用中的更新，会影响随后调用读到的值。"},
-            {"code": "max 与边界", "text": "max 接收多个可比较的值，返回其中最大的一个。它可用于给数值设下限，和把负数取绝对值的效果不同。"}
+            {"code": "__init__ 与 self", "text": "在 Bot 里用 self 保存 guard、guard_gain 和 power。在 Guardian 里保存 barrier 和 retaliation。方法之间靠这些属性共享状态。"},
+            {"code": "bot.strike(god)", "text": "调用时，self 指向发起动作的 bot，参数 god 指向传进来的装置。修改 god.barrier 后，test() 读到的就是这个新值。"},
+            {"code": "max(0, 数值)", "text": "只给障碍值设置下限。护盾可以变成负数，系统用这个负数判断伙伴是否承受得住反震。"}
         ],
         "hints": [
-            "先在纸上列两列，分别跟踪护盾和障碍。",
-            "一次行动只执行一种方法，日志要反映这次行动完成后的状态。",
-            "攻击超过剩余障碍时检查下限。最后分别核对障碍和护盾两个条件。"
+            "先看 test() 创建两个对象时传了哪些值，再分别补全两个 __init__。",
+            "defend 只改自己的护盾。strike 既要改装置的障碍值，也要扣掉自己的护盾。",
+            "切到“护盾不足”：障碍归零时，护盾应该是 -1。“再试一次”才是这组的正确结果。"
         ],
-        "activate": "打开巡林通路", "done": "伙伴挡住了反震，通路打开。到山谷通讯站，请通讯员联络塔博尔岛的东岸哨点。", "concept": "你学会了：用对象方法、条件和循环组合一个有状态的回合过程",
+        "activate": "打开巡林通路", "done": "伙伴挡住了反震，通路打开。到山谷通讯站，请通讯员联络塔博尔岛的东岸哨点。", "concept": "你学会了：把一个对象传给另一个对象的方法，让它们在同一回合里更新各自的状态",
         "reference": "Chinese/21_classes_and_objects_cn.md", "reference_title": "第 21 天 · 类、对象与方法",
         "roles": {"barrier": "拦路装置初始障碍值，归零才通路", "power": "每次攻击减少的障碍值", "guard_gain": "一次防御增加的护盾", "retaliation": "每次攻击受到的反震消耗", "actions": "本次行动顺序；运行后可以逐回合观看"},
-        "scenarios": [{"label": "轻型装置", "inputs": {"barrier": 4, "power": 2, "guard_gain": 3, "retaliation": 1, "actions": ["防御", "攻击", "攻击"]}}, {"label": "重型装置", "inputs": {"barrier": 6, "power": 3, "guard_gain": 4, "retaliation": 2, "actions": ["防御", "攻击", "攻击"]}}, {"label": "余量归零", "inputs": {"barrier": 3, "power": 2, "guard_gain": 3, "retaliation": 1, "actions": ["防御", "攻击", "攻击"]}}]
+        "scenarios": [
+            {"label": "轻型装置", "inputs": {"barrier": 4, "power": 2, "guard_gain": 3, "retaliation": 1, "actions": ["防御", "攻击", "攻击"]}},
+            {"label": "重型装置", "inputs": {"barrier": 6, "power": 3, "guard_gain": 4, "retaliation": 2, "actions": ["防御", "攻击", "攻击"]}},
+            {"label": "护盾不足", "inputs": {"barrier": 3, "power": 2, "guard_gain": 3, "retaliation": 2, "actions": ["防御", "攻击", "攻击"]}}
+        ]
     }
 }

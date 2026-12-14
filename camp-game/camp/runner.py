@@ -107,11 +107,13 @@ class DockerRunner:
             "python", "-I", "-u", "-c", LAUNCHER,
         ]
 
-    def run(self, code, cancel_event=None, globals=None, cases=None):
+    def run(self, code, cancel_event=None, globals=None, cases=None, *, validator=None):
         """执行一段代码，保证结束、异常、超时和取消都回收容器。"""
         validate_source(code)
         sensor_globals = validate_globals(globals)
         checked_cases = validate_cases(cases) if cases is not None else None
+        if validator is not None and cases is None:
+            raise ValueError("系统验证需要提供分组输入。")
         if cases is not None and globals is not None:
             raise ValueError("单组传感器与多组检查不能同时提供。")
         cancel_event = cancel_event or threading.Event()
@@ -131,7 +133,7 @@ class DockerRunner:
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT, creationflags=self._creationflags(),
             )
-            return self._observe(process, code, sensor_globals, cancel_event, checked_cases)
+            return self._observe(process, code, sensor_globals, cancel_event, checked_cases, validator)
         except (OSError, subprocess.TimeoutExpired) as error:
             LOGGER.warning("Docker operation failed: %s", type(error).__name__)
             return RunResult("unavailable", message="Python 实验室连接中断。确认 Docker 已启动后重新运行。")
@@ -146,10 +148,10 @@ class DockerRunner:
         from .project_runner import run_project
         return run_project(self, workspace, cases, profile, cancel_event)
 
-    def _observe(self, process, code, globals, cancel_event, cases=None):
+    def _observe(self, process, code, globals, cancel_event, cases=None, validator=None):
         capture = OutputCapture()
         reader = threading.Thread(target=capture.read, args=(process.stdout,), daemon=True)
-        writer = threading.Thread(target=send_source, args=(process.stdin, code, globals, cases), daemon=True)
+        writer = threading.Thread(target=send_source, args=(process.stdin, code, globals, cases, validator), daemon=True)
         reader.start()
         writer.start()
         started_at, ready_at = time.monotonic(), None

@@ -128,9 +128,9 @@ export class TaskPanel {
     setInstruction($("code-goal"), lesson.goal, goalTerms[this.id]);
     const chapter = chapterFor(this.id);
     $("output-title").textContent = chapter.outputLabel;
-  const scaffold = '自己书写';
-    requiredNode(document, '.editor-heading label').textContent = scaffold + (' · ' + chapter.editorLabel);
-  $("reset-code").textContent = lesson.project ? "重置项目" : "清空代码";
+    const scaffold = lesson.validator ? '补全方法' : '自己书写';
+    requiredNode(document, '.editor-heading label').textContent = scaffold + ' · ' + chapter.editorLabel;
+    $("reset-code").textContent = lesson.project ? "重置项目" : lesson.validator ? "恢复框架" : "清空代码";
     setInstruction($('code-help'), chapter.help);
     this.renderSyntax(lesson);
     this.renderHints(lesson);

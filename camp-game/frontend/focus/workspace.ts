@@ -8,10 +8,18 @@ import { closeup } from './closeup.js';
 type Context = { lesson: Lesson; save: SaveSnapshot; result?: RunResult; dirty: boolean };
 type Phase = 'prepare' | 'code' | 'review' | 'complete';
 
+function codeReference(title: string, source: string, open: boolean) {
+  const details = element('details');
+  details.open = open;
+  details.append(element('summary', '', title), element('pre', '', source));
+  return details;
+}
+
 /** 将原任务的现场控件和输出挂到工位，选择条件、试用与进度仍由对应章节管理。 */
 export class FocusWorkspace extends FocusView {
   private readonly photo = element('div', 'cf-photo station-photo');
   private readonly field = element('div', 'station-field');
+  private readonly validator = element('div', 'station-validator');
   private readonly preview = element('div', 'station-preview');
   private readonly detail = element('details', 'station-conditions');
   private readonly readout = element('pre', 'station-readout');
@@ -52,6 +60,7 @@ export class FocusWorkspace extends FocusView {
   override close() {
     if (!this.root.isConnected) return;
     super.close();
+    this.validator.remove();
     this.editing = this.verified = this.detail.open = false;
     this.photo.replaceChildren();
     delete this.root.dataset.phase;
@@ -74,6 +83,13 @@ export class FocusWorkspace extends FocusView {
     this.borrow($('learning-play'), this.field);
     this.borrow($('project-controls'), this.field);
     this.borrow(requiredNode(document, '.experiment-setup'), this.field);
+    if (lesson.validator) {
+      this.validator.replaceChildren(
+        codeReference('系统验证 · test()（只读）', lesson.validator, true),
+        codeReference('对照方法框架', lesson.seed, false),
+      );
+      this.field.prepend(this.validator);
+    }
     if (lesson.id === 'packing' || lesson.id === 'handover') {
       this.borrow(requiredNode(this.field, '.pack-interaction'), this.photo);
     }
@@ -107,7 +123,7 @@ export class FocusWorkspace extends FocusView {
       : done ? 'complete' : ready ? 'review' : 'code';
     const ran = !!result && !dirty && !result.stale && result.status !== 'running';
     if (this.root.dataset.phase !== phase) this.transition(lesson, phase);
-    this.showExpected(save.expectedOutput);
+    this.showExpected(save.expectedOutput, lesson.validator ? '预期回合' : undefined);
     this.returnToReview.hidden = !done && !ready;
     this.returnToReview.textContent = done ? '查看完成记录' : '回到试用';
     this.detail.hidden = $('experiment-results').hidden || !!checks.length;

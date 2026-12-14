@@ -11,6 +11,7 @@ export class FocusView {
   protected readonly station = element('div', 'cf-station');
   protected readonly inputs = element('div', 'cf-inputs');
   private readonly expected = element('section', 'cf-expected');
+  private readonly expectedLabel = element('strong');
   private readonly expectedText = element('pre');
   protected readonly status = element('p', 'cf-status');
   protected readonly code = element('div', 'cf-code');
@@ -28,7 +29,7 @@ export class FocusView {
     this.title.tabIndex = -1;
     this.status.setAttribute('role', 'status');
     this.expectedText.setAttribute('aria-live', 'polite');
-    this.expected.append(element('strong', '', '预期输出'), this.expectedText);
+    this.expected.append(this.expectedLabel, this.expectedText);
     this.station.append(this.inputs, this.inspection.panel);
     this.report.append(this.results, this.controls);
     const desk = this.desk;
@@ -48,8 +49,9 @@ export class FocusView {
   }
 
   /** 仅在目标变化时替换文本，避免自动保存打断选中和复制。 */
-  showExpected(output: string | undefined) {
+  showExpected(output: string | undefined, label = '预期输出') {
     this.expected.hidden = this.code.hidden || output === undefined;
+    if (this.expectedLabel.textContent !== label) this.expectedLabel.textContent = label;
     const text = output === '' ? '（无需输出）' : output ?? '';
     if (this.expectedText.textContent !== text) this.expectedText.textContent = text;
   }

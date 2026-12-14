@@ -283,13 +283,18 @@ export class CodeEditor {
     if (!this.current) return;
     if (this.active || this.blocked) return;
     const draft = this.draftFor(this.current);
-    const seed = this.catalog[this.current].seed;
-  const question = this.catalog[this.current].project
-    ? "重置项目代码和运行设置？通关进度会保留。"
-    : "清空这一关的代码草稿？通关进度会保留。";
+    const lesson = this.catalog[this.current];
+    const seed = lesson.seed;
+    const question = lesson.project
+      ? "重置项目代码和运行设置？通关进度会保留。"
+      : lesson.validator ? "恢复本关的方法框架？当前草稿会被替换，通关进度会保留。"
+      : "清空这一关的代码草稿？通关进度会保留。";
     if (draft.code !== seed && !confirm(question)) return;
-  if (this.catalog[this.current].project) this.projectEditor.select(this.current, this.catalog[this.current], seed, true);
-    else $("code-input").value = seed;
+    if (lesson.project) this.projectEditor.select(this.current, lesson, seed, true);
+    else {
+      $("code-input").value = seed;
+      $("code-input").scrollTop = 0;
+    }
     this.input();
   }
 

@@ -28,6 +28,8 @@ for target, code in HANDWRITTEN_STARTERS.items():
 for target, seeds in retired_project_seeds().items():
     RETIRED_SEEDS[target] = (*RETIRED_SEEDS.get(target, ()), *seeds)
 
+RETIRED_SEEDS["forest_battle"] += ("",)
+
 # 后一版国家资料练习只预填了原示例的第一行数据。
 RETIRED_SEEDS["dataset_topn_functions"] += (
     PRACTICE_STARTERS["dataset_topn_functions"].splitlines(keepends=True)[0],

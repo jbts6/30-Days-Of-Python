@@ -1,5 +1,6 @@
 """后续章节共用的有界现场条件与真实运行核验。"""
 from copy import deepcopy
+from ..runner import RunResult
 
 
 class ScenarioChapter:
@@ -70,7 +71,13 @@ class ScenarioChapter:
         """逐组执行并核对真实输出，每组输入独立。"""
         experiment = self.before_run(lesson, code, state)
         cases = self.public_cases(lesson, state)
-        result = runner.run(code, cancel, cases=cases)
+        validator = self.lessons[lesson].get("validator")
+        if validator and experiment["rule_message"]:
+            return RunResult("failed", message=experiment["rule_message"]), experiment
+        if validator:
+            result = runner.run(code, cancel, cases=cases, validator=validator)
+        else:
+            result = runner.run(code, cancel, cases=cases)
         for values, actual in zip(cases, result.cases):
             expected = self.expected_output(lesson, values)
             experiment["checks"].append({"inputs": values, "expected": expected,

@@ -86,6 +86,14 @@
 .station-field :is(.text-button, .prediction-choice:not([aria-pressed=true])) { color: var(--copper); }
 .station-field .scenario-controls select { min-width: 0; max-width: 100%; }
 .station-field .scenario-controls p { margin: .5em 0; }
+.station-validator summary {
+  color: var(--copper); font-weight: 600; cursor: pointer; padding-block: .45em;
+}
+.station-validator summary:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+.station-validator pre {
+  color: var(--ink); font: .92em/1.45 var(--code-font); margin: .3em 0 .75em;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
 .station-preview .run-scene { margin: 0; padding: .8em 1.5em; }
 .station-next summary { cursor: pointer; padding-block: .65em; color: var(--accent); }
 .camp-focus #completion .activation > p { font-size: 1.04em; line-height: 1.8; }

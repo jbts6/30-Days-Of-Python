@@ -7,7 +7,7 @@ from camp.catalog import LESSONS
 from camp.chapters import CHAPTERS, chapter_of
 from camp.progress import judge
 from camp.runner import DockerRunner
-from camp.retired_starters import BATTLE_SEED, GUIDE_SEED
+from camp.retired_starters import GUIDE_SEED
 from container_solutions import SOLUTIONS as CONTAINER_SOLUTIONS
 from progression_solutions import SOLUTIONS as PROGRESSION_SOLUTIONS
 
@@ -37,7 +37,24 @@ SOLUTIONS = {
     "blueprint": 'class Scout:\n    def __init__(self, name):\n        self.name = name\npartner = Scout(partner_name)\nprint(partner.name)',
     "buddy_battery": 'class Scout:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\nlead = Scout(lead_name, lead_energy)\nscout = Scout(scout_name, scout_energy)\nprint(lead.name, lead.energy)\nprint(scout.name, scout.energy)',
     "field_charge": 'class Scout:\n    def __init__(self, energy):\n        self.energy = energy\n    def charge(self, amount):\n        self.energy += amount\npartner = Scout(initial_energy)\npartner.charge(charge_gain)\nprint(partner.energy)',
-    "forest_battle": BATTLE_SEED.replace('# 补全攻击对障碍值和护盾的改变', 'self.barrier = max(0, self.barrier - power)\n        self.shield -= retaliation'),
+    "forest_battle": """class Bot:
+    def __init__(self, guard, guard_gain, power):
+        self.guard = guard
+        self.guard_gain = guard_gain
+        self.power = power
+
+    def defend(self):
+        self.guard += self.guard_gain
+
+    def strike(self, god):
+        god.barrier = max(0, god.barrier - self.power)
+        self.guard -= god.retaliation
+
+
+class Guardian:
+    def __init__(self, barrier, retaliation):
+        self.barrier = barrier
+        self.retaliation = retaliation""",
     "signal_status": 'import camp_requests\nresponse = camp_requests.get(node_url, timeout=1)\nprint(response.status_code)',
     "signal_data": 'import camp_requests\nresponse = camp_requests.get(node_url, timeout=1)\nprint(response.json()["temperature"])',
     "signal_retry": 'import camp_requests\ntry:\n    response = camp_requests.get(node_url, timeout=1)\nexcept camp_requests.Timeout:\n    response = camp_requests.get(node_url, timeout=1)\nprint(response.json()["message"])',

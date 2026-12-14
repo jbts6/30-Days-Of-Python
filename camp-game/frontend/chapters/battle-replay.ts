@@ -19,6 +19,7 @@ export class BattleReplay {
   nextButton!: HTMLButtonElement;
   resetButton!: HTMLButtonElement;
   frames!: ReturnType<typeof battleFrames>;
+  private opened = false;
   timer!: ReturnType<typeof setTimeout> | undefined;
   key!: string | null;
   initial!: Inputs;
@@ -45,6 +46,7 @@ export class BattleReplay {
     this.key = key;
     this.initial = scenario.inputs;
     this.frames = battleFrames(check?.actual);
+    this.opened = check?.actual.endsWith('\n通路打开') ?? false;
     this.reset();
   }
   reset() { this.stop(); this.position = 0; this.paint(); }
@@ -76,7 +78,7 @@ export class BattleReplay {
     const arena = $('map-effects').classList;
     arena.toggle('battle-strike', frame?.action === '攻击');
     arena.toggle('battle-guard', shield > 0);
-    arena.toggle('battle-open', !!frame && barrier === 0 && shield >= 0);
+    arena.toggle('battle-open', !!frame && this.position === this.frames.length && this.opened);
     const shieldLabel = $('forest-shield-value'), barrierLabel = $('forest-barrier-value');
     if (shieldLabel) shieldLabel.textContent = '护盾 ' + shield;
     if (barrierLabel) barrierLabel.textContent = '障碍 ' + barrier;

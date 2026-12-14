@@ -24,7 +24,7 @@ export interface ProjectSpec { seedFiles: Record<string, string>; commands: stri
 export interface Lesson {
   id: string; name: string; label: string; title: string; number: string;
   description: string; clue: string; materials: Material[]; seed: string;
-  scaffold: string; goal: string; syntax: { code: string; text: string }[]; hints: string[];
+  scaffold: string; validator?: string; goal: string; syntax: { code: string; text: string }[]; hints: string[];
   activate: string; done: string; concept: string; reference: string; reference_title: string;
   prerequisites: string[]; chapter: string; learning_play?: Pilot;
   roles?: Record<string, string>; scenarios?: Scenario[]; reading?: { title: string; text: string }[];

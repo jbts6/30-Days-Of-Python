@@ -52,9 +52,27 @@ class ContentDriftTests(unittest.TestCase):
                     for name, code in project["files"].items():
                         if not name.startswith("fixtures/"):
                             self.assertEqual(code, "", f"{target}/{name}")
+                elif target == "forest_battle":
+                    self.assertEqual(lesson["scaffold"], "methods")
+                    self.assertIn("def test():", lesson["validator"])
+                    self.assertNotIn("def test", lesson["seed"])
+                    continue
                 else:
                     self.assertEqual(lesson["seed"], "")
                 self.assertEqual(lesson["scaffold"], "write")
+
+    def test_battle_template_replaces_only_an_untouched_draft(self):
+        save = initial_save()
+        template = LESSONS["forest_battle"]["seed"]
+        self.assertIn("class Bot:", template)
+        self.assertIn("class Guardian:", template)
+        for old in ("", RETIRED_SEEDS["forest_battle"][0]):
+            save["drafts"]["forest_battle"] = {"code": old, "revision": 0}
+            self.assertEqual(validate_save(save)["drafts"]["forest_battle"]["code"], template)
+        for edited in ("", "class Bot:\n    pass\n", "class Guardian:\n    pass"):
+            draft = {"code": edited, "revision": 2}
+            save["drafts"]["forest_battle"] = draft
+            self.assertEqual(validate_save(save)["drafts"]["forest_battle"], draft)
 
     def test_only_untouched_starters_are_cleared_on_upgrade(self):
         save = initial_save()

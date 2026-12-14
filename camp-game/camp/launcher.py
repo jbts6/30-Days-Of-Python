@@ -1,4 +1,4 @@
-"""容器内启动器；仅执行管道中的玩家源码。"""
+"""容器内启动器；玩家源码与课程提供的调用代码分别编译。"""
 import json
 import os
 import select
@@ -21,11 +21,19 @@ def learner_traceback(value):
     return None
 
 
-def execute(program, values):
+def execute(program, values, validator=None):
     """运行编译后的代码，错误只包含玩家调用帧。"""
     try:
-        exec(program, {"__name__": "__main__", **values})
+        if validator is None:
+            exec(program, {"__name__": "__main__", **values})
+            return
+        learner = {"__name__": "__main__"}
+        exec(program, learner)
+        classes = {name: value for name, value in learner.items() if isinstance(value, type)}
+        exec(validator, {**classes, **values})
     except SystemExit:
+        if validator is not None:
+            raise SystemExit(1) from None
         raise
     except BaseException as error:
         filtered = error.with_traceback(learner_traceback(error.__traceback__))
@@ -41,7 +49,7 @@ def stop_group(pid):
         return
 
 
-def child_run(program, values, read_fd, write_fd):
+def child_run(program, values, read_fd, write_fd, validator=None):
     """把学习进程的两个输出流接到本组独立管道。"""
     os.close(read_fd)
     os.setsid()
@@ -50,7 +58,7 @@ def child_run(program, values, read_fd, write_fd):
     os.close(write_fd)
     code = 0
     try:
-        execute(program, values)
+        execute(program, values, validator)
     except SystemExit as error:
         code = error.code if type(error.code) is int else (0 if error.code is None else 1)
     finally:
@@ -118,7 +126,7 @@ def clear_workspace():
                     os.unlink(entry.path)
 
 
-def run_cases(program, cases):
+def run_cases(program, cases, validator=None):
     """每组从同一父进程分叉；临时文件、变量和模块修改均不跨组。"""
     results = []
     for values in cases:
@@ -126,7 +134,7 @@ def run_cases(program, cases):
         read_fd, write_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
-            child_run(program, values, read_fd, write_fd)
+            child_run(program, values, read_fd, write_fd, validator)
         os.close(write_fd)
         results.append(observe_child(pid, read_fd, 5 if len(cases) == 1 else 2, 12 * 1024 // len(cases)))
     return results
@@ -148,7 +156,8 @@ def main():
         sys.stderr.write(message)
         raise SystemExit(1) from None
     if cases is not None:
-        print(json.dumps(run_cases(program, cases), ensure_ascii=False))
+        validator = compile(envelope["validator"], "<系统验证>", "exec") if "validator" in envelope else None
+        print(json.dumps(run_cases(program, cases, validator), ensure_ascii=False))
     else:
         execute(program, envelope.get("globals", {}))
 

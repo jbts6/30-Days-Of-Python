@@ -23,7 +23,7 @@ export class ForestScene {
     this.root.hidden = false;
     this.title.textContent = lesson.id === 'forest_battle' ? '巡林演练 · 每次运行重新开始，不损失永久资源' : scenario.label + ' · 伙伴状态';
     this.output.textContent = lesson.id === 'forest_battle'
-      ? '先防御，再攻击。点“下一回合”对照真实输出中的属性变化。'
+      ? 'test() 会记录每轮的护盾和障碍值。点“下一回合”查看变化。'
       : check ? '程序实际报告：' + (check.actual || '没有输出') : '等待运行 · 伙伴的状态将由你的程序报告。';
     this.root.classList.toggle('successful', !!check?.passed && ruleSatisfied);
     $('map-stage').classList.toggle('battle-active', lesson.id === 'forest_battle');

@@ -77,10 +77,13 @@ export class ScenarioLab {
     this.confirmed = state.scenario ?? 0;
     this.choices.selectedIndex = this.confirmed;
     const scenario = lesson.scenarios[this.choices.selectedIndex];
-    this.summary.textContent = '每次运行都会核对全部 ' + lesson.scenarios.length + ' 组输入。';
+    this.summary.textContent = '每次运行都会核对全部 ' + lesson.scenarios.length + ' 组输入。'
+      + (lesson.validator ? '判断正确就算通过，不必每组都打开通路。' : '');
     experimentPanels(true);
-    requiredNode($('sensor-input'), '.caption').textContent = '现场已经提供这些变量 · 直接使用，不用重复赋值';
-  $('sensor-source').textContent = scenarioInputNotes(scenario.inputs, lesson.roles);
+    requiredNode($('sensor-input'), '.caption').textContent = lesson.validator
+      ? '以下输入由 test() 读取。方法里请使用传入的参数和对象属性。'
+      : '现场已经提供这些变量 · 直接使用，不用重复赋值';
+    $('sensor-source').textContent = scenarioInputNotes(scenario.inputs, lesson.roles);
     const { experiment, checks } = currentExperiment(save, id, this.id, result, dirty);
     this.renderChecks(lesson, checks);
     this.scene.render(lesson, scenario, checks[0], save.completed, !experiment?.rule_message);

@@ -59,14 +59,59 @@ class ForestTests(unittest.TestCase):
 
     def test_battle_checks_shield_and_obstacle_each_turn(self):
         chapter = ForestChapter()
-        for scenario in chapter.lessons["forest_battle"]["scenarios"]:
+        scenarios = chapter.lessons["forest_battle"]["scenarios"]
+        for scenario, verdict in zip(scenarios, ["通路打开", "通路打开", "再试一次"], strict=True):
             output = chapter.expected_output("forest_battle", scenario["inputs"])
             lines = output.splitlines()
             self.assertTrue(lines[0].startswith("防御 "))
-            self.assertEqual(lines[-1], "通路打开")
+            self.assertEqual(lines[-1], verdict)
             self.assertEqual(len(lines), 4)
         values = {**chapter.lessons["forest_battle"]["scenarios"][0]["inputs"], "actions": ["攻击", "攻击"]}
         self.assertEqual(chapter.expected_output("forest_battle", values).splitlines()[-1], "再试一次")
+
+    def test_battle_contract_leaves_only_the_method_bodies_to_the_player(self):
+        chapter = ForestChapter()
+        lesson = chapter.lessons["forest_battle"]
+        solution = SOLUTIONS["forest_battle"]
+        self.assertNotIn("print(", solution)
+        self.assertNotIn("for action", solution)
+        self.assertFalse(chapter.rule_error("forest_battle", solution))
+        self.assertFalse(chapter.rule_error("forest_battle", solution.replace("god", "guardian")))
+        self.assertIn("Bot.__init__", chapter.rule_error("forest_battle", lesson["seed"]))
+        for code, message in (
+            (solution.replace("def defend(", "def deffence("), "Bot.defend"),
+            (solution.replace("def strike(self, god)", "def strike(self)"), "Bot.strike"),
+            (solution.replace("class Guardian:", "class Other:"), "Guardian"),
+            (solution + '\nprint("通路打开")', "test()"),
+            (solution.replace("self.guard += self.guard_gain", 'print("通路打开")'), "test()"),
+        ):
+            with self.subTest(message=message):
+                self.assertIn(message, chapter.rule_error("forest_battle", code))
+
+    def test_battle_runs_the_displayed_validator_for_each_input(self):
+        from unittest.mock import Mock
+        from camp.runner import RunResult
+
+        chapter = ForestChapter()
+        lesson = chapter.lessons["forest_battle"]
+        runner = Mock()
+        state = {"scenario": 2, "revision": 1}
+        cases = chapter.public_cases("forest_battle", state)
+        outputs = tuple(RunResult("succeeded", chapter.expected_output("forest_battle", values), 0)
+                        for values in cases)
+        runner.run.return_value = RunResult("succeeded", outputs[0].stdout, 0, cases=outputs)
+        solution = SOLUTIONS["forest_battle"]
+        result, experiment = chapter.run(runner, "forest_battle", solution, state, None)
+        runner.run.assert_called_once_with(solution, None, cases=cases, validator=lesson["validator"])
+        self.assertTrue(experiment["passed"])
+        self.assertIn("攻击 -1 0\n再试一次", result.stdout)
+        chapter.validate_proof("forest_battle", solution, state, {
+            "state_revision": 1, "checks": experiment["checks"], "output": result.stdout,
+        })
+        runner.reset_mock()
+        _, experiment = chapter.run(runner, "forest_battle", 'print("通路打开")', state, None)
+        self.assertFalse(experiment["passed"])
+        runner.run.assert_not_called()
 
     def test_each_partner_keeps_own_energy(self):
         chapter = ForestChapter()

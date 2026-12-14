@@ -325,6 +325,19 @@ async function checkFlow(page, lesson) {
   if (id === 'station_record') await verifyStationOutput(page);
   if (id === 'date_trail') await verifyDatePractice(page);
   if (lesson.project || id === 'robot' || id === 'type_desk') await verifyRun(page, lesson);
+  if (id === 'robot') {
+    await page.getByRole('button', { name: '查看完成记录' }).click();
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.locator('#activation button').click();
+    const robot = page.locator('#walking-robot');
+    assert.equal(await robot.evaluate(node => node.classList.contains('walking')), false, '切换工位不应等待隐藏的行走动画');
+    await page.locator('.camp-focus[data-lesson=lamp]').waitFor();
+    await page.locator('.cf-bar button').click();
+    const lamp = await page.evaluate(async () => (await import('/chapters/maps.js')).maps.camp.points.lamp);
+    assert.deepEqual(await robot.evaluate(node => ({ x: +node.dataset.x, y: +node.dataset.y })), lamp);
+    await page.locator('.journal-entry[data-lesson=robot]').click();
+    await page.locator('#walking-robot.walking').waitFor();
+  }
   if (id === 'type_desk') {
     await page.locator('#chapter-index-button').click();
     await page.locator('.chapter-entry[data-chapter=camp]').click();

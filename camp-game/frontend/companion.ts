@@ -56,15 +56,20 @@ export class WalkingCompanion {
   status(message: string) { $('walk-status').textContent = message; }
   goTo(point: Point, label = '小路上', onArrival: Arrival | null = null) {
     if (!this.awake) return;
+    const visible = this.node.getClientRects().length > 0;
     this.stop();
-    this.route = findPath(this.position, point);
-    this.destination = this.route.at(-1) || { ...this.position };
     this.label = label;
     this.onArrival = onArrival;
+    if (!visible) {
+      this.destination = point;
+      return this.arriveImmediately();
+    }
+    this.route = findPath(this.position, point);
+    this.destination = this.route.at(-1) || { ...this.position };
+    if (this.reducedMotion.matches || !this.route.length) return this.arriveImmediately();
     this.status('小灯正前往' + label + '。');
     this.node.classList.add('walking');
     this.markRoute();
-    if (this.reducedMotion.matches || !this.route.length) return this.arriveImmediately();
     this.schedule();
   }
   schedule() {

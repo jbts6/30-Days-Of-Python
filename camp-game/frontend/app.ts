@@ -34,7 +34,7 @@ const directory = new ChapterIndex(id => campMap.visit(id),
 const panel = new TaskPanel(act, id => campMap.visit(id));
 const focusWorkspace = new FocusWorkspace();
 const editor = new CodeEditor(acceptSave, saveStatus);
-const chapterUI = new ChapterControllers(act, select, value => campMap.showStep(value));
+const chapterUI = new ChapterControllers(act, id => campMap.visit(id), value => campMap.showStep(value));
 editor.beforeRun = () => chapterUI.flush();
 editor.onRunStarted = () => panel.workspace.runStarted();
 editor.onRunFinished = () => {

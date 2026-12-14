@@ -1,12 +1,11 @@
 import { robotStep } from './editor/robot-step.js';
 import { renderResult } from './editor/result-view.js';
 import { errorMessage, ServiceError } from './shared/errors.js';
-import { requiredNode } from './dom.js';
+import { $, button, requiredNode, toast } from './dom.js';
 import type { Catalog, Draft, Executor, RunResult, SaveSnapshot } from './shared/contracts.js';
 type ActiveRun = Draft & { id: string; runId: string; generation: string; experimentRevision: number };
 /** 保留光标的草稿编辑与串行保存，以及真实执行状态。 */
 import { request } from "./api.js";
-import { $, toast } from "./dom.js";
 import { chapterFor, stateRevision } from './chapters/registry.js';
 import { explainFailure } from './error-explainer.js';
 import { ProjectEditor } from './project-editor.js';
@@ -16,6 +15,7 @@ import { parseWorkspace, validateWorkspace } from './project-workspace.js';
 export { showOutput } from './editor/result-view.js';
 
 export class CodeEditor {
+  private readonly reuseButton = button('沿用上一关代码', 'text-button', () => this.reusePreviousCode());
   onSave;
   onStatus;
   drafts;
@@ -46,6 +46,8 @@ export class CodeEditor {
     this.blocked = false;
     this.projectEditor = new ProjectEditor(() => this.input(), () => this.run(), () => this.lineNumbers());
     this.projectResults = new ProjectResults();
+    this.reuseButton.hidden = true;
+    $('project-filebar').after(this.reuseButton);
     $("code-input").addEventListener("input", () => this.input());
     $("code-input").addEventListener("scroll", () => { $("line-numbers").scrollTop = $("code-input").scrollTop; });
     $("code-input").addEventListener("keydown", event => {
@@ -256,6 +258,27 @@ export class CodeEditor {
     } catch (error) { toast(errorMessage(error), true); }
   }
 
+  private previousDraft() {
+    const id = this.current;
+    if (id !== 'buddy_battery' && id !== 'field_charge') return;
+    if (this.draftFor(id).code !== '') return;
+    const previous = this.catalog[id].prerequisites[0];
+    const code = this.save.drafts[previous]?.code;
+    if (!this.save.completed.includes(previous) || !code?.trim()) return;
+    return { code, name: this.catalog[previous].name };
+  }
+
+  private reusePreviousCode() {
+    const input = $('code-input');
+    if (this.active || this.blocked || input.value) return;
+    const previous = this.previousDraft();
+    if (!previous) return;
+    input.setRangeText(previous.code, 0, 0, 'start');
+    this.input();
+    input.focus({ preventScroll: true });
+    toast(`已沿用「${previous.name}」的代码，请按本关的现场输入修改。`);
+  }
+
   reset() {
     if (!this.current) return;
     if (this.active || this.blocked) return;
@@ -289,6 +312,8 @@ export class CodeEditor {
     $("cancel-run").hidden = !this.active;
     $("cancel-run").disabled = false;
     $("reset-code").disabled = running;
+    this.reuseButton.hidden = !this.previousDraft();
+    this.reuseButton.disabled = running;
     this.projectEditor.setDisabled(running);
   }
 

@@ -7,6 +7,7 @@
 .syntax-note > code { color: var(--accent); display: block; font: 13px/1.7 var(--code-font); padding-bottom: 2px; overflow-wrap: anywhere; white-space: pre-wrap; }
 .editor-heading { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px; font-size: .92em; gap: 8px; }
 .editor-heading .caption { font-size: .9em; color: #a2b2a4; }
+.editor-heading .text-button { margin: -4px auto -4px .5em; min-height: 28px; padding: 0 .25em; font-size: inherit; }
 .code-editor { display: flex; background: #0c2222; border: 1px solid #4c695d; border-radius: 10px; overflow: hidden; min-height: 126px; }
 .code-editor:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px #f4cd8340; }
 .code-editor pre { width: 3.1em; flex: 0 0 auto; text-align: right; padding: 1em .75em 1em 0; margin: 0; color: #93a99a; user-select: none; font: 1em/1.75 var(--code-font); border-right: 1px solid #35535670; overflow: hidden; }

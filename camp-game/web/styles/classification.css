@@ -136,6 +136,15 @@
 .classification-focus[data-phase=code] .cf-stage { grid-template-columns: 32% minmax(0, 1fr); }
 .classification-focus[data-phase=code] .cf-station { background: var(--paper); color: var(--ink); align-self: stretch; }
 .classification-focus[data-phase=code] .cf-desk { padding-block: min(var(--cf-space), 2.6dvh); }
+@media (min-width: 801px) and (min-height: 531px) {
+  .classification-focus[data-phase=code] .cf-desk {
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    scrollbar-color: var(--muted) transparent;
+    scrollbar-gutter: stable;
+  }
+}
 .cf-inputs { padding: calc(var(--cf-space) * .65); }
 .cf-inputs label { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; font-weight: 700; }
 .cf-inputs select {
@@ -174,6 +183,7 @@
 .cf-code #run-message { margin: 10px 0; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--paper); overflow-wrap: anywhere; }
 .cf-code .hints { margin-block: .75em; }
 .cf-code .hint { white-space: pre-wrap; }
+.cf-code .lesson-syntax { scroll-margin-block-end: .75em; }
 .cf-code .lesson-syntax > summary { width: fit-content; display: list-item; cursor: pointer; color: var(--accent); padding: 10px 0; font-size: .95em; }
 .cf-code .lesson-syntax > summary:focus-visible { outline: 2px solid var(--accent); }
 .cf-code .syntax-notes {
@@ -298,6 +308,7 @@
 }
 @media (max-width: 800px), (max-height: 530px) {
   .classification-focus { --cf-width: 94vw; }
+  .classification-focus[data-phase=code] .cf-stage { flex-shrink: 0; }
   .classification-focus .cf-stage, .classification-focus[data-phase=code] .cf-stage { grid-template-columns: 1fr; }
   .cf-station { width: min(100%, 490px); justify-self: center; }
   .classification-focus[data-phase=code] .cf-station { width: 100%; display: grid; grid-template-columns: min(30%, 180px) minmax(0, 1fr); align-items: center; }

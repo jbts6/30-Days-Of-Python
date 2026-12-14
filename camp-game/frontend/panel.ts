@@ -36,6 +36,10 @@ export class TaskPanel {
     this.reference = new LessonReference();
     this.learning = new LearningPlay(onAction);
     this.workspace = new WorkspaceLayout();
+    const syntax = $('lesson-syntax');
+    syntax.addEventListener('toggle', () => {
+      if (syntax.open) syntax.scrollIntoView({ block: 'nearest' });
+    });
   }
 
   render(save: SaveSnapshot, catalog: Catalog, id: string) {

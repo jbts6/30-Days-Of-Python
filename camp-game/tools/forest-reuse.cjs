@@ -2,10 +2,31 @@ const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const path = require('node:path');
 
-async function completeAndAdvance(page, code, next) {
+async function checkSyntax(page, code) {
+  await page.getByRole('button', { name: '回到代码' }).click();
+  await page.locator('#hint-button').click();
+  await page.locator('#hints .hint').first().waitFor();
+  const summary = page.locator('#lesson-syntax summary');
+  await summary.click();
+  const notes = page.locator('#syntax-notes');
+  await notes.waitFor();
+  await page.waitForFunction(() => {
+    const notes = document.querySelector('#syntax-notes');
+    const { left, bottom } = notes.getBoundingClientRect();
+    return notes.contains(document.elementFromPoint(left + 5, bottom - 5));
+  }, undefined, { timeout: 2000 });
+  assert.match(await notes.innerText(), /str\(/);
+  await summary.press('Enter');
+  await notes.waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#code-input').inputValue(), code);
+  await page.getByRole('button', { name: '回到试用' }).click();
+}
+
+async function completeAndAdvance(page, code, next, checkReview) {
   await page.locator('#code-input').fill(code);
   await page.locator('#run-code').click();
   await page.locator('.camp-focus[data-phase=review]').waitFor({ timeout: 35000 });
+  if (checkReview) await checkReview(page, code);
   await page.locator('#activation button').click();
   await page.locator('.camp-focus[data-phase=complete]').waitFor();
   await page.locator('#activation button').click();
@@ -54,7 +75,7 @@ module.exports = async function checkForestReuse(page, output) {
   assert.equal(await page.locator('#code-input').inputValue(), first);
   assert.ok(await reuse.isHidden());
   await page.setViewportSize({ width: 1366, height: 768 });
-  await completeAndAdvance(page, solutions[1], 'field_charge');
+  await completeAndAdvance(page, solutions[1], 'field_charge', checkSyntax);
   const save = await checkCopy(page, 'buddy_battery', 'field_charge', solutions[1], output);
   assert.equal(save.drafts.blueprint.code, first, '改写第二关不能影响第一关');
   await completeAndAdvance(page, solutions[2], 'forest_battle');

@@ -23,6 +23,7 @@
   min-height: clamp(60px, 7dvh, 86px);
 }
 .cf-bar strong { color: var(--muted); font-size: .96em; font-weight: 400; }
+.cf-lesson-number { color: var(--accent); font-weight: 600; margin-inline-end: .35em; white-space: nowrap; }
 .classification-focus button, .classification-focus summary { min-height: 44px; }
 .cf-stage {
   display: grid;

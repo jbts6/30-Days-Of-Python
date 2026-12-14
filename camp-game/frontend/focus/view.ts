@@ -1,11 +1,13 @@
 import { $, button, element, requiredNode } from '../dom.js';
+import { lessonNumber } from '../chapters/registry.js';
+import type { Lesson } from '../shared/contracts.js';
 import { Inspection } from './inspection.js';
 
 /** 地图上的工位共用准备、编程和结果版式。原控件只在工位打开时移动。 */
 export class FocusView {
   readonly root = element('section', 'classification-focus');
   protected readonly desk = element('div', 'cf-desk');
-  protected readonly location = element('strong');
+  private readonly location = element('strong');
   protected readonly title = element('h2');
   protected readonly goal = element('p', 'cf-goal');
   protected readonly station = element('div', 'cf-station');
@@ -46,6 +48,13 @@ export class FocusView {
       if (!this.inspection.panel.hidden) this.inspection.toggle(false);
       else $('close-panel').click();
     });
+  }
+
+  protected showLocation(lesson: Lesson, context: string) {
+    this.location.replaceChildren(
+      element('span', 'cf-lesson-number', lessonNumber(lesson)),
+      ' ' + lesson.name + '　/　' + context,
+    );
   }
 
   /** 仅在目标变化时替换文本，避免自动保存打断选中和复制。 */

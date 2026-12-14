@@ -7,7 +7,7 @@ import { WalkingCompanion } from './companion.js';
 import { MapInput } from './map-input.js';
 import { setNavigation } from './navigation.js';
 import { walkOverlay } from './walk-overlay.js';
-import { chapters, chapterFor, chapterTarget, lessonOpen } from './chapters/registry.js';
+import { chapters, chapterFor, chapterTarget, lessonNumber, lessonOpen } from './chapters/registry.js';
 import { availableScenes, homeward, maps } from './chapters/maps.js';
 import { inspectCampSign, mountScene, prepareScene, StoryEncounters } from './scene-props.js';
 import { Wardrobe } from './wardrobe.js';
@@ -192,8 +192,9 @@ export class CampMap {
       entry.classList.toggle('done', done);
       entry.setAttribute('aria-current', String(id === target));
       entry.title = allowed ? map.names[id] : this.lockedLabel(id);
-      const title = this.catalog[id]?.title || map.names[id];
-      requiredNode(entry, 'strong').textContent = title;
+      const lesson = this.catalog[id];
+      const title = lesson?.title || map.names[id];
+      requiredNode(entry, 'strong').textContent = lesson ? lessonNumber(lesson) + '  ' + title : title;
       const status = done ? '已恢复' : allowed ? '前往' : '未解锁';
       requiredNode(entry, 'small').textContent = title === map.names[id]
         ? (allowed && !done ? '前往工位' : status) : status + ' · ' + map.names[id];

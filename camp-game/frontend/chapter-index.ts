@@ -1,6 +1,6 @@
 import type { Catalog, Chapter, SaveSnapshot, SelectHandler } from './shared/contracts.js';
 import { $, element, button } from './dom.js';
-import { chapterFor, chapters, chapterTarget } from './chapters/registry.js';
+import { chapterFor, chapters, chapterTarget, lessonNumber } from './chapters/registry.js';
 import { homeward, maps } from './chapters/maps.js';
 import { lessonOpen } from './shared/lesson-access.js';
 import { reviewDate } from './learning-play/progress.js';
@@ -59,7 +59,7 @@ export class ChapterIndex {
     this.toggle = $("test-mode");
     const filter = element('label', 'chapter-search', '找课程');
     this.search.type = 'search';
-    this.search.placeholder = '输入章号、章名、任务或知识点';
+    this.search.placeholder = '输入关卡编号（如 8-4）、章名或知识点';
     filter.append(this.search);
     this.searchStatus.setAttribute('role', 'status');
     this.searchStatus.hidden = true;
@@ -176,13 +176,16 @@ export class ChapterIndex {
   }
   filter() {
     const query = this.search.value.trim().toLowerCase();
+    const code = query.normalize('NFKC').match(/^(\d+)\s*-\s*(\d+)$/);
+    const lesson = code ? Number(code[1]) + '-' + Number(code[2]) : null;
     const number = parseChapterNumber(query);
     const label = number === null ? null : '第' + number + '章';
     let visible = 0;
     for (const group of this.list.querySelectorAll<HTMLElement>('.chapter-volume')) {
       let count = 0;
       for (const row of group.querySelectorAll<HTMLElement>('.chapter-entry')) {
-        row.hidden = label === null ? !row.dataset.search?.includes(query) : row.dataset.chapterNumber !== label;
+        if (lesson) row.hidden = !row.dataset.lessonNumbers?.split(' ').includes(lesson);
+        else row.hidden = label === null ? !row.dataset.search?.includes(query) : row.dataset.chapterNumber !== label;
         if (!row.hidden) count++;
       }
       group.hidden = count === 0;
@@ -252,6 +255,7 @@ export class ChapterIndex {
     });
     row.dataset.chapter = chapter.id;
     row.dataset.chapterNumber = chapter.number;
+    row.dataset.lessonNumbers = chapter.ids.map(id => lessonNumber(catalog[id])).join(' ');
     row.dataset.search = [chapter.number, chapter.title, ...chapter.ids.flatMap(id => {
       const lesson = catalog[id];
       return [lesson.name, lesson.concept, ...(lesson.objectives || []), ...lesson.syntax.map(note => note.code)];

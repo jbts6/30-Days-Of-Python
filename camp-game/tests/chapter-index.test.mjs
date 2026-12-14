@@ -6,8 +6,8 @@ import { chapters } from '../web/chapters/registry.js';
 function search(query) {
   const rows = [
     { chapterNumber: '第6章', search: '第6章 雨水洇过的那一页 utf-8' },
-    { chapterNumber: '第8章', search: '第8章 东岸请回答' },
-    { chapterNumber: '第18章', search: '第18章 range(8)' },
+    { chapterNumber: '第8章', search: '第8章 东岸请回答', lessonNumbers: '8-1 8-2 8-3 8-4' },
+    { chapterNumber: '第18章', search: '第18章 range(8)', lessonNumbers: '18-1 18-2 18-3' },
     { chapterNumber: '第28章', search: '第28章 灯架上的铜扣' },
     { chapterNumber: '第75章', search: '第75章' },
   ].map(dataset => ({ dataset }));
@@ -26,6 +26,13 @@ test('固定章节与后续课程使用同样的阿拉伯数字章号', () => {
   for (const [i, chapter] of Object.values(chapters).entries()) {
     assert.equal(chapter.number, '第' + (i + 1) + '章', chapter.id);
   }
+});
+
+test('按关卡编号找所属章节，不把 8-1 匹配到第 18 章', () => {
+  for (const query of ['8-4', '8-1', '８－４']) {
+    assert.deepEqual(search(query), ['第8章'], query);
+  }
+  assert.deepEqual(search('8-5'), []);
 });
 
 test('按章号精确匹配，忽略其他章号、代码和知识点中的数字', () => {

@@ -3,7 +3,7 @@ import { lessonOpen } from '../shared/lesson-access.js';
 export { lessonOpen };
 /** 章节内容与共享界面的约定。 */
 import { progressionChapters } from './progression-registry.js';
-import type { Catalog, Chapter, SaveSnapshot } from '../shared/contracts.js';
+import type { Catalog, Chapter, Lesson, SaveSnapshot } from '../shared/contracts.js';
 export const chapters: Record<string, Chapter> = {
   // 注册顺序在文件末尾保持公开章号顺序。
   camp: {
@@ -88,5 +88,13 @@ chapters.batch_work = {
 export function chapterFor(id: string) {
   return Object.values(chapters).find(chapter => chapter.ids.includes(id)) || chapters[id];
 }
+
+/** 显示章号和章内顺序，保留课程原有的全局课号。 */
+export function lessonNumber(lesson: Pick<Lesson, 'chapter' | 'id'>) {
+  const chapter = chapters[lesson.chapter];
+  const position = chapter.ids.indexOf(lesson.id) + 1;
+  return chapter.number.slice(1, -1) + '-' + position;
+}
+
 export const chapterTarget = (chapter: Chapter, save: SaveSnapshot, catalog: Catalog) => chapter.ids.find(id => !save.completed.includes(id) && lessonOpen(save, catalog, id)) || chapter.ids.filter(id => lessonOpen(save, catalog, id)).at(-1);
 export const stateRevision = (save: SaveSnapshot, id: string) => save.chapters[chapterFor(id).id].revision;

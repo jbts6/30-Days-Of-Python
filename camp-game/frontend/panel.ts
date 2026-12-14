@@ -3,7 +3,7 @@ import type { Homeward } from './shared/world.js';
 /** 查看、安装和现场试用；不要求输入游戏指令。 */
 import { requiredNode, $, button, element, icon, setInstruction } from "./dom.js";
 import { materialBoard } from "./material-board.js";
-import { chapterFor, lessonOpen } from './chapters/registry.js';
+import { chapterFor, lessonNumber, lessonOpen } from './chapters/registry.js';
 import { homeward } from "./chapters/maps.js";
 import { LessonReference } from './reference.js';
 import { LearningPlay } from './learning-play/index.js';
@@ -54,7 +54,7 @@ export class TaskPanel {
     const done = save.completed.includes(id);
     this.story = homeward[chapterFor(id).id];
     $("code-story").textContent = this.story.motives[id];
-    $("lesson-number").textContent = lesson.number;
+    $("lesson-number").textContent = lessonNumber(lesson);
     $("lesson-location").textContent = lesson.label;
     $("task-title").textContent = lesson.title;
     $("preparation").replaceChildren();

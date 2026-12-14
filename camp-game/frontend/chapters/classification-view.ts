@@ -35,7 +35,7 @@ export class ClassificationView extends FocusView {
     const placed = phase === 'code' && this.root.dataset.phase === 'prepare' && this.root.dataset.lesson === lesson.id;
     this.root.dataset.phase = phase;
     this.root.dataset.lesson = lesson.id;
-    this.location.textContent = lesson.name + '　/　' + scene.label;
+    this.showLocation(lesson, scene.label);
     this.status.hidden = phase !== 'prepare';
     this.inputs.hidden = this.code.hidden = phase !== 'code';
     this.report.hidden = phase === 'code' || phase === 'prepare';

@@ -11,6 +11,8 @@
   display: grid;
   place-items: center;
   min-width: 1.65em;
+  padding-inline: .25em;
+  white-space: nowrap;
   height: 1.65em;
   font: 700 1.94em/1 var(--display-font);
   color: var(--accent);

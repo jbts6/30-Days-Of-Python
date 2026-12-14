@@ -70,7 +70,7 @@ export class FocusWorkspace extends FocusView {
     this.open();
     this.root.dataset.lesson = lesson.id;
     const map = maps[lesson.chapter];
-    this.location.textContent = map.place + '　/　' + lesson.name;
+    this.showLocation(lesson, map.place);
     const landscape = closeup(map, lesson.id);
     this.photo.append(landscape, this.receipt);
     if (lesson.chapter === 'greenhouse' || lesson.chapter === 'waterway' || lesson.id === 'forest_battle') {

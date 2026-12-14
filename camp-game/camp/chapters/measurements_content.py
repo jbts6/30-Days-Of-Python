@@ -102,7 +102,7 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     "kind": "power_check",
     "syntax": [
       {"code": "** · 乘方", "text": "左边是底数，右边是指数。乘方的优先级高于左边的一元负号，负底数可用括号标明范围。"},
-      {"code": "abs · 绝对值", "text": "实数的绝对值是它与零的距离。正负相反的两个数距离相同。"}
+      {"code": "abs(offset) · 内置函数", "text": "把偏移量传给 abs，就能算出它离零有多远。比如 abs(-4) 和 abs(4) 都是 4。"}
     ],
     "hints": [
       "指数为0时结果不是0；负偏移的距离也不该是负数。",
@@ -177,7 +177,7 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     "title": "今天收了多少货？",
     "description": "每趟车送来的件数都记在清单上。算出一天的总数，再比比送得最多和最少的两趟差了几件。",
     "goal": "分两行打印readings的总和、最大值与最小值之差。清单保证非空。",
-    "clue": "sum(values)累计所有数值；max和min读取两端。总和描述整体，最大值减最小值描述跨度。",
+    "clue": "sum、max 和 min 都是内置函数。把 readings 放进各自的括号里，就能分别得到总和、最大值和最小值。",
     "seed": "",
     "roles": {
       "readings": "至少一项的整数读数"
@@ -219,8 +219,8 @@ LESSONS, RULES, KINDS = build_lessons("measurements", 15, 60, "Chinese/03_operat
     ],
     "kind": "daily_total",
     "syntax": [
-      {"code": "sum · 求和", "text": "对一组数值累加，默认从 0 开始。负数也会按原符号参加运算。"},
-      {"code": "max 与 min", "text": "分别返回最大值和最小值，不要求输入排好序。只有一个值时，两者相同。"}
+      {"code": "sum(readings) · 内置函数", "text": "把所有读数加起来。负数照样参与计算，比如 sum([3, -2]) 得到 1。"},
+      {"code": "max(readings) 和 min(readings) · 内置函数", "text": "分别找出最大值和最小值。无需排序，只有一个读数时，两者相同。"}
     ],
     "hints": [
       "单个读数的跨度是0；有负数时总和也可能为0。",

@@ -10,7 +10,7 @@ LESSONS = {
         "seed": "",
         "goal": "分两行打印工具总数，以及 needed 是否在 tools 中。不要只判断第一件。",
         "syntax": [
-            {"code": "len · 长度", "text": "返回容器中元素的个数，结果是整数。重复的元素分别计数，空容器的长度为 0。"},
+            {"code": "len(tools) · 内置函数", "text": "把清单放进括号里就能数出有几件工具。两把相同的扳手算两件，空清单的长度是 0。"},
             {"code": "in · 成员判断", "text": "对列表做成员判断会检查是否存在相等的元素，结果是布尔值，与它出现在什么位置无关。"}
         ],
         "hints": [
@@ -130,12 +130,12 @@ LESSONS = {
         "name": "背包台",
         "title": "背包里现在有什么？",
         "description": "先放进新领的物品，再拿出用掉的那一件。翻翻原来的背包清单，看看它变了没有。",
-        "clue": "append 把一个对象作为一项加到末尾。remove 按值删除第一个相等的条目，找不到会引发 ValueError。",
+        "clue": "append 和 remove 都是列表的方法。要改背包里的东西，就在 pack 后面加点，再写方法名和括号。",
         "seed": "",
         "goal": "用 append 加入 arrived，再用 remove 移除一件 used，最后只打印修改后的 pack 列表。",
         "syntax": [
-            {"code": "list.append 与 list.remove", "text": "append 把一个对象作为一项加到末尾。remove 按值删除第一个相等的条目，找不到会引发 ValueError。"},
-            {"code": "原地修改", "text": "这两个方法都会修改调用它们的列表，返回值为 None。修改后的内容保存在原列表中。"}
+            {"code": "pack.append(arrived) · 列表方法", "text": "把要改的列表写在点号前，把新物品放进括号。append 会把这件物品加到列表末尾。"},
+            {"code": "pack.remove(used) · 列表方法", "text": "拿走第一件和 used 相同的物品。找不到会引发 ValueError。两个方法都直接改动 pack，返回 None，改完后要看 pack 本身。"}
         ],
         "hints": [
             "一件物品出现多次时，这次要拿走几件？",
@@ -161,11 +161,12 @@ LESSONS = {
         "name": "挑货秤",
         "title": "挑出最轻的几件",
         "description": "另列一张按重量排好的清单，从最轻的开始挑。两件一样重的东西也算两件，收货时的原始记录要保留。",
-        "clue": "接收可迭代对象，按升序返回新列表，重复元素会保留。list.sort 则在原列表上操作。",
+        "clue": "sorted 是内置函数，传入 weights 后会得到一份排好序的新列表。原来的 weights 还要留着核对。",
         "seed": "",
         "goal": "用 sorted 和切片取出最轻的 take 件。第一行打印取出的重量列表，第二行打印原 weights。take 为 0 时第一行是空列表。",
         "syntax": [
-            {"code": "sorted · 排序副本", "text": "接收可迭代对象，按升序返回新列表，重复元素会保留。list.sort 则在原列表上操作。"},
+            {"code": "sorted(weights) · 内置函数", "text": "把列表传给 sorted，会得到一份从轻到重的新列表。原来的顺序不变，重量相同的物品也都会保留。"},
+            {"code": "weights.sort() · 列表方法", "text": "这个写法会直接改动 weights，返回 None。这关还要对照原来的顺序，所以两种写法不能互换。"},
             {"code": "切片的省略边界", "text": "正向切片省略起点时从头取，终点不包含在片段里。终点为 0 时，片段为空。"}
         ],
         "hints": [

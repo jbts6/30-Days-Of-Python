@@ -6,17 +6,18 @@ LESSONS = {
     "temperature_mean": {
         "id": "temperature_mean", "name": "温度记录台", "label": "山坡气象站", "chapter": 9, "number": "31",
         "title": "算算这几天的平均气温", "description": "有的日子冷，有的日子热。把每天的温度都算进去，看看这几天平均有多少度。",
-        "clue": "statistics.mean计算平均值；也可以用总和除以数量。图上每个点都来自当前temperatures输入。",
+        "clue": "temperatures 是一个列表。sum 和 len 是 Python 的内置函数，不是列表的方法。把列表放进函数的括号里就能用。",
         "materials": [], "scaffold": "write", "seed": "",
-        "goal": "打印temperatures中全部温度的平均值。可以调用statistics.mean，或自己用总和与数量计算；20和20.0都认可。",
+        "goal": "打印 temperatures 里所有读数的平均值。可以用内置函数 sum 和 len 自己算，也可以用 statistics 模块里的 mean。输出 20 或 20.0 都算对。",
         "syntax": [
-            {"code": "statistics.mean", "text": "标准库 statistics 中的函数，接收一组数，给出算术平均值。空数据没有平均值，会引发 StatisticsError。"},
-            {"code": "sum 与 len", "text": "sum 汇总数值，len 统计条目个数，包括重复项。普通除法保留小数部分。"}
+            {"code": "sum(temperatures) · 内置函数", "text": "把列表里的数加起来，不用导入。比如 sum([18, 20, 22]) 得到 60。"},
+            {"code": "len(temperatures) · 内置函数", "text": "返回记录的总条数，重复的读数也算。对比一下，temperatures.count(20) 是列表方法，只数有几天是 20 度。"},
+            {"code": "statistics.mean(temperatures) · 模块函数", "text": "想直接算出平均值，先写 import statistics。点号前的 statistics 是模块名，后面的 mean 是这个模块里的函数。"}
         ],
         "hints": [
-            "数据里每一天对结果都有影响。",
-            "相同的读数出现两次，计算时也要分别计入。",
-            "如果所有温度都一样，平均值应该等于其中任何一个。"
+            "假如三天的气温加起来是 60 度，平均每天是多少度？",
+            "sum 和 len 都是内置函数，不用在列表名后面加点。像 sum(temperatures) 这样，把列表交给函数。",
+            "用总和除以记录条数时，记得用 / 保留小数。也可以先写 import statistics，再调用模块里的 mean。"
         ],
         "activate": "启用平均温度表", "done": "平均值有了，但它不会告诉你最热和最冷相差多少。", "concept": "你学会了：用整组数据计算平均值",
         "reference": "Chinese/24_statistics_cn.md", "reference_title": "第 24 天 · 统计",
@@ -26,12 +27,12 @@ LESSONS = {
     "temperature_span": {
         "id": "temperature_span", "name": "冷热对照架", "label": "山坡气象站", "chapter": 9, "number": "32",
         "title": "最冷和最暖差几度？", "description": "两周的平均气温可能一样，一周却比另一周冷得多、热得也多。找出最高温和最低温，算算差了几度。",
-        "clue": "max和min分别取最高、最低数值。数据顺序不是保证，第一项不一定最低，最后一项也不一定最高。",
+        "clue": "和上一关的 sum 一样，max 和 min 也都是内置函数。把整份气温列表交给它们，不用先排序。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "打印最高温与最低温之差。当前列表不一定排序，换一批记录仍要成立。",
         "syntax": [
-            {"code": "max 与 min", "text": "传入一组可比较的值时，它们分别返回最大值和最小值。两者都不改变原来的排列。"},
-            {"code": "索引与极值", "text": "索引只表达位置，不能说明大小。负数也参加比较，只有一个数时两个极值相同。"}
+            {"code": "max(temperatures) · 内置函数", "text": "在整份列表里找最高温。最暖的那天可能在中间，不能只看最后一条。"},
+            {"code": "min(temperatures) · 内置函数", "text": "找最低温。比如 min([-2, -5, -1]) 得到 -5。只有一天的记录时，最高温和最低温相同。"}
         ],
         "hints": [
             "最高温可能出现在一周中间。",
@@ -46,13 +47,13 @@ LESSONS = {
     "rain_table": {
         "id": "rain_table", "name": "雨量表格柜", "label": "山坡气象站", "chapter": 9, "number": "33",
         "title": "这几天一共下了多少雨？", "description": "雨量表第一行写的是列名。往下每行记了一天的雨量，读出来还是文字，得先转成数字才能相加。",
-        "clue": "读取rainfall列之后，用int转成整数再累加。不要拼接数字文字，也不要把temperature列当作降雨量。",
+        "clue": "表格里的 rainfall 读出来是文字。用 int 把它转成整数，再加进总雨量里。",
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "用 csv 模块读取 data_path 指向的 UTF-8 表格，把每行 rainfall 转成整数并累计，最后只打印总降雨量。",
         "syntax": [
-            {"code": "csv.DictReader", "text": "接收打开的文本文件，通常用第一行作为列名。读取 CSV 时可为 open 指定 newline 为空字符串，由 csv 模块识别行尾。"},
-            {"code": "行与列", "text": "迭代读取器时每轮得到一行字典，键来自表头，普通单元格的值是 str。int 可以把整数形式的字符串转换成数值。"},
-            {"code": "累加器", "text": "循环外定义的变量可跨轮保留值。增强赋值 += 会把加法结果写回原位置。"}
+            {"code": "open(data_path, encoding='utf-8', newline='')", "text": "open 是内置函数。用 with 打开文件，在 as 后给它起个名字，比如 source。这里让 csv 模块来处理换行。"},
+            {"code": "csv.DictReader(source) · 模块里的类", "text": "先写 import csv。传给 DictReader 的是打开的文件，不是路径。用 for 逐行读取，每行都是字典，键就是表头里的列名。"},
+            {"code": "int('12') · 内置类型", "text": "把文字 '12' 转成整数 12，不用导入。每读一行，就用 += 把转换后的雨量加到总数里。"}
         ],
         "hints": [
             "先找表头，确认需要统计哪一列。",
@@ -67,12 +68,12 @@ LESSONS = {
     "water_plan": {
         "id": "water_plan", "name": "供水安排板", "label": "山坡气象站", "chapter": 9, "number": "34",
         "title": "列一张每天的浇水单", "description": "下多少雨，就少浇多少水。要是当天的雨已经够了，补水量就记作 0。",
-        "clue": "逐日计算daily_need减rain，最低是0。数据只决定这批安排，不是对真实未来天气作预测。",
+        "clue": "如果雨下得比当天需要的水还多，就不用补水了。想想怎么用 max 让结果最低为 0。",
         "materials": [], "scaffold": "write", "seed": "",
-        "goal": "按rainfall顺序逐行打印补水量：每日需求daily_need减当天降雨，结果最低为0。",
+        "goal": "按 rainfall 的顺序，每天打印一行补水量。用每日需水量 daily_need 减去当天的雨量，够用就打印 0。",
         "syntax": [
             {"code": "for 与数值", "text": "在列表上迭代时，每轮拿到一个元素。循环外定义的固定值在各轮都能读取。"},
-            {"code": "max · 下限", "text": "max 返回几个候选数中最大的一个。给数值设置下限时，低于下限的结果会被截到边界。"}
+            {"code": "max(0, -3) · 内置函数", "text": "除了传入整个列表，也可以直接给 max 两个数。它会选较大的那个，所以这里得到 0。"}
         ],
         "hints": [
             "每天的降雨只影响当天需要补的水。",

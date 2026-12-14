@@ -47,7 +47,8 @@ LESSONS, RULES, KINDS = build_lessons("scheduling", 17, 68, "Chinese/10_loops.md
     ],
     "kind": "index_route",
     "syntax": [
-      {"code": "range 与 len", "text": "len 返回元素个数。range 只给终点时从 0 开始，终点不算在内。空范围不会执行循环体。"},
+      {"code": "len(items) · 内置函数", "text": "把清单传给 len 就能知道一共有几项。比如有 3 项，能用的下标就是 0、1、2。"},
+      {"code": "range(3)", "text": "只给终点时从 0 开始，不含终点。把 3 换成清单的长度，就能逐个访问有效的下标。"},
       {"code": "[索引]", "text": "索引是一个位置，方括号读取的是该位置的内容。同一个值可以在不同位置重复出现。"}
     ],
     "hints": [
@@ -111,8 +112,8 @@ LESSONS, RULES, KINDS = build_lessons("scheduling", 17, 68, "Chinese/10_loops.md
     ],
     "kind": "paired_route",
     "syntax": [
-      {"code": "zip · 配对", "text": "每轮从各个输入中各取一项，形成一个元组。默认在最短的输入结束时停止。"},
-      {"code": "enumerate · 编号", "text": "每轮给出一对值，分别是编号和原元素。start 参数控制第一个编号。原元素本身也可以是能继续解包的元组。"}
+      {"code": "zip(names, counts)", "text": "直接把两份清单交给内置的 zip。每轮从两边各取一项配成一对，有一边用完就停。"},
+      {"code": "enumerate(pairs, start=1)", "text": "假设你把配好的结果叫作 pairs。内置的 enumerate 会给每一对加上编号，start 决定从几开始。每轮先取编号，再把这一对拆成名字和数量。"}
     ],
     "hints": [
       "第三组没有记录，第二组多出来的名字也不该被猜一个数量。",

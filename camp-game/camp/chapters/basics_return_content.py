@@ -49,7 +49,7 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     ],
     "kind": "type_desk",
     "syntax": [
-      {"code": "type · 对象类型", "text": "单参数的 type 返回一个类型对象。打印它时能看到类名，外观相似的值可能属于不同的类。"},
+      {"code": "type(value)", "text": "type 是 Python 内置的，直接把要检查的对象放进括号。数字 12 和文字 '12' 打印出来很像，但用 type 看，一个是 int，另一个是 str。"},
       {"code": "# · 行注释", "text": "字符串外的井号表示注释开始，到行尾为止。解释器会跳过其中的文字。"}
     ],
     "hints": [
@@ -102,7 +102,7 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     ],
     "kind": "cast_labels",
     "syntax": [
-      {"code": "int 与 float", "text": "int 可以解析整数字符串，float 可以解析带小数点的数字字符串。带小数点的文字不能直接按整数字符串解析。"},
+      {"code": "int('12') 和 float('2.5') · 内置类型转换", "text": "把数字文字放进括号里。前者得到整数 12，后者得到小数 2.5。不能把带小数点的文字直接交给 int。"},
       {"code": "ValueError", "text": "能否转换取决于字符串的内容。空串和包含单位的数字文字通常需要先处理。"}
     ],
     "hints": [
@@ -159,8 +159,8 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     ],
     "kind": "truth_labels",
     "syntax": [
-      {"code": "str · 转成文字", "text": "str 创建对象的字符串表示。数字和表示它的字符串打印时可能长得一样，能参与的运算却不同。"},
-      {"code": "bool · 真值", "text": "空容器、数值零和空字符串的真值为假。非空列表即便只装着一个值为零的元素，真值也为真。"}
+      {"code": "str(count) · 内置类型转换", "text": "把数字变成文字。数字 3 可以和 1 相加，文字 '3' 可以和 '1' 拼成 '31'。"},
+      {"code": "bool(items) · 内置类型转换", "text": "传入列表时看的是它空不空。空列表得到 False；列表里哪怕只有一个 0，得到的也是 True。"}
     ],
     "hints": [
       "装着0的盒子仍然不是空盒子。",
@@ -213,7 +213,7 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     "kind": "share_measure",
     "syntax": [
       {"code": "/ · 普通除法", "text": "两个整数做普通除法会得到浮点数。除数为零会触发 ZeroDivisionError。"},
-      {"code": "round(number, ndigits)", "text": "第二个参数指定保留到的小数位数。结果是数值，末尾不会强行补零。恰好在中间时取邻近的偶数位。"}
+      {"code": "round(3.456, 2) · 内置函数", "text": "先放要处理的数，再写保留几位小数。这里得到 3.46，结果是数值，末尾不补零。恰好在中间时取邻近的偶数位。"}
     ],
     "hints": [
       "10分给3人不该只剩3；7分给2人也不是3。",

@@ -4,8 +4,8 @@ from .d01_support import group, lesson
 LESSONS = [
     lesson("tuple_methods", "元组查询与改版", "d06.count_index d06.convert",
         "把values转tuple，输出其中target次数与首位置（缺失None）；转list追加item后再转tuple，输出 (次数,位置,原元组,新版元组)。",
-        "元组不可直接修改元素，但可以转列表改好后再创建新元组；这不会改变旧元组。tuple.count/index 与列表方法的查询规则相同，index 仍会在缺失时 ValueError。空元组是 ()，单项元组需尾逗号。",
-        "tuple · 查询与容器转换",
+        "假设你把元组叫作 items。和列表一样，元组也有 count 和 index 方法。没找到时，count 得到 0，index 会引发 ValueError。元组不能直接追加元素，可以用 list(items) 转成列表，改好后再用 tuple 转回去，原元组不会变。",
+        "items.count(target) 和 items.index(target)",
         ["哪些操作只读，哪些操作需要可修改的容器？", "缺失和第一次出现在下标零是不同情况。", "最后检查新增后的记录类型，以及旧记录有没有改变。"],
         "original = tuple(values)\ncount = original.count(target)\nposition = original.index(target) if target in original else None\nchanged = list(original)\nchanged.append(item)\nprint((count, position, original, tuple(changed)))",
         [("空", {"values": [], "target": 1, "item": 2}, (0, None, (), (2,))),

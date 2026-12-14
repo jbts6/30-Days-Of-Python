@@ -93,8 +93,8 @@ ENTRIES = [
         "scaffold": "write",
         "goal": "用 sorted 和 lambda 按标签去除首尾空白后的长度从短到长排序。打印排好的原始标签，长度相同时保持登记顺序。",
         "syntax": [
-            {"code": "sorted · key", "text": "key 接收一个函数，它为每一项计算比较依据。排序结果仍包含原对象，比较依据相同时保留原始先后。"},
-            {"code": "lambda 与字符串", "text": "lambda 后写参数，冒号后写一个表达式，表达式的值自动作为返回值。strip 去掉首尾空白，len 统计字符个数。"}
+            {"code": "sorted(labels, key=len) · 内置函数", "text": "这个例子把函数 len 交给 sorted，按每张标签的原始长度排序。长度相同就保留原顺序。这关还要先忽略首尾的空白。"},
+            {"code": "label.strip() 和 len(label)", "text": "strip 是字符串方法，用点号调用，返回去掉首尾空白的新字符串。len 是内置函数，接收字符串并数出字符个数。用 lambda 把两步合起来，冒号后写计算长度的表达式。"}
         ],
         "hints": [
             "比较说明标签原文和用来排名的数字。",

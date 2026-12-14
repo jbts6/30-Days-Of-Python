@@ -8,9 +8,9 @@ LESSONS = {
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "读取 record_path 指向的UTF-8记录，只打印第一行线索，去掉行末换行。不要打印路径或整份记录。",
         "syntax": [
-            {"code": "open · 文本文件", "text": "路径字符串标识文件的位置。open 的第一个参数是路径，默认只读，encoding 指定解码方式，如 utf-8。它返回文件对象。"},
+            {"code": "open(record_path, encoding='utf-8') · 内置函数", "text": "把路径传给 open，它会按指定编码打开文件，默认只读。你拿到的是一个文件对象，还没有读出里面的文字。"},
             {"code": "with … as …", "text": "在 as 后给打开的对象起名，行末加冒号。缩进块结束时文件会自动关闭，读到的字符串仍可使用。"},
-            {"code": "readline() 与 rstrip()", "text": "文件的 readline 每次读取一行，通常保留换行符。字符串的 rstrip 可指定要从右端去掉的字符，换行符写作 \\n。"}
+            {"code": "source.readline() 和 line.rstrip('\\n')", "text": "假设文件叫 source，读出的一行叫 line。readline 是文件的方法，读一行；rstrip 是字符串的方法，这里只去掉末尾的换行符。"}
         ],
         "hints": [
             "先辨认现场给的是文件位置还是文件里的字。",

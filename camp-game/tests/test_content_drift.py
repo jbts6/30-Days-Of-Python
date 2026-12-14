@@ -113,6 +113,23 @@ class ContentDriftTests(unittest.TestCase):
                            if "import json" in hint)
         self.assertIn("try", import_hint)
 
+    def test_syntax_examples_show_what_goes_before_the_dot_or_in_parentheses(self):
+        examples = {
+            "temperature_mean": [
+                ("sum(temperatures)", "内置函数"),
+                ("len(temperatures)", "内置函数"),
+                ("statistics.mean(temperatures)", "import statistics"),
+            ],
+            "temperature_span": [("max(temperatures)", "内置函数"), ("min(temperatures)", "内置函数")],
+            "light_pick": [("sorted(weights)", "内置函数"), ("weights.sort()", "列表方法")],
+            "signal_data": [("response.text", "属性"), ("response.json()", "方法")],
+        }
+        for target, calls in examples.items():
+            notes = [note["code"] + " " + note["text"] for note in LESSONS[target]["syntax"]]
+            for call, kind in calls:
+                with self.subTest(target=target, call=call):
+                    self.assertTrue(any(call in note and kind in note for note in notes), call)
+
     def test_hint_count_is_clamped_when_lesson_has_fewer_hints(self):
         save = initial_save()
         save["hints"]["robot"] = len(LESSONS["robot"]["hints"])

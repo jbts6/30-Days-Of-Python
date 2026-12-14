@@ -12,8 +12,8 @@ LESSONS = {
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "用 camp_requests.get 请求 node_url，只打印收到的状态码。即使是 404 或 503，也照样打印这个数字。",
         "syntax": [
-            {"code": "camp_requests.get(url, timeout=…)", "text": "先导入营地提供的 camp_requests，再用 get 给指定地址发请求。timeout 表示最多等几秒。"},
-            {"code": "status_code 与 text", "text": "收到回复后，status_code 是一个整数，text 是正文。即使请求的内容没找到，对方也可能回一条消息说明原因。"}
+            {"code": "camp_requests.get(node_url) · 模块函数", "text": "先写 import camp_requests，再调用模块里的 get。它会返回一个代表这次回复的对象，可以把它存到 response 里。可选参数 timeout 表示最多等几秒。"},
+            {"code": "response.status_code · 属性", "text": "点号前是你保存的回复。读状态码用 response.status_code，读正文用 response.text。它们都是属性，末尾不加括号。"}
         ],
         "hints": [
             "要抄的是回复里的数字，不是整段文字。",
@@ -32,7 +32,8 @@ LESSONS = {
         "materials": [], "scaffold": "write", "seed": "",
         "goal": "用 camp_requests.get 请求 node_url，把收到的 JSON 读成字典，只打印 temperature 的值。",
         "syntax": [
-            {"code": "camp_requests · 响应", "text": "get 返回的是一次请求的结果。要看原文，读它的 text；要把 JSON 读成 Python 数据，调用它的 json() 方法。"},
+            {"code": "response.text · 属性", "text": "假设你把 get 返回的回复存进了 response。要看原文，直接读这个属性，末尾不用加括号。"},
+            {"code": "response.json() · 方法", "text": "想把这封回信读成字典，就调用回复对象的 json 方法。即使不用传参数，也要写上那对空括号。"},
             {"code": "dict · 字段", "text": "这封回信会变成一个字典。用字段名作键，就能单独取出站名、消息或温度。"}
         ],
         "hints": [
@@ -54,7 +55,7 @@ LESSONS = {
         "syntax": [
             {"code": "camp_requests.Timeout", "text": "等到规定的时间还没收到回复，get 就会抛出 camp_requests.Timeout。和收到 404 不同，这时没有回复可读。"},
             {"code": "try 与 except", "text": "把第一次请求放在 try 里。只有遇到指定的异常，才会执行对应的 except。把第二次请求写在这里，就不会一直重试。"},
-            {"code": "响应与正文", "text": "拿到回复后，调用 json() 把正文读成字典。无论哪次请求成功，消息都在 message 这一项里。"}
+            {"code": "response.json() · 方法", "text": "不管是哪次请求成功，把回复存到同一个变量里，比如 response。再调用它的 json 方法，从字典里取出 message。"}
         ],
         "hints": [
             "第一次请求超时了，还能直接读它的回复吗？",
@@ -74,7 +75,7 @@ LESSONS = {
         "goal": "用 for 按顺序读出 node_urls 里的地址，逐个用 camp_requests.get 发请求。每座站打印一行“站名：消息”，站名取自 station，消息取自 message。",
         "syntax": [
             {"code": "for · 顺序迭代", "text": "每轮循环处理一个地址。想让每座站都占一行，就把打印那一步也写进循环。"},
-            {"code": "camp_requests.get 与 json()", "text": "给 get 传一个地址，再调用这次回复的 json() 方法。得到的字典里有 station 和 message。"},
+            {"code": "camp_requests.get(url) 和 response.json()", "text": "前一个是模块函数，传入这一轮的地址 url。把回复存到 response 里，再调用它的 json 方法。得到的字典里有 station 和 message。"},
             {"code": "print · sep", "text": "打印多个值时，sep 决定它们之间用什么隔开。这次用中文冒号“：”，两边不加空格。"}
         ],
         "hints": [

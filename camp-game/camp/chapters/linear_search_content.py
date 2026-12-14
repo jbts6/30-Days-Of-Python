@@ -95,7 +95,7 @@ LESSONS, RULES, KINDS = build_lessons("linear_search", 19, 75, "docs/design/algo
     ],
     "kind": "compare_first",
     "syntax": [
-      {"code": "len 与 if", "text": "列表长度为零时没有合法索引。条件分支可以控制何时才求值，避免提前访问不存在的位置。"},
+      {"code": "len(items) · 内置函数", "text": "把列表传给 len。长度是 0 就没有第一项，先用 if 判断，再去读下标 0。"},
       {"code": "== · 相等比较", "text": "比较两个值是否相等，返回布尔值。单个等号用于赋值。"}
     ],
     "hints": [

@@ -10,8 +10,8 @@ LESSONS = {
         "seed": "",
         "goal": "把 labels 转成集合 tags，依次打印集合、种类数、wanted 是否在集合中；空列表应得到 set()、0 和 False。",
         "syntax": [
-            {"code": "set · 集合", "text": "set 接收可迭代对象，合并重复的元素。空集合写作 set()，空花括号表示字典。集合没有固定显示顺序。"},
-            {"code": "len 与 in", "text": "集合的长度是不同元素的个数。成员判断只回答有没有，结果为 True 或 False。"}
+            {"code": "set(labels) · 内置类型转换", "text": "把列表转成集合，重复的标签只留一份。集合没有固定顺序。空集合写成 set()，空花括号表示字典。"},
+            {"code": "len(tags) · 内置函数", "text": "把集合交给 len，得到不同标签的种类数。用 in 查某个标签在不在，得到 True 或 False。"}
         ],
         "hints": [
             "把重复到货的标签圈出来，分别数总条数和不同种类数。",
@@ -38,11 +38,11 @@ LESSONS = {
         "name": "到货台",
         "title": "新到的货怎么记？",
         "description": "先到了一件，后来又到了一批。把新种类补进记录里，记过的不用再添。",
-        "clue": "add(value)加入一项；update(items)逐项加入列表中的内容。列表本身不能作为集合元素，add(batch) 会报 TypeError；这批标签都使用文字。",
+        "clue": "先把库存转成集合。要放进一件物品，用集合的 add 方法；要把整批物品逐件放进去，用 update。",
         "seed": "",
         "goal": "从 stock 建集合，加入 single，再把 batch 中的每种物品加入，最后只打印集合。",
         "syntax": [
-            {"code": "set.add 与 set.update", "text": "add 接收单个可哈希对象，update 接收可迭代对象并逐项加入。列表可以被迭代，但列表本身不能作为集合元素。"},
+            {"code": "tags.add(single) 和 tags.update(batch)", "text": "假设你把新建的集合叫作 tags。这两个都是集合方法。add 只收一件物品，update 会逐件加入。不能把整个列表当成一件物品交给 add。"},
             {"code": "原地更新", "text": "两种方法都返回 None。重复加入同一元素不会增加集合的大小。"}
         ],
         "hints": [
@@ -70,11 +70,11 @@ LESSONS = {
         "name": "出库台",
         "title": "有就拿走，没有就算了",
         "description": "第一样货肯定在架上。第二样只是顺带取，没找到也没关系，别让程序停在这里。",
-        "clue": "remove(x)要求 x 存在，否则报 KeyError；discard(x)在缺少 x 时也能继续。两者都改动原集合，返回 None。",
+        "clue": "从集合里取东西时，remove 和 discard 都能用。它们的区别在于：没找到这件东西时，要不要报错？",
         "seed": "",
         "goal": "对一定存在的 sent 用 remove，对可能缺少的 optional 用 discard，最后打印集合；可能为空。",
         "syntax": [
-            {"code": "set.remove 与 set.discard", "text": "两种方法都可以删除指定元素。元素缺失时，remove 引发 KeyError，discard 允许操作继续。"},
+            {"code": "tags.remove(item) 和 tags.discard(item)", "text": "这里的 tags 是集合，item 是要取走的物品。这两个集合方法都能删除指定元素。没找到时，remove 会引发 KeyError，discard 则什么也不做。"},
             {"code": "方法的结果", "text": "删除会直接改变原集合，方法的返回值都是 None。删除最后一项后，集合仍然存在。"}
         ],
         "hints": [
@@ -166,12 +166,12 @@ LESSONS = {
         "name": "远行配货站",
         "title": "东西都带齐了吗？",
         "description": "除了核对要带的东西，还得查查包里有没有不许带的。少了什么，就列出来让人去补。",
-        "clue": "前者判断本集合的每一项是否都在另一集合里，后者判断本集合是否覆盖对方。相等的集合可以互为子集和超集。",
+        "clue": "先把清单转成集合。判断需求能不能满足时，既可以问“要的东西是不是都有”，也可以问“库存能不能覆盖这份清单”。",
         "seed": "",
         "goal": "把 required、available、forbidden 都转成集合。依次分四行打印需求是否是库存的子集、库存是否是需求的超集、库存是否与禁带集合无交集、需求缺口集合。",
         "syntax": [
-            {"code": "issubset 与 issuperset", "text": "前者判断本集合的每一项是否都在另一集合里，后者判断本集合是否覆盖对方。相等的集合可以互为子集和超集。"},
-            {"code": "isdisjoint 与 difference", "text": "前者回答是否完全没有共同元素，返回布尔值。后者返回本集合独有的元素，结果是集合。"}
+            {"code": "left.issubset(right) 和 left.issuperset(right)", "text": "假设 left 和 right 都是集合。第一个方法检查左边的每一项是否都在右边，第二个方法反过来检查。两个集合相等时，两次都得到 True。"},
+            {"code": "left.isdisjoint(right) 和 left.difference(right)", "text": "前一个集合方法判断两边是否完全没有共同项。后一个返回新集合，只留下左边有、右边没有的项。"}
         ],
         "hints": [
             "多出的库存不妨碍满足需求。",

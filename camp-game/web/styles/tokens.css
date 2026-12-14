@@ -19,7 +19,8 @@ body { margin: 0; min-width: 320px; }
 button, input, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { cursor: pointer; color: inherit; }
-button:disabled { cursor: wait; opacity: .55; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+button:disabled[aria-busy="true"] { cursor: wait; }
 button:focus-visible, a:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 a { color: var(--accent); }
 svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
@@ -32,14 +33,14 @@ h1, h2, h3, p { margin: 0; }
 .instruction-code { color: var(--accent); background: var(--instruction-tint); border-radius: 3px; padding: 0 .15em; font-family: var(--code-font); font-weight: 600; overflow-wrap: anywhere; }
 .instruction-key .instruction-code { background: transparent; padding: 0; }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 46px; padding: 10px 18px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #233331; font-size: 14px; font-weight: 600; transition: background 180ms, transform 180ms; }
-.button:hover { background: #ffe1a7; transform: translateY(-1px); }
-.button:active { transform: translateY(1px); }
+.button:not(:disabled):hover { background: #ffe1a7; transform: translateY(-1px); }
+.button:not(:disabled):active { transform: translateY(1px); }
 .button.secondary { color: var(--text); background: transparent; border-color: var(--border); }
-.button.secondary:hover { background: #244549; }
+.button.secondary:not(:disabled):hover { background: #244549; }
 .text-button { min-height: 44px; padding: 8px 0; background: transparent; border: 0; font-size: 13px; color: var(--accent); text-underline-offset: 5px; }
-.text-button:hover { text-decoration: underline; }
+.text-button:not(:disabled):hover { text-decoration: underline; }
 .icon-button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: transparent; }
-.icon-button:hover { background: var(--surface); }
+.icon-button:not(:disabled):hover { background: var(--surface); }
 .icon-button svg { width: 19px; height: 19px; }
 .notice { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
 .warning { color: var(--accent); border-color: #736747; background: #352f24; }

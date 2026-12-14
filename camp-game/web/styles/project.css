@@ -15,7 +15,7 @@
 .project-file-tab { flex: 0 0 auto; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 11px; min-height: 44px; border: 0; border-bottom: 2px solid transparent; color: var(--muted); background: transparent; font: 12px/1.5 var(--code-font); cursor: pointer; }
 .project-file-tab[aria-selected="true"] { color: var(--accent); background: #f4cd830b; border-bottom-color: var(--accent); }
 .project-file-tab:focus-visible { outline-offset: -3px; }
-.project-file-tab:disabled { cursor: wait; opacity: .65; }
+.project-file-tab:disabled { opacity: .65; }
 .project-message { color: var(--error); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 .project-results { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 12px; }
 .project-run-settings { margin-block: 8px; }

@@ -313,8 +313,10 @@ export class CodeEditor {
   buttons() {
     const running = !!this.active || this.blocked;
     const project = !!this.current && !!this.catalog?.[this.current]?.project;
-    $("run-code").disabled = running || (project && !!this.projectEditor.error);
-    requiredNode($("run-code"), "span").textContent = running ? project ? '项目正在运行…' : "Python 正在运行…" : project ? '运行项目' : "运行代码";
+    const runButton = $("run-code");
+    runButton.disabled = running || (project && !!this.projectEditor.error);
+    runButton.setAttribute('aria-busy', String(running));
+    requiredNode(runButton, "span").textContent = running ? project ? '项目正在运行…' : "Python 正在运行…" : project ? '运行项目' : "运行代码";
     $("cancel-run").hidden = !this.active;
     $("cancel-run").disabled = false;
     $("reset-code").disabled = running;

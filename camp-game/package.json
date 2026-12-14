@@ -3,10 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node tools/build_frontend.mjs",
     "verify:frontend": "python -X utf8 tools/verify_frontend.py",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:learning": "node --test tests/learning-play.test.mjs"
   },
-  "devDependencies": { "typescript": "7.0.2" }
+  "devDependencies": {
+    "dompurify": "3.5.1",
+    "esbuild": "0.28.2",
+    "marked": "18.4.1",
+    "typescript": "7.0.2"
+  }
 }

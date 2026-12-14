@@ -40,6 +40,5 @@ def verify(output):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="camp-typescript-") as folder:
-        subprocess.run(["node", "node_modules/typescript/bin/tsc", "-p", "tsconfig.json",
-                        "--outDir", folder], cwd=GAME, check=True)
+        subprocess.run(["node", "tools/build_frontend.mjs", folder], cwd=GAME, check=True)
         verify(Path(folder))

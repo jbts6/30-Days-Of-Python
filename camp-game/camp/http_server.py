@@ -16,6 +16,7 @@ from .errors import ConflictError, RequestError
 from .limits import REQUEST_BYTES
 from .routes import dispatch
 from .preview import ChapterPreviews
+from .reference import TEXTBOOK_IMAGES
 from .scene_objects import SPECS as SCENE_OBJECTS
 from .shared_art import SPRITES, art_url, scene_urls
 
@@ -33,6 +34,7 @@ def _asset_etag(path, modified, size):
 
 STATIC_TYPES = {
     "index.html": "text/html; charset=utf-8",
+    **dict.fromkeys(TEXTBOOK_IMAGES, "image/png"),
     **{name + ".js": "text/javascript; charset=utf-8" for name in [
         "app", "api", "map", "panel", "editor", "settings", "dom",
         "chapter-index", "editor/robot-step", "editor/robot-guide-view", "editor/result-view", "editor/workspace-layout",
@@ -310,10 +312,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def _static(self, path):
         name = "index.html" if path == "/" else path.removeprefix("/")
-        if name not in STATIC_TYPES or not (WEB_ROOT / name).is_file():
+        file = TEXTBOOK_IMAGES.get(name, WEB_ROOT / name)
+        if name not in STATIC_TYPES or not file.is_file():
             raise RequestError(404, "not_found", "没有找到这个页面或文件。")
-        file = WEB_ROOT / name
-        if name.startswith("assets/"):
+        if name.startswith("assets/") or name in TEXTBOOK_IMAGES:
             info = file.stat()
             etag = _asset_etag(file, info.st_mtime_ns, info.st_size)
             if self.headers.get("If-None-Match") == etag:

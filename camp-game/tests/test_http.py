@@ -125,6 +125,20 @@ class HTTPTests(unittest.TestCase):
                 self.assertEqual(json.loads(body)["data"], {
                     "title": title, "text": (root / path).read_bytes().decode("utf-8"),
                 })
+    def test_textbook_links_and_illustrations_stay_in_the_course(self):
+        for document, heading in [("zh-21_classes_and_objects_cn.md", "## 类和对象"),
+                                  ("en-21_classes_and_objects.md", "## Classes and Objects")]:
+            status, body = self.request("GET", "/api/guide/" + document)
+            self.assertEqual(status, 200)
+            self.assertIn(heading, json.loads(body)["data"]["text"])
+        for name in ("builtin-functions.png", "mongoDB/sql-vs-nosql.png"):
+            status, body = self.request("GET", "/textbook-images/" + name)
+            self.assertEqual(status, 200)
+            self.assertTrue(body.startswith(b"\x89PNG\r\n\x1a\n"))
+        for path in ("/api/guide/zh-AGENTS.md", "/textbook-images/../camp/store.py",
+                     "/textbook-images/%2e%2e/README.md", "/textbook-images/unknown.png"):
+            self.assertEqual(self.request("GET", path)[0], 404)
+
     def test_reference_rejects_unknown_lessons_and_path_traversal(self):
         for suffix in ["unknown", "..", "../camp/store.py", "%2e%2e", "robot/../../camp/store.py"]:
             with self.subTest(suffix=suffix):

@@ -40,9 +40,9 @@
 
 ## 打开营地
 
-需要 Python 3.14 或更新版本、Node.js 与 npm，以及已启动的 Docker Desktop Linux / WSL2 后端。前端使用锁定版本的 TypeScript 编译器，游戏服务没有第三方 Python 依赖。
+需要 Python 3.14 或更新版本、Node.js 20 或更新版本、npm，以及已启动的 Docker Desktop Linux / WSL2 后端。前端使用锁定版本的 TypeScript 编译器，游戏服务没有第三方 Python 依赖。
 
-首次克隆后，在仓库根目录安装编译器并构建浏览器模块：
+首次克隆后，在仓库根目录安装前端依赖并构建浏览器模块：
 
 ```powershell
 npm --prefix "camp-game" ci
@@ -184,7 +184,7 @@ node --test "camp-game/tests/navigation.test.mjs" "camp-game/tests/container-ui.
 
 ## 维护浏览器前端
 
-在 `camp-game` 中运行 `npm ci` 安装锁定的编译器。编辑 `frontend/` 下的 TypeScript 后，执行 `npm run build` 生成服务实际提供的 `web/**/*.js`。这些 JavaScript 文件是本地编译产物，不纳入 Git；克隆仓库或拉取源码更新后，启动游戏和运行前端测试前均须重新构建。
+在 `camp-game` 中运行 `npm ci` 安装锁定的前端依赖。编辑 `frontend/` 下的 TypeScript 后，执行 `npm run build` 生成服务实际提供的 `web/**/*.js`。构建会将 Markdown 解析器 Marked 和内容过滤器 DOMPurify 打包进 `reference.js`，教材和本机实践指南可离线阅读。浏览器模块不纳入 Git，克隆仓库或拉取源码更新后，启动游戏和运行前端测试前均须重新构建。
 
 提交前执行 `npm run verify:frontend`，它会在临时目录独立构建并核对本地浏览器模块和访问清单。测试代码、构建脚本和锁文件纳入 Git；截图、测试结果、生成日志、缓存、`dist/` 等构建目录只保留本地。`web/assets/` 保留当前游戏所需的正式资源，`art/` 中的候选图、预览图与参考截图不提交。
 

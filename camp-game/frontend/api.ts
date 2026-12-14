@@ -29,7 +29,7 @@ export function request(path: `/api/drafts/${string}`, method: 'PUT', body: Draf
 export function request(path: '/api/runs', method: 'POST', body: Draft & { lesson: string }): Promise<{ run_id: string }>;
 export function request(path: `/api/runs/${string}`, method?: 'GET'): Promise<RunResult & Partial<Saved>>;
 export function request(path: `/api/runs/${string}`, method: 'DELETE'): Promise<{ message: string }>;
-export function request(path: `/api/reference/${string}` | '/api/guide/local-practice'): Promise<{ text: string; title: string }>;
+export function request(path: `/api/reference/${string}` | `/api/guide/${string}`): Promise<{ text: string; title: string }>;
 export async function request(path: string, method = "GET", body?: unknown, chapter = testChapter): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 18000);

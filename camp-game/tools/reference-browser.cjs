@@ -25,6 +25,14 @@ async function checkLesson(page) {
   await open.click();
   await page.waitForSelector(loaded);
   assert.equal(await article.evaluate(node => node.scrollTop), 0);
+  const dialog = page.locator('#reference-dialog');
+  await article.locator('h1').first().click();
+  await dialog.click({ position: { x: 10, y: 100 } });
+  assert.ok(await dialog.isVisible(), '点击教材正文或内边距应保持打开');
+  const bounds = await dialog.boundingBox();
+  await page.mouse.click(bounds.x / 2, bounds.y + bounds.height / 2);
+  assert.ok(await dialog.isHidden(), '点击教材外的遮罩应关闭弹窗');
+  await open.and(page.locator(':focus')).waitFor();
 }
 
 async function checkGuide(page) {
@@ -80,7 +88,7 @@ async function main() {
     await checkLesson(page);
     await checkGuide(page);
     assert.deepEqual(errors, []);
-    console.log('教材排版、目录定位、代码、焦点、重新打开、重试、空内容和内容过滤均通过。');
+    console.log('教材排版、目录定位、代码、遮罩关闭、焦点、重新打开、重试、空内容和内容过滤均通过。');
   } finally {
     await browser.close();
   }

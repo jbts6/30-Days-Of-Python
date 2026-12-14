@@ -32,6 +32,9 @@
 .station-photo .fit-complete .fit-slot { width: 35cqw; padding: 2cqw; }
 .station-photo .fit-complete small { display: none; }
 .camp-focus #code-goal { color: #dfebd9; font-size: 1.08em; line-height: 1.75; margin: .8em 0; }
+@media (max-height: 850px), (max-width: 1200px) {
+  .camp-focus #code-goal { font-size: 1em; line-height: 1.6; margin: .5em 0; }
+}
 .camp-focus .cf-desk { overflow-wrap: anywhere; }
 .camp-focus .cf-code .editor-feedback { max-height: none; }
 .camp-focus .cf-code .editor-actions { justify-content: space-between; }

@@ -8,7 +8,7 @@ LESSONS, RULES, KINDS = build_lessons("basics_return", 14, 56, "Chinese/02_varia
     "name": "类型铭牌",
     "title": "看起来一样，类型也一样吗？",
     "description": "纸上的 12 和带引号的“12”，Python 会把它们当成同一种东西吗？查一查收到的值分别是什么类型。",
-    "goal": "分两行打印value和items的类型；在代码中保留一行说明性注释。",
+    "goal": "两个变量已提供，无需赋值。\n用 type 分两行打印 value 和 items 的类型。\n用 # 写一行注释，说明你查了什么。",
     "clue": "type(value)返回类型，打印后会看到class标记。#后是给人看的注释，不参与计算；文字数字和数字不是同一种类型。",
     "seed": "",
     "roles": {

@@ -92,6 +92,9 @@ def concept_error(lesson, required, code, algorithm=False):
         return "本关要观察你写出的比较过程；请不用内置排序、位置查找或导入模块替代算法。"
     if algorithm and "wanted" in lesson["roles"] and any(isinstance(node, (ast.In, ast.NotIn)) for node in nodes):
         return "本关练习逐项或按区间比较，不用成员判断跳过查找过程。"
-    if not set(required) <= features:
+    missing = set(required) - features
+    if missing == {"comment"}:
+        return "请补上一行以 # 开头的注释，说明你查了什么。"
+    if missing:
         return "对照线索，使用本关指定的概念，再核对所有公开条件。"
     return ""

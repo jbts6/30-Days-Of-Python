@@ -200,6 +200,21 @@ export function setInstruction(node: HTMLElement, text: string, terms: string[] 
   return node;
 }
 
+/** 详情首行说明题意，后续每行是一项独立要求。 */
+export function lessonDetails(text: string, terms: string[] = []) {
+  const [summary, ...steps] = text.split('\n');
+  const section = element('section', 'lesson-details');
+  const body = element('div');
+  body.append(setInstruction(element('p'), summary, terms));
+  if (steps.length) {
+    const list = element('ol');
+    for (const step of steps) list.append(setInstruction(element('li'), step, terms));
+    body.append(list);
+  }
+  section.append(element('h3', '', '详情'), body);
+  return section;
+}
+
 function instructionText(text: string) {
   const parts: (string | HTMLElement)[] = [];
   let offset = 0;

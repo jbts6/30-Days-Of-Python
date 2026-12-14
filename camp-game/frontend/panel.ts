@@ -1,7 +1,7 @@
 import type { ActionHandler, Catalog, Lesson, SaveSnapshot, SelectHandler } from './shared/contracts.js';
 import type { Homeward } from './shared/world.js';
 /** 查看、安装和现场试用；不要求输入游戏指令。 */
-import { requiredNode, $, button, element, icon, setInstruction } from "./dom.js";
+import { requiredNode, $, button, element, icon, lessonDetails, setInstruction } from "./dom.js";
 import { materialBoard } from "./material-board.js";
 import { chapterFor, lessonNumber, lessonOpen } from './chapters/registry.js';
 import { homeward } from "./chapters/maps.js";
@@ -13,6 +13,7 @@ const goalTerms: Record<string, string[]> = {
   robot: ["print", "括号", "带引号的问候"],
   lamp: ["总电量", "结果等于 5"],
   radio: ["+", "camp_name", "木路牌"],
+  type_desk: ["分两行打印", "# 写一行注释"],
   parcel_label: ["首尾的空格", "给姓名的补给"],
   stockroom: ["取出数量并打印"],
   packing: ["减去 quantity", "写回字典", "打印更新后的数量"],
@@ -125,7 +126,7 @@ export class TaskPanel {
   }
 
   renderCode(lesson: Lesson) {
-    setInstruction($("code-goal"), lesson.goal, goalTerms[this.id]);
+    $("code-goal").replaceChildren(lessonDetails(lesson.goal, goalTerms[this.id]));
     const chapter = chapterFor(this.id);
     $("output-title").textContent = chapter.outputLabel;
     const scaffold = lesson.validator ? '补全方法' : '自己书写';

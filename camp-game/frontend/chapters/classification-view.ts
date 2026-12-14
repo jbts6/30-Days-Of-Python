@@ -1,5 +1,5 @@
 import type { Check, RunResult, ScenarioLesson } from '../shared/contracts.js';
-import { $, button, element, icon } from '../dom.js';
+import { $, button, element, icon, lessonDetails } from '../dom.js';
 import { FocusView } from '../focus/view.js';
 import { showInputs } from '../focus/inspection.js';
 import { supplyFor } from './classification-view-data.js';
@@ -68,7 +68,7 @@ export class ClassificationView extends FocusView {
 
   private program(lesson: ScenarioLesson, spec: Workstation, index: number) {
     this.title.textContent = spec.question;
-    this.goal.textContent = spec.goal;
+    this.goal.replaceChildren(lessonDetails(spec.goal));
     const select = element('select');
     const label = element('label', '', '现场输入');
     select.setAttribute('aria-label', '切换现场条件');

@@ -9,7 +9,7 @@ export class FocusView {
   protected readonly desk = element('div', 'cf-desk');
   private readonly location = element('strong');
   protected readonly title = element('h2');
-  protected readonly goal = element('p', 'cf-goal');
+  protected readonly goal = element('div', 'cf-goal');
   protected readonly station = element('div', 'cf-station');
   protected readonly inputs = element('div', 'cf-inputs');
   private readonly expected = element('section', 'cf-expected');

@@ -1,4 +1,14 @@
 .code-goal { color: #d8e0d3; }
+.lesson-details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1em;
+  overflow-wrap: anywhere;
+}
+.lesson-details h3 { color: var(--accent); font-size: .95em; }
+.lesson-details ol { margin: .2em 0 0; padding-inline-start: 1.45em; }
+.lesson-details li::marker { color: var(--accent); font-weight: 700; }
 .lesson-syntax { margin-top: 8px; }
 .lesson-syntax > summary { width: fit-content; padding: 8px 4px 8px 0; color: var(--accent); font-size: 13px; cursor: pointer; }
 .lesson-syntax > summary:focus-visible { outline-offset: -2px; }
